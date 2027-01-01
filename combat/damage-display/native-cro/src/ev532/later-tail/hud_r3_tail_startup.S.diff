@@ -1,0 +1,22 @@
+--- ev532/hud_r3_tail_startup.S
++++ later-tail/hud_r3_tail_startup.S
+@@ -37,17 +37,12 @@
+     beq skip
+     tst r3,#3
+     bne skip
+-    /* The native copy selector rotates.  Initial construction still
+-     * requires its captured phase.  State is read here only for this decision;
+-     * it is deliberately reloaded after view/frame checks before dispatch. */
+     ldr r7,[r3,#36]
+     ldr r12,[r6,#56]
++    cmp r7,r12
++    bne skip
+     cmp r7,#1
+     bhi skip
+-    ldr r0,[r5]
+-    cmp r0,#2
+-    cmpne r7,r12
+-    bne skip
+     ldr r7,[r2,#4]
+     ldr r12,shape
+     cmp r7,r12

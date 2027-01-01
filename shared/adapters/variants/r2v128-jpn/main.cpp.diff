@@ -1,0 +1,30 @@
+--- a/source/main.cpp
++++ b/source/main.cpp
+@@ -32,6 +32,7 @@
+ extern "C" __attribute__((noipa)) void ShowDiagnostics126(const char* body) {
+     MessageBox("MH4 Mods   |   Diagnostics",body,DialogType::DialogOk,ClearScreen::None)();
+ }
++/* @Q22:status.h@ */
+ extern "C" bool OpenDiagnostics126() {
+     using namespace ::Startup126;
+     if (!active) return false;
+@@ -45,9 +46,9 @@
+     unsigned p=0;
+     auto text=[&](const char* s){while(*s && p+1<sizeof(buf))buf[p++]=*s++;};
+     auto hex=[&](u32 x){for(int i=28;i>=0;i-=4)buf[p++]="0123456789ABCDEF"[(x>>i)&15u];};
+-    auto dec=[&](unsigned x){if(x>=10)buf[p++]='0'+x/10;buf[p++]='0'+x%10;};
++    auto dec=[&](unsigned x){if(x>=100)buf[p++]='0'+x/100;if(x>=10)buf[p++]='0'+(x/10)%10;buf[p++]='0'+x%10;};
+     (void)dec;
+-    text("JPN   1.2.7    R2 OK\n");
++    text("JPN   1.2.8    R2 OK\n");
+     text("START ");text(start?"OK":"failed");
+     text("    Appearance ");text(Startup126::appearance?"OK":"failed");
+     text("\nValor ");text(ValorED::Choice(false)!=~0u?"ready":"unavailable");
+@@ -75,6 +76,7 @@
+         if(shown==4){text(" ...");break;}
+         text(shown%2?" / ":"\n");text(names[i]);++shown;
+     }
++/* @Q22:diagnostics.inc@ */
+     buf[p]=0;
+     ShowDiagnostics126(buf);
+     return false;

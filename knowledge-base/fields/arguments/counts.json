@@ -1,0 +1,12 @@
+{
+  "accesses": 18448,
+  "directions": {
+    "read": 12654,
+    "write": 5794
+  },
+  "functions": 8521,
+  "starts": 21614,
+  "symbolic_displacements": 17,
+  "through": 2966,
+  "unconfirmed": 0
+}

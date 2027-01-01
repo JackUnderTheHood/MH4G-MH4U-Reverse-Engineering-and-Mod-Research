@@ -1,0 +1,256 @@
+--- p7-jpn/source/native123/main.cpp
++++ modernized-jpn/source/native123/main.cpp
+@@ -12,6 +12,22 @@
+ 
+ namespace StockDigits { u32 SampleSource(unsigned); }
+ using namespace CTRPluginFramework;
++
++// Written only during PatchProcess. The native menu reads this after startup.
++namespace {
++char16_t bootText[] = u"00";
++bool bootSealed = false;
++}
++extern "C" bool ModernDamageBootFail(unsigned code) {
++    if (!bootSealed) {
++        bootText[0] = char16_t(u'0' + code / 10u);
++        bootText[1] = char16_t(u'0' + code % 10u);
++        bootSealed = true;
++    }
++    return false;
++}
++extern "C" const char16_t* ModernDamageBootText() { return bootText; }
++
+ extern "C" void native123_entry();
+ extern "C" u32 hud_r3_upper_frame_match(u32, u32);
+ 
+@@ -25,19 +41,48 @@
+ u32 drawnEpoch, lastBatchStamp, publishSequence;
+ bool seenStamp, attached, published, baseline;
+ u32 Word(u32 address) { return *reinterpret_cast<const volatile u32*>(address); }
+-bool Mapped(u32 address, u32 bytes, u32 permissions) {
+-    if (!address || !bytes || address > UINT32_MAX-bytes) return false;
++static bool P7Page(u32 cursor, MemInfo& info, unsigned* reason) {
++    PageInfo details{};
++    const u32 aligned = cursor & ~0xfffu;
++    const Result first = svcQueryMemory(&info, &details, aligned);
++    if (R_FAILED(first)) {
++        const Handle self = Process::GetHandle();
++        // A successful service reply denying access must never take this path.
++        if (!self || R_FAILED(svcQueryProcessMemory(&info, &details, self, aligned)))
++        {
++            if (reason) *reason = self ? 35 : 34;
++            return false;
++        }
++    }
++    if (reason) *reason = (info.state == MEMSTATE_FREE || info.state == MEMSTATE_RESERVED ||
++                           info.state == MEMSTATE_IO) ? 36 : 37;
++    return info.state != MEMSTATE_FREE && info.state != MEMSTATE_RESERVED &&
++           info.state != MEMSTATE_IO && info.base_addr <= aligned &&
++           info.size && !((info.base_addr | info.size) & 0xfffu) &&
++           u64(info.base_addr) + info.size <= 0x100000000ull &&
++           u64(info.base_addr) + info.size > cursor;
++}
++
++static bool P7Range(u32 address, u32 bytes, u32 permissions, unsigned* reason) {
++    if (!address || !bytes || address > UINT32_MAX - bytes ||
++        (permissions != MEMPERM_READ && permissions != MEMPERM_READWRITE &&
++         permissions != MEMPERM_READEXECUTE)) return false;
+     const u32 end = address + bytes;
+-    while (address < end) {
+-        MemInfo region; PageInfo page;
+-        if (R_FAILED(svcQueryMemory(&region, &page, address)) || region.state == MEMSTATE_FREE ||
+-            (region.perm & permissions) != permissions || region.base_addr > address) return false;
+-        const u64 next = u64(region.base_addr) + region.size;
+-        if (next <= address) return false;
++    for (;;) {
++        MemInfo info{};
++        if (!P7Page(address, info, reason)) return false;
++        if ((info.perm & permissions) != permissions) {
++            if (reason) *reason = (info.perm & MEMPERM_READ) ? 39 : 38;
++            return false;
++        }
++        const u64 next = u64(info.base_addr) + info.size;
+         if (next >= end) return true;
+         address = u32(next);
+     }
+-    return true;
++}
++
++static bool Mapped(u32 address, u32 bytes, u32 permissions) {
++    return P7Range(address, bytes, permissions, nullptr);
+ }
+ // The build extracts the published camera reader and quake corrections from the pinned release.
+ #include "independent_camera.inc"
+@@ -45,12 +90,20 @@
+ __attribute__((noinline,noclone)) void RenderNumbers(
+         IndependentOverlay::Layer& layer,DigitWire::Frame& packet,ImpactCamera& camera,
+         ImpactView view,u32 sp,u32 renderer,u32 now,u32 stamp,float scale,u32 traceId);
++// Select the CPU path for a verified title without X or one of five atlas failures.
++static unsigned softReason = 0;
++static bool CpuAtlas(unsigned code) {
++    softReason = code;
++    return true;
++}
+ #include "renderer.inc"
++#include "soft_digits.inc"
+ __attribute__((noinline,noclone)) void RenderNumbers(
+         IndependentOverlay::Layer& layer,DigitWire::Frame& packet,ImpactCamera& camera,
+         ImpactView view,u32 sp,u32 renderer,u32 now,u32 stamp,float scale,u32 traceId) {
+     layer.Present(now,stamp,scale,[&](const SharedAdapter::DamageEvent &event) {
+         if (view==ImpactView::Unused) view=ReadImpactCamera(sp,renderer,camera);
++        if (softReason && view==ImpactView::Ready) SoftDigits::mark(SoftDigits::hudStep, 6);
+         DamageDisplay::ImpactClip clip{};
+         Placement p=view==ImpactView::Ready ? camera.Project(event.point,&clip) :
+                     Placement{0,0,PlacementKind::Hidden};
+@@ -76,7 +129,14 @@
+ 
+ void Enable(bool on) {
+     const u32 next = ((epoch.load() + 2) & ~1u) | u32(on);
+-    if (!on) epoch.store(next, std::memory_order_release);
++    if (!on) {
++        epoch.store(next, std::memory_order_release);
++        SoftDigits::available.store(0, std::memory_order_release);
++    }
++    if (softReason && on) {
++        SoftDigits::hudStep.store(0, std::memory_order_relaxed);
++        SoftDigits::screenStep.store(0, std::memory_order_relaxed);
++    }
+     SharedAdapter::SetDamageCapture(on);
+     if (on) epoch.store(next, std::memory_order_release);
+     else {
+@@ -86,34 +146,6 @@
+ 
+ #include "d6_menu.inc"
+ 
+-bool CheckSize(const void *input, std::string &error) {
+-    const auto size = *static_cast<const u32*>(input);
+-    if (size >= 6 && size <= 18) return true;
+-    error = "Enter a size from 6 to 18.";
+-    return false;
+-}
+-
+-void SetFontSize(MenuEntry *entry) {
+-    Keyboard keyboard("Damage font size (6-18)");
+-    keyboard.IsHexadecimal(false);
+-    keyboard.SetCompareCallback(CheckSize);
+-    u32 value;
+-    std::string error;
+-    if (keyboard.Open(value, fontSize.load()) != 0 || !CheckSize(&value, error)) return;
+-    fontSize.store(value);
+-    entry->Name() = "Font Size [" + std::to_string(value) + "]";
+-}
+-
+-void SetFontWeight(MenuEntry *entry) {
+-    const std::vector<std::string> choices{"1 Extra Thin", "2 Thin", "3 Normal", "4 Bold", "5 Extra Bold"};
+-    constexpr DigitWire::Weight weights[]{DigitWire::ExtraThin, DigitWire::Thin, DigitWire::Normal,
+-                                          DigitWire::Bold, DigitWire::ExtraBold};
+-    Keyboard keyboard("Damage font weight", choices);
+-    const int selected = keyboard.Open();
+-    if (selected < 0 || static_cast<unsigned>(selected) >= choices.size()) return;
+-    fontWeight.store(weights[selected]);
+-    entry->Name() = "Font Weight [" + choices[selected] + "]";
+-}
+ }
+ 
+ extern "C" u32 native123_tail(u32 sp, u32, u32 renderer, u32) {
+@@ -128,13 +160,15 @@
+     static unsigned warmFrames;
+     static bool started;
+     const bool empty = !layer.Active() && !SharedAdapter::PendingDamageCount();
+-    const bool warming = warmed < 6 && warmFrames < 120 && (!started || !empty);
++    if (softReason) SoftDigits::mark(SoftDigits::hudStep, empty ? 1 : 2);
++    const bool warming = !softReason && warmed < 6 && warmFrames < 120 && (!started || !empty);
+     // No new work after a contact, even after a toggle or a quest change.
+-    const bool privateStep=empty && !started && warmed==6 && stockStep<StockSteps && warmFrames<120;
++    const bool privateStep=!softReason && empty && !started && warmed==6 && stockStep<StockSteps && warmFrames<120;
+     if (empty && !warming && !privateStep) { D1::Quiet(); return 0; }
+     if (!Mapped(sp, 0xc8, MEMPERM_READ) || !Mapped(renderer, 0x6af4, MEMPERM_READ) ||
+         renderer < 0xa0 || Word(0x01037c38) != renderer-0xa0 || Word(renderer+4) != 0x31c ||
+         hud_r3_upper_frame_match(sp, renderer) != 1) return 0;
++    if (softReason) SoftDigits::mark(SoftDigits::hudStep, 3);
+     const u32 stamp = Word(renderer+0x6af0);
+     if (seenStamp && lastBatchStamp == stamp) return 0;
+     seenStamp = true;
+@@ -163,6 +197,7 @@
+     SharedAdapter::DamageEvent hit;
+     while (layer.HasRoom(now) && SharedAdapter::TakeDamage(hit)) {
+         const bool ok=layer.Admit(hit,now);
++        if (softReason) SoftDigits::mark(SoftDigits::hudStep, ok ? 5 : 4);
+         if (trace.on) D1::Log(2,trace.id,stamp,hit.contact,hit.amount,now,u32(hit.style),ok);
+     }
+     ImpactCamera camera{};
+@@ -178,28 +213,61 @@
+     if (epoch.load(std::memory_order_acquire) == current && (packet.count || published)) {
+         // A new quest may restart the game's renderer stamp within the same plugin epoch.
+         packet.stamp = ++publishSequence;
+-        QueueFrame(packet, renderer, stamp, trace.id);
++        if (softReason) {
++            SoftDigits::BoxPostDigits(packet);
++            if (packet.count && SoftDigits::available.load(std::memory_order_acquire)==current)
++                SoftDigits::mark(SoftDigits::hudStep, 7);
++        }
++        else QueueFrame(packet, renderer, stamp, trace.id);
+         published = packet.count != 0;
+     }
+     return 0;
+ }
+ 
+ namespace Native123 {
++// Native START menu controls the original P7 atomic font parameters.
++// The wire enum is not in display order.
++extern "C" unsigned ModernFontValue(bool size, int step) {
++    static constexpr DigitWire::Weight weights[] = {DigitWire::ExtraThin, DigitWire::Thin,
++        DigitWire::Normal, DigitWire::Bold, DigitWire::ExtraBold};
++    const unsigned first = size ? 6u : 1u, last = size ? 18u : 5u;
++    unsigned value = size ? fontSize.load() : 3;
++    if (!size) {
++        const auto w = fontWeight.load();
++        for (unsigned i = 0; i < 5; ++i) if (w == weights[i]) value = i + 1;
++    }
++    if (step) {
++        value = step < 0 ? (value <= first ? last : value - 1) :
++                           (value >= last ? first : value + 1);
++        if (size) fontSize.store(value);
++        else fontWeight.store(weights[value - 1]);
++    }
++    return value;
++}
++unsigned FontValue(bool size, int step) { return ModernFontValue(size, step); }
++
+ void Patch() {
+-    baseline = Process::GetTitleID() == 0x000400000011D700ULL && SharedAdapter::HasNativePreimages();
++    const bool titleOk = Process::GetTitleID() == 0x000400000011D700ULL;
++    baseline = titleOk && SharedAdapter::HasNativePreimages();
++    if (!baseline) ModernDamageBootFail(titleOk ? 3u : 2u);
+     startupGate=InstallOnce();
++    // First failure wins. 01 means installation succeeded but the row is missing.
++    ModernDamageBootFail(startupGate == Gate::Ready ? 1u : 90u + unsigned(startupGate));
++}
++extern "C" const char16_t* ModernDamageRoute() {
++    static constexpr const char16_t* codes[] = {u"60",u"61",u"62",u"63",u"64"};
++    if (attached && softReason == 39) return u"39";
++    return attached && softReason >= 60 && softReason <= 64 ? codes[softReason-60] : nullptr;
+ }
+ void AddTo(PluginMenu &menu) {
++    if (softReason && attached) OSD::Run(SoftDigits::BoxDrawDigits);
+     auto* entry = new MenuEntry("Damage Display [OFF]", nullptr, Toggle,
+-        "Show damage on the upper screen. Adjust size and weight in Damage Font.");
+-    FeatureSettings::Track(FeatureSettings::Id::DamageDisplay, entry, baseline);
++        "Show damage on the upper screen. Use START > Mod for size and weight.");
++    FeatureSettings::Track(FeatureSettings::Id::DamageDisplay, entry, baseline && startupGate == Gate::Ready);
+     menu.Append(entry);
+-    auto* appearance = new MenuFolder("Damage Font");
+-    appearance->Append(new MenuEntry("Font Size [10]", nullptr, SetFontSize,
+-        "Enter a logical font size from 6 to 18. White digits use 80%."));
+-    appearance->Append(new MenuEntry("Font Weight [3 Normal]", nullptr, SetFontWeight,
+-        "Choose from 1 Extra Thin to 5 Extra Bold. Applies on return to gameplay."));
+-    menu.Append(appearance);
+-}
+-void End() { if (epoch.load() & 1) Enable(false); }
+-}
++}
++void End() {
++    if (epoch.load() & 1) Enable(false);
++    if (softReason && attached) OSD::Stop(SoftDigits::BoxDrawDigits);
++}
++}

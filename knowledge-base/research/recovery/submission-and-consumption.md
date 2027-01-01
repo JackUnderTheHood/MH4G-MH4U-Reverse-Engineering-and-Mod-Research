@@ -1,0 +1,47 @@
+# Private CPU submission and the external-consumer distinction
+
+## A captured native reservation and entry commit
+
+R312 joined the previously qualified source marker, text material return and generation body to an actual native reservation/entry commit. The same live producer generation reached the native submit routine at `0x00ACE82C` and returned. At the first returned emission, the private renderer's command cursor had advanced 272 bytes, the scratch start/count changed from 0/4 to 4/0, and its entry count advanced from zero to one. The newly committed eight-byte entry carried header0x20000000 and a Q record whose header/count/start were 0x30000000/4/0.
+
+The enclosing Ht return was1; the retained adapter attempt and return counters were 21/21. The table ended with count21, limit22 and cursor delta5,072 bytes. This directly observed variable reservation and entry output in private workspace, supporting the earlier EV761 CPU layout. The exact first record's header/count/start were observed; the whole first 272-byte payload and individual contributions of every later call were beyond the captured reads. The accepted runtime promotion named bounded synchronous private-workspace lifetime and CPU submission. External native owner, retirement and screen output remained open. [CS054]
+
+## The first apparent consumer was the wrong family
+
+R313's live capture reproduced the private emission table, then observed `0x00BE0B14`–`0x00BDD248`–`0x00BE0B18` as an ordered caller/consumer/return interval. The call arguments, returned frame, selected packet and cache changes matched this invocation. Crucially, its Q belonged to a different packet family, with header2. Its pointer was outside the 21 committed producer-Q set whose records carried header0x30000000. The observer rejected two exact producer-membership and Q-identity predicates. All other local identity and call-return checks passed and restoration was confirmed.
+
+This was a useful negative result against connecting the first native BDD248 interval to the private table. It demonstrated that a genuine consumer call was insufficient without the same record and role identity. The selected original packet/back-end activity could not establish retirement of any private entry. [CS055]
+
+## Retained ownership inside the private playback chain
+
+R316 qualified an eight-stop live QC handoff following the same source/material/generation/private submission chain. The workspace owner advanced from phase3 to phase4 with its current reported extent12,880. The internal QC return was4 and enclosing return1. The retained cache was initialized, inactive and unused, and its resource inventory count was35. All 70 source inventory words matched their 70 retained counterparts. An exact view/current-identity relation connected the returned object to the expected private producer generation.
+
+This was the first same-generation retained private QC witness in that sequence. It did not identify a current external native producer or establish selection by the eventual native consumer. In particular the cache's used count was zero at that stop. [CS056]
+
+R321 resolved a later loss of promotion inputs. Earlier compact wrappers and evidence-size limits obscured or rejected downstream qualification. The accepted capture preserved a 99,871-byte gzip containing 1,732,776 verified uncompressed bytes, with 719 distinct ordered operations. Its promoted result qualified text material, generation, private reservation/entry commit, and the retained QC, HCB and NQ handoffs. A fresh named NQ owner and its cross-CRO initializer were connected within that accepted private scope. The implementation kept the existing evidence writer cap of 2 MiB.
+
+The resulting proof of private CPU submission and retained handoff moved the project materially within diagnostic Gate 7. It still did not establish an external native owner, traversal of the new playback list, resource retirement, GPU completion or a pixel change. The operator reported no animation before the final deliberate stop. [CS057]
+
+R327 preserved a stronger negative external-consumer control after another evidence-persistence correction. The sealed columnar/compressed representation rehydrated 27 top-level tables and the complete ordered result; its 112,570-byte stored image expanded to 2,092,223 bytes. Twenty-four dispatch candidates were inspected. Selectors included 11 twice, 6 once and 0 twenty-one times, across two observed logical threads. Every candidate failed exact producer-set membership and Q32 identity; none of the selected r4 pointers lay within the committed private Q range. Payload reads for mismatches were suppressed. The result was a restored dispatch-exhaustion rejection, not a transport loss.
+
+The result qualified the earlier private scope and refuted the proposed immediate repeated external-dispatch connection under that bounded schedule. It did not show that the private renderer could never be consumed in a different phase or later frame. [CS058]
+
+## Natural renderer as a distinct target
+
+R335 examined a deliberately separate natural-renderer path after the qualified private call. The private branch again advanced its command cursor by272 and its entry count from0 to1, then returned1. The subsequent natural call used the manager's embedded renderer, distinct from the private workspace. Its command cursor and entry count stayed zero, and it returned zero. The enclosing Ht also returned zero. Eight exact ordered records confirmed that identities, frame boundary and renderer association held, leaving the natural semantic condition as the rejected requirement. [CS059]
+
+R340 recovered a more specific cause. Natural terminal state4 and return0 corresponded to the observed zero selected-shader pointer at renderer+0x1A0, sampled at both bracket points. The private emission had again advanced by272 and returned1. The natural path had not called its room helper. The direct null-field evidence established the rejected shader range in that invocation without accessing address zero. [CS060]
+
+R344 examined the obvious lazy-initialization hypothesis offline: allow only the early exact-zero case to progress toward the existing native setup/material chain, preserve the final nonzero shader and unchanged room checks. Its complete component stayed within its admitted RX capacity after failed capacity/link attempts, but the required live-shaped zero-shader fixture failed. The natural draw entered with a zero shader and returned zero without entering the original preparation, material or emission functions. Aggregate successful calls in the complete harness belonged to the preceding private draw. This preserved failed control showed why aggregate call totals were insufficient to accept a new route. It did not establish that the unreachable material function would itself leave the shader zero. The candidate remained unadmitted. [CS061]
+
+R348 independently reviewed the subsequent R347 sample and corrected another attribution error. The joined interval began with renderer+0x1A0 zero and ended with a nonzero selected shader record. A planned exact store observation had been scheduled after the enclosing return even though the selected native `0x005CC304` material function performs the store at `0x005CC34C` and the next load at `0x005CC350` before that return. The observed field transition and source ordering supported publication during the interval, while the exact native store execution was unsampled.
+
+The natural renderer still had both command cursor/end fields at +0x14/+0x18 equal to zero. Its current shader record carried +0x14=0 and +0x44=13, giving the existing room helper a 288-byte command demand. Entry partition arithmetic remained coherent. A zero local command window would fail that test if reached. The final recorded BA_FAILED7 became a quarantined outer result2, and the compound preceding predicates were not all observed. Hence this was proof of an unavoidable local capacity condition given those operands, alongside an unresolved exact first-return cause. [CS062]
+
+## Immediate caller and broader native schedule
+
+After a failed saved-return expectation, R355 captured a shared finish epilogue with the exact link from its immediate complete-function caller in the saved slot. Current raw LR held a different value. This disproved the older requirement that the slot contained the outer wrapper's return address. The observed finish epilogue had r0=3 and r4=2, but its following restore, caller result store and common outer exit remained unexecuted. Route semantics still failed. [CS063]
+
+R356 then attempted to discriminate an independently scheduled natural route after a real qualified source-material result. In that startup the material terminal returned1 with all 18 resident predicates passing. The independent fixed native gate at `0x00BDBB78` did not occur before the observation deadline, so the later dispatcher return/submission stops had no records, and the timeout closure was restored. It refuted the proposed immediate sampling schedule under that bound, while leaving other frames and eligibility paths open. [CS064]
+
+The private chain was now much stronger than the actual external-consumer evidence. The later strategy shifted from trying to catch one private Q in an unspecified external draw to locating the native renderer's own command-window acquisition and exact ordering. [CS062, CS064]

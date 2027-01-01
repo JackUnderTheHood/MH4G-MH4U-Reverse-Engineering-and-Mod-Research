@@ -1,0 +1,11 @@
+--- modernized-jpn/source/transmog_sites.hpp
++++ feedback7-jpn/source/transmog_sites.hpp
+@@ -24,6 +24,8 @@
+ void HunterEditSelectHook();
+ void HunterEditPreviewHook();
+ void HunterEditFinishHook();
++void HunterNameButtonHook();
++void HunterNameTouchHook();
+ void LocalAvatarHook();
+ void PresetRestoreHook();
+ void PigmentModelHook();

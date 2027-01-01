@@ -1,0 +1,10 @@
+id	project	label	sha256
+CVS001	stock	JPN camera and item box controls, projection and fade requests	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+CVS002	stock	USA camera and item box controls, projection and fade requests	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+CVS003	stock	EUR camera and item box controls, projection and fade requests	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+CVS004	research	Control masks, lens units, widening and color queue cases	85d30219e3721c044d5a4cdcd9a7239c3f9aaddcda12fc8f9cc6a57f413d8b15
+CVS005	research	Shared bounded entry, stack and memory controls	38c9fed482d3beeefe9429584f8de478b3bf2b8db336be90075fca7099bb2777
+CVS006	research	Original item box and camera notes	8cf53f06bede26244a539f521fe5f88b1ab7db5323334177273587066693bef5
+CVS007	research	Original display and lens description	ef2bae79d4385b7e54c446b61bf7623b2f80a843d545e1404b8f004b42744355
+CVS008	research	Group insertion cases	c123b807370eaa8212e79c7a3104d2d96936080495be91e6b692c081faccbe92
+CVS009	research	Projection and camera slot evidence	521667f4e9ec10b0ca8ad731de03bd326e5b0d14c0168af0c285c2214af1bbc5

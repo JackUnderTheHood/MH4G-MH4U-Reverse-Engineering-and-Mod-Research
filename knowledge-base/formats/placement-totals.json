@@ -1,0 +1,39 @@
+{
+  "calls_per_region": {
+    "13553": 29900,
+    "14053": 859,
+    "14054": 1524,
+    "15943": 31681,
+    "16188": 14894,
+    "16328": 922
+  },
+  "coordinates": {
+    "defaults": 922,
+    "matched": 896,
+    "no_room": 26,
+    "rooms": 1734,
+    "scenes": 393,
+    "vectors": 14894
+  },
+  "quests": {
+    "ids": 500,
+    "invasion": 334,
+    "large": 525,
+    "max_phase": 44,
+    "members": 508,
+    "phase0": 9899,
+    "phase1": 10001,
+    "phase2": 10000,
+    "shared_ids": 8,
+    "small_references": 29900,
+    "small_shared": 9938,
+    "small_unique": 10423,
+    "waves": 549
+  },
+  "regions": [
+    "jpn",
+    "usa",
+    "eur"
+  ],
+  "total_calls": 239340
+}

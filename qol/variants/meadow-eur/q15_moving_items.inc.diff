@@ -1,0 +1,479 @@
+--- meadow-usa/source/q15_moving_items.inc
++++ meadow-eur/source/q15_moving_items.inc
+@@ -145,7 +145,7 @@
+     const auto table = Field(bank + 0x64);
+     if (!AssetReadable(table, 8 + (index + 1) * 4) || Field(table) != 0x00544d4c
+         || Field<u16>(table + 4) != 0x43) return 0;
+-    const auto clip = Native<0x00cd7b88, u32>(bank, index);
++    const auto clip = Native<0x00cd7bd8, u32>(bank, index);
+     return AssetReadable(clip, sizeof(MotionMask::clip)) ? clip : 0;
+ }
+ 
+@@ -232,31 +232,31 @@
+     const auto manager = Field(0x010572ec);
+     // The quest resource manager uses this vtable and the loader at slot +0x38.
+     if (!AssetReadable(manager, 4) || Field(manager) != 0x00e6cc3c) return false;
+-    const auto archive = Native<0x00c16370, u32>(manager, 0x010e7370u, "data\\pl_mot_lco", 1u);
++    const auto archive = Native<0x00c163c0, u32>(manager, 0x010e7370u, "data\\pl_mot_lco", 1u);
+     if (!archive) return false;
+     if (AssetReadable(archive, 0x54) && (Field(archive + 0x50) & 1)) {
+-        const auto bank = Native<0x00c16370, u32>(manager, 0x010e7570u, "player\\mot\\co\\lco_3", 1u);
++        const auto bank = Native<0x00c163c0, u32>(manager, 0x010e7570u, "player\\mot\\co\\lco_3", 1u);
+         if (bank) {
+             const auto clip = BankClip(bank, 2);
+             villageLoaded = clip && Field(clip + 8) == 109 && Field(clip + 0xc) == 36
+                 && Field(clip + 0x18) == 0x434f81f2 && MaskGait(clip, villageWalk) && CopyVillageKeys();
+-            Native<0x00be2718>(bank);
+-        }
+-    }
+-    Native<0x00be2718>(archive);
++            Native<0x00be2768>(bank);
++        }
++    }
++    Native<0x00be2768>(archive);
+     return villageLoaded;
+ }
+ 
+ bool InputAvailable() {
+     const auto input = Field(0x00fbeffc);
+-    return input && !Native<0x006b3fe0, u32>(input, 5u) && !Native<0x006b3c84, u32>(input);
++    return input && !Native<0x006b4014, u32>(input, 5u) && !Native<0x006b3cb8, u32>(input);
+ }
+ 
+ void AllowShortLedge(const Actor& actor, bool allow) {
+     const auto table = Field(actor.work + 0x100);
+     const u32 ours = reinterpret_cast<u32>(shortLedge);
+-    if (allow && !table) Native<0x00b6afcc>(actor.player, shortLedge, 0u);
+-    if (!allow && table == ours) Native<0x00b6afcc>(actor.player, 0u, 0u);
++    if (allow && !table) Native<0x00b6b01c>(actor.player, shortLedge, 0u);
++    if (!allow && table == ours) Native<0x00b6b01c>(actor.player, 0u, 0u);
+ }
+ 
+ void SetGaitRate(float value) {
+@@ -272,13 +272,13 @@
+ 
+ void SetOverlay(u32 player, u16 clip, float blend, float start) {
+     if (!InTerrainAction()) {
+-        Native<0x00b0c7b0>(player, unsigned(clip), blend, start);
++        Native<0x00b0c800>(player, unsigned(clip), blend, start);
+         return;
+     }
+     // The stock channel binder also refreshes the primary root delta.
+     u32 rootDelta[4];
+     for (unsigned i = 0; i < 4; ++i) rootDelta[i] = Field(player + 0xd70 + i * 4);
+-    Native<0x00b0c7b0>(player, unsigned(clip), blend, start);
++    Native<0x00b0c800>(player, unsigned(clip), blend, start);
+     for (unsigned i = 0; i < 4; ++i) Field(player + 0xd70 + i * 4) = rootDelta[i];
+ }
+ 
+@@ -288,7 +288,7 @@
+     if (use.ownsGaitRate && rate == use.writtenGaitRate) rate = use.originalGaitRate;
+     use.ownsGaitRate = false;
+     if (use.overlay != noMotion && Field<u16>(player + gait) == use.overlay) {
+-        Native<0x00b05490>(player, 0.0f);
++        Native<0x00b054e0>(player, 0.0f);
+         SetOverlay(player, noMotion, 0.0f, 0.0f);
+     }
+     use.overlay = noMotion;
+@@ -316,13 +316,13 @@
+     // Sample the native floor in front of the proposed position, with a fresh cache.
+     auto& valid = Field<u8>(actor.work + 0x6a8);
+     valid = 0;
+-    if (!Native<0x00b411d8, u32>(actor.player, 0u, -60.0f) || !valid) return false;
++    if (!Native<0x00b41228, u32>(actor.player, 0u, -60.0f) || !valid) return false;
+     const float depth = beforeY - Field<float>(actor.work + 0x6a4);
+     if (!(depth > 60.0f && depth <= maximumShortDrop)) return false;
+     BeginTerrainAction(Climb::Falling);
+     // Native sheathed movement hands the proposed position and heading to step-off.
+     Field(actor.work + 0xb0) = Field(actor.body + 0x24);
+-    Native<0x00b23c48>(actor.player, 2u, 0u, 0x0cu);
++    Native<0x00b23c98>(actor.player, 2u, 0u, 0x0cu);
+     return true;
+ }
+ 
+@@ -335,13 +335,13 @@
+         StopWalking(player);
+         return;
+     }
+-    const auto stick = Native<0x00b41df4, u32>(player, 0u);
++    const auto stick = Native<0x00b41e44, u32>(player, 0u);
+     const auto raw = Field<u16>(actor.body + 0x3c4);
+     const float strength = raw >= 126 ? 1.0f : raw > 50 ? (raw - 50) / 76.0f : 0.0f;
+     const float target = stick ? 0.48f + 0.52f * strength : 0.0f;
+     use.pace = Approach(use.pace, target, delta * (stick ? 0.11f : 0.1f));
+     if (stick) {
+-        Native<0x00b3d0d8>(player);
++        Native<0x00b3d128>(player);
+         auto& yaw = Field(actor.body + 0x24);
+         const auto wanted = static_cast<u16>(Field(actor.work + 0xb0));
+         const auto turn = static_cast<s16>(wanted - static_cast<u16>(yaw));
+@@ -360,8 +360,8 @@
+         const float beforeX = x, beforeY = y, beforeZ = z;
+         const u32 beforeFloor = floor;
+         const u8 beforeFloorValid = floorValid;
+-        Native<0x00b2a968>(player, walkTravelPerClock * use.pace);
+-        grounded = !Native<0x00b3e5f8, u32>(player);
++        Native<0x00b2a9b8>(player, walkTravelPerClock * use.pace);
++        grounded = !Native<0x00b3e648, u32>(player);
+         if (!grounded) {
+             if (stick && TakeShortDrop(actor, beforeY)) return;
+             x = beforeX;
+@@ -389,7 +389,7 @@
+     }
+     // The player update reads work + C4 when advancing the secondary motion.
+     SetGaitRate(next == walkOverlay ? target : 1.0f);
+-    Native<0x00b05490>(player, 1.0f);
++    Native<0x00b054e0>(player, 1.0f);
+ }
+ 
+ bool OwnsEffect(const EffectOwner& owner) {
+@@ -399,7 +399,7 @@
+         // A transient can lose its manager slot while its generators still run.
+         const auto scheduler = Field(0x010572f8);
+         if (!GameObject(scheduler) || Field(scheduler) != 0x00e6b8ac
+-            || !Native<0x00646124, u32>(scheduler, owner.object)) return false;
++            || !Native<0x0064614c, u32>(scheduler, owner.object)) return false;
+     }
+     return Field(owner.object) == 0x00e6d12c && Field(owner.object + 0x1e8) == owner.serial
+         && Field(owner.object + 0x30) == owner.player;
+@@ -416,11 +416,11 @@
+         const auto effect = owner.object;
+         // Close the draw gate before stopping the generators. The unit list reaps them.
+         Native<0x0024c6a0>(effect, 1u);
+-        Native<0x00c47ddc>(effect, 0.0f);
+-        Native<0x00c47fbc>(effect, 0u);
+-        Native<0x00c4708c>(effect);
+-        Native<0x00627c20>(effect, 0u);
+-        if (!Native<0x0024e3a4, u32>(effect)) Native<0x00627bdc>(effect);
++        Native<0x00c47e2c>(effect, 0.0f);
++        Native<0x00c4800c>(effect, 0u);
++        Native<0x00c470dc>(effect);
++        Native<0x00627c48>(effect, 0u);
++        if (!Native<0x0024e3a4, u32>(effect)) Native<0x00627c04>(effect);
+     }
+     owner = {};
+ }
+@@ -438,7 +438,7 @@
+     const auto current = Field(palette.object + 0x26c);
+     if (current == color) return;
+     color = current;
+-    if (OwnsEffect(owner)) Native<0x00c472bc>(owner.object, &color, 2u);
++    if (OwnsEffect(owner)) Native<0x00c4730c>(owner.object, &color, 2u);
+ }
+ 
+ constexpr u32 openingMask = 0x180u;
+@@ -564,7 +564,7 @@
+     const auto variant = tail | (use.openingIssued ? 0u : white ? 0x100u : 0x80u);
+     use.openingIssued = true;
+     alignas(4) u8 request[0x68]{};
+-    Native<0x00c0ca40>(request);
++    Native<0x00c0ca90>(request);
+     const auto address = reinterpret_cast<u32>(request);
+     Field(address) = 0x00e7f918;
+     Field<u16>(address + 6) = 1;
+@@ -577,7 +577,7 @@
+     Field<u8>(address + 0x58) = 1;
+     Field<u8>(address + 0x59) = 1;
+     Field(address + 0x5c) = use.actor.player;
+-    auto owner = TrackEffect(manager, Native<0x00c08888, u32>(manager, request), use.actor.player);
++    auto owner = TrackEffect(manager, Native<0x00c088d8, u32>(manager, request), use.actor.player);
+     u32 admitted[7]{};
+     const unsigned layers = RecoveryLayers(owner.object, variant, white ? sparkRow : instantSparkRow, admitted);
+     if (!layers) {
+@@ -588,7 +588,7 @@
+     // Leave the model-specific green gradients intact on the first Potion opening.
+     // A resumed Potion uses the same white strip without the opening layers.
+     if (!GreenOpening())
+-        Native<0x00c472bc>(owner.object, &use.recoveryColor, 2u);
++        Native<0x00c4730c>(owner.object, &use.recoveryColor, 2u);
+     if (layers == 7 && (variant & openingMask)) ReplaceRecoveryRim(use.recoveryPalette, owner, admitted);
+     use.sparks = owner;
+     if (progressive) use.starBorn = use.clock;
+@@ -626,14 +626,14 @@
+     const auto currentGroup = Field<u8>(actor.body + 0x371);
+     const auto currentAction = Field<u16>(actor.body + action);
+     const auto primary = Field<u16>(actor.player + motion);
+-    if (use.climb == Climb::None && frame.lr == 0x00b1076c && group == 0 && next == 4
++    if (use.climb == Climb::None && frame.lr == 0x00b107bc && group == 0 && next == 4
+         && argument == 0x0c && Field(actor.work + 0x100) == reinterpret_cast<u32>(shortLedge)) {
+         BeginTerrainAction(Climb::Crossing);
+         return;
+     }
+     if (use.climb == Climb::Falling) {
+         if (currentGroup == 0 && currentAction == use.actionId && group == 2 && next == 0
+-            && argument == 0x0c && frame.lr == 0x00b23c60) return;
++            && argument == 0x0c && frame.lr == 0x00b23cb0) return;
+         if (currentGroup == 2 && currentAction <= 1) {
+             if (currentAction == 0 && group == 2 && next == 1 && argument == 0) {
+                 SaveTerrainPose(actor.player);
+@@ -641,7 +641,7 @@
+             }
+             const bool movingLanding = group == 1 && next == 0x18 && argument == 0;
+             const bool stopLanding = group == 2 && next == 3 && argument == 2;
+-            if ((movingLanding || stopLanding) && primary == fallMotion && frame.lr == 0x00b23c60
++            if ((movingLanding || stopLanding) && primary == fallMotion && frame.lr == 0x00b23cb0
+                 && Field<u8>(actor.body + 0x370) == 0) {
+                 SaveTerrainPose(actor.player);
+                 use.climb = Climb::Landing;
+@@ -654,7 +654,7 @@
+     const bool landed = use.climb == Climb::Landing
+         && ((currentGroup == 1 && currentAction == 0x18 && primary == landingMotion)
+             || (currentGroup == 2 && currentAction == 3 && (primary == stopLandingMotion
+-                || (frame.lr == 0x00b407c0 && group == 0 && next == 0))));
++                || (frame.lr == 0x00b40810 && group == 0 && next == 0))));
+     const bool move = group == 1 && (next == 1 || next == 9 || next == 0x0c || (landed && next == 0x17));
+     if ((vault || landed) && Field<u8>(actor.body + 0x370) == 0 && argument == 0
+         && (move || (group == 0 && next == 0))) {
+@@ -707,7 +707,7 @@
+         Field<s16>(actor.body + 0x34c) < Field<s16>(actor.body + 0x34e);
+     use.committed = true;
+     use.settling = true;
+-    Native<0x00b38590>(actor.player);
++    Native<0x00b385e0>(actor.player);
+     use.settling = false;
+     // Some stock item cases restore their motion rate during settlement.
+     if (!use.timing || !OwnsActor(actor.player)) return;
+@@ -727,7 +727,7 @@
+         const float phase = (use.clock - timing.use) / (timing.recover - timing.use);
+         const auto due = phase >= 1.0f ? use.pending : static_cast<unsigned>(phase * use.pending);
+         if (due > use.delivered) {
+-            Native<0x00b6b46c>(actor.player, due - use.delivered, 0u);
++            Native<0x00b6b4bc>(actor.player, due - use.delivered, 0u);
+             use.delivered = due;
+         }
+     }
+@@ -772,12 +772,12 @@
+ bool Roll() {
+     const auto actor = use.actor;
+     if (!(Field(actor.body + 0x3a4) & 0x40) || !(Field(actor.body + 0x3d4) & 0x10)
+-        || !InputAvailable() || !Native<0x00b1f4d8, u32>(actor.player, 150u)) return false;
++        || !InputAvailable() || !Native<0x00b1f528, u32>(actor.player, 150u)) return false;
+     if (Field<u16>(actor.body + 0x3c4) >= 0x32) {
+-        Native<0x00b3d0d8>(actor.player);
++        Native<0x00b3d128>(actor.player);
+         Field(actor.body + 0x24) = Field(actor.work + 0xb0);
+     }
+-    Native<0x00b1c6a0>(actor.player, 0u, 6u, 0u);
++    Native<0x00b1c6f0>(actor.player, 0u, 6u, 0u);
+     return true;
+ }
+ 
+@@ -786,7 +786,7 @@
+     if (use.gulpPlayed || !GameObject(manager) || !AssetReadable(Field(manager + 0xa0), 4)) return;
+     use.gulpPlayed = true;
+     // pl_cmn MSS motion 2006, frame 36, common cue pl_nomu.
+-    Native<0x0030a150>(manager, player, gulpCue, 3u, 2u, 0u, 0xffffffffu);
++    Native<0x0030a174>(manager, player, gulpCue, 3u, 2u, 0u, 0xffffffffu);
+ }
+ 
+ bool AdvanceUse(float delta) {
+@@ -850,7 +850,7 @@
+         return;
+     }
+     use.resumePose = Field<float>(player + secondaryFrame);
+-    Native<0x00b05490>(player, 1.0f);
++    Native<0x00b054e0>(player, 1.0f);
+     SetGaitRate(use.writtenGaitRate);
+     const float delta = Field<float>(player + 0x14);
+     if (delta > 0.0f && delta <= 8.0f && AdvanceUse(delta)) Finish();
+@@ -867,7 +867,7 @@
+     if (Field<u16>(player + motion) != use.timing->motion || (!use.committed && !HasItem())) {
+         const auto stance = Field<u8>(actor.body + 0x370);
+         Finish();
+-        Native<0x00b1d764>(player, unsigned(stance), 4u, 0u, 0u);
++        Native<0x00b1d7b4>(player, unsigned(stance), 4u, 0u, 0u);
+         return true;
+     }
+     const float delta = Field<float>(player + 0x14);
+@@ -878,7 +878,7 @@
+     if (AdvanceUse(delta)) {
+         const auto stance = Field<u8>(actor.body + 0x370);
+         Finish();
+-        Native<0x00b1d764>(player, unsigned(stance), 4u, 0u, 0u);
++        Native<0x00b1d7b4>(player, unsigned(stance), 4u, 0u, 0u);
+     }
+     return true;
+ }
+@@ -898,7 +898,7 @@
+     if (!GameObject(green)) return;
+     struct Binding { u32 layout, node; } preview{};
+     constexpr u32 key[] = {0xbd89c30c, 0}; // ui202_q15_pending
+-    Native<0x00ae5ad8>(&preview, layout, key);
++    Native<0x00ae5b2c>(&preview, layout, key);
+     if (preview.layout != layout || !GameObject(preview.node) || Field(preview.node) != key[0]
+         || Field(preview.node + 0x14) != greenNode) return;
+     const auto pane = Field(preview.node + 8);
+@@ -938,27 +938,27 @@
+     scale = targetScale;
+     const auto drawCache = Field(preview.node + 0xc);
+     if (GameObject(drawCache)) Field<u8>(drawCache + 0x12) = 3;
+-    else if (!drawCache) Native<0x00ae6b78>(layout, preview.node);
++    else if (!drawCache) Native<0x00ae6bcc>(layout, preview.node);
+ }
+ }
+ 
+ extern "C" __attribute__((naked, used)) void Q15UseNative(u32, u32) {
+-    asm volatile("push {r4-r8, lr}\nldr pc, =0x00b57b30\n");
++    asm volatile("push {r4-r8, lr}\nldr pc, =0x00b57b80\n");
+ }
+ extern "C" __attribute__((naked, used)) void Q15BindNative() {
+-    asm volatile("cmp r2, #0\nldr pc, =0x0095b104\n");
++    asm volatile("cmp r2, #0\nldr pc, =0x0095b13c\n");
+ }
+ extern "C" __attribute__((naked, used)) void Q15AfterItemNative() {
+-    asm volatile("push {r4, lr}\nldr pc, =0x00b4820c\n");
++    asm volatile("push {r4, lr}\nldr pc, =0x00b4825c\n");
+ }
+ extern "C" __attribute__((naked, used)) void Q15HudNative(u32) {
+-    asm volatile("push {r4-r6, lr}\nldr pc, =0x00b7f624\n");
++    asm volatile("push {r4-r6, lr}\nldr pc, =0x00b7f674\n");
+ }
+ extern "C" __attribute__((naked, used)) void Q15VaultNative(u32, u32) {
+-    asm volatile("push {r4-r10, lr}\nldr pc, =0x00b501cc\n");
++    asm volatile("push {r4-r10, lr}\nldr pc, =0x00b5021c\n");
+ }
+ extern "C" __attribute__((naked, used)) void Q15FallTickNative() {
+-    asm volatile("ldr r0, [r4, #0x29c]\nldr pc, =0x00b14b10\n");
++    asm volatile("ldr r0, [r4, #0x29c]\nldr pc, =0x00b14b60\n");
+ }
+ 
+ namespace {
+@@ -970,8 +970,8 @@
+     // During a resume the upper pose is already at start. Blending again blocks
+     // the gait while the native blend counts down at the slow sipping rate.
+     if (resume || &timing == &powder)
+-        Native<0x00b0c6b0>(player, unsigned(timing.motion), resume ? 0.0f : 4.0f, start);
+-    if (meat) Native<0x00b3cec8>(player, 1u);
++        Native<0x00b0c700>(player, unsigned(timing.motion), resume ? 0.0f : 4.0f, start);
++    if (meat) Native<0x00b3cf18>(player, 1u);
+     return Field<u16>(player + motion) == timing.motion;
+ }
+ }
+@@ -1009,7 +1009,7 @@
+     if (!enabled.load(std::memory_order_acquire)) return;
+     const auto actor = LocalActor(player);
+     if (!actor.player || Field<u8>(actor.body + 0x6f9) || Field<u8>(actor.body + 5) || Field<u8>(actor.body + 0x371)
+-        || !Native<0x00d04f6c, u32>(player)) return;
++        || !Native<0x00d04fbc, u32>(player)) return;
+     const auto item = Field<u16>(actor.work + 0x586);
+     const auto* timing = ItemTiming(item);
+     const bool meat = timing == &roast;
+@@ -1017,7 +1017,7 @@
+     if (!timing || frame->r[1] != unsigned(meat)
+         || Field<u16>(actor.body + action) != (meat ? 0x56u : 0x55u)) return;
+     // Slow Eating takes the stock repeated-bite branch for meat.
+-    if (meat && Native<0x00d04f0c, u32>(player, 0xd3u)) return;
++    if (meat && Native<0x00d04f5c, u32>(player, 0xd3u)) return;
+     if (item == 0x1f && Field<u8>(actor.body + 0x377) == 6) {
+         const auto previous = Field<u16>(actor.body + 0x378);
+         if (previous == 0x1b || previous == 0x1c) return;
+@@ -1093,7 +1093,7 @@
+ extern "C" __attribute__((used, noinline))
+ void Q15FinishGesturePolicy(ReplayFrame* frame, unsigned) {
+     frame->r[2] = 0;
+-    frame->next = 0x00b0c6b8;
++    frame->next = 0x00b0c708;
+     // A few item cases set their stock finish gesture directly during settlement.
+     const auto clip = frame->r[1];
+     if ((clip == 0x202 || clip == 0x208) && use.settling && use.timing
+@@ -1103,10 +1103,10 @@
+ extern "C" __attribute__((used, noinline))
+ void Q15HealPolicy(ReplayFrame* frame, unsigned) {
+     // Tail-call the same native cap, recoverable HP and event path.
+-    frame->next = 0x00b6b46c;
++    frame->next = 0x00b6b4bc;
+     if (!use.settling || !OwnsActor(frame->r[0]) || !use.timing->firstNumerator || frame->r[1] > 150) return;
+     const auto ret = frame->lr;
+-    const u32 expected = use.item == 8 ? 0x00b39068 : use.item == 0x301 ? 0x00b39174 : 0x00b38c70;
++    const u32 expected = use.item == 8 ? 0x00b390b8 : use.item == 0x301 ? 0x00b391c4 : 0x00b38cc0;
+     if (ret != expected) return;
+     const unsigned dose = frame->r[1];
+     const auto first = dose * use.timing->firstNumerator / use.timing->firstDenominator;
+@@ -1118,8 +1118,8 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void Q15RecoveryPalettePolicy(ReplayFrame* frame, unsigned) {
+-    frame->lr = 0x00b44f90;
+-    frame->next = 0x00c472bc;
++    frame->lr = 0x00b44fe0;
++    frame->next = 0x00c4730c;
+     const auto player = use.actor.player;
+     if (!use.settling || !use.timing || !OwnsActor(player) || frame->r[2] != 2) return;
+     const auto palette = TrackEffect(Field(0x010572a4), frame->r[0], player);
+@@ -1133,10 +1133,10 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void Q15GulpPolicy(ReplayFrame* frame, unsigned) {
+-    constexpr u32 afterSound = 0x003d9f78;
++    constexpr u32 afterSound = 0x003d9fa0;
+     const auto player = frame->r[1];
+     frame->lr = afterSound;
+-    frame->next = 0x0030a150;
++    frame->next = 0x0030a174;
+     if (frame->r[2] != gulpCue || frame->r[3] != 3 || !use.timing || !use.timing->firstNumerator
+         || !OwnsActor(player) || Field<u16>(player + motion) != use.timing->motion) return;
+     if (use.gulpPlayed) frame->next = afterSound;
+@@ -1190,37 +1190,37 @@
+ Hook hooks[10];
+ bool Attach() {
+     constexpr struct { u32 address, word; } guards[] = {
+-        {0x00b13bf8, 0xea010fcb}, {0x00b13c10, 0xea010fc5},
+-        {0x00b38590, 0xe92d4ff0}, {0x00b6b46c, 0xe92d4ff0},
+-        {0x00b3d0d8, 0xe92d4010}, {0x00b2a968, 0xe92d40f0},
+-        {0x00b3e5f8, 0xe59f1054}, {0x00b41df4, 0xe92d4070},
+-        {0x00b411d8, 0xe92d41f0}, {0x00b23c48, 0xe92d4070},
+-        {0x00b0c7b0, 0xe3a02000}, {0x00b05490, 0xe2900e37}, {0x00b14b10, 0xedd00a31},
+-        {0x00b6afcc, 0xee002a10}, {0x00b2ae3c, 0xe92d43f0},
+-        {0x00b1d764, 0xe52de004}, {0x00b3cec8, 0xe92d4070},
+-        {0x00c0ca40, 0xe59f10a0},
+-        {0x0024c6a0, 0xe3510000}, {0x00627bdc, 0xe5901004}, {0x00627c20, 0xe3510000},
+-        {0x0024e3a4, 0xe92d4010}, {0x00646124, 0xe92d41f0}, {0x00cd7b88, 0xe5900064},
+-        {0x00c47ddc, 0xeddf0a1b}, {0x00c47fbc, 0xe92d4070}, {0x00c4708c, 0xe92d4070},
+-        {0x00affcb4, 0xe92d41f0}, {0x00cd7e5c, 0xe59000f0},
+-        {0x00c16370, 0xe92d5fff}, {0x00be2718, 0xe1a01000}, {0x00e6cc74, 0x00c16370},
+-        {0x00ae5ad8, 0xe92d4070}, {0x00ae6b78, 0xe52d4004}, {0x0030a150, 0xe92d4ff0},
+-        {0x00c08888, 0xe92d41f0}, {0x00c472bc, 0xe080c002},
++        {0x00b13c48, 0xea010fcb}, {0x00b13c60, 0xea010fc5},
++        {0x00b385e0, 0xe92d4ff0}, {0x00b6b4bc, 0xe92d4ff0},
++        {0x00b3d128, 0xe92d4010}, {0x00b2a9b8, 0xe92d40f0},
++        {0x00b3e648, 0xe59f1054}, {0x00b41e44, 0xe92d4070},
++        {0x00b41228, 0xe92d41f0}, {0x00b23c98, 0xe92d4070},
++        {0x00b0c800, 0xe3a02000}, {0x00b054e0, 0xe2900e37}, {0x00b14b60, 0xedd00a31},
++        {0x00b6b01c, 0xee002a10}, {0x00b2ae8c, 0xe92d43f0},
++        {0x00b1d7b4, 0xe52de004}, {0x00b3cf18, 0xe92d4070},
++        {0x00c0ca90, 0xe59f10a0},
++        {0x0024c6a0, 0xe3510000}, {0x00627c04, 0xe5901004}, {0x00627c48, 0xe3510000},
++        {0x0024e3a4, 0xe92d4010}, {0x0064614c, 0xe92d41f0}, {0x00cd7bd8, 0xe5900064},
++        {0x00c47e2c, 0xeddf0a1b}, {0x00c4800c, 0xe92d4070}, {0x00c470dc, 0xe92d4070},
++        {0x00affd04, 0xe92d41f0}, {0x00cd7eac, 0xe59000f0},
++        {0x00c163c0, 0xe92d5fff}, {0x00be2768, 0xe1a01000}, {0x00e6cc74, 0x00c163c0},
++        {0x00ae5b2c, 0xe92d4070}, {0x00ae6bcc, 0xe52d4004}, {0x0030a174, 0xe92d4ff0},
++        {0x00c088d8, 0xe92d41f0}, {0x00c4730c, 0xe080c002},
+     };
+     if (hooks[0].IsEnabled()) return true;
+     for (const auto& entry : guards)
+         if (!SharedAdapter::NativeWord(entry.address, entry.word)) return false;
+     const struct { u32 address, word; void (*replay)(); } plan[] = {
+-        {0x00b57b2c, 0xe92d41f0, Q15UseReplay},
+-        {0x0095b100, 0xe3520000, Q15BindReplay},
+-        {0x00b48208, 0xe92d4010, Q15AfterItemReplay},
+-        {0x00b0c6b4, 0xe3a02000, Q15FinishGestureReplay},
+-        {0x00b245dc, 0xea011ba2, Q15HealReplay},
+-        {0x00b7f620, 0xe92d4070, Q15HudReplay},
+-        {0x00b501c8, 0xe92d47f0, Q15VaultReplay},
+-        {0x00b14b0c, 0xe594029c, Q15FallTickReplay},
+-        {0x003d9f74, 0xebfcc075, Q15GulpReplay},
+-        {0x00b44f8c, 0xeb0408ca, Q15RecoveryPaletteReplay},
++        {0x00b57b7c, 0xe92d41f0, Q15UseReplay},
++        {0x0095b138, 0xe3520000, Q15BindReplay},
++        {0x00b48258, 0xe92d4010, Q15AfterItemReplay},
++        {0x00b0c704, 0xe3a02000, Q15FinishGestureReplay},
++        {0x00b2462c, 0xea011ba2, Q15HealReplay},
++        {0x00b7f670, 0xe92d4070, Q15HudReplay},
++        {0x00b50218, 0xe92d47f0, Q15VaultReplay},
++        {0x00b14b5c, 0xe594029c, Q15FallTickReplay},
++        {0x003d9f9c, 0xebfcc074, Q15GulpReplay},
++        {0x00b44fdc, 0xeb0408ca, Q15RecoveryPaletteReplay},
+     };
+     static_assert(sizeof(hooks) / sizeof(hooks[0]) == sizeof(plan) / sizeof(plan[0]), "Q15 hook plan");
+     for (const auto& entry : plan)

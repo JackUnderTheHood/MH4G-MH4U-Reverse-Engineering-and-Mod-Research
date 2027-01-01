@@ -1,0 +1,23 @@
+--- modernized-usa/source/visual.inc
++++ feedback7-usa/source/visual.inc
+@@ -6,14 +6,18 @@
+     if (!Wardrobe::Enabled() || !mannequin) return;
+     auto* profile = Wardrobe::Get(slot, block);
+     if (!profile || (block[0x18] & 1) != (mannequin[0] & 1)) return;
++    const auto limit=Wardrobe::BlockLimit(block);
++    if (!limit) return;
++    const bool planned=Wardrobe::Plan(profile,block,nullptr,limit)<limit;
+     for (unsigned i = 0; i < 6; ++i) {
+         const auto index = At<std::uint16_t>(block, 0x104 + i * 2);
+-        if (index >= Wardrobe::maxItems) continue;
++        if (index >= limit) continue;
+         auto* original = block + 0x173e + 28 * index;
+         auto* copy = mannequin + 0x32 + 28 * i;
+         if (i ? copy[0] != i : copy[0] < 7 || copy[0] > 20) continue;
+         if (copy[0] != original[0] || At<std::uint16_t>(copy, 2) != At<std::uint16_t>(original, 2)) continue;
+-        const auto donor = Wardrobe::Lookup(*profile, index, original, block[0x18] & 1);
++        auto donor = Wardrobe::Lookup(*profile, index, original, block[0x18] & 1);
++        if (!donor && planned) donor=Wardrobe::Projected(*profile,index,original,block[0x18]&1,limit);
+         if (donor) Wardrobe::VisualRecord(copy, original, donor, i != 0);
+     }
+ }

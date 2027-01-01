@@ -1,0 +1,25 @@
+{
+  "research_stages": [
+    {"id": "Q1", "title": "Semantic boundaries and native sharpening", "scope": "historical_research", "settings_bits": [], "evidence": "Static code and native sharpening observations"},
+    {"id": "Q2", "title": "Whetstone module and loader", "scope": "historical_runtime", "settings_bits": [4], "evidence": "JPN Azahar ordinary and supply stone full-sharpening acceptance"},
+    {"id": "Q3", "title": "Map, tracking and capture", "scope": "active_features", "settings_bits": [5, 6], "evidence": "JPN Azahar map without map item, marker movement and flashing capture icon"},
+    {"id": "Q4", "title": "Cold environmental protection", "scope": "active_features", "settings_bits": [8], "evidence": "JPN cold-specific native rate and presentation closure"},
+    {"id": "Q5", "title": "Heat environmental protection", "scope": "active_features", "settings_bits": [9], "evidence": "JPN Azahar heat/cold behavior and normal exit"},
+    {"id": "Q6", "title": "Static adapter compaction", "scope": "historical_architecture", "settings_bits": [], "evidence": "Offline guard comparison and reported JPN gameplay regression"},
+    {"id": "Q7", "title": "Unified shared entry routing", "scope": "historical_architecture", "settings_bits": [], "evidence": "Offline shared-router replay and JPN gameplay regression"},
+    {"id": "Q8", "title": "Life static-entry compaction", "scope": "cross_component", "settings_bits": [3], "evidence": "JPN Life/GP gameplay regression"},
+    {"id": "Q9", "title": "Gathering and tool-free repeats", "scope": "active_features", "settings_bits": [10], "evidence": "Three-region Azahar v1.1.3/v1.1.7 and JPN v1.1.8 isolation"},
+    {"id": "Q10", "title": "Item combination 100 percent", "scope": "active_features", "settings_bits": [11], "evidence": "JPN native ingredient and output checks; regional offline regression"},
+    {"id": "Q11", "title": "Wystone Drive duration and reuse", "scope": "active_features", "settings_bits": [12], "evidence": "JPN five-minute timing and immediate reuse; regional offline regression"},
+    {"id": "Q12", "title": "Full sharpening, quest whetstone and roll", "scope": "active_features", "settings_bits": [4, 14], "evidence": "JPN three-feature acceptance and subsequent regional ports"},
+    {"id": "Q13", "title": "Historical spare-whetstone bit", "scope": "reserved_alias_not_independent_stage", "settings_bits": [13], "evidence": "Legacy spare-whetstone settings alias to bit 4; no separate Q13 stage located"},
+    {"id": "Q14", "title": "Advanced quests always listed", "scope": "active_features", "settings_bits": [15], "evidence": "JPN Azahar acceptance and progression replay"},
+    {"id": "Q15", "title": "Moving items and staged recovery visuals", "scope": "active_features", "settings_bits": [17], "evidence": "JPN moving-item source lineage, Modernized and later Valor refinement"},
+    {"id": "Q16", "title": "START skips quest intros", "scope": "active_features", "settings_bits": [16], "evidence": "Two reported JPN skips and offline native finish replay"},
+    {"id": "Q17", "title": "Rise sharpness gauge and feedback", "scope": "active_features", "settings_bits": [18], "evidence": "JPN accepted test.22 animation; release and later sync revisions verified offline"},
+    {"id": "Q18", "title": "SAED cancel with Down + X", "scope": "active_features", "settings_bits": [19], "evidence": "All four JPN openings accepted in test.1; final offline replays"},
+    {"id": "Q19", "title": "Small-monster departure", "scope": "active_features", "settings_bits": [20], "evidence": "Test.9 field behavior; release and Feedback test.3 scoped offline results"},
+    {"id": "Q20", "title": "R3 target cycle", "scope": "valor_integration", "settings_bits": [23], "evidence": "JPN test.2 one-target native state and saved switch observation"},
+    {"id": "Q21", "title": "Send all quest rewards to box", "scope": "valor_integration", "settings_bits": [24], "evidence": "JPN/EUR test.2 inventory comparisons; test.3 five-row user acceptance"}
+  ]
+}

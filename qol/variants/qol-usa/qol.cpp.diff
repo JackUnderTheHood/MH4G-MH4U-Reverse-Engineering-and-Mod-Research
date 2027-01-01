@@ -1,0 +1,29 @@
+--- modernized-usa/source/qol.cpp
++++ qol-usa/source/qol.cpp
+@@ -11,13 +11,6 @@
+ #include "q10_combination_success.inc"
+ 
+ #include "q11_wystone_drive.inc"
+-#include "q14_advanced_quests.inc"
+-#include "q16_quest_intro_skip.inc"
+-#include "q15_moving_items.inc"
+-namespace QoL { namespace Q12 { bool AttachSharpenCue(); } }
+-#include "q17_sharpness_hud.inc"
+-#include "q18_directional_control.inc"
+-#include "q19_small_monster_retreat.inc"
+ 
+ namespace QoL {
+ 
+@@ -78,12 +71,6 @@
+     GatheringQoL::AppendEntry(*qol, nativePreimages);
+     AppendCombinationSuccess(*qol, nativePreimages);
+     AppendDriveDuration(*qol, nativePreimages);
+-    AppendAdvancedQuests(*qol, nativePreimages);
+-    AppendQuestIntroSkip(*qol, nativePreimages);
+-    MovingItems::Append(*qol, nativePreimages);
+-    SharpnessHud::Append(*qol, nativePreimages);
+-    AppendDirectionalControl(*qol, nativePreimages);
+-    Q19Retreat::AppendSmallMonsterRetreat(*qol, nativePreimages);
+     menu.Append(qol);
+ }
+ 

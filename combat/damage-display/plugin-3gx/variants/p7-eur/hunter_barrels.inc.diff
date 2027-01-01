@@ -1,0 +1,23 @@
+--- p7-usa/source/hunter_barrels.inc
++++ p7-eur/source/hunter_barrels.inc
+@@ -2,13 +2,13 @@
+ 
+ bool NativeHunterBarrelContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x006633d0, 0xe5911e30) && NativeWord(0x006633d8, 0xe5d11009) &&
+-           NativeWord(0x006633dc, 0xe5cd1006) && NativeWord(0x00c5d3ec, 0xe5c40130) &&
+-           NativeWord(0x00661c78, 0xe5cd6006) && NativeWord(0x00c55b54, 0xe5c40130) &&
+-           NativeWord(0x00c5cdcc, 0xe5c01139) && NativeWord(0x00c5ce30, 0xe5c01139) &&
+-           NativeWord(0x00c5d07c, 0x15c01139) && NativeWord(0x00c5b444, 0xe5c01139) &&
+-           NativeWord(0x00c544e8, 0xebf55afe) && NativeWord(0x009a9688, 0x05845068) &&
+-           NativeWord(0x009a968c, 0x05c4c067) && NativeWord(0x009a96f4, 0x05c4107c);
++    return NativeWord(0x006633f8, 0xe5911e30) && NativeWord(0x00663400, 0xe5d11009) &&
++           NativeWord(0x00663404, 0xe5cd1006) && NativeWord(0x00c5d43c, 0xe5c40130) &&
++           NativeWord(0x00661ca0, 0xe5cd6006) && NativeWord(0x00c55ba4, 0xe5c40130) &&
++           NativeWord(0x00c5ce1c, 0xe5c01139) && NativeWord(0x00c5ce80, 0xe5c01139) &&
++           NativeWord(0x00c5d0cc, 0x15c01139) && NativeWord(0x00c5b494, 0xe5c01139) &&
++           NativeWord(0x00c54538, 0xebf55af8) && NativeWord(0x009a96c0, 0x05845068) &&
++           NativeWord(0x009a96c4, 0x05c4c067) && NativeWord(0x009a972c, 0x05c4107c);
+ }
+ 
+ // Both kinds of inherited bomb keep the native hunter index after the parent retires.

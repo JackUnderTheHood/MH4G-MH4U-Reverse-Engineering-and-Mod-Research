@@ -1,0 +1,30 @@
+--- modernized-jpn/source/transmog_unified.cpp
++++ feedback7-jpn/source/transmog_unified.cpp
+@@ -4,7 +4,8 @@
+ 
+ namespace CTRPluginFramework {
+ namespace {
+-Hook transmogHooks[sizeof(sites) / sizeof(sites[0])];
++constexpr unsigned originalSites=sizeof(sites)/sizeof(sites[0]);
++Hook transmogHooks[originalSites+2];
+ }
+ 
+ // Boot publishes readiness only once the entire group is attached. A
+@@ -30,6 +31,17 @@
+         if (!SharedAdapter::AttachReplay(transmogHooks[i++], site.address, site.original[0],
+                                          reinterpret_cast<u32>(site.target))) return false;
+     }
++    // Optional and independent of the required appearance sites.
++    const HookSite names[] = {
++        {0x00b621a4, {0xe3500001,0x0a00000a}, HunterNameButtonHook},
++        {0x00b62278, {0xe3500001,0x0a00000a}, HunterNameTouchHook},
++    };
++    for (const auto& site:names) {
++        auto& hook=transmogHooks[i++];
++        if (SharedAdapter::NativeWord(site.address+4,site.original[1]))
++            SharedAdapter::AttachReplay(hook,site.address,site.original[0],
++                                        reinterpret_cast<u32>(site.target));
++    }
+     __atomic_store_n(&transmogEnabled, true, __ATOMIC_RELEASE);
+     return true;
+ }

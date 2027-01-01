@@ -1,0 +1,12 @@
+--- feedback7-usa/source/visual.inc
++++ feedback7-eur/source/visual.inc
+@@ -1,6 +1,6 @@
+-constexpr unsigned fieldArmorCalls[] = {0xaf97b4,0xaf98c8,0xbc1ee4,0xbc2050,0xbc2800,0xbc28b4,0xbc2980,0xbc29fc};
+-constexpr unsigned fieldWeaponCalls[] = {0xaf97ec,0xaf9900,0xbc1f00,0xbc2368,0xbc2388,0xbc2470};
+-constexpr unsigned localCalls[] = {0xb2a2b8,0x65e3e0};
++constexpr unsigned fieldArmorCalls[] = {0xaf9804,0xaf9918,0xbc1f34,0xbc20a0,0xbc2850,0xbc2904,0xbc29d0,0xbc2a4c};
++constexpr unsigned fieldWeaponCalls[] = {0xaf983c,0xaf9950,0xbc1f50,0xbc23b8,0xbc23d8,0xbc24c0};
++constexpr unsigned localCalls[] = {0xb2a308,0x65e408};
+ extern "C" void TransmogSlotPreview(unsigned slot, Byte* block, Byte* mannequin) {
+ 
+     if (!Wardrobe::Enabled() || !mannequin) return;

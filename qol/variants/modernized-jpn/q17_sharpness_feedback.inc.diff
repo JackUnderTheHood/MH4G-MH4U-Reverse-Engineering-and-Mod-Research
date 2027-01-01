@@ -1,0 +1,227 @@
+--- meadow-jpn/source/q17_sharpness_feedback.inc
++++ modernized-jpn/source/q17_sharpness_feedback.inc
+@@ -15,15 +15,11 @@
+ bool cueAvailable = false;
+ struct SharpenCue {
+     u32 body, item;
+-    int before;
+-    bool painted, writing, committed;
++    int before, target;
++    bool deferred, writing, flashed;
+ };
+-struct BladeFlash { u32 body, manager, offset[3]; };
+-enum Phase : unsigned { NoPair, PaintBands, PairReady };
+ struct Session {
+     SharpenCue cue;
+-    BladeFlash weapon;
+-    Phase stage;
+     int polishTarget;
+     u32 layout, root, player, state, row;
+     Pane layer[Layers];
+@@ -80,84 +76,39 @@
+     return true;
+ }
+ 
+-// Everything here runs on the existing action / HUD game thread. A blade
+-// packet is scoped to one local attempt. Never retain the native stack.
+-constexpr u32 packetCtor = 0x00bf2ed4, submitPacket = 0x00bee820;
+-constexpr u32 locations = 0x010992d8, managerSlot = 0x01037c24;
+-
++// Event ownership is one guarded sharpening attempt, never a timer or a
++// blanket "ignore next recovery". A preview never changes the gauge value.
+ void CancelCue() {
+-    if (fx.stage != NoPair) {
+-        fx.stage = NoPair;
+-        fx.time = 46.0f;
+-    }
++    if (fx.cue.flashed && fx.cue.deferred && fx.polishTarget) fx.time = 46.0f;
+     fx.cue = {};
+-    fx.weapon = {};
+-}
+-
+-void ArmCue(u32 player, u32 body, u32 state, u32 item) {
++}
++
++void ArmCue(u32 player, u32 body, u32 state, u32 item, bool deferred, bool full) {
+     if (!cueAvailable || !enabled.load(std::memory_order_acquire) ||
+         !state || readyState.load(std::memory_order_acquire) != state ||
+-        fx.player != player || fx.state != state || fx.cue.body || fx.stage != NoPair ||
++        fx.player != player || fx.state != state || fx.cue.body ||
+         Field<s16>(state + 0x296) != fx.cap || Field(player + 0x11a8) != 0x005a0000) return;
+     const int before = Field<s16>(state + 0x294);
+-    if (before < 0 || before > fx.cap || before != fx.amount || Field<u8>(state + 0x293) != fx.tier ||
+-        pending.load(std::memory_order_acquire)) return;
+-    fx.cue = {body, item, before, false, true, false};
+-    fx.weapon = {};
+-    if (fx.event != Idle) fx.time = 46.0f;
+-}
+-
+-// The native 0x33 block uses three position words indexed by body+0x31.
+-// Save only these values and identity keys. A second crossing is idempotent.
+-bool HoldBlade() {
+-    const auto body = fx.cue.body;
+-    if (!body) return false;
+-    if (fx.weapon.body) return true;
+-    const auto manager = Field(managerSlot);
+-    if (!Object(manager)) { CancelCue(); return false; }
+-    const auto offset = locations + 16u * Field<u8>(body + 0x31);
+-    fx.weapon = {body, manager, {Field(offset), Field(offset + 4), Field(offset + 8)}};
+-    return true;
+-}
+-
+-// Keep the native packet constructor, local attachment, position, group and
+-// effect ID. The return value is unused at the original BL. Consume once.
+-void SendBlade() {
+-    if (!fx.weapon.body) return;
+-    const BladeFlash saved = fx.weapon;
+-    fx.weapon = {};
+-    if (Field(managerSlot) != saved.manager || Field(fx.player + 0xe30) != saved.body ||
+-        Field(fx.player + 0xa29c) != fx.state) return;
+-    alignas(8) u8 buffer[0x68]{};
+-    const u32 request = reinterpret_cast<u32>(buffer);
+-    Native<packetCtor>(request);
+-    Field<u16>(request + 6) = 1;
+-    Field<u16>(request + 8) = 0x33;
+-    Field(request + 0x60) = 8;
+-    Field(request + 0x5c) = fx.player;
+-    Field<u8>(request + 0x58) = 0;
+-    for (unsigned i = 0; i < 3; ++i) Field(request + 0x28 + 4*i) = saved.offset[i];
+-    Field(request + 0x34) = 0;
+-    Native<submitPacket, u32>(saved.manager, request);
+-}
+-
+-// Both conditions are required, even with rolling disabled. A missing
+-// native crossing permits normal gauge feedback but cannot invent blade FX.
+-void FinishCue() {
+-    const auto cue = fx.cue;
+-    if (!cue.body || !cue.committed || !enabled.load(std::memory_order_acquire) ||
+-        readyState.load(std::memory_order_acquire) != fx.state ||
+-        Field<s16>(fx.state + 0x294) != fx.amount || Field<s16>(fx.state + 0x296) != fx.cap ||
+-        Field<u8>(fx.state + 0x293) != fx.tier) { CancelCue(); return; }
++    if (before < 0 || before > fx.cap || before != fx.amount || pending.load(std::memory_order_acquire)) return;
++    const u32 stock = item == 0x305 ? 100u : 150u;
++    const int delta = full ? Whetstone::Delta(item, before, fx.cap, stock, 0) : stock;
++    const int target = before + delta < fx.cap ? before + delta : fx.cap;
++    fx.cue = {body, item, before, target, deferred, !deferred, false};
++}
++
++void FlashCue() {
++    auto& cue = fx.cue;
++    if (cue.flashed) return;
++    cue.flashed = true;
++    fx.event = Up;
+     fx.prior = cue.before;
+-    fx.polishTarget = fx.amount;
++    fx.polishTarget = cue.target;
+     fx.time = 0;
+-    fx.event = Up;
+-    fx.stage = cue.painted ? NoPair : PaintBands;
+-    fx.cue = {};
+-}
+-
+-void CommitCue() {
++}
++
++// Called strictly on return from this attempt's original updater, before
++// handing control to the next native action. Leave all other notices alone.
++void CommitCue(bool atEnd) {
+     auto& cue = fx.cue;
+     const int current = Field<s16>(fx.state + 0x294);
+     const auto tier = Field<u8>(fx.state + 0x293);
+@@ -166,32 +117,16 @@
+         (current == cue.before && message != Full) || message == Down ||
+         Field<s16>(fx.state + 0x296) != fx.cap) { CancelCue(); return; }
+     if (message == Up || message == Full) pending.store(0, std::memory_order_release);
++    cue.target = current;
+     cue.writing = false;
+-    cue.committed = true;
+     fx.amount = current;
+     fx.tier = tier;
+-}
+-
+-// Always present the actual post-stroke amount, even during the recovery pose.
+-void BandSample(u32 player, u32 body, u32 state, u32 row, int cap, int amount, unsigned tier) {
+-    if (!fx.cue.body && fx.stage == NoPair) return;
+-    if (fx.player != player || fx.state != state || fx.row != row || fx.cap != cap ||
+-        fx.amount != amount || fx.tier != tier || fx.layout != blade.layout || fx.root != blade.root ||
+-        readyState.load(std::memory_order_acquire) != state || pending.load(std::memory_order_acquire) ||
+-        (fx.weapon.body && (body != fx.weapon.body || Field(managerSlot) != fx.weapon.manager ||
+-         Field(player + 0x11a8) != 0x005a0000 || Field<u8>(body + 0x371) != 0 ||
+-         Field<u16>(body + 0x372) != 0x5a))) {
+-        CancelCue();
+-        return;
+-    }
+-    const auto& cue = fx.cue;
+-    if (!cue.body) return;
+-    if (body != cue.body || Field(player + 0x11a8) != 0x005a0000 ||
+-        Field<u8>(body + 0x371) != 0 || Field<u16>(body + 0x372) != 0x5a ||
+-        Field<u16>(state + 0x586) != cue.item) { CancelCue(); return; }
+-
+-}
+-
++    if (atEnd) {
++        if (!cue.flashed) FlashCue(); // A motion that never submitted the normal flash.
++        else if (fx.polishTarget) fx.polishTarget = current;
++        fx.cue = {};
++    }
++}
+ 
+ struct Key { float frame, value; };
+ template<unsigned N> float Sample(const Key (&track)[N]) {
+@@ -270,6 +205,9 @@
+         Show(fx.layout, fx.layer[Star], false);
+         return;
+     }
++    // The permanent bands still use the real amount. Only the transient
++    // light can run ahead of a deferred Q12 write.
++    if (fx.polishTarget) edge = start - fx.polishTarget * scale;
+     if (fx.time < 19) Draw(Outline, x, y, frameWidth, bladeHeight, white, Sample(restore));
+     else Show(fx.layout, fx.layer[Outline], false);
+     if (fx.time < 23) {
+@@ -317,21 +255,19 @@
+         readyLayout.store(layout, std::memory_order_release);
+         readyState.store(state, std::memory_order_release);
+     }
++    if (fx.cue.body && (Field(player + 0xe30) != fx.cue.body ||
++        Field(player + 0x11a8) != 0x005a0000 || Field<u8>(fx.cue.body + 0x371) != 0 ||
++        Field<u16>(fx.cue.body + 0x372) != 0x5a || Field<u16>(state + 0x586) != fx.cue.item))
++        CancelCue();
+     // A notice arriving after an empty read stays queued for the next HUD update.
+     const unsigned message = pending.load(std::memory_order_relaxed)
+         ? pending.exchange(0, std::memory_order_acq_rel) : 0;
+-    // Mark only a validated, advancing HUD pass after the real write.
+-    if (fx.cue.committed && !message) {
+-        const float dt = Field<float>(player + 0x14);
+-        if (dt > 0 && dt <= 8) fx.cue.painted = true;
+-    }
+     if (!message && fx.event == Idle && current == fx.amount && tier == fx.tier) return;
+     Event event = Idle;
+     if (tier < fx.tier || message == Down) event = Down;
+     else if ((current == cap && fx.amount < cap) || message == Full) event = Full;
+     else if (tier > fx.tier || message == Up) event = Up;
+     if (event != Idle) {
+-        CancelCue();
+         fx.polishTarget = 0;
+         fx.event = event;
+         fx.lost = fx.tier;
+@@ -346,19 +282,8 @@
+         fx.event = Idle;
+         return;
+     }
++    Render(x, y, start, edge, center, scale);
+     const float dt = Field<float>(player + 0x14);
+-    if (fx.stage != NoPair) {
+-        // The previous valid HUD pass must have published the recovered
+-        // bands without any white overlay. Pause never consumes either edge.
+-        if (fx.stage == PaintBands || !(dt > 0 && dt <= 8)) {
+-            for (auto pane : fx.layer) Show(layout, pane, false);
+-            if (dt > 0 && dt <= 8) fx.stage = PairReady;
+-            return;
+-        }
+-        fx.stage = NoPair;
+-        SendBlade();
+-    }
+-    Render(x, y, start, edge, center, scale);
+     if (dt > 0 && dt <= 8) fx.time += dt;
+ }
+ } // namespace Feedback

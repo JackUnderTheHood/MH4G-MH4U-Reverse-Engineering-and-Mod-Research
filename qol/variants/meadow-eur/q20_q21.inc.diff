@@ -1,0 +1,191 @@
+--- meadow-usa/source/q20_q21.inc
++++ meadow-eur/source/q20_q21.inc
+@@ -1,4 +1,4 @@
+-// USA v1.1. Execute in the native HUD and result threads only.
++// EUR v1.1. Execute in the native HUD and result threads only.
+ #include "replay_frame.hpp"
+ namespace QoL { namespace Actions {
+ using namespace CTRPluginFramework;
+@@ -27,23 +27,23 @@
+     if (local && !mode && (edge || at<u8>(hud,0x274) || at<u8>(hud,0x275))) mode = 1;
+     f->r[6] = mode;
+     f->cpsr = (f->cpsr & 0x3fffffff) | (mode & 0x80000000) | (mode ? 0 : 0x40000000);
+-    f->next = 0xb94824;
++    f->next = 0xb94874;
+ }
+ 
+ static bool eligible(u32 camera, u32 area, unsigned i) {
+     if (at<u8>(hud,0x26e + i) & 0xe0) return false;
+-    const auto actor = reinterpret_cast<u32(*)(u32,unsigned)>(0xc03b2c)(camera,i);
++    const auto actor = reinterpret_cast<u32(*)(u32,unsigned)>(0xc03b7c)(camera,i);
+     if (!object(actor)) return false;
+     const u32 body = at<u32>(actor,0xe28);
+     return object(body) && at<u8>(body,0x14c) == area && at<int>(body,0x3e8) > 0
+-        && !reinterpret_cast<u32(*)(u32)>(0x94d770)(actor) && at<u8>(body,0x7eec)
+-        && reinterpret_cast<u32(*)(u32)>(0x916128)(actor);
++        && !reinterpret_cast<u32(*)(u32)>(0x94d7a8)(actor) && at<u8>(body,0x7eec)
++        && reinterpret_cast<u32(*)(u32)>(0x916160)(actor);
+ }
+ 
+ extern "C" __attribute__((used,noinline))
+ void Q20TargetPolicy(Frame* f, unsigned) {
+     f->r[12] = 0;
+-    f->next = 0xb8d384;
++    f->next = 0xb8d3d4;
+     if (!edge) return;
+     edge = false;
+     if (!targetOn.load(std::memory_order_acquire) || f->r[5]!=hud || f->r[9]!=0x105729c) return;
+@@ -67,9 +67,9 @@
+ // Only the four actions that accept outstanding items participate in navigation.
+ // The game's native empty-grid branch is the sole route to Finish.
+ static constexpr u32 panel = 0x109ec94;
+-static constexpr u32 showLayer = 0xae538c, showGroup = 0xd94244, refresh = 0xae6b78;
+-static constexpr u32 tintText = 0xae0ed0, setLabel = 0x5a91bc, setText = 0xae4e9c;
+-static constexpr u32 isEmpty = 0xab4b10;
++static constexpr u32 showLayer = 0xae53e0, showGroup = 0xd94294, refresh = 0xae6bcc;
++static constexpr u32 tintText = 0xae0f24, setLabel = 0x5a91e4, setText = 0xae4ef0;
++static constexpr u32 isEmpty = 0xab4b64;
+ struct View {
+     u32 owner;
+     u8 kind;
+@@ -228,7 +228,7 @@
+ static bool emptyGrid;
+ extern "C" __attribute__((used,noinline))
+ void Q21ResetPolicy(Frame* f,unsigned) {
+-    f->r[4]=0; f->next=0x2ed06c;
++    f->r[4]=0; f->next=0x2ed08c;
+     if (f->r[7]!=panel) return;
+     pending=0;
+     five.restore();
+@@ -237,7 +237,7 @@
+ void Q21StagePolicy(Frame* f,unsigned) {
+     const u32 p=f->r[4];
+     const auto state=at<signed char>(p,5);
+-    f->r[0]=state; f->next=0xacd548;
++    f->r[0]=state; f->next=0xacd59c;
+     if (!state) view={p,at<u8>(p,4),true,false,false};
+     else if (view.owner!=p || view.kind!=at<u8>(p,4) || !rewardsOn.load(std::memory_order_acquire)) view={};
+     else if (state!=1) view={p,at<u8>(p,4),false,false,false};
+@@ -246,7 +246,7 @@
+ extern "C" __attribute__((used,noinline))
+ void Q21RowsPolicy(Frame* f,unsigned) {
+     const u32 p=f->r[5];
+-    f->r[0]=at<signed char>(p,6); f->next=0xaadac8;
++    f->r[0]=at<signed char>(p,6); f->next=0xaadb1c;
+     pending=0;
+     if (p!=view.owner) return;
+     view.ready=false; view.shifted=false;
+@@ -267,7 +267,7 @@
+ }
+ extern "C" __attribute__((used,noinline))
+ void Q21PaintPolicy(Frame* f,unsigned) {
+-    f->next=0xaaecb4;
++    f->next=0xaaed08;
+     const u32 p=pending;
+     pending=0;
+     if (!p || p!=view.owner || !rewardsOn.load(std::memory_order_acquire)) return;
+@@ -282,11 +282,11 @@
+ FRAME_REPLAY(Q21PaintReplay,0,Q21PaintPolicy)
+ extern "C" __attribute__((used,noinline))
+ void Q21MovePolicy(Frame* f,unsigned) {
+-    f->lr=0xacd618; f->next=0xb7ff78;
++    f->lr=0xacd66c; f->next=0xb7ffc8;
+     const auto p=f->r[4];
+     if (!active(p) || !view.ready || f->r[0]!=p+6 || at<u8>(p,6)>2) return;
+     u8 index=view.bulk ? 0 : at<u8>(p,6)+1;
+-    const u32 moved=reinterpret_cast<u32(*)(u8*,u32,u32)>(0xb7ff78)(&index,4,1);
++    const u32 moved=reinterpret_cast<u32(*)(u8*,u32,u32)>(0xb7ffc8)(&index,4,1);
+     if (moved && index<4) {
+         view.bulk=index==0;
+         at<u8>(p,6)=index ? index-1 : 0;
+@@ -302,20 +302,20 @@
+     const unsigned id=at<u16>(slot);
+     const int count=at<short>(slot,2);
+     if (!id || id>=0x790 || count<=0) return false;
+-    const u32 cap=reinterpret_cast<u32(*)(u32,u32)>(0xc1daa0)(save,save+0x5c);
+-    const u32 room=reinterpret_cast<u32(*)(u32,u32,u32,u32)>(0xc20540)(save,id,save+0x1ba,cap);
++    const u32 cap=reinterpret_cast<u32(*)(u32,u32)>(0xc1daf0)(save,save+0x5c);
++    const u32 room=reinterpret_cast<u32(*)(u32,u32,u32,u32)>(0xc20590)(save,id,save+0x1ba,cap);
+     if (at<u8>(0xf029e4,id*20+2)&0x10) {
+         // Native appraisal staging runs before the ordinary capacity result.
+         // The u16 queue extends from +e424 to its own cursor at +e550.
+         const u32 quest=at<u32>(0xfbeffc);
+         if (!quest || count>150 || at<u16>(quest,0xe550)+count>150) return false;
+-        reinterpret_cast<void(*)(u32,u32)>(0xabfbe8)(p,slot);
++        reinterpret_cast<void(*)(u32,u32)>(0xabfc3c)(p,slot);
+         return !at<u16>(slot);
+     }
+     if (!room) return false;
+-    reinterpret_cast<void(*)(u32,u32)>(0xab8b9c)(p,id);
++    reinterpret_cast<void(*)(u32,u32)>(0xab8bf0)(p,id);
+     u32 index=0;
+-    const u32 left=reinterpret_cast<u32(*)(u32,u32,int,u32*)>(0xc1ea00)(save,id,count,&index);
++    const u32 left=reinterpret_cast<u32(*)(u32,u32,int,u32*)>(0xc1ea50)(save,id,count,&index);
+     if (left>=unsigned(count)) return false;
+     if (!left) at<u16>(slot)=0;
+     at<u16>(slot,2)=left;
+@@ -324,44 +324,44 @@
+ extern "C" __attribute__((used,noinline))
+ void Q21AcceptPolicy(Frame* f,unsigned) {
+     const u32 p=f->r[4];
+-    f->r[0]=at<u8>(p,6); f->next=0xacd664;
++    f->r[0]=at<u8>(p,6); f->next=0xacd6b8;
+     if (!active(p) || !view.bulk || f->r[0]) return;
+     // Native A, nonempty and top-level checks have already succeeded.
+-    f->next=0xacede0;
++    f->next=0xacee34;
+     if (!view.ready || !view.shifted || f->r[7]!=view.kind-1u || !rowsBound()) return;
+     view.ready=false;
+     const u32 save=at<u32>(0xfcf7ec), state=at<u32>(0xfb83e8);
+-    if (!save || !state || !reinterpret_cast<u32(*)(u32)>(0xaf7954)(state)) return;
++    if (!save || !state || !reinterpret_cast<u32(*)(u32)>(0xaf79a4)(state)) return;
+     const u32 first=p+(view.kind==1 ? 0x4a : 0x10a);
+     bool any=false;
+     for (unsigned i=0;i<48;++i) any |= send(p,save,first+4*i);
+-    reinterpret_cast<void(*)(u32,u32)>(0x312928)(at<u32>(0xfccd6c),any ? 0x1f : 3);
+-    if (reinterpret_cast<unsigned(*)(u32,unsigned)>(0xab4b10)(p,view.kind-1)) {
+-        view.bulk=false; f->next=0xacdad8;
++    reinterpret_cast<void(*)(u32,u32)>(0x31294c)(at<u32>(0xfccd6c),any ? 0x1f : 3);
++    if (reinterpret_cast<unsigned(*)(u32,unsigned)>(0xab4b64)(p,view.kind-1)) {
++        view.bulk=false; f->next=0xacdb2c;
+     }
+ }
+ FRAME_REPLAY(Q21AcceptReplay,0,Q21AcceptPolicy)
+ 
+ struct Route { u32 site,word; void (*entry)(); };
+ static constexpr Route routes[]={
+-    {0xb94820,0xe1b06000,Q20PanelReplay},{0xb8d380,0xe3a0c000,Q20TargetReplay},
+-    {0xacd544,0xe1d400d5,Q21StageReplay},{0xaadac4,0xe1d500d6,Q21RowsReplay},
+-    {0x2ed068,0xe3a04000,Q21ResetReplay},{0xaaecb0,0xe320f000,Q21PaintReplay},
+-    {0xacd614,0xeb02ca57,Q21MoveReplay},
+-    {0xacd660,0xe5d40006,Q21AcceptReplay},
++    {0xb94870,0xe1b06000,Q20PanelReplay},{0xb8d3d0,0xe3a0c000,Q20TargetReplay},
++    {0xacd598,0xe1d400d5,Q21StageReplay},{0xaadb18,0xe1d500d6,Q21RowsReplay},
++    {0x2ed088,0xe3a04000,Q21ResetReplay},{0xaaed04,0xe320f000,Q21PaintReplay},
++    {0xacd668,0xeb02ca56,Q21MoveReplay},
++    {0xacd6b4,0xe5d40006,Q21AcceptReplay},
+ };
+ static Hook hooks[sizeof(routes)/sizeof(*routes)];
+ static bool attach(bool target) {
+     static constexpr u32 checks[][2]={
+-        {0xc03b2c,0xe92d41f0},{0x94d770,0xe5901e28},{0x916128,0xe92d4070},
+-        {0x13f238,hud},{0xb8d25c,0x0a000047},
+-        {0xae4e9c,0xe92d47f0},{0x5a91bc,0xe3510002},{0x2ed710,0xe59f104c},
+-        {0xaf7954,0xe92d4070},{0xc1daa0,0xe2811a0f},{0xc20540,0xe92d47f0},
+-        {0xc1ea00,0xe92d40f0},{0xab8b9c,0xe59f3070},{0xabfbe8,0xe59f008c},
+-        {0xab4b10,0xe3510000},{0xb7ff78,0xe1a0c000},{0x312928,0xe5902088},
+-        {0xacede0,0xe3a00001},
+-        {0xacd9cc,0xe280105c},{0xacd9e4,0xe28220ba},{0xc1ea14,0xe280305c},{0xabfbf8,0xe2823b39},{0xabfc00,0xe2833024},{0xabfc34,0xe2844ce5},{0xabfc3c,0xe1d445b0},{0xabfc58,0xe1cc45b0},{0xc1ea0c,0x13540e79},{0x2ed170,0xe3a0202c},{0x2ed190,0xe3a0201b},{0xacdad8,0xe3a01001},{0xacdadc,0xe3a00002},{0xacdae0,0xe5c41005},{0xacdae4,0xe5c40006},
+-        {0xae538c,0xe92d0070},{0xd94244,0xe5903004},{0xae6b78,0xe52d4004},{0xae0ed0,0xe5902004},
++        {0xc03b7c,0xe92d41f0},{0x94d7a8,0xe5901e28},{0x916160,0xe92d4070},
++        {0x13f238,hud},{0xb8d2ac,0x0a000047},
++        {0xae4ef0,0xe92d47f0},{0x5a91e4,0xe3510002},{0x2ed730,0xe59f104c},
++        {0xaf79a4,0xe92d4070},{0xc1daf0,0xe2811a0f},{0xc20590,0xe92d47f0},
++        {0xc1ea50,0xe92d40f0},{0xab8bf0,0xe59f3070},{0xabfc3c,0xe59f008c},
++        {0xab4b64,0xe3510000},{0xb7ffc8,0xe1a0c000},{0x31294c,0xe5902088},
++        {0xacee34,0xe3a00001},
++        {0xacda20,0xe280105c},{0xacda38,0xe28220ba},{0xc1ea64,0xe280305c},{0xabfc4c,0xe2823b39},{0xabfc54,0xe2833024},{0xabfc88,0xe2844ce5},{0xabfc90,0xe1d445b0},{0xabfcac,0xe1cc45b0},{0xc1ea5c,0x13540e79},{0x2ed190,0xe3a0202c},{0x2ed1b0,0xe3a0201b},{0xacdb2c,0xe3a01001},{0xacdb30,0xe3a00002},{0xacdb34,0xe5c41005},{0xacdb38,0xe5c40006},
++        {0xae53e0,0xe92d0070},{0xd94294,0xe5903004},{0xae6bcc,0xe52d4004},{0xae0f24,0xe5902004},
+     };
+     for (unsigned i=target?0:5;i<(target?5:sizeof(checks)/sizeof(*checks));++i)
+         if (!SharedAdapter::NativeWord(checks[i][0],checks[i][1])) return false;

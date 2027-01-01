@@ -1,0 +1,42 @@
+--- meadow-jpn/source/q16_quest_intro_skip.inc
++++ meadow-usa/source/q16_quest_intro_skip.inc
+@@ -3,10 +3,10 @@
+ namespace QoL {
+ using namespace CTRPluginFramework;
+ namespace {
+-constexpr u32 skipRequestRead = 0x0019e024;
+-constexpr u32 demoSingleton = 0x00f96a18;
+-constexpr u32 padSingleton = 0x01037c4c;
+-constexpr u32 requestDemoSkip = 0x001a1d70;
++constexpr u32 skipRequestRead = 0x0019ec8c;
++constexpr u32 demoSingleton = 0x00fb5edc;
++constexpr u32 padSingleton = 0x010572e0;
++constexpr u32 requestDemoSkip = 0x001a2d4c;
+ constexpr u32 startButton = 1u << 3;
+ 
+ Hook questIntroSkipHook;
+@@ -42,15 +42,15 @@
+         u32 address;
+         u32 word;
+     } preimages[] = {
+-        {0x0019e020, 0x1a000051}, // Native eligibility branch.
+-        {0x0019e028, 0xe3500000}, // Consume the original request byte.
+-        {0x001a1d70, 0xe5d01011}, {0x001a1d74, 0xe3510005},
+-        {0x001a1d78, 0x1a000005}, {0x001a1d7c, 0xe590109c},
+-        {0x001a1d80, 0xe5902098}, {0x001a1d84, 0xe0411002},
+-        {0x001a1d88, 0xe3510046}, {0x001a1d8c, 0xa3a01001},
+-        {0x001a1d90, 0xa5c01018}, {0x001a1d94, 0xe12fff1e},
+-        {0x0059e814, 0xe3100008}, {0x0059e818, 0x13844008},
+-        {0x0059ea3c, 0xe1c42009}, {0x0059ea48, 0xe5872068},
++        {0x0019ec88, 0x1a000051}, // Native eligibility branch.
++        {0x0019ec90, 0xe3500000}, // Consume the original request byte.
++        {0x001a2d4c, 0xe5d01011}, {0x001a2d50, 0xe3510005},
++        {0x001a2d54, 0x1a000005}, {0x001a2d58, 0xe590109c},
++        {0x001a2d5c, 0xe5902098}, {0x001a2d60, 0xe0411002},
++        {0x001a2d64, 0xe3510046}, {0x001a2d68, 0xa3a01001},
++        {0x001a2d6c, 0xa5c01018}, {0x001a2d70, 0xe12fff1e},
++        {0x005b84c8, 0xe3100008}, {0x005b84cc, 0x13844008},
++        {0x005b86f0, 0xe1c42009}, {0x005b86fc, 0xe5872068},
+     };
+     for (const auto& preimage : preimages) {
+         if (!SharedAdapter::NativeWord(preimage.address, preimage.word))

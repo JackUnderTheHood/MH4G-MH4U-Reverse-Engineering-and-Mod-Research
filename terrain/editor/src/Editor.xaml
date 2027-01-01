@@ -1,0 +1,349 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Terrain Editor   •   MH4G / MH4U" Width="1450" Height="915" MinWidth="1050" MinHeight="680" WindowStartupLocation="CenterScreen"
+ Background="#12161C" Foreground="#E7ECF3" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+ InputMethod.IsInputMethodEnabled="False">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Mint" Color="#77E2BF"/>
+  <SolidColorBrush x:Key="Soft" Color="#A6B4C6"/>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="9"/>
+   <Setter Property="Background" Value="#161D26"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+    <Border Background="{TemplateBinding Background}" Padding="2,0,1,0">
+     <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+      <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb">
+       <Border Background="#465566" CornerRadius="3"/>
+      </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+     </Track>
+    </Border>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Slider">
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+    <Grid Height="20">
+     <Border Height="4" Background="#3C4959" CornerRadius="2"/>
+     <Track x:Name="PART_Track">
+      <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="#58BEA2" Height="4" CornerRadius="2"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb Width="13" Height="13" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Fill="#97EAD0" Stroke="#152B29" StrokeThickness="1"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0"/></Track.IncreaseRepeatButton>
+     </Track>
+    </Grid>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style TargetType="ButtonBase">
+   <Setter Property="Foreground" Value="#E4EAF1"/><Setter Property="Background" Value="#2B333F"/><Setter Property="MinHeight" Value="32"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="11,5"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ButtonBase">
+    <Border CornerRadius="5" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" x:Name="shell">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="shell" Property="Background" Value="#435364"/><Setter Property="Foreground" Value="White"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="shell" Property="Background" Value="#496677"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="shell" Property="Opacity" Value="0.42"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" BasedOn="{StaticResource {x:Type ButtonBase}}"/>
+  <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ButtonBase}}">
+   <Setter Property="Padding" Value="8,4"/><Setter Property="Background" Value="#252D37"/>
+   <Style.Triggers><Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="#89F2D0"/><Setter Property="Background" Value="#1B4B43"/></Trigger></Style.Triggers>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Foreground" Value="#CFD8E5"/><Setter Property="Margin" Value="2,5,0,5"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <StackPanel Orientation="Horizontal">
+     <Border CornerRadius="3" Width="14" Height="14" BorderThickness="1" BorderBrush="#566473" Background="#10161E" x:Name="box">
+      <Path x:Name="tick" Data="M2,6 L5,9 L10,3" Visibility="Hidden" Stroke="#102C25" StrokeThickness="1.75"/>
+     </Border>
+     <ContentPresenter VerticalAlignment="Center" Margin="7,0,0,0"/>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="#77E2BF"/><Setter TargetName="tick" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="#77E2BF"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Section" TargetType="TextBlock"><Setter Property="Foreground" Value="#99AABF"/><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#111820"/><Setter Property="Foreground" Value="#E4F0ED"/><Setter Property="BorderBrush" Value="#374453"/>
+   <Setter Property="CaretBrush" Value="#77E2BF"/><Setter Property="Padding" Value="7,4"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="ListBoxItem">
+   <Setter Property="Foreground" Value="#C9D4E0"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+    <Border Padding="10,6" Margin="0,1" CornerRadius="4" x:Name="row" Background="Transparent"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#28333F"/></Trigger>
+    <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#1E4842"/><Setter Property="Foreground" Value="#83F4CC"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Separator"><Setter Property="Margin" Value="0,13"/><Setter Property="Background" Value="#323C49"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Border Background="#323C49" Height="1"/></ControlTemplate></Setter.Value></Setter></Style>
+ </Window.Resources>
+ <Grid Background="#12161C">
+  <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition Height="*"/><RowDefinition Height="72"/></Grid.RowDefinitions>
+  <Border x:Name="Header" Background="#1B212A" BorderBrush="#343D49" BorderThickness="0,0,0,1" Padding="16,0">
+   <DockPanel LastChildFill="False">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Path Data="M0,25 L13,3 L20,14 L26,6 L38,25 Z M10,25 L19,13 M17,25 L26,12 L33,25" Stroke="#79E3BD" StrokeThickness="2.4" StrokeLineJoin="Round" Margin="0,0,12,0"/>
+     <TextBlock Text="Terrain Editor" FontSize="19" FontWeight="SemiBold"/>
+     <TextBlock x:Name="BrandCaption" Text="MH4G  /  MH4U" FontSize="11" Margin="19,0,0,0" FontWeight="Bold" Foreground="{StaticResource Soft}"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="Open" Content="Open project" ToolTip="Ctrl+O" Margin="0,0,5,0"/><Button x:Name="Save" Content="Save" ToolTip="Save a portable project   Ctrl+S" Margin="0,0,13,0"/>
+     <Button x:Name="Undo" Content="↶  Undo" ToolTip="Undo one stroke   Ctrl+Z" Margin="0,0,5,0"/><Button x:Name="Redo" Content="↷  Redo" ToolTip="Redo one stroke   Ctrl+Y" Margin="0,0,13,0"/>
+     <Button x:Name="Assets" Content="Export assets" Margin="0,0,15,0"/>
+     <Border Width="1" Background="#3A4655" Height="24" Margin="0,0,15,0"/>
+     <ToggleButton x:Name="Azahar" Content="Azahar" IsChecked="True" Margin="0,0,3,0" ToolTip="Stage for Azahar"/>
+     <ToggleButton x:Name="Luma" Content="Luma3DS" Margin="0,0,12,0" ToolTip="Stage for Luma3DS"/>
+     <Button x:Name="Build" Content="Export JPN" Margin="0,0,5,0" ToolTip="Stage only the current game profile"/>
+     <Button x:Name="BuildAll" Content="Export all 3   ↗" Foreground="#0B3029" Background="#79E3BD" Padding="14,6" ToolTip="Use this one edit to rebuild JPN, USA and EUR from their own sources"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid x:Name="Workspace" Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="217"/><ColumnDefinition Width="*"/><ColumnDefinition Width="284"/></Grid.ColumnDefinitions>
+   <Border Background="#191F28" Padding="14,16,12,12" BorderBrush="#303946" BorderThickness="0,0,1,0">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top">
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="Sources" Content="Sources…" MinHeight="22" Padding="8,1" FontSize="11" ToolTip="Inspect or choose all three regional inputs"/>
+       <TextBlock Text="PREVIEW" Style="{StaticResource Section}"/>
+      </DockPanel>
+      <UniformGrid Rows="1" Margin="0,10,0,8">
+       <ToggleButton x:Name="JPN" Content="JPN" Margin="0,0,3,0" ToolTip="Preview the current edit in MH4G JPN"/><ToggleButton x:Name="USA" Content="USA" Margin="2,0" ToolTip="Preview the current edit in MH4U USA"/><ToggleButton x:Name="EUR" Content="EUR" Margin="3,0,0,0" ToolTip="Preview the current edit in MH4U EUR"/>
+      </UniformGrid>
+      <TextBlock x:Name="Game" FontWeight="SemiBold" FontSize="15" Margin="0,3" Foreground="{StaticResource Mint}"/>
+      <TextBlock x:Name="TitleId" FontFamily="Consolas" FontSize="12" Foreground="{StaticResource Soft}"/>
+      <Grid Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="58"/></Grid.ColumnDefinitions>
+       <Button x:Name="Browse" Content="Open RomFS" Padding="5"/><Button x:Name="Code" Grid.Column="1" Content="Code" Padding="4" Margin="5,0,0,0" ToolTip="Verify a decompressed update image"/>
+      </Grid>
+      <Separator/>
+      <DockPanel><TextBlock x:Name="Count" DockPanel.Dock="Right" HorizontalAlignment="Right" Foreground="{StaticResource Soft}"/><TextBlock Text="MAPS" Style="{StaticResource Section}"/></DockPanel>
+      <Grid Margin="0,9,0,7">
+       <TextBox x:Name="Search" ToolTip="Filter by internal ID, for example m01a01"/>
+       <TextBlock Text="Search map or area" Foreground="#8493A6" IsHitTestVisible="False" Margin="9,0">
+        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Setter Property="VerticalAlignment" Value="Center"/>
+         <Style.Triggers><DataTrigger Binding="{Binding ElementName=Search, Path=Text}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
+        </Style></TextBlock.Style>
+       </TextBlock>
+      </Grid>
+      <Button x:Name="Areas" Content="Terrain sets…" Foreground="#142632" Background="#84E5BE" Margin="0,1,0,5" FontWeight="SemiBold" Padding="5,6"
+              ToolTip="Edit Heaven's Mount, Dunes, the two Hollows and Seaway. Preview the finished rooms and export a combined set."/>
+      <Button x:Name="Seaway" Content="Seaway 0.9…" Foreground="#BCF0FF" Background="#214661" Margin="0,1,0,5" Padding="5,5"
+              ToolTip="Align Areas 03 and 09 with their entry points. Preserve the ice ledges and inspect all routes."/>
+      <Button x:Name="Fields" Content="Field layout…" Foreground="#9CF5D6" Background="#1A5146" Margin="0,1,0,5" Padding="5,5"
+              ToolTip="Edit Steppe terraces in 04, 06, 07, 08 and 09. Compare entrances and inspect gathering positions. Export one regional patch per selection."/>
+      <Button x:Name="Steppe" Content="Steppe pack…" Foreground="{StaticResource Mint}" Margin="0,1,0,6" Padding="5,5"
+              ToolTip="Preview the combat floors or combine selected areas in one patch"/>
+     </StackPanel>
+     <StackPanel DockPanel.Dock="Bottom">
+      <Separator/><TextBlock Text="ARCHIVES" Style="{StaticResource Section}" Margin="0,0,0,6"/>
+      <TextBlock x:Name="ArcInfo" FontFamily="Consolas" Foreground="{StaticResource Soft}" FontSize="12" TextWrapping="Wrap"/>
+      <Button x:Name="Batch" Content="Extract all stages" Margin="0,10,0,0" ToolTip="Export original stage resources from all indexed areas"/>
+     </StackPanel>
+     <ListBox x:Name="Maps" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Column="1">
+    <Grid.RowDefinitions><RowDefinition Height="50"/><RowDefinition/><RowDefinition Height="38"/></Grid.RowDefinitions>
+    <DockPanel Margin="12,0">
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+      <ToggleButton x:Name="Changes" Content="Changes" IsChecked="True" Margin="0,0,5,0" ToolTip="Color changed heights. Orange rises, blue falls. Press H for natural colors."/>
+      <ToggleButton x:Name="Contours" Content="Contours" Margin="0,0,5,0" ToolTip="Show ground height contours   C"/>
+      <Button x:Name="Top" Content="Top" Margin="0,0,5,0" ToolTip="Look straight down at the current pivot   T"/>
+      <Button x:Name="Overview" Content="Overview" Margin="0,0,5,0" ToolTip="Frame the area   Home"/><Button x:Name="Focus" Content="Focus" ToolTip="Frame selection   F&#10;Frame all edits   Shift + F" Margin="0,0,5,0"/>
+      <ToggleButton x:Name="Before" Content="Original" ToolTip="Compare against source   B"/>
+     </StackPanel>
+     <TextBlock x:Name="AreaName" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+    <Grid x:Name="Viewport" Grid.Row="1" Background="#111822" ClipToBounds="True" Focusable="True" Cursor="Cross" InputMethod.IsInputMethodEnabled="False">
+     <Image x:Name="Frame" Stretch="Fill" IsHitTestVisible="False"/>
+     <Grid x:Name="CompareLayer" Visibility="Collapsed" IsHitTestVisible="False">
+      <Image x:Name="StockFrame" Stretch="Fill"/>
+      <Canvas>
+       <Border x:Name="WipeLine" Width="2" Background="#EFF2FFFB"/>
+       <Border x:Name="WipeHandle" Width="38" Height="32" CornerRadius="16" Background="#12212A" BorderBrush="#C1E9DD" BorderThickness="1">
+        <TextBlock Text="‹  ›" Foreground="#DDFEF7" FontWeight="Bold" HorizontalAlignment="Center" FontSize="17"/>
+       </Border>
+       <Border x:Name="WipeLeft" Background="#E3101921" CornerRadius="5" Padding="7,4" Width="67">
+        <TextBlock Text="Original" Foreground="White" FontSize="12" HorizontalAlignment="Center"/>
+       </Border>
+       <Border x:Name="WipeRight" Background="#E3101921" CornerRadius="5" Padding="7,4" Width="60">
+        <TextBlock Text="Edited" Foreground="{StaticResource Mint}" FontSize="12" HorizontalAlignment="Center"/>
+       </Border>
+      </Canvas>
+     </Grid>
+     <Canvas x:Name="Hud" IsHitTestVisible="False"/>
+     <Border Background="#E1101921" CornerRadius="5" HorizontalAlignment="Left" VerticalAlignment="Top" Padding="12,7" Margin="14" IsHitTestVisible="False">
+      <TextBlock x:Name="ViewMode" Foreground="#D8F1E9" FontSize="12" FontWeight="SemiBold"/>
+     </Border>
+     <Border Background="#E1101921" CornerRadius="5" HorizontalAlignment="Left" VerticalAlignment="Bottom" Padding="12,7" Margin="14" IsHitTestVisible="False">
+      <TextBlock x:Name="Coordinates" Foreground="#DBE6EB" FontSize="12" FontFamily="Consolas"/>
+     </Border>
+     <Border x:Name="ChangeLegend" Visibility="Collapsed" Background="#E1101921" CornerRadius="5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="10,7" Margin="14" IsHitTestVisible="False">
+      <TextBlock FontSize="12" FontWeight="SemiBold"><Run Foreground="#FFAE66">↑ Raised</Run><Run Text="      "/><Run Foreground="#79D4FF">↓ Lowered</Run><Run Text="     H" Foreground="#ADB9C9"/></TextBlock>
+     </Border>
+     <Border x:Name="GradeLegend" Visibility="Collapsed" Background="#EF101921" CornerRadius="5" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="12,8" Margin="14" IsHitTestVisible="False">
+      <StackPanel>
+       <TextBlock FontSize="12" FontWeight="SemiBold"><Run Foreground="#B5F79D">≤3°</Run><Run Text="    "/><Run Foreground="#55D8AD">≤6°</Run><Run Text="    "/><Run Foreground="#60C7FF">≤10°</Run><Run Text="    "/><Run Foreground="#FFBF61">≤22°</Run><Run Text="    "/><Run Foreground="#FA7872">&gt;22°</Run></TextBlock>
+       <TextBlock x:Name="GradeShare" Foreground="#D0DAE3" FontSize="11" Margin="0,5,0,0"/>
+      </StackPanel>
+     </Border>
+     <TextBlock x:Name="Empty" IsHitTestVisible="False" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" MaxWidth="390" FontSize="16"/>
+    </Grid>
+    <DockPanel Grid.Row="2" Margin="12,0">
+     <Button x:Name="Help" DockPanel.Dock="Right" Content="Controls" MinHeight="23" Padding="7,2" FontSize="11" VerticalAlignment="Center"/>
+     <ToggleButton x:Name="Navigate" DockPanel.Dock="Left" Content="Navigate   Space" Margin="0,0,12,0" MinHeight="26" Padding="9,3" FontSize="12" VerticalAlignment="Center" ToolTip="Toggle camera mode   Space&#10;Left drag to orbit, right drag to look around, middle drag to pan. No painting."/>
+     <TextBlock x:Name="CameraHint" Text="Alt + left  Orbit     Middle  Pan     Wheel  Zoom     WASD  Fly" FontSize="12" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+   </Grid>
+   <Border Grid.Column="2" Background="#191F28" BorderBrush="#303946" BorderThickness="1,0,0,0">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="15,15,14,16">
+      <DockPanel><Button x:Name="Reset" Content="Reset" DockPanel.Dock="Right" MinHeight="22" Padding="8,2" FontSize="11"/><TextBlock Text="LANDSCAPING" Style="{StaticResource Section}"/></DockPanel>
+      <UniformGrid Rows="1" Margin="0,10,0,3">
+       <ToggleButton x:Name="Free" Content="Free sculpt" IsChecked="True" MinHeight="29" Padding="3" Margin="0,0,2,0" ToolTip="Edit the full working ground. Save the project or fit a checked patch."/>
+       <ToggleButton x:Name="Assist" Content="Patch assist" MinHeight="29" Padding="3" Margin="2,0,0,0" ToolTip="Paint only the marked patch sites with live limits. Existing edits stay as they are."/>
+      </UniformGrid>
+      <TextBlock x:Name="ModeHint" TextWrapping="Wrap" FontSize="11" Foreground="#9DB8C6" Margin="1,1,0,2"/>
+      <UniformGrid x:Name="Tools" Columns="2" Margin="-3,4,-3,0"/>
+      <TextBlock x:Name="ToolHint" TextWrapping="Wrap" Foreground="#C0D2E0" FontSize="12" Margin="0,6,0,6" MinHeight="32"/>
+      <UniformGrid x:Name="StrokeMode" Rows="1" Margin="0,0,0,7">
+       <ToggleButton x:Name="Flow" Content="Continuous" IsChecked="True" MinHeight="28" FontSize="12" Margin="0,0,2,0" ToolTip="Hold to keep sculpting"/>
+       <ToggleButton x:Name="Stamp" Content="One stroke" MinHeight="28" FontSize="12" Margin="2,0,0,0" ToolTip="One peak effect per vertex for the whole drag"/>
+      </UniformGrid>
+      <StackPanel x:Name="Settings"/>
+      <DockPanel x:Name="SampleControls" Margin="0,4,0,2">
+       <Button x:Name="ClearSample" Content="Clear" DockPanel.Dock="Right" Padding="6,2" MinHeight="24" FontSize="11" ToolTip="Release the sampled height or end point   Esc"/>
+       <TextBlock x:Name="SampleState" FontSize="12" Foreground="{StaticResource Mint}"/>
+      </DockPanel>
+      <ContentControl x:Name="LightingPanel" Margin="0,3,0,6" HorizontalContentAlignment="Stretch"/>
+      <UniformGrid Rows="1" Margin="0,3,0,0">
+       <CheckBox x:Name="Ring" Content="Patch sites" ToolTip="Show eligible ground vertices and the original reference ring"/>
+       <CheckBox x:Name="Snap" Content="Snap vertex" ToolTip="Use the nearest indexed ground vertex of the picked face   V"/>
+      </UniformGrid>
+      <UniformGrid Rows="1" Margin="0,9,0,0">
+       <Button x:Name="Locate" Content="Find test site" Padding="3" Margin="0,0,3,0" ToolTip="Frame the reference ground vertex 410"/>
+       <Button x:Name="Example" Content="Apply  +30" Padding="3" Margin="3,0,0,0" Foreground="{StaticResource Mint}" ToolTipService.ShowOnDisabled="True" ToolTip="Replace current height edits with the reversible sample"/>
+      </UniformGrid>
+      <UniformGrid Rows="1" Margin="0,6,0,0">
+       <ToggleButton x:Name="GradeMap" Content="Slopes   G" Padding="3" Margin="0,0,3,0" MinHeight="27" ToolTip="View ground slope in degrees. Bright faces are in the checked footprint. Press B to compare with the original."/>
+       <ToggleButton x:Name="Compare" Content="Compare   X" Padding="3" Margin="3,0,0,0" MinHeight="27" ToolTip="Drag the divider across the edited area. X exits comparison. Space returns to the brush."/>
+      </UniformGrid>
+      <Separator/>
+      <TextBlock Text="VIEWPORT LAYERS" Style="{StaticResource Section}" Margin="0,0,0,6"/>
+      <UniformGrid Columns="2">
+       <CheckBox x:Name="Visual" Content="Model" IsChecked="True"/>
+       <CheckBox x:Name="Textured" Content="Textures" IsChecked="True"/>
+       <CheckBox x:Name="Wire" Content="Wireframe"/>
+       <CheckBox x:Name="Normals" Content="Normals"/>
+       <CheckBox x:Name="Ground" Content="g00" Foreground="#85FFDF" ToolTip="Base surface used for picking and editing"/>
+       <CheckBox x:Name="Shell" Content="g00-shell" Foreground="#B7B9FF"/>
+       <CheckBox x:Name="Wall" Content="w00" Foreground="#FF9F78"/>
+       <CheckBox x:Name="WallShell" Content="w00-shell" Foreground="#FFDB70"/>
+       <CheckBox x:Name="Cam" Content="cam" Foreground="#FF93B5"/>
+       <CheckBox x:Name="Cutaway" Content="Slope cutaway" ToolTip="In slope view, show and pick checked or edited floors through overlying faces. Press I for ordinary depth. The model view is unaffected."/>
+      </UniformGrid>
+      <Separator/>
+      <TextBlock Text="SELECTION" Style="{StaticResource Section}"/>
+      <TextBlock x:Name="Selected" FontFamily="Consolas" Foreground="#CDD8E6" LineHeight="19" TextWrapping="Wrap" Margin="0,7,0,0"/>
+      <Separator/>
+      <TextBlock Text="OVERLAYS" Style="{StaticResource Section}"/>
+      <Button x:Name="Conflicts" Content="Check overlay folder" Padding="5" Margin="0,8,0,0" ToolTip="Select a RomFS overlay to check. Read only."/>
+      <Button x:Name="Backup" Content="Back up previous overlays" Padding="5" Margin="0,6,0,0" ToolTip="Copy existing target files into a fresh backup, with rollback instructions"/>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+  <Border x:Name="Footer" Grid.Row="2" Background="#161C24" BorderBrush="#35404D" BorderThickness="0,1,0,0" Padding="18,0">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="215"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock Text="RESOURCE STATUS" Style="{StaticResource Section}"/>
+     <TextBlock x:Name="Stats" Margin="0,6,0,0" FontSize="12"/>
+    </StackPanel>
+    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,14,0">
+     <TextBlock x:Name="Validation" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Mint}" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Status" Foreground="{StaticResource Soft}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" FontSize="12"/>
+    </StackPanel>
+    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="FrameEdits" Content="Frame edits" Margin="0,0,7,0" ToolTip="Frame all edited heights   Shift + F"/>
+     <Button x:Name="Fit" Content="Fit to patch…" Margin="0,0,7,0" ToolTip="Review how much of this edit fits the checked sites. Applying is undoable and never writes a file."/>
+     <Button x:Name="Check" Content="Check patch"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Grid x:Name="SteppeDialog" Grid.RowSpan="3" Background="#D1091119" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+   <Border Background="#1B222C" BorderBrush="#405565" BorderThickness="1" CornerRadius="12" Width="760" Padding="24,20" VerticalAlignment="Center" HorizontalAlignment="Center">
+    <StackPanel>
+     <DockPanel>
+      <Button x:Name="CloseSteppe" Content="Close" DockPanel.Dock="Right" Padding="12,3"/>
+      <TextBlock Text="Ancestral Steppe" FontSize="22" FontWeight="SemiBold"/>
+     </DockPanel>
+     <TextBlock Text="Choose combat areas to merge into one m01.arc per region. Preview opens an editable floor." Margin="0,6,0,12" Foreground="{StaticResource Soft}"/>
+     <Border Background="#111922" CornerRadius="7" Padding="13,6">
+      <StackPanel x:Name="FloorList"/>
+     </Border>
+     <DockPanel Margin="0,12,0,10">
+      <Button x:Name="ResetPicks" DockPanel.Dock="Right" Content="Reset list" ToolTip="Restore the seven original floor presets. The viewport and project files stay unchanged."/>
+      <StackPanel Orientation="Horizontal">
+       <Button x:Name="ActiveFloor" Content="Use current edit" ToolTip="Replace a preset or imported snapshot with the visible edit and include the row." Margin="0,0,6,0"/>
+       <Button x:Name="LoadFloors" Content="Add projects…" ToolTip="Choose one or more edited .terrain files for the listed areas"/>
+      </StackPanel>
+     </DockPanel>
+     <TextBlock x:Name="FloorNote" Foreground="#B5C9D7" TextWrapping="Wrap" LineHeight="18" MinHeight="37"/>
+     <Separator/>
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+       <Button x:Name="FloorBackup" Content="Back up…" Padding="9,5" ToolTip="Copy the selected overlay files for the active region to a new backup folder"/>
+       <Button x:Name="FloorOne" Content="Export JPN" Margin="6,0,0,0"/>
+       <Button x:Name="FloorAll" Content="Export all regions" Margin="6,0,0,0" Background="{StaticResource Mint}" Foreground="#102C25"/>
+      </StackPanel>
+      <TextBlock x:Name="FloorState" Foreground="{StaticResource Mint}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+     </DockPanel>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Grid x:Name="SourceDialog" Grid.RowSpan="3" Background="#B5091119" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+   <Border Background="#1B222C" BorderBrush="#405565" BorderThickness="1" CornerRadius="12" Width="740" Padding="26,22" VerticalAlignment="Center" HorizontalAlignment="Center">
+    <StackPanel>
+     <TextBlock Text="Regional sources" FontSize="21" FontWeight="SemiBold"/>
+     <TextBlock Text="One project can use all three profiles. Each export reads the original archives for its own title." Foreground="{StaticResource Soft}" Margin="0,6,0,12"/>
+     <StackPanel x:Name="SourceCards"/>
+     <TextBlock Text="Select a title root, a RomFS folder or its data directory. For extracted games without an update, choose the matching decompressed update .code. Custom paths last for this session." TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Soft}" Margin="0,9,0,18"/>
+     <DockPanel>
+      <Button x:Name="CloseSources" Content="Done" DockPanel.Dock="Right" Background="{StaticResource Mint}" Foreground="#102C25" MinWidth="90"/>
+      <TextBlock x:Name="SourceState" Foreground="{StaticResource Mint}" TextWrapping="Wrap" Margin="0,0,15,0"/>
+     </DockPanel>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Grid x:Name="ExportDialog" Grid.RowSpan="3" Background="#B5091119" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+   <Border Background="#1B222C" BorderBrush="#405565" BorderThickness="1" CornerRadius="12" Width="700" Padding="26,23" VerticalAlignment="Center" HorizontalAlignment="Center">
+    <StackPanel>
+     <TextBlock x:Name="ExportTitle" Foreground="{StaticResource Mint}" FontSize="21" FontWeight="SemiBold"/>
+     <TextBlock x:Name="ExportSummary" Foreground="#DAE6F1" Margin="0,6,0,16"/>
+     <Border Background="#111922" Padding="16,11" CornerRadius="6">
+      <TextBlock x:Name="ExportFiles" FontFamily="Consolas" FontSize="13" LineHeight="25" Foreground="#D0E7E0"/>
+     </Border>
+     <TextBlock Text="STAGING DIRECTORY" Style="{StaticResource Section}" Margin="0,20,0,6"/>
+     <TextBox x:Name="ExportPath" IsReadOnly="True" TextWrapping="Wrap" FontSize="12" Padding="9" VerticalContentAlignment="Center" MaxHeight="85"/>
+     <TextBlock Margin="0,16,0,20" Foreground="{StaticResource Soft}" TextWrapping="Wrap" LineHeight="19" Text="Offline checks passed. No files were installed. Use only the ZIP for the intended game. Read its INSTALL.txt and back up conflicting overlays first. In-game contact and hardware compatibility are still unverified."/>
+     <DockPanel>
+      <Button x:Name="CloseExport" DockPanel.Dock="Right" Content="Done" Background="{StaticResource Mint}" Foreground="#102C25" MinWidth="90"/>
+      <StackPanel Orientation="Horizontal">
+       <Button x:Name="Reveal" Content="Open folder   ↗" Margin="0,0,6,0" ToolTip="Open the staging directory in File Explorer"/>
+       <Button x:Name="CopyPath" Content="Copy path"/>
+      </StackPanel>
+     </DockPanel>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>

@@ -1,0 +1,559 @@
+{
+  "date": "2026-12-25",
+  "gp": [
+    {
+      "ips_sha256": "14304976231981954d45eaabbb87210226981c1c9bdd8fbf7af27497d3bc25dd",
+      "members_verified": 6,
+      "native_checked": true,
+      "records": 4,
+      "region": "jpn",
+      "variant": "combined",
+      "zip_exact": true,
+      "zip_sha256": "6b7f39fe35c17d81e806819f0037d3af8c7b29dd8eb90f25640a03587e70693e"
+    },
+    {
+      "ips_sha256": "e5d501c0df01e84637b2f3eaa8885f20d02ff7ce28d553bef2b19b18a4e01bbb",
+      "members_verified": 6,
+      "native_checked": true,
+      "records": 3,
+      "region": "jpn",
+      "variant": "fast",
+      "zip_exact": true,
+      "zip_sha256": "fdeedfc771596a2f38731a504fa06d29ae10598b4c89f20e99a993da63968451"
+    },
+    {
+      "ips_sha256": "5228fdd244c98f398d3a2f4f2749127bf7901e29fd61eafa2eb4e4dccd4e508f",
+      "members_verified": 6,
+      "native_checked": true,
+      "records": 4,
+      "region": "eur",
+      "variant": "combined",
+      "zip_exact": true,
+      "zip_sha256": "88b45e5cdb0ded33e4f2814eec4ab44cf4268586ffb9802a464133b672968f48"
+    },
+    {
+      "ips_sha256": "9ee2ea36755f2de9da8cd3e9a7ddb1252ae77692e5b6917093407efb6e94ebb8",
+      "members_verified": 6,
+      "native_checked": true,
+      "records": 3,
+      "region": "eur",
+      "variant": "fast",
+      "zip_exact": true,
+      "zip_sha256": "45fdabe3fca7ccdce65a2c7598e03350faa935d545ca86b6036625ac2e5bc072"
+    },
+    {
+      "ips_sha256": "6be2096f62b39c301948a531fc6f2ffcd0aa1f9017d7a58f018a7504c437b691",
+      "members_verified": 6,
+      "native_checked": true,
+      "records": 4,
+      "region": "usa",
+      "variant": "combined",
+      "zip_exact": true,
+      "zip_sha256": "58b0c1cdcc6a5429f20bf1b15cdb5de4c69637e0903818afa1148c3398718856"
+    },
+    {
+      "ips_sha256": "8fe5d86027b253d0a22d2caf64bfa1c5d4ad516278058875765b1d3e007d0d53",
+      "members_verified": 6,
+      "native_checked": true,
+      "records": 3,
+      "region": "usa",
+      "variant": "fast",
+      "zip_exact": true,
+      "zip_sha256": "00d3dd17dd9367b00d5f690e22c8bf8deae4293ad6551c92727eeb0aa0aa5c9e"
+    }
+  ],
+  "kits": {
+    "feedback7-eur-azahar": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "4ce033dfaeb85a508aff1e9cb75acda519fb2e6701cb35e84c96b73757533ad2",
+      "zip_exact": true
+    },
+    "feedback7-eur-luma": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "c2622b84b74abf487cbaf38293fad544307919ba96b646de10bd11c7fdfd937b",
+      "zip_exact": true
+    },
+    "feedback7-jpn-azahar": {
+      "compressor": "1.3.2",
+      "members": 66,
+      "sha256": "b4189bcfd515a8eab8c30369002298b87380c4e3d08d05bf334a199fb97145e5",
+      "zip_exact": true
+    },
+    "feedback7-jpn-luma": {
+      "compressor": "1.3.2",
+      "members": 66,
+      "sha256": "37738011a1395546b6192cdfadc7c912403ef58310f0ee28f733f67bdd277b25",
+      "zip_exact": true
+    },
+    "feedback7-usa-azahar": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "3f135a34fc653996708d5ddf9fb258ecaef3baccdb202a4e69e52614535bf9c7",
+      "zip_exact": true
+    },
+    "feedback7-usa-luma": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "e7ced138fa3c0ec25cc76a2adb511097fe12533bf686839527fefc9b10958679",
+      "zip_exact": true
+    },
+    "life-eur": {
+      "compressor": "1.3.2",
+      "members": 6,
+      "sha256": "a5bc4fce3935746ae33f058bf2067d00773862a4218098c2412122e316d2379f",
+      "zip_exact": true
+    },
+    "life-jpn": {
+      "compressor": "1.3.2",
+      "members": 6,
+      "sha256": "b935f887a85770619da97b9c8c40d0ff15fc93eb109dff6f3e4529f9ae9791a3",
+      "zip_exact": true
+    },
+    "life-usa": {
+      "compressor": "1.3.2",
+      "members": 6,
+      "sha256": "cf48fb02e7427614eed31f88ba52fbb5a9b19bdda26265a31d3dadc94a3074ac",
+      "zip_exact": true
+    },
+    "meadow-eur-azahar": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "f41cbcd9b188ec3476bfe3ee9811da9675820d4128a10beee59bebe3aae1afee",
+      "zip_exact": true
+    },
+    "meadow-eur-luma": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "b1f643d07ff407817e7ae7d78ca7776b61097706f81c00821bc52ba232e33b98",
+      "zip_exact": true
+    },
+    "meadow-jpn-azahar": {
+      "compressor": "1.3.2",
+      "members": 66,
+      "sha256": "dd3332dc61414a0d7c9daf7e7aba079653145ccafe1b90203b68d6a8e5ce28ef",
+      "zip_exact": true
+    },
+    "meadow-jpn-both": {
+      "compressor": "1.3.2",
+      "members": 132,
+      "sha256": "513952ba5cb98dc9c29ce8a1880b86971d1a9e8bab96eb0e74fa04ddc2cbb5df",
+      "zip_exact": true
+    },
+    "meadow-jpn-luma": {
+      "compressor": "1.3.2",
+      "members": 66,
+      "sha256": "4fddadb5196e6648c0cc5c42c9aad677f01dc5cc07143320c76bd8ca14db2115",
+      "zip_exact": true
+    },
+    "meadow-usa-azahar": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "3280e18c3ed0047288b112e3ea194708be6cf65da1c26f2d1a0190a49e6f04ee",
+      "zip_exact": true
+    },
+    "meadow-usa-luma": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "44ae0ef57ebf92dd71a4590c822c5cabe7d911f0283f763bece40beeb310846c",
+      "zip_exact": true
+    },
+    "modern121-all": {
+      "compressor": "1.3.2",
+      "members": 132,
+      "sha256": "c4d175600c5cbd20dab638baa2a6f99f2ddabc4fc62ae4ab661e5cc9fd5bef75",
+      "zip_exact": true
+    },
+    "modern13-all": {
+      "compressor": "1.3.2",
+      "members": 92,
+      "sha256": "81e4f599e5e048e98e139af861f96c9b18e68382431fd6b7682d41028f51312a",
+      "zip_exact": true
+    },
+    "modern13-eur-azahar": {
+      "compressor": "1.3.2",
+      "members": 19,
+      "sha256": "607e2ba98a22bcb6ef09a3a91c9b72734f90c64564cacbb18d32df66f61c1aa5",
+      "zip_exact": true
+    },
+    "modern13-eur-luma": {
+      "compressor": "1.3.2",
+      "members": 19,
+      "sha256": "6e36ef76222e20e6564ee7110eb5dcf9686e02b2ad9d070e493e39bafe6de32f",
+      "zip_exact": true
+    },
+    "modern13-jpn-azahar": {
+      "compressor": "1.3.2",
+      "members": 8,
+      "sha256": "98495f5963f4d8f64f8b7b6ea70bf7308e4978adbd1fec7b4717f0d6b4b74f22",
+      "zip_exact": true
+    },
+    "modern13-jpn-luma": {
+      "compressor": "1.3.2",
+      "members": 8,
+      "sha256": "0cd90b36f431426c4d69c78881ccd54645f9500033ee41c5185212632edd4e64",
+      "zip_exact": true
+    },
+    "modern13-usa-azahar": {
+      "compressor": "1.3.2",
+      "members": 19,
+      "sha256": "eaa0781ca8afba14c333b36397b789fdd7d25b62f81f420ebc9f7fa6afd1ecd9",
+      "zip_exact": true
+    },
+    "modern13-usa-luma": {
+      "compressor": "1.3.2",
+      "members": 19,
+      "sha256": "c44ec35e5f7ed2883911e473e8e8d7dea1f9467791db4dd4f8454b307229f3ca",
+      "zip_exact": true
+    },
+    "p7-eur": {
+      "compressor": "1.3.2",
+      "members": 15,
+      "sha256": "20ef284e039ced571eae776077823d730f7d20e74eff8bb46d271c1ea0f8c7fc",
+      "zip_exact": true
+    },
+    "p7-jpn": {
+      "compressor": "1.3.2",
+      "members": 12,
+      "sha256": "38b3a122caf5ca42daa8872a1636fd73b75112cb5ec174ba4adce04f02a87b0b",
+      "zip_exact": true
+    },
+    "p7-usa": {
+      "compressor": "1.3.2",
+      "members": 15,
+      "sha256": "18055d43a33b49248bb3e1fd3296319a7684302984d05d15ab6111b66fe1c002",
+      "zip_exact": true
+    },
+    "qol-eur": {
+      "compressor": "1.3.2",
+      "members": 4,
+      "sha256": "96b5be4bd707a58b4c5a9c21a54f538d1b62e2c0f3ce9a752ebe5ad8d56cbc8e",
+      "zip_exact": true
+    },
+    "qol-jpn": {
+      "compressor": "1.3.1.zlib-ng",
+      "members": 5,
+      "sha256": "b19e744b8492829579e3ee24a9021af3c992bee850ec49f544338a49e24cb412",
+      "zip_exact": true
+    },
+    "qol-usa": {
+      "compressor": "1.3.2",
+      "members": 4,
+      "sha256": "8478403d6e0d2ab6678c04a476fba4122c5d4ce081cbfb15a8f0523c9a2d30ac",
+      "zip_exact": true
+    },
+    "r2v128-eur-azahar": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "489e8c7c7b48483aabf8918936f0f3a05d51021f14fbea4aeaa7186b1d82a0a4",
+      "zip_exact": true
+    },
+    "r2v128-eur-luma": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "eb7a426b010dd77c34ccc79bc6e985343a423d50bab69a04932238e421697957",
+      "zip_exact": true
+    },
+    "r2v128-jpn-azahar": {
+      "compressor": "1.3.2",
+      "members": 66,
+      "sha256": "aef5707caf76c61c12e10cb82b22a6c74e07ad268bc37cd1e31fff7d90412485",
+      "zip_exact": true
+    },
+    "r2v128-jpn-both": {
+      "compressor": "1.3.2",
+      "members": 132,
+      "sha256": "db0414ce15fd62b2a123276e01a8023aa41ab845ec401ea18d9d89385da3e120",
+      "zip_exact": true
+    },
+    "r2v128-jpn-luma": {
+      "compressor": "1.3.2",
+      "members": 66,
+      "sha256": "93577b756778267ccff6272c22401db685b188c94cbceedbe867e53259ca5fb8",
+      "zip_exact": true
+    },
+    "r2v128-usa-azahar": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "87f5c2615b8d1df8b8f9ff2f0279a4996b1d0e95b1365fd9335432e11f80667b",
+      "zip_exact": true
+    },
+    "r2v128-usa-luma": {
+      "compressor": "1.3.2",
+      "members": 107,
+      "sha256": "d250b25522c47cc14dfb6ddffe12564181c108f3f79eea33f4f6c755d6382b8c",
+      "zip_exact": true
+    }
+  },
+  "layered": {
+    "compressor": "1.3.2",
+    "regions": {
+      "eur": {
+        "catalog_reader.inc": "aec7f8377d455aa1965132a734861d9d8db17bf9a251ee5bef08e8be7335fc65",
+        "eng/data/core_lobby.arc": "1e7ff01a2313ad4c6c2627d078a7fab318ec9526c5748d8b7fe6a6743ae91ccd",
+        "eng/data/tm5_names.dat": "e3ceaac4905d0b15725d0551b81c504b75f1a4bde82684a6efef40139c6a8e8d",
+        "fre/data/core_lobby.arc": "c7d8199336f27cf11788916a29cc92c2fb5f6348aace6072b78b8d8ce88880dd",
+        "fre/data/tm5_names.dat": "52eac7fecfe57eff9b950418a377d4868ce1f3778efdb8317aac81cdd81e3f43",
+        "ger/data/core_lobby.arc": "fdb720f4591301a34b11dbadb298939bd2661d47b908999c0d88b588bab05907",
+        "ger/data/tm5_names.dat": "17ed54623da3c10536f590cebb35242453548c73a339d2b9949155dcdfd8ae12",
+        "inventory.inc": "a5e12058d21c17294c4c7fb1fd95a3e731ffae5295b096f4155943d11c107a73",
+        "ita/data/core_lobby.arc": "54135ace8b738004879de266c1e3c1d1f6d6e5597d7ed0e776fde82142645ec3",
+        "ita/data/tm5_names.dat": "db334d63c97e0b0cf53c9b1c14749beefdf4ac88b07bcdac342e69338f98c84f",
+        "metrics.inc": "83eba6da39b1a9759b2a464433eae2ceee8b5241a1992a2125b68876c3faef2c",
+        "short_forms.inc": "7319b1e51f4b9847534093efef40cce3a70ec809e7f3fd37a868124bc101043a",
+        "spa/data/core_lobby.arc": "23bec511426d3c75107ad9e110752dae5df0d7a04ff42d5b66c47e4e7ca2452e",
+        "spa/data/tm5_names.dat": "a4245fe34b3d79413bc5ebdba1e6ca020b0d898a3d6503400c367d1b6888f57b",
+        "western.inc": "041cd227ce5ee9e4f6750a4191df6faae5d58365cd33275c211833df9ba2c712"
+      },
+      "jpn": {
+        "catalog_entries.inc": "bfda32085411a31898278b80ade4e0050fbdabaad443a364454afd49e97272f1",
+        "data/tm5_lob_ja.arc": "89b941b84246bba4e06a6d347b666dc7b7a7abceefafb04aa34735ecb542e249",
+        "data/tm5_lob_zh.arc": "f51903af5d7dfeec3f54f7c27139f5546319e7bd1c66c48652bb87da84a365f2"
+      },
+      "usa": {
+        "catalog_reader.inc": "3ebf8584dd95b63855ba05694a3d07bd7745f9cb4595ebca9357a34b18690964",
+        "eng/data/core_lobby.arc": "1e7ff01a2313ad4c6c2627d078a7fab318ec9526c5748d8b7fe6a6743ae91ccd",
+        "eng/data/tm5_names.dat": "e3ceaac4905d0b15725d0551b81c504b75f1a4bde82684a6efef40139c6a8e8d",
+        "fre/data/core_lobby.arc": "c7d8199336f27cf11788916a29cc92c2fb5f6348aace6072b78b8d8ce88880dd",
+        "fre/data/tm5_names.dat": "52eac7fecfe57eff9b950418a377d4868ce1f3778efdb8317aac81cdd81e3f43",
+        "ger/data/core_lobby.arc": "fdb720f4591301a34b11dbadb298939bd2661d47b908999c0d88b588bab05907",
+        "ger/data/tm5_names.dat": "17ed54623da3c10536f590cebb35242453548c73a339d2b9949155dcdfd8ae12",
+        "inventory.inc": "a5e12058d21c17294c4c7fb1fd95a3e731ffae5295b096f4155943d11c107a73",
+        "ita/data/core_lobby.arc": "54135ace8b738004879de266c1e3c1d1f6d6e5597d7ed0e776fde82142645ec3",
+        "ita/data/tm5_names.dat": "db334d63c97e0b0cf53c9b1c14749beefdf4ac88b07bcdac342e69338f98c84f",
+        "metrics.inc": "83eba6da39b1a9759b2a464433eae2ceee8b5241a1992a2125b68876c3faef2c",
+        "short_forms.inc": "7319b1e51f4b9847534093efef40cce3a70ec809e7f3fd37a868124bc101043a",
+        "spa/data/core_lobby.arc": "23bec511426d3c75107ad9e110752dae5df0d7a04ff42d5b66c47e4e7ca2452e",
+        "spa/data/tm5_names.dat": "a4245fe34b3d79413bc5ebdba1e6ca020b0d898a3d6503400c367d1b6888f57b",
+        "western.inc": "4e2ef36d538279ed763b9ce1705bda2d6952bd9dc1f9469768cd6b14518bb60d"
+      }
+    }
+  },
+  "life": {
+    "eur-v6": "f7bf616a28200edb860a710f83692a13b76d08ea9bc40d87bd252cffe8bec1dc",
+    "jpn-v6": "e5adf08280daa93e34b66efa203991dc914bcd8778d79f8b25dc6d754e553794",
+    "jpn-v6.1-selector-candidate": "b16a8cbe67090dc046f83a1f08f0a5fc1551df7727fc007e169f31b6e446208d",
+    "usa-v6": "24b30b1104d07f4d556c77d0933b717ccc990a1c277dd35735a46fef682fef0f"
+  },
+  "links": {
+    "feedback7-eur": {
+      "bytes": 1728104,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "1cfb2042b6dc24a501a4bd61f6c25ef1a5c4b829ecb01f2e90612518d70561b9",
+      "plugin": "810563e9680268a3821d307e07b63ac6a4f0eb90f20c0af5844d1ffabf0b93c9"
+    },
+    "feedback7-jpn": {
+      "bytes": 1950752,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "18f39eb008673e4b28abf4407ce030bd883003df00db42c2a55f1cf90777ef7f",
+      "plugin": "0c4bc6df9d9f5d84f1bf832097c4c60b36309615065edd54f607464956c84991"
+    },
+    "feedback7-universal": {
+      "bytes": 3116048,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "49e28c8e875cc45ffd80c9e199a6dd5d5fe77dd4816d4c3964549c5d6c20bdb2",
+      "plugin": "01d0a201aaecfed0e37adffeb753fc71826e2bfb49232ee00b6e2045d2d0f874"
+    },
+    "feedback7-usa": {
+      "bytes": 1727856,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "a5b443ec69525a859057be252e8158e5a34c0e25c462854c5044a94b9c61d713",
+      "plugin": "4c694da5630909803f34622886216144e1362e3712efd22d2059dae451fa6151"
+    },
+    "meadow-eur": {
+      "bytes": 1719816,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "f2a68fbe911e20a648910d08f19b19623457b73e91085702a4c55e3948ced355",
+      "plugin": "da23c96ac6c9eb3e92c1c4e11c5068084aa7690fdb993a76dd6886076e0efd30"
+    },
+    "meadow-jpn": {
+      "bytes": 1938384,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "8c693c9fc073b6c19b7a77c4eb84a5cd77ff3559d023122cb6914d3ea17892c3",
+      "plugin": "ac64bcd69a3d42100502d0405b311536f39427ab9938637f84db4ba9e3b1bb93"
+    },
+    "meadow-universal": {
+      "bytes": 3083144,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "9d37f7735a2e53e509752632c40678828c71e11be7e7fe750a984aa8fe93d507",
+      "plugin": "0c945d5219b92ff201974dc0b8b95808171ff227b3cd25f63c8614607375b442"
+    },
+    "meadow-usa": {
+      "bytes": 1719560,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "28cce55930f7f45f04b769f454a484a3953930d49bcee64e21c3ce3fc6f4c0dd",
+      "plugin": "1e0ab4113f4bf7397577ff9b91c2dab3cf0c1ca7a1d4fbe8f400e1042b0f91c2"
+    },
+    "r2v128-eur": {
+      "bytes": 1778704,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "50cc6d75bd40835a56c3f3c23f949e6b4712c989c3602ca808e58179a7b7c377",
+      "plugin": "d8bae721c3aca27bbd9acbbed2a9bcaf4ef40429aca53c97541e2c5fa24c12af"
+    },
+    "r2v128-jpn": {
+      "bytes": 2064080,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "081ba28bbadda0d023ee9fdb06e8ea467cb9f40e1cb6c62a149025a9582c69c4",
+      "plugin": "db160d28b291016063477a54b0789a756546588747ca65929c6e61767052d91f"
+    },
+    "r2v128-universal": {
+      "bytes": 3322968,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "5bfd2ef4fc33b0ff22bab3144e4c8138ddbdab30c02aef62fc197fe835b1e65c",
+      "plugin": "7c1cb6f0479241f11ff4ef08ffb66be861c10bf1cdc8adbae812506a8d85775b"
+    },
+    "r2v128-usa": {
+      "bytes": 1778448,
+      "dispatcher": "64b27a9c951cbe5fe0745d16acb19a5ce67039d7afbd04320305e52df3676508",
+      "elf": "2148df27f776b7245b298a9b6b00aa988f512f01d0ab2c7fd296314ec9692084",
+      "plugin": "613702b38ae8a37c78b6f332c42cda3d4cc822de1bd01ae5b63a76ce0625bfb3"
+    }
+  },
+  "modern13": {
+    "eur": {
+      "elf": "ce8c64a7ec9ccf88ab91bc01020800d9f90aa41886e684c698b7553e1cb1c7dc",
+      "image": "60917d498ea35eba9d58c20eda2f58c052a8976cb6824f7504e6f1030fbfaf7b",
+      "plugin": "8cce78a284e1a6ad13699223a3a783b83d30a156962e27b9a321f8faa142b320"
+    },
+    "jpn": {
+      "elf": "4be6f84c2562b03c897b7e87226aa31af576c27b41783fcbde6e4af82521fb72",
+      "image": "ef9ba5ca0072ae721e78630c9ad32d63fa4d7636202a4d628e429ebf9e2dc313",
+      "plugin": "3ee4d948cd6dd46249b83c1fec6eef78f1765bcf5adf00f7636982c7acb9ff77"
+    },
+    "usa": {
+      "elf": "2e8b5714122e676d7ef05a854ae1b053f5be1aaa7a882bcdf61a4b9875843151",
+      "image": "cfbfee16f7bcef68e6286c5f9c894053d6a4d786fa4d5fb391dda9faaedd39d6",
+      "plugin": "c113df6d838685f97954c31c53f7185fa63af376d74434a61bdbe1fea9efaf12"
+    }
+  },
+  "pilots": {
+    "feedback7-eur": {
+      "checked": 25,
+      "differences": [],
+      "plugin": "872ad7e1201c0d3f96fbd2c44c2994e6a709d223eb08012be50d2e6cbd7b3201"
+    },
+    "feedback7-jpn": {
+      "checked": 28,
+      "differences": [],
+      "plugin": "43f14635ee22535be340b23a10f0d8455f2f7866a1cc2b67ee7242afe9a83551"
+    },
+    "feedback7-usa": {
+      "checked": 25,
+      "differences": [],
+      "plugin": "58812b6b30d05e9b8367507f9261149e15d6d1f20ae5e709def0ba2df2574c7b"
+    },
+    "meadow-eur": {
+      "checked": 25,
+      "differences": [],
+      "plugin": "c73fce0e9f20438203bcc79a53c337048a98e56b300b3f542fc162d62c688906"
+    },
+    "meadow-jpn": {
+      "checked": 28,
+      "differences": [],
+      "plugin": "a2641ae4f677fbab1d6bfc774364a1718fed853d466650f2e3e501a6c7250a8b"
+    },
+    "meadow-usa": {
+      "checked": 25,
+      "differences": [],
+      "plugin": "5eb4c9871da14351c5ced2322ec676cbbb982e99810e67f1cdec7dbb2273c199"
+    },
+    "modernized-eur": {
+      "checked": 24,
+      "differences": [],
+      "plugin": "8bf19bdcbeadbf5dfe828ca678db48c926c0a9694bad1a03bc3304203983295a"
+    },
+    "modernized-jpn": {
+      "checked": 27,
+      "differences": [],
+      "plugin": "4ac5bf65b7bfd3c081a8dabaef93622d9d1a33087cc4179a9cef825268c09f5a"
+    },
+    "modernized-usa": {
+      "checked": 24,
+      "differences": [],
+      "plugin": "582b2b689b2dd21b59183afffd45806dd327e73473b29bfd532055880f81919d"
+    },
+    "p7-eur": {
+      "checked": 23,
+      "differences": [],
+      "plugin": "7b68a6c1a475151d8754d171a0894c5dcb5329964f66c4099a3e9b0129f48957"
+    },
+    "p7-jpn": {
+      "checked": 23,
+      "differences": [],
+      "plugin": "b905671ee4e09e4cd164a1433cbb4b264e13cfce544344e467a4f6489e8aa7a8"
+    },
+    "p7-usa": {
+      "checked": 23,
+      "differences": [],
+      "plugin": "872e0b4a2c69430bb728435cc02f9959d414336492e73195936ace121c738d55"
+    },
+    "qol-eur": {
+      "checked": 15,
+      "differences": [],
+      "plugin": "58a3e25233bbc69ce30b7ed628d9f5d677d0e5dbb2e9ae106a8fb11aa9482435"
+    },
+    "qol-jpn": {
+      "checked": 15,
+      "differences": [],
+      "plugin": "80e136f528a43b22c8cf8dadeb19feea2c6b50c04a0a8e089712236e076c65d0"
+    },
+    "qol-usa": {
+      "checked": 15,
+      "differences": [],
+      "plugin": "2f0c9d7926ece898ca1389191b86a749ffdd241000109ec2dbd05b75dfc547c5"
+    },
+    "r2v128-eur": {
+      "checked": 25,
+      "differences": [],
+      "plugin": "6ada05492d9c88850a7fefa955c56e66e194df05013bb7dfd462acb10f7e2e9d"
+    },
+    "r2v128-jpn": {
+      "checked": 28,
+      "differences": [],
+      "plugin": "13c729bd990d3e3726f73fa2398316d805fbb823699024a4f7aaeacdd5e1f422"
+    },
+    "r2v128-usa": {
+      "checked": 25,
+      "differences": [],
+      "plugin": "d67d687fc231a132f97234e6620fcf96d47a406f293060a35e4fef413c880ebc"
+    }
+  },
+  "qol": {
+    "eur": {
+      "build": "58a3e25233bbc69ce30b7ed628d9f5d677d0e5dbb2e9ae106a8fb11aa9482435",
+      "image": "98b5dd8f255cd432a848c82e469100c7bd5cb2f5a068323ce93ef011391998e4",
+      "plugin": "43c248de7ab082bcdde2e164f9ae99a5e21ed6ec6983d75d25ef70fd16a09b88"
+    },
+    "jpn": {
+      "build": "80e136f528a43b22c8cf8dadeb19feea2c6b50c04a0a8e089712236e076c65d0",
+      "image": "cdd4615b9af54dd4907fa109b43571db66e4fb100be8035f5eab68000b1aa81e",
+      "plugin": "8ac3987318cfdc3872fb50267a1f7ebd8b123a187c16a3d3c26c5e14d5b82c89"
+    },
+    "usa": {
+      "build": "2f0c9d7926ece898ca1389191b86a749ffdd241000109ec2dbd05b75dfc547c5",
+      "image": "084c667eb662289c6209019e3f999ecf033f1fdfbc4e39477c21856dbbb72aea",
+      "plugin": "3aad512775675df8b174e42d0705f7ee03d2d47f24309aad995c4a473e54224f"
+    }
+  },
+  "r2v128_date": "2026-12-29",
+  "scope": "local offline reconstruction, no new gameplay evidence",
+  "terrain": {
+    "counts": {
+      "areas": 35,
+      "major_maps": 7,
+      "meadow_routes": 270,
+      "stages": 8
+    },
+    "states": {
+      "0.12.2-initial": "Generated Combined 32-room and Steppe 0.8.2 regional exports. exact 47-route canonical ZIPs. full original premerge/ancillary inventory not recreated",
+      "0.12.2-web-restoration": "One new Rebuild/Restore pass for all regions. 45 routes, 8 edits, 2 stock fallbacks and 9 exact in-memory canonical ZIP digests. no second clean duplicate build or wider historical CPU audit",
+      "0.12.3-dunes": "Exact original inventory seal",
+      "0.12.4-ford": "Exact original inventory seal",
+      "0.12.5-pond": "Exact original inventory seal",
+      "0.12.6-vista": "Exact original inventory seal",
+      "0.12.7-terrace": "Exact original inventory seal",
+      "0.12.8-meadow": "Exact original inventory seal"
+    }
+  }
+}

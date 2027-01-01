@@ -1,0 +1,12 @@
+--- meadow-jpn/source/q17_wide_layout.inc
++++ meadow-usa/source/q17_wide_layout.inc
+@@ -1,7 +1,7 @@
+ extern "C" bool ValorBlueShieldRequested();
+ // JPN v1.2 assigns ui203 and ui204 in the same quest HUD initializer as ui202.
+-constexpr u32 partyHud = 0x01064eb8;
+-constexpr u32 fieldHud = 0x0106502c;
++constexpr u32 partyHud = 0x010845f0;
++constexpr u32 fieldHud = 0x01084764;
+ constexpr u32 questKeys[] = {
+     0x2e7fa61d, 0x8293d551, 0xd07f4aa2, 0x7d586a04, 0xbd56507d, 0x836f2760, 0xff5a1702, 0x33733fb2,
+     0x7f2f0061, 0xb2da1296, 0xed4909b6, 0x9a4e3920, 0x363b1363, 0x60e2cd34, 0xaf07386b, 0x74edbe16,

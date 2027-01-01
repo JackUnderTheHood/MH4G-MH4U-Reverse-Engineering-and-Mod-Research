@@ -1,0 +1,8 @@
+id	project	label	sha256
+DMS001	stock	JPN decision, contribution and response paths	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+DMS002	stock	USA decision, contribution and response paths	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+DMS003	stock	EUR decision, contribution and response paths	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+DMS004	research	Quest gates, order, response and footprint controls	f258833bb1dbeac2adda1ba3b7caee503ef88ef47c843c144003c46b7a7c6780
+DMS005	research	Initial notes on special channels and the store at state offset 0x504	bb0819e143ba796b1c41e9c971d89b61c81e3958ae0c619bb27ac3420b8d9263
+DMS006	research	Earlier departure gates, target and steering fields	d14c000d1e8a3eb93ee1f5f1e864a3628bf9680fb6039c91fca67a67aecb1dc8
+DMS007	research	Prior damage reconstruction and settlement endpoints	48edc33133399f527ba1ac274059c31c2fe49771877eb6ed60d832d0e6f2bb85

@@ -1,0 +1,10 @@
+--- a/source/install.hpp
++++ b/source/install.hpp
+@@ -53,6 +53,7 @@
+                                                 reinterpret_cast<u32>(item.callback))) ok=false;
+         ++i;
+     }
++    if (boxOk) InstallCabinet();
+     __atomic_store_n(&transmogEnabled,boxOk,__ATOMIC_RELEASE);
+     if (!menuOk) return false;
+     menu.Callback(StartModPump);

@@ -1,0 +1,36 @@
+--- p7-jpn/source/palico_bombs.inc
++++ p7-usa/source/palico_bombs.inc
+@@ -2,15 +2,15 @@
+ 
+ bool NativePalicoBombContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x0064b0b4, 0xe5cd2004) && NativeWord(0x00c3aa40, 0xe5d52004) &&
+-           NativeWord(0x00c3ab8c, 0x00e4cdd8) && NativeWord(0x00e4ce30, 0x00c393d0) &&
+-           NativeWord(0x00c39438, 0xebf56ce8) && NativeWord(0x00992d80, 0x05845068) &&
+-           NativeWord(0x00992d84, 0x05c4c067) && NativeWord(0x00992e04, 0x05c4307c) &&
+-           NativeWord(0x00c40394, 0xe5c01139) && NativeWord(0x00c41d1c, 0xe5c01139) &&
+-           NativeWord(0x00c41d80, 0xe5c01139) && NativeWord(0x00c41fcc, 0x15c01139) &&
+-           NativeWord(0x00964f54, 0xe5900e30) && NativeWord(0x00964f58, 0xe5d00009) &&
+-           NativeWord(0x00964f5c, 0xe5c10027) && NativeWord(0x00964fc4, 0xe5d00009) &&
+-           NativeWord(0x00964fc8, 0xe5c10027);
++    return NativeWord(0x00661c6c, 0xe5cd2004) && NativeWord(0x00c55af0, 0xe5d52004) &&
++           NativeWord(0x00c55c3c, 0x00e6d3dc) && NativeWord(0x00e6d434, 0x00c54480) &&
++           NativeWord(0x00c544e8, 0xebf55afe) && NativeWord(0x009a9688, 0x05845068) &&
++           NativeWord(0x009a968c, 0x05c4c067) && NativeWord(0x009a970c, 0x05c4307c) &&
++           NativeWord(0x00c5b444, 0xe5c01139) && NativeWord(0x00c5cdcc, 0xe5c01139) &&
++           NativeWord(0x00c5ce30, 0xe5c01139) && NativeWord(0x00c5d07c, 0x15c01139) &&
++           NativeWord(0x0097b86c, 0xe5900e30) && NativeWord(0x0097b870, 0xe5d00009) &&
++           NativeWord(0x0097b874, 0xe5c10027) && NativeWord(0x0097b8dc, 0xe5d00009) &&
++           NativeWord(0x0097b8e0, 0xe5c10027);
+ }
+ 
+ uint32_t PalicoBombOwner(uint32_t source, uint32_t shell, uint8_t mode, uint8_t ownerSelector,
+@@ -19,7 +19,7 @@
+     uint8_t type = 0, subtype = 0, ownerType = 0, origin = 0;
+     if (!readPalicoBombs || (mode != 4 && mode != 8) ||
+         !WordObject(shell, 0x168) || shell + 0x168 != source ||
+-        !Process::Read32(shell, vtable) || vtable != 0x00e4cdd8 ||
++        !Process::Read32(shell, vtable) || vtable != 0x00e6d3dc ||
+         !Process::Read8(shell + 0xfe, type) || type != 3 ||
+         !Process::Read8(shell + 0xfd, subtype) ||
+         !Process::Read8(shell + 0x138, ownerType) ||

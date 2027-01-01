@@ -1,0 +1,39 @@
+{
+  "address_rows": 3420205,
+  "after_end": 2013,
+  "before_first_header": 9,
+  "data_markers": {
+    "addr": 42892,
+    "float": 2,
+    "uint": 450,
+    "undefined2": 131,
+    "undefined4": 118763
+  },
+  "database_rows": 3379263,
+  "first_db_exceptions": {
+    "J12-26234": 2,
+    "J12-26235": 2,
+    "J12-26244": 2,
+    "J12-26246": "U"
+  },
+  "functions_with_after_end": 334,
+  "functions_with_listing_only": 1702,
+  "headers": 26246,
+  "lines": 4051400,
+  "listing_only": {
+    "ds": 5605,
+    "other": 175,
+    "undefined1": 334,
+    "unknown": 34828
+  },
+  "listing_only_before_first": 0,
+  "marked_functions": 19629,
+  "owned": 3379254,
+  "region": "JPN",
+  "source_sha256": {
+    "database": "8fffefbef078e94e7a8d916c193602ab5e762ccb1321c9f6c53cc826ec15126a",
+    "listing": "bcc563bc15632a88991ac1b8d6864835a3b942c7ce9b3100f8874ed99c6d3ee8"
+  },
+  "table_sha256": "e1d459b5f1fb0103f778de8b5393b83394a2894aad70032038644455d076b484",
+  "version": "1.2"
+}

@@ -1,0 +1,100 @@
+--- meadow-jpn/source/map_info.cpp
++++ meadow-usa/source/map_info.cpp
+@@ -8,7 +8,7 @@
+ 
+ namespace {
+ constexpr unsigned selectors[] = {0xd9, 0xbd, 0xbf};
+-constexpr u32 playerRoot = 0x0106c3f4;
++constexpr u32 playerRoot = 0x0108bb8c;
+ static std::atomic<unsigned> enabled{0};
+ static Hook hooks[5];
+ 
+@@ -35,7 +35,7 @@
+     // Do not consult the gameplay mirror or the CTRPF range cache during load.
+     if (family == 0)
+         return Override(native, selector, family, mask,
+-                        player && *reinterpret_cast<volatile const u32*>(0x01062ed4u) == player);
++                        player && *reinterpret_cast<volatile const u32*>(0x0108260cu) == player);
+     u32 root = 0;
+     return Override(native, selector, family, mask,
+                     player != 0 && Process::Read32(playerRoot, root) && root == player);
+@@ -46,7 +46,7 @@
+     extern "C" __attribute__((naked, used)) void name() {                     \
+         asm volatile(                                                       \
+             "push {r0, r1}\n"                                               \
+-            "ldr ip, =0x00ce782c\n"                                         \
++            "ldr ip, =0x00d04f08\n"                                         \
+             "blx ip\n"                                                      \
+             "push {r1-r4, ip, lr}\n"                                        \
+             "mrs r4, cpsr\n"                                                \
+@@ -62,17 +62,17 @@
+             "ldr lr, =" #continuation "\n"                                  \
+             "bx lr\n");                                                     \
+     }
+-MAP_REPLAY(MapDrawReplay, 0, 0x00b70778)
+-MAP_REPLAY(MapUvReplay, 0, 0x00b8d370)
+-MAP_REPLAY(MapTrackingReplay, 1, 0x00b802c0)
+-MAP_REPLAY(MapCaptureReplay, 2, 0x00b851a4)
++MAP_REPLAY(MapDrawReplay, 0, 0x00b8694c)
++MAP_REPLAY(MapUvReplay, 0, 0x00ba359c)
++MAP_REPLAY(MapTrackingReplay, 1, 0x00b964ec)
++MAP_REPLAY(MapCaptureReplay, 2, 0x00b9b3d0)
+ #undef MAP_REPLAY
+ 
+ extern "C" __attribute__((used, noinline))
+ u32 MapBoundKey(u32 cache, u32 table) {
+     const auto* slots = reinterpret_cast<volatile const u32*>(cache);
+     const u32 key = slots[0x1a0 / 4];
+-    if (cache != 0x10655ccu || key != table || !(enabled.load(std::memory_order_acquire) & 1u))
++    if (cache != 0x1084d04u || key != table || !(enabled.load(std::memory_order_acquire) & 1u))
+         return key;
+     const u32 layout = slots[0];
+     if (!layout) return key;  // The game retries its layout lookup before this test.
+@@ -98,7 +98,7 @@
+         "vpop {d0-d7}\n"
+         "pop {r1-r4, ip, lr}\n"
+         "cmp r6, #0\n"
+-        "1: ldr pc, =0x58f6e4\n");
++        "1: ldr pc, =0x5a346c\n");
+ }
+ 
+ 
+@@ -109,10 +109,10 @@
+     void (*callback)();
+ };
+ const Site sites[] = {
+-    {0x00b70774, 0xeb05dc2c, MapDrawReplay},
+-    {0x00b8d36c, 0xeb05692e, MapUvReplay},
+-    {0x00b802bc, 0xeb059d5a, MapTrackingReplay},
+-    {0x00b851a0, 0xeb0589a1, MapCaptureReplay},
++    {0x00b86948, 0xeb05f96e, MapDrawReplay},
++    {0x00ba3598, 0xeb05865a, MapUvReplay},
++    {0x00b964e8, 0xeb05ba86, MapTrackingReplay},
++    {0x00b9b3cc, 0xeb05a6cd, MapCaptureReplay},
+ };
+ struct Feature {
+     const char *name;
+@@ -130,7 +130,7 @@
+     const unsigned previous = enabled.load(std::memory_order_relaxed);
+     const bool turnOn = !(previous & bits);
+     if (turnOn) {
+-        bool ready = SharedAdapter::NativeWord(0x00ce782c, 0xe1a00000);
++        bool ready = SharedAdapter::NativeWord(0x00d04f08, 0xe1a00000);
+         for (unsigned i = feature.first; ready && i < feature.first + feature.count; ++i) {
+             const auto& site = sites[i];
+             ready = SharedAdapter::AttachReplay(hooks[i], site.address, site.native,
+@@ -144,10 +144,10 @@
+     // Keep the existing map, tracking and other features independent of a
+     // preimage refusal at the optional cache repair site.
+     if (turnOn && bits == 1u && !hooks[4].IsEnabled() &&
+-        SharedAdapter::NativeWord(0x58f6e0, 0x159501a0) &&
+-        SharedAdapter::NativeWord(0x58f6e4, 0x11500006) &&
+-        SharedAdapter::NativeWord(0x58f6e8, 0x0a00002a))
+-        SharedAdapter::AttachReplay(hooks[4], 0x58f6dc, 0xe3560000,
++        SharedAdapter::NativeWord(0x5a3468, 0x159501a0) &&
++        SharedAdapter::NativeWord(0x5a346c, 0x11500006) &&
++        SharedAdapter::NativeWord(0x5a3470, 0x0a00002a))
++        SharedAdapter::AttachReplay(hooks[4], 0x5a3464, 0xe3560000,
+                                     reinterpret_cast<u32>(&MapCacheReplay));
+     enabled.store(previous ^ bits, std::memory_order_release);
+     entry->Name() = std::string(feature.name) + (turnOn ? " [ON]" : " [OFF]");

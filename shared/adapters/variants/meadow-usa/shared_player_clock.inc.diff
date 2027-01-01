@@ -1,0 +1,13 @@
+--- meadow-jpn/source/shared_player_clock.inc
++++ meadow-usa/source/shared_player_clock.inc
+@@ -5,8 +5,8 @@
+ 
+ namespace SharedAdapter {
+ namespace {
+-constexpr u32 playerClockSite = 0x00b01330, playerClockWord = 0xe594029c;
+-constexpr u32 fxLookupSite = 0x00bed3b8, fxLookupWord = 0xe7902101;
++constexpr u32 playerClockSite = 0x00b18548, playerClockWord = 0xe594029c;
++constexpr u32 fxLookupSite = 0x00c07420, fxLookupWord = 0xe7902101;
+ 
+ // The original game may be executing through our own branch by the time the
+ // other consumer is enabled from START. Match only this instance's readback.

@@ -1,0 +1,16 @@
+--- modernized-jpn/source/damage_adapter.cpp
++++ feedback7-jpn/source/damage_adapter.cpp
+@@ -217,6 +217,13 @@
+ 
+     // The physical resolver leaves its selected cut/impact channel in its frame.
+     uint8_t channel = 2;
++    // The mixed 0x21 case still reaches the shot load unless the native
++    // type byte selected the special 0x20 branch. Preserve resolver precedence.
++    if (!cutOrImpactOnly && (flags & 0x18021)==0x21) {
++        uint8_t type=0;
++        if (Process::Read8(source + 0x66,type) && type!=1 && type!=4)
++            return ReadHitzoneColumn(stack,2);
++    }
+     if (flags & 0x18020) {
+         if (!Process::Read8(stack + 0x94, channel) || channel > 1)
+             return SharedAdapter::UnknownHitzone;

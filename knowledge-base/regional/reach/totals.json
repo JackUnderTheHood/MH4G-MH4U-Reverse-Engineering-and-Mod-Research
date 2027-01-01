@@ -1,0 +1,33 @@
+{
+  "families": 33862,
+  "missing_jpn": 3772,
+  "repeated": 1090,
+  "rows": {
+    "groups": 105453,
+    "signals": 29800,
+    "sites": 1094,
+    "windows": 20238
+  },
+  "sha256": {
+    "groups-01.tsv": "5c9cc48c2896992ec08fa299f33f619f2962a16d4269463ca3c02b77fc30b2fc",
+    "groups-02.tsv": "c086f19a9778aaeb3195e3896fb78427d495dd2dd9867d6932ec87da58bce53e",
+    "groups-03.tsv": "0bd3cf91afef903b08f964e0b420b739d02d4e4632d9bea6c87ee4e9fa55dadb",
+    "groups-04.tsv": "ff6c9f780514d1caee34c720af874fd0668340e65c852db18536833473ca4c35",
+    "groups-05.tsv": "b6a397359816509c78343c73ba9beeeccde4396f90348b79e1a83b10fda8c1f6",
+    "groups-06.tsv": "00ad9d19f9b5a09c2518f976037965fea5930a555c5b62fde471bacd5c61c64a",
+    "groups-07.tsv": "62ab0b731315f61a147841946d91e3f3d6bea79e24289c71c1b302841630a44f",
+    "groups-08.tsv": "3ec1a2bbcd4efae3a9968474b284e02b31d74bf34bb8c5205a0026a8a82851a1",
+    "groups-09.tsv": "ddb58bbf534247eaf08b88a951ca411d5f5493adb1c4e7fcf0b82b60d412f216",
+    "groups-10.tsv": "92eb03e238843ea5590447eb7ac8565387e894102ab4253b309ba6e038fd32d1",
+    "signals-01.tsv": "6afdcb97511b4e61448c1b900b0cd8961218874b830485fecb7014f53343b769",
+    "signals-02.tsv": "37d5e90747b9f6aad0e78b164850486bfef466414315651b763ec5784050a8b7",
+    "signals-03.tsv": "317414f5ce4c775d32da0168a1641074a5bd3d6b2dbd0f2d32fdbe37229a5153",
+    "signals-04.tsv": "b4f097e5b6597d4715882bf22d2685eb4e0d641707e8ff393abe43674a9bf87e",
+    "signals-05.tsv": "3e1dc1b543b28e7cf16f7008256f0ac27aa951c59bb64fd641c22360160099b6",
+    "sites-01.tsv": "a3ecbf5ae580c706cd05b02949c1f0f6fe23f91d83d0dd5940ec183700b6c798",
+    "windows-01.tsv": "4e1725bccb8ce06c48454db4fc789d8c7057cd9a6a2adf63fa4bb900ed4aef04",
+    "windows-02.tsv": "65fd512437195106bbb70ac0086876e027b088907e248ba8aab6b7ebc192e99a",
+    "windows-03.tsv": "db0f80c13a767dc041acd9d31168fe5ed7f23907c397feec952905aa607cbe90"
+  },
+  "strict_unique": 26097
+}

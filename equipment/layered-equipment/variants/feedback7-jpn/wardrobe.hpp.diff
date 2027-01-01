@@ -1,0 +1,504 @@
+--- modernized-jpn/source/wardrobe.hpp
++++ feedback7-jpn/source/wardrobe.hpp
+@@ -25,9 +25,14 @@
+     unsigned newest;
+     bool loaded;
+     bool verified;
++    bool renamed;
+ };
+ Profile profiles[slots]{};
+ Bank scratch{};
++// Only the UI thread touches these lookups. The index describes bank rows,
++// never the last box contents. Invalidate it on every load and publish.
++static const Profile* indexed=nullptr;
++static std::uint16_t donorHead[21], donorLink[maxItems];
+ alignas(4) Byte fieldModels[5][28]{};
+ 
+ static inline __attribute__((always_inline)) bool Enabled() {
+@@ -85,10 +90,14 @@
+     return TransmogEqualName(data.name, block);
+ }
+ 
++static bool ConfirmRename(const Bank&, Byte*);
++
+ static __attribute__((noinline)) Profile* Load(unsigned slot, Byte* block) {
+     if (!At<std::uint16_t>(block, 0)) return nullptr;
+     auto& p = profiles[slot];
++    indexed=nullptr;
+     p.loaded = false;
++    p.renamed = false;
+     p.verified = false;
+     {
+         bool found = false, absent = true;
+@@ -111,6 +120,11 @@
+             p.data = {};
+             p.newest = 1;
+         }
++    }
++    if (p.data.magic && !SameHunter(p.data, block) && ConfirmRename(p.data,block)) {
++        __builtin_memcpy(p.data.name,block,sizeof(p.data.name));
++        p.renamed=true;
++        p.verified=false;
+     }
+     if (!p.data.magic || !SameHunter(p.data, block)) {
+         p.verified = false;
+@@ -217,6 +231,8 @@
+     return true;
+ }
+ 
++static bool LiveEdit(const Item&,Byte*,unsigned);
++
+ unsigned Lookup(const Profile& p, unsigned slot, Byte* record, unsigned sex) {
+     if (slot >= maxItems || sex > 1) return 0;
+     const auto& item = p.data.items[slot];
+@@ -266,9 +282,11 @@
+         // opposite-sex equivalent, which still needs normal resolution.
+         const auto& item = p.data.items[binding.base.slot];
+         if (item.donor == binding.donor)
+-            return MatchesItem(item, original, sex, original[0]);
+-    }
+-    return Lookup(p, binding.base.slot, original, sex) == binding.donor;
++            return MatchesItem(item, original, sex, original[0]) || LiveEdit(item,original,sex);
++    }
++    if (Lookup(p, binding.base.slot, original, sex) == binding.donor) return true;
++    const auto& item=p.data.items[binding.base.slot];
++    return item.donor && item.donor==binding.donor && LiveEdit(item,original,sex);
+ }
+ 
+ bool Active(const Appearance& binding) {
+@@ -288,10 +306,362 @@
+     scratch.checksum = 0;
+     if (TransmogFile(slot, target, &scratch, sizeof(Bank), false) != 1 ||
+         scratch.checksum != checksum || !Valid(scratch, slot)) return false;
++    indexed=nullptr;
+     p->data = scratch;
+     p->newest = target;
+     p->verified = true;
++    p->renamed = false;
+     return true;
++}
++
++
++// MTG1 has no serial number. Resolve a complete permutation before changing any donor.
++// Use the native forge rows (24 bytes each), never a difference in weapon ID alone.
++// Bounded directed reachability. Glaives use the independent twelve-byte
++// evolution records immediately after the fourteen standard table pointers.
++struct ForgePath {
++    Word visited[8];
++    bool contains(unsigned id) const {
++        return id<256 && (visited[id>>5] & (1u<<(id&31)));
++    }
++    __attribute__((noinline)) void build(unsigned kind,unsigned from) {
++        constexpr Byte count[]={228,235,231,200,172,142,207,182,206,190,215,170,135,101};
++        __builtin_memset(visited,0,sizeof(visited));
++        if (kind<7 || kind>20 || !from || from>=count[kind-7]) return;
++        const auto* const* tables=reinterpret_cast<const std::uint16_t* const*>(0xf372bc);
++        const bool rod=kind==19;
++        const auto* rows=rod ? reinterpret_cast<const std::uint16_t*>(0xf372bc+0x38) : tables[kind-7];
++        if (!rows) return;
++        Byte queue[235];
++        unsigned n=1;
++        queue[0]=from;
++        visited[from>>5]=1u<<(from&31);
++        for (unsigned i=0;i<n;++i) {
++            const auto* links=rows+queue[i]*(rod ? 6 : 12)+(rod ? 4 : 8);
++            for (unsigned e=0;e<(rod ? 1u : 4u);++e) {
++                const unsigned next=links[e];
++                if (!next || next>=count[kind-7] || contains(next)) continue;
++                visited[next>>5]|=1u<<(next&31);
++                queue[n++]=next;
++            }
++        }
++    }
++};
++
++// The native child rows change species at zero-based levels 2, 5 and 9.
++// Fold the two independent roots onto one table. Bits 12..15 are the four
++// final forms of that family. Accept skipped visits, never a lateral branch.
++static bool KinsectPath(unsigned a,unsigned b,unsigned level,unsigned next) {
++    if (level>next || next>11 || a>34 || b>34) return false;
++    if (a==b) return true;  // includes native keep-species upgrades
++    if (a>=24 || b==24 || b>32 || level==next) return false;
++    const bool second=a>=12;
++    if ((b>=25 ? b>=29 : b>=12)!=second) return false;
++    if (second) a-=12;
++    if (b>=25) b-=second ? 17 : 13;
++    else if (second) b-=12;
++    constexpr std::uint16_t reach[]={
++        0xfffe,0x8800,0x5000|0x18,0x5000,0x5000,0x3000|0xc0,
++        0x3000,0x3000,0x6000|0x600,0x6000,0x6000,0x8000
++    };
++    const auto tier=[](unsigned k)->unsigned {
++        if (k>=12) return 10;
++        if (!k) return 0;
++        return k==1 || k==2 || k==5 || k==8 ? 3 : 6;
++    };
++    const unsigned gate=!a ? 3 : tier(a)==3 ? 6 : 10;
++    return level>=tier(a) && level<gate && next>=tier(b) && (reach[a]&(1u<<b));
++}
++
++// Native relic flag ranges from 0x2EF088, validated against each title.
++static bool RelicWeapon(unsigned kind,unsigned id) {
++    constexpr Byte first[]={115,112,116,93,84,60,93,87,100,87,110,81};
++    constexpr Byte count[]={25,30,30,25,10,10,25,25,25,25,25,20};
++    return kind>=7 && kind<=18 && id-first[kind-7]<count[kind-7];
++}
++
++// Normalize only fields changed by native writers in a temporary copy.
++// Exact matching stays strict for sorting, twins and bank transactions.
++static __attribute__((noinline)) bool Growth(const Item& it,Byte* rec,unsigned sex) {
++    const auto* old=it.original;
++    const unsigned kind=old[0], from=Half(old,2), to=Half(rec,2);
++    if (kind!=rec[0] || !from || !to) return false;
++    Item changed=it;
++    auto* test=changed.original;
++    if (kind>=1 && kind<=5) {
++        const unsigned part=Column(kind);
++        if (part>=5 || from>=armorCounts[part] || to>=armorCounts[part]) return false;
++        if (from!=to && Counterpart(part,from,sex)!=to) return false;
++        // Appraisal/polishing clears one native flag. Never unlock a jewel.
++        const bool polish=(old[16]&1) && !(rec[16]&1) &&
++            (*reinterpret_cast<const Byte*>(armorTables[part]+40*from+6)&0xc0);
++        if (old[1]>rec[1] || rec[1]>=64 || (old[1]==rec[1] && !polish)) return false;
++        if (polish) test[16]&=0xfe;
++    } else {
++        if (kind<7 || kind>20) return false;
++        // Bits 15:14 of +0x12 encode attack, defense, life or no honing.
++        test[19]=(old[19]&0x3f)|(rec[19]&0xc0);
++        if (kind==19) {
++            if (from>=135 || to>=135 || !KinsectPath(Half(old,4),Half(rec,4),old[1],rec[1])) return false;
++            if ((from==38 || from>=133) && (from!=to || Half(old,4)!=Half(rec,4))) return false;
++            __builtin_memcpy(test+4,rec+4,2);
++            // The food writer changes one byte in +0x14..+0x1b. A full
++            // feeding session can edit every lane without a level change.
++            for (unsigned i=20;i<28;++i) {
++                if (old[i]!=rec[i] && rec[i]>(i<23 ? 90 : 108)) return false;
++                test[i]=rec[i];
++            }
++        } else if (from==to) {
++            // Light and heavy bowgun parts occupy bits 3..7. Preserve
++            // the low three bits, and the whole byte on every other class.
++            const unsigned mask=(kind==11 || kind==12) ? 7u : 255u;
++            if ((old[1]^rec[1])&mask) return false;
++            if (RelicWeapon(kind,from)) {
++                if ((old[16]&1) && !(rec[16]&1)) test[16]&=0xfe;
++                if (!(rec[16]&1) && rec[14]>old[14] && rec[14]<=3) test[14]=rec[14];
++            }
++        }
++    }
++    __builtin_memcpy(test,rec,4);
++    return MatchesItem(changed,rec,sex,kind);
++}
++
++static __attribute__((noinline)) bool Progressed(const Item& it,Byte* rec,unsigned sex,const ForgePath& path) {
++    const unsigned kind=it.original[0],to=Half(rec,2);
++    if (kind>=7 && !path.contains(to)) return false;
++    return Growth(it,rec,sex);
++}
++
++// Same-model edits can precede the next native equipment refresh. Do not
++// publish from a draw callback. Model changes still require full planning.
++static bool LiveEdit(const Item& it,Byte* rec,unsigned sex) {
++    return Half(it.original,2)==Half(rec,2) && Growth(it,rec,sex);
++}
++
++// A rename is accepted only on a validated bank with independent corroboration.
++// A small optional marker lives in unused donor-zero space and never replaces an item.
++static Word Identity(const Byte* block) {
++    Word h = 2166136261u;
++    for (unsigned i=0x18;i<0x2b;++i) h=(h^block[i])*16777619u;
++    return h;
++}
++
++static bool Marker(const Item& it) {
++    return !it.donor && it.original[0]==0xff && it.original[1]=='M' &&
++        it.original[2]=='T' && it.original[3]=='2';
++}
++
++// A four-byte hint in an unbound row prevents a stationary unskinned
++// twin from taking a moved donor. Older MTG1 readers ignore donor-zero rows.
++static void MarkIdentity(Bank& bank,const Byte* block,unsigned limit) {
++    const Word key=Identity(block);
++    Item *free=nullptr,*fallback=nullptr;
++    for (unsigned i=maxItems;i;--i) {
++        auto& it=bank.items[i-1];
++        if (it.donor) continue;
++        it={};
++        const auto* rec=block+0x173e + (i-1)*28;
++        if (i<=limit && rec[0] && rec[0]<=20 && rec[0]!=6) {
++            it.original[0]=0xfe;
++            __builtin_memcpy(it.original+1,rec,4);
++            if (!fallback) fallback=&it;
++        } else if (!free) free=&it;
++    }
++    if (!free) free=fallback;
++    if (!free) return;
++    __builtin_memcpy(free->original+8,free->original,5);
++    free->original[0]=0xff;
++    free->original[1]='M'; free->original[2]='T'; free->original[3]='2';
++    __builtin_memcpy(free->original+4,&key,4);
++}
++
++static bool StationaryTwin(const Item& it,const Byte* rec) {
++    if (it.donor) return false;
++    const auto* h=it.original+(Marker(it)?8:0);
++    return h[0]==0xfe && __builtin_memcmp(h+1,rec,4)==0;
++}
++
++static bool ConfirmRename(const Bank& bank, Byte* block) {
++    if (bank.sex != (block[0x18]&1) || !At<std::uint16_t>(block,0)) return false;
++    bool marked=false;
++    unsigned confirmed=0;
++    for (unsigned i=0;i<maxItems;++i) {
++        const auto& it=bank.items[i];
++        if (Marker(it)) {
++            Word key;
++            __builtin_memcpy(&key,it.original+4,4);
++            if (key!=Identity(block)) return false;
++            marked=true;
++        }
++        if (!it.donor) continue;
++        auto* rec=block+0x173e + 28*i;
++        if (!SameRecord(it,rec)) return false;
++        if (Half(rec,2)>10) ++confirmed;
++    }
++    return confirmed >= (marked ? 1u : 2u);
++}
++
++static std::uint16_t destinations[maxItems], owners[maxItems], nextRecord[maxItems], byKind[21];
++static Byte* boundAvatar=nullptr;
++static Byte* boundParams=nullptr;
++static unsigned observed[6]{};
++static Word observedIds[6]{};
++static Profile* observedProfile=nullptr;
++static Byte* observedCharacter=nullptr;
++
++// A plan lives until the next call on the synchronous UI thread.
++// No bank, box or character write is needed to draw the new arrangement.
++static unsigned Plan(const Profile* p,Byte* block,Byte* character,unsigned limit) {
++    auto* box=block+0x173e;
++    const unsigned sex=block[0x18]&1;
++    unsigned first=limit;
++    for (unsigned i=0;i<limit;++i) {
++        const auto& it=p->data.items[i];
++        if (it.donor && !MatchesItem(it,box+i*28,sex,it.original[0])) { first=i; break; }
++    }
++    if (first==limit) return first;
++    constexpr auto none=std::uint16_t(0xffff);
++    for (auto& n:byKind) n=none;
++    for (unsigned i=limit;i--;) {
++        auto* rec=box+i*28;
++        const auto& it=p->data.items[i];
++        destinations[i]=none;
++        owners[i]=it.donor && MatchesItem(it,rec,sex,it.original[0]) ? i : none;
++        if (!rec[0] || rec[0]>20) continue;
++        auto& head=byKind[rec[0]];
++        nextRecord[i]=head;
++        head=i;
++    }
++    // Assign at most one donor per row. Exact moves and in-place growth
++    // precede an upgrade plus a move. Unresolved rows keep their old bank entry.
++    for (unsigned pass=0;pass<2;++pass) for (unsigned i=first;i<limit;++i) {
++        const auto& it=p->data.items[i];
++        const auto* old=it.original;
++        const unsigned kind=old[0];
++        if (!it.donor || !kind || kind>20 || kind==6 || destinations[i]!=none || owners[i]==i) continue;
++        unsigned preferred=none;
++        if (character && observedProfile==p && observedCharacter==character) {
++            for (unsigned part=0;part<=weaponPart;++part)
++                if (observed[part]==i && observedIds[part]==((Word(Half(old,2))<<16)|Half(old,0)))
++                    preferred=EquippedSlot(character,part);
++        }
++        unsigned dst=none,best=0;
++        bool tied=false;
++        ForgePath path;
++        if (pass || (owners[i]==none && box[i*28]==kind)) path.build(kind,Half(old,2));
++        if (!pass && owners[i]==none && box[i*28]==kind && Progressed(it,box+i*28,sex,path)) {
++            dst=i;
++            // Legacy MTG1 does not identify unbound siblings. Prefer a
++            // compatible in-place upgrade over a bare unowned twin on load.
++            best=preferred==i ? 10u : 7u;
++        }
++        for (auto j=byKind[kind];j!=none;j=nextRecord[j]) {
++            if (owners[j]!=none || j==i) continue;
++            auto* rec=box+j*28;
++            if (StationaryTwin(p->data.items[j],rec)) continue;
++            unsigned rank;
++            if (!pass) {
++                if (Half(rec,2)!=Half(old,2) || !MatchesItem(it,rec,sex,kind)) continue;
++                rank=SameRecord(it,rec) ? 6 : 5;
++                if (p->data.items[j].donor) rank+=3;
++            } else {
++                if (!Progressed(it,rec,sex,path)) continue;
++                rank=1;
++            }
++            if (j==preferred) rank+=3;
++            if (rank>best) { dst=j; best=rank; tied=false; }
++            else if (rank==best && pass && !Equal(box+dst*28,rec,28)) tied=true;
++        }
++        if (dst==none || tied) continue;
++        owners[dst]=i;
++        destinations[i]=dst;
++    }
++    // Do not overwrite an unresolved binding. Roll back only chains ending
++    // there, so independent moves and cycles can still be persisted.
++    for (unsigned i=first;i<limit;++i) {
++        if (!p->data.items[i].donor || destinations[i]!=none || owners[i]==i) continue;
++        unsigned j=i;
++        while (owners[j]!=none) {
++            const unsigned prev=owners[j];
++            owners[j]=none;
++            destinations[prev]=none;
++            j=prev;
++        }
++    }
++    return first;
++}
++
++static unsigned Projected(const Profile& p,unsigned slot,Byte* rec,unsigned sex,unsigned limit) {
++    const unsigned from=owners[slot];
++    if (from>=limit || destinations[from]!=slot) return 0;
++    const auto& it=p.data.items[from];
++    if (!it.donor || !rec[0] || it.original[0]!=rec[0]) return 0;
++    const unsigned part=Column(rec[0]);
++    if (part==weaponPart) return WeaponModel(rec[0],it.donor) ? it.donor : 0;
++    return CanWear(part,it.donor,sex) ? it.donor : Counterpart(part,it.donor,sex);
++}
++
++// All three native capacity helpers use only their second argument.
++static unsigned BlockLimit(Byte* block) {
++    const auto n = reinterpret_cast<unsigned (*)(Byte*,Byte*)>(boxCapacity)(nullptr,block);
++    return n<=maxItems ? n : 0;
++}
++
++static bool BoxLook(const Profile& p,Byte* character,unsigned slot,Byte* rec,unsigned limit) {
++    const unsigned kind=rec[0], sex=character[0x58+0x18]&1;
++    if (slot>=limit || limit>maxItems || !kind || kind==6 || kind>20) return false;
++    const auto& it=p.data.items[slot];
++    if (it.donor && Lookup(p,slot,rec,sex)) return true;
++    if (StationaryTwin(it,rec)) return false;
++    if (indexed!=&p) {
++        for (auto& v:donorHead) v=0xffff;
++        for (unsigned i=0;i<maxItems;++i) {
++            const auto& source=p.data.items[i];
++            const auto k=source.original[0];
++            if (!source.donor || !k || k>20) continue;
++            donorLink[i]=donorHead[k];
++            donorHead[k]=i;
++        }
++        indexed=&p;
++    }
++    auto* block=character+0x58;
++    // Do not scan 1500 entries per icon. Only a displaced donor of the
++    // same kind and compatible record needs the one-to-one assignment.
++    for (unsigned i=donorHead[kind];i<maxItems;i=donorLink[i]) {
++        if (i>=limit) continue;
++        const auto& old=p.data.items[i];
++        if (MatchesItem(old,block+0x173e + 28*i,sex,kind)) continue;
++        if (!MatchesItem(old,rec,sex,kind)) {
++            if (kind<=5 && Half(old.original,2)!=Half(rec,2) &&
++                Counterpart(Column(kind),Half(old.original,2),sex)!=Half(rec,2)) continue;
++            if (!Growth(old,rec,sex)) continue;
++        }
++        return Plan(&p,block,character,limit)<limit && Projected(p,slot,rec,sex,limit);
++    }
++    return false;
++}
++
++static bool Reconcile(Profile* p,Byte* character,unsigned limit) {
++    if (!p || !limit || limit>maxItems || !SameHunter(p->data,character+0x58) ||
++        p->data.slot!=At<Word>(character,0x50)) return false;
++    auto* box=character+0x1796;
++    bool dirty=p->renamed;
++    const unsigned first=Plan(p,character+0x58,character,limit);
++    constexpr auto none=std::uint16_t(0xffff);
++    for (unsigned i=first;i<limit;++i) dirty |= destinations[i]!=none;
++    if (!dirty) return true;
++    scratch=p->data;
++    for (unsigned i=first;i<limit;++i)
++        if (destinations[i]!=none) scratch.items[i]={};
++    for (unsigned i=first;i<limit;++i) {
++        const auto dst=destinations[i];
++        if (dst==none) continue;
++        auto& it=scratch.items[dst];
++        it.donor=p->data.items[i].donor;
++        __builtin_memcpy(it.original,box+dst*28,28);
++    }
++    MarkIdentity(scratch,character+0x58,limit);
++    return PublishBank(p);
+ }
+ 
+ bool Commit(const Base& base, unsigned donor) {
+@@ -300,6 +670,7 @@
+     auto* p = Current(base.character);
+     const unsigned sex = base.character[0x70] & 1;
+     if (!p || (donor && !Allowed(base.kind, donor, sex))) return false;
++    if (!Reconcile(p,base.character,Capacity(base.character))) return false;
+     const auto& saved = p->data.items[base.slot];
+     if (donor && p->verified && p->data.sex == sex && saved.donor == donor &&
+         SameRecord(saved, record)) return true;
+@@ -308,7 +679,14 @@
+     auto& item = scratch.items[base.slot];
+     for (unsigned i = 0; i < 28; ++i) item.original[i] = donor ? record[i] : 0;
+     item.donor = donor;
++    MarkIdentity(scratch,base.character+0x58,Capacity(base.character));
+     return PublishBank(p);
++}
++
++
++static inline Word IdAt(Byte* owner,unsigned index) {
++    auto* rec=owner+0x1796+index*28;
++    return (Word(Half(rec,2))<<16)|Half(rec,0);
+ }
+ 
+ void Restore(Byte* avatar) {
+@@ -318,9 +696,16 @@
+     if (!params || !character) return;
+     auto* profile = Current(character);
+     const unsigned limit = profile ? Capacity(character) : 0;
++    if (profile) Reconcile(profile,character,limit);
++    observedProfile=profile;
++    observedCharacter=character;
++    boundAvatar=avatar;
++    boundParams=params;
+     for (unsigned part = 0; part <= weaponPart; ++part) {
+         applied[part] = {};
+         const auto slot = EquippedSlot(character, part);
++        observed[part]=slot;
++        observedIds[part]=slot<limit && slot<maxItems ? IdAt(character,slot) : 0;
+         if (slot >= limit || slot >= maxItems) continue;
+         auto* record = character + 0x1796 + slot * 28;
+         const unsigned kind = record[0];
+@@ -360,11 +745,31 @@
+     if (kind != record[0] || kind != original[0] || Half(record, 2) != Half(original, 2))
+         return 0;
+     const unsigned sex = local[0] & 1;
+-    if (!MatchesItem(item, original, sex, kind)) return 0;
++    if (!MatchesItem(item, original, sex, kind) && !LiveEdit(item,original,sex)) return 0;
+     if (weapon) return WeaponModel(kind, donor);
+     if (FitsArmor(part, donor, sex)) return donor;
+     return Counterpart(part, donor, sex);
+ }
++static void RefreshBinding(unsigned part,Byte* avatar,Byte* pending) {
++    if (!Enabled() || preview.donor || !boundAvatar || !boundParams || part>weaponPart) return;
++    if (avatar && avatar!=boundAvatar) return;
++    if (pending && pending!=boundParams+0x1dc && pending!=boundParams+0x1c0) return;
++    auto* character=*reinterpret_cast<Byte**>(characterOwner);
++    if (!character || At<Word>(character,0x50)>=slots) return;
++    const auto slot=EquippedSlot(character,part);
++    if (slot==observed[part] && (slot>=maxItems || observedIds[part]==IdAt(character,slot))) return;
++    if (At<Byte*>(boundAvatar,avatarParameters)==boundParams) Restore(boundAvatar);
++}
++
++// The native actor copies its equipped record to the stack before resolving
++// the two per-model sound banks. A field model and its sound must use one ID.
++static unsigned SoundModel(Byte* record,Byte* actor) {
++    if (!actor || actor!=*reinterpret_cast<Byte**>(0x0106c3f4)) return 0;
++    auto* local=LocalSnapshot();
++    if (!local || !record || record[0]!=local[0x32] || Half(record,2)!=Half(local,0x34)) return 0;
++    return FieldAppearance<true>(local+0x32,record[0],weaponPart);
++}
++
+ 
+ static inline __attribute__((always_inline))
+ void VisualRecord(Byte* dst, const Byte* base, unsigned donor, bool armor) {

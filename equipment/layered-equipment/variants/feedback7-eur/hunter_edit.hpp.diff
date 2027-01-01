@@ -1,0 +1,11 @@
+--- feedback7-usa/source/hunter_edit.hpp
++++ feedback7-eur/source/hunter_edit.hpp
+@@ -194,7 +194,7 @@
+ 
+ static Byte* Current(Byte* editor) {
+     if (!editor || request.phase != Phase::Editing || !Wardrobe::Enabled()) return nullptr;
+-    auto* holder = reinterpret_cast<Byte* (*)(Byte*)>(0x5dddd4u)(editor);
++    auto* holder = reinterpret_cast<Byte* (*)(Byte*)>(0x5dddfcu)(editor);
+     if (!Owns(holder)) return nullptr;
+     auto* block = holder + 0x30 + request.slot * saveSize;
+     if (!MatchesHunter(block, request.slot) || (block[0xcaf3] & 0x80)) return nullptr;

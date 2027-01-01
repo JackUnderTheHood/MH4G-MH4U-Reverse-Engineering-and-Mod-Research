@@ -1,0 +1,138 @@
+--- meadow-jpn/source/q12_whetstone.inc
++++ meadow-usa/source/q12_whetstone.inc
+@@ -4,21 +4,21 @@
+ using namespace CTRPluginFramework;
+ 
+ namespace {
+-constexpr u32 localPlayer = 0x01062ed4;
++constexpr u32 localPlayer = 0x0108260c;
+ constexpr u32 bodyOffset = 0xe30, workOffset = 0xa29c;
+ constexpr u32 itemBar = 0x236, selectedSlot = 0x584, usedItem = 0x586;
+ constexpr u16 stone = 0x00a8, portable = 0x0305;
+ constexpr unsigned pouchStart = 8, pouchEnd = 40, emptyHand = 44;
+ 
+-constexpr u32 questInit = 0x00ae2788, questReset = 0x00b529d0;
+-constexpr u32 updateSelection = 0x00ae2068, hudQuantity = 0x00b73bf8, barQuantity = 0x00b788c0;
+-constexpr u32 sharpenBegin = 0x00b40e08, sharpenUpdate = 0x00b40dec;
+-constexpr u32 stockCommit = 0x00b41060, consumeItem = 0x00b41074;
+-constexpr u32 afterCommit = 0x00b410b0, motionEnd = 0x00b41140;
+-constexpr u32 visualEffects = 0x00b410ac, exitAction = 0x00b40ed4;
+-constexpr u32 endAction = 0x00b41144;
+-constexpr u32 nativeConsume = 0x00b561a4, nativeInfiniteItem = 0x005cebb0;
+-constexpr u32 nativeStickHeading = 0x00b25eac, nativeStickHeadingWord = 0xe92d4010;
++constexpr u32 questInit = 0x00af996c, questReset = 0x00b69cb0;
++constexpr u32 updateSelection = 0x00af924c, hudQuantity = 0x00b89dcc, barQuantity = 0x00b8ea94;
++constexpr u32 sharpenBegin = 0x00b580e8, sharpenUpdate = 0x00b580cc;
++constexpr u32 stockCommit = 0x00b58340, consumeItem = 0x00b58354;
++constexpr u32 afterCommit = 0x00b58390, motionEnd = 0x00b58420;
++constexpr u32 visualEffects = 0x00b5838c, exitAction = 0x00b581b4;
++constexpr u32 endAction = 0x00b58424;
++constexpr u32 nativeConsume = 0x00b6d484, nativeInfiniteItem = 0x005e5acc;
++constexpr u32 nativeStickHeading = 0x00b3d0d8, nativeStickHeadingWord = 0xe92d4010;
+ 
+ std::atomic<bool> rollEnabled{false};
+ std::atomic<u32> displayedSpare{0};
+@@ -78,7 +78,7 @@
+ bool IsQuestBar(u32 body) { return Holds(Slot(body, emptyHand), 0x0790, 1); }
+ 
+ void RememberQuest(u32 player) {
+-    if (!IsActorAddress(player) || !reinterpret_cast<u32(*)(u32)>(0x00ce7890)(player))
++    if (!IsActorAddress(player) || !reinterpret_cast<u32(*)(u32)>(0x00d04f6c)(player))
+         return;
+     const u32 body = Field<u32>(player + bodyOffset);
+     ForgetQuest();
+@@ -98,9 +98,9 @@
+         quest.slot = 0;
+         displayedSpare.store(0, std::memory_order_release);
+     }
+-    const u32 world = Field<u32>(0x00f976b8);
++    const u32 world = Field<u32>(0x00fb6b7c);
+     const bool offer = whetstoneEnabled.load(std::memory_order_acquire) && world &&
+-                       Field<u8>(world + 0x2f0d) && Field<u8>(actor.body);
++                       Field<u8>(world + 0x2fb1) && Field<u8>(actor.body);
+     if (!offer && !quest.slot) return;
+ 
+     unsigned real = emptyHand;
+@@ -165,10 +165,10 @@
+     // local actor's effective input and the stock group-0 roll stamina gate.
+     if (!(Field<u32>(actor.body + 0x3a4) & 0x40) || !(Field<u32>(actor.body + 0x3d4) & 0x10))
+         return false;
+-    const u32 inputState = Field<u32>(0x00f9fb1c);
+-    if (!inputState || reinterpret_cast<u32(*)(u32, u32)>(0x0069d624)(inputState, 5) ||
+-        reinterpret_cast<u32(*)(u32)>(0x0069d2c8)(inputState) ||
+-        !reinterpret_cast<u32(*)(u32, u32)>(0x00b082c0)(player, 150))
++    const u32 inputState = Field<u32>(0x00fbeffc);
++    if (!inputState || reinterpret_cast<u32(*)(u32, u32)>(0x006b3fe0)(inputState, 5) ||
++        reinterpret_cast<u32(*)(u32)>(0x006b3c84)(inputState) ||
++        !reinterpret_cast<u32(*)(u32, u32)>(0x00b1f4d8)(player, 150))
+         return false;
+     // B13FB4 supplies the Circle Pad threshold. The stock heading helper uses
+     // the current camera and stick angle. Turn before entering the forward roll.
+@@ -178,14 +178,14 @@
+     }
+     Gauge::CancelCue();
+     sharpening = {};
+-    reinterpret_cast<void(*)(u32, u32, u32, u32)>(0x00b05488)(player, 0, 6, 0);
++    reinterpret_cast<void(*)(u32, u32, u32, u32)>(0x00b1c6a0)(player, 0, 6, 0);
+     return true;
+ }
+ 
+ // Observe the same pure crossing test used by the next native BL. With a
+ // null output pointer the helper does not modify any motion or effect state.
+ // Read the game's own VLDR literal. Do not hardcode a cursor or a wait count.
+-constexpr u32 flashCrossing = 0x00af31fc;
++constexpr u32 flashCrossing = 0x00b0a3f8;
+ void ObserveFlash(u32 player, SharedAdapter::ReplayFrame* f) {
+     auto& cue = Gauge::fx.cue;
+     // The flash crossing can be replayed by a paused or stepped clock.
+@@ -247,7 +247,7 @@
+             break;
+         case HudQuantity:
+             f->r[0] = Field<u16>(f->r[5]);
+-            f->next = IsDisplayedSpare(f->r[5], f->r[0]) ? 0x00b73c80 : hudQuantity + 4;
++            f->next = IsDisplayedSpare(f->r[5], f->r[0]) ? 0x00b89e54 : hudQuantity + 4;
+             break;
+         case BarQuantity: {
+             f->lr = barQuantity + 4;
+@@ -330,7 +330,7 @@
+     {sharpenBegin, 0xe5c17005, Q12SharpenBegin}, {sharpenUpdate, 0xe3a01066, Q12RollInput},
+     {stockCommit, 0xe595029c, Q12StockCommit}, {consumeItem, 0xeb00544a, Q12Consume},
+     {afterCommit, 0xe3a02000, Q12AfterCommit}, {motionEnd, 0x0affff63, Q12MotionEnd},
+-    {barQuantity, 0xebe958ba, Q12BarInfinity},
++    {barQuantity, 0xebe95c0c, Q12BarInfinity},
+ };
+ static_assert(sizeof(sites) / sizeof(sites[0]) == EdgeCount, "Replay coverage");
+ 
+@@ -379,7 +379,7 @@
+ bool AttachSharpenCue() {
+     return SharedAdapter::NativeWord(visualEffects, 0xeef00a48) &&
+            SharedAdapter::NativeWord(afterCommit + 4, 0xed9f0a37) &&
+-           SharedAdapter::NativeWord(afterCommit + 0x10, 0xebfec84d) &&
++           SharedAdapter::NativeWord(afterCommit + 0x10, 0xebfec814) &&
+            SharedAdapter::NativeWord(flashCrossing, 0xe1a03002) &&
+            SharedAdapter::NativeWord(afterCommit + 0x1c, 0x0a000017) &&
+            SharedAdapter::NativeWord(afterCommit + 0x8, 0xe1a01002) &&
+@@ -387,7 +387,7 @@
+            SharedAdapter::NativeWord(afterCommit + 0x14, 0xe3500000) &&
+            SharedAdapter::NativeWord(afterCommit + 0x18, 0xe320f000) &&
+            SharedAdapter::NativeWord(afterCommit + 0x20, 0xe1a0000d) &&
+-           SharedAdapter::NativeWord(afterCommit + 0x24, 0xeb02c77e) &&
++           SharedAdapter::NativeWord(afterCommit + 0x24, 0xeb02d2e0) &&
+            SharedAdapter::NativeWord(afterCommit + 0x28, 0xe3a01033) &&
+            SharedAdapter::NativeWord(afterCommit + 0x2c, 0xe3a00008) &&
+            SharedAdapter::NativeWord(afterCommit + 0x30, 0xe1cd10b8) &&
+@@ -409,11 +409,11 @@
+            SharedAdapter::NativeWord(afterCommit + 0x70, 0xe59f0078) &&
+            SharedAdapter::NativeWord(afterCommit + 0x74, 0xed8d8a0d) &&
+            SharedAdapter::NativeWord(afterCommit + 0x78, 0xe5900000) &&
+-           SharedAdapter::NativeWord(afterCommit + 0x7c, 0xeb02b5bb) &&
++           SharedAdapter::NativeWord(afterCommit + 0x7c, 0xeb02c11d) &&
+            SharedAdapter::NativeWord(afterCommit + 0x80, 0xe1a00004) &&
+            SharedAdapter::NativeWord(afterCommit + 0xc0, 0x00000000) &&
+-           SharedAdapter::NativeWord(afterCommit + 0xec, 0x010992d8) &&
+-           SharedAdapter::NativeWord(afterCommit + 0xf0, 0x01037c24) &&
++           SharedAdapter::NativeWord(afterCommit + 0xec, 0x010ba248) &&
++           SharedAdapter::NativeWord(afterCommit + 0xf0, 0x010572a4) &&
+            SharedAdapter::NativeWord(Gauge::packetCtor, 0xed9f0a2c) &&
+            SharedAdapter::NativeWord(Gauge::submitPacket, 0xe92d41f0) &&
+            Attach(Begin) && Attach(Reset) && Attach(Stock) && Attach(After) && Attach(End);

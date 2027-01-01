@@ -1,0 +1,293 @@
+record	domain	signature	class_name	layout	extent	field	offset	bytes	storage	mask	test	rule	access
+FTF598	file	ARC	rArchive	file.ARC.header	12	tag	+0x00	4	bytes4		end	ARC plus zero. The measured revision has a 12-byte header.	FTF585
+FTF599	file	ARC	rArchive	file.ARC.header	12	version	+0x04	2	u16		end	The outer archive version is 19. The observed directory starts at byte 12.	FTF585
+FTF600	file	ARC	rArchive	file.ARC.header	12	member count	+0x06	2	u16		end	Walk this many 80-byte rows. The last packed end equals the file length.	FTF585
+FTF601	file	ARC	rArchive	file.ARC.header	12	reserved word	+0x08	4	u32		reserved	Zero throughout these three populations. Preserve on edit.	FTF585
+FTF602	file	ARC	rArchive	file.ARC.directory-row	80	member label	+0x00	64	bytes64		placement	Fixed 64-byte space. Stop display at the first zero and retain the original bytes.	FTF585
+FTF603	file	ARC	rArchive	file.ARC.directory-row	80	class key	+0x40	4	u32		placement	Compare with the type descriptor key. Extension and label alone are insufficient.	FTF585
+FTF604	file	ARC	rArchive	file.ARC.directory-row	80	compressed size	+0x44	4	u32		placement	Exact zlib extent. Check output size, termination and unused data.	FTF585
+FTF605	file	ARC	rArchive	file.ARC.directory-row	80	expanded length	+0x48	4	u32	0x00FFFFFF	size_flags	Low 24 bits match the exact decompressed byte count.	FTF585
+FTF606	file	ARC	rArchive	file.ARC.directory-row	80	flags	+0x48	4	u32	0xFF000000	size_flags	High byte is 0x20 or 0xA0. Preserve it on replacement.	FTF585
+FTF607	file	ARC	rArchive	file.ARC.directory-row	80	member start	+0x4C	4	u32		placement	First start is the next 32-byte boundary after the directory. Following members are contiguous.	FTF585
+FTF608	file	v005	rQuestData	file.v005.header		initial word	+0x00	4	u32		groups	Value 0xA0 precedes the label. Whole files are four-byte aligned in length.	FTF516
+FTF609	file	v005	rQuestData	file.v005.header		revision	+0x04	4	bytes4		extent	v005 in this archive key. Observed file lengths fall within 0xC8 to 0x2800.	FTF516
+FTF610	file	v005	rQuestData	file.v005.header		first group	+0x28	4	u32		groups	Aligned file position at or after 0xA0 and inside the resource.	FTF516
+FTF611	file	v005	rQuestData	file.v005.header		second group	+0x2C	4	u32		groups	Aligned file position at or after 0xA0 and inside the resource.	FTF516
+FTF612	file	v005	rQuestData	file.v005.header		third group	+0x30	4	u32		groups	Aligned file position at or after 0xA0 and inside the resource.	FTF516
+FTF613	file	SBC-FF	rCollision	file.SBC-FF.header	72	version	+0x04	4	u32		version	The loader checks the value 0x77CF8DF8 after the three letters.	FTF510
+FTF614	file	SBC-FF	rCollision	file.SBC-FF.header	72	tree mode	+0x0C	4	u32		tree_count	Mode 2 has one BVHC marker. The mode 0 sample per build has one per part plus one.	FTF510
+FTF615	file	SBC-FF	rCollision	file.SBC-FF.header	72	part count	+0x10	2	u16		part_ranges	72-byte rows. Bound each of the three start and count pairs.	FTF510
+FTF616	file	SBC-FF	rCollision	file.SBC-FF.header	72	extra count	+0x12	2	u16		minimum	Account for 32 bytes per extra record in the minimum extent.	FTF510
+FTF617	file	SBC-FF	rCollision	file.SBC-FF.header	72	link count	+0x14	4	u32		minimum	Count ten bytes per link.	FTF510
+FTF618	file	SBC-FF	rCollision	file.SBC-FF.header	72	face count	+0x18	4	u32		minimum	Count 32 bytes per face.	FTF510
+FTF619	file	SBC-FF	rCollision	file.SBC-FF.header	72	vertex count	+0x1C	4	u32		minimum	Count 16 bytes per vertex.	FTF510
+FTF620	file	SBC-FF	rCollision	file.SBC-FF.part	72	link start	+0x2C	4	u32		part_ranges	Start plus the following word cannot exceed the link count.	FTF510
+FTF621	file	SBC-FF	rCollision	file.SBC-FF.part	72	face start	+0x34	4	u32		part_ranges	Start plus the following word cannot exceed the face count.	FTF510
+FTF622	file	SBC-FF	rCollision	file.SBC-FF.part	72	vertex base	+0x3C	4	u32		part_ranges	Base plus the following word cannot exceed the vertex count.	FTF510
+FTF623	file	SBC-FF	rCollision	file.SBC-FF.BVHC-header	64	tree tag	+0x00	4	bytes4		tree_tag	BVHC. The minimal loader fixture rejects a one-bit change.	FTF510
+FTF624	file	SBC-FF	rCollision	file.SBC-FF.BVHC-header	64	tree version	+0x04	4	u32		tree_tag	0x77B17B24 for all measured BVHC markers. The control changes its low bit.	FTF510
+FTF625	file	emd	rEnemyData	file.emd.header		version	+0x04	4	u32		version	One in the measured files.	FTF512
+FTF626	file	emd	rEnemyData	file.emd.header		map directory	+0x48	4	u32		areas	Nullable file offset to eight-byte rows. A first byte of 255 terminates the list.	FTF512
+FTF627	file	emd	rEnemyData	file.emd.header		tune link placeholder	+0xBC	4	u32		tune_slot	Zero on disk. The loaded copy can point into a separate tune resource.	FTF512
+FTF628	file	emd	rEnemyData	file.emd.map-row	8	room list	+0x04	4	u32		areas	Nullable file position. Walk 16-byte rows until first byte 255.	FTF512
+FTF629	file	emd	rEnemyData	file.emd.room-row	16	position count	+0x01	1	u8		areas	Number of 12-byte positions for the bounded room list.	FTF512
+FTF630	file	emd	rEnemyData	file.emd.room-row	16	position list	+0x04	4	u32		areas	For nonzero count the start must be present and the full list must fit.	FTF512
+FTF631	file	etd	rEnemyTuneData	file.etd.header		version	+0x04	4	u32		version	Value one. A separate EMD manager request can resolve this class.	FTF540
+FTF632	file	EMC	rEnemyCmd	file.EMC.header	384	version	+0x04	4	u32		header	0x20120804 in all observed enemy command files.	FTF590
+FTF633	file	EMC	rEnemyCmd	file.EMC.header	384	first group	+0x10	16	bytes16		pointers	Start of 23 consecutive group descriptors with stride 16.	FTF590
+FTF634	file	EMC	rEnemyCmd	file.EMC.group	16	directory count	+0x00	4	u32		pointers	Number of 16-byte command rows for this group. Groups 15 and 22 are empty in the measured files.	FTF590
+FTF635	file	EMC	rEnemyCmd	file.EMC.group	16	directory start	+0x04	4	u32		pointers	File-relative start at or after byte 384. The entire directory must fit.	FTF590
+FTF636	file	EMC	rEnemyCmd	file.EMC.row	16	command start	+0x04	4	u32		pointers	Four-byte aligned file position read to populate the group pointer array.	FTF590
+FTF637	file	IPL	rItemPopList	file.IPL.header	36	version	+0x04	4	u32		extent	0x2003 in the measured list resources.	FTF532
+FTF638	file	IPL	rItemPopList	file.IPL.header	36	payload length	+0x08	4	u32		extent	Add 36 to obtain total size.	FTF532
+FTF639	file	IPL	rItemPopList	file.IPL.header	36	first section	+0x0C	12	bytes12		sections	First of two consecutive section records. Start zero relative to payload.	FTF532
+FTF640	file	IPL	rItemPopList	file.IPL.header	36	second section	+0x18	12	bytes12		sections	Starts at first section end. Second end equals payload length.	FTF532
+FTF641	file	IPL	rItemPopList	file.IPL.section	12	relative start	+0x00	4	u32		sections	Resolve from payload byte zero after the header.	FTF532
+FTF642	file	IPL	rItemPopList	file.IPL.section	12	list count	+0x04	4	u32		lists	Count of pairs of section-relative offset and item count.	FTF532
+FTF643	file	IPL	rItemPopList	file.IPL.section	12	section bytes	+0x08	4	u32		lists	Contains the directory and counted lists. Each list includes an extra word 255.	FTF532
+FTF644	file	IPL	rItemPopList	file.IPL.directory-row	8	list offset	+0x00	4	u32		lists	Resolve from this section. The first list follows the directory directly.	FTF532
+FTF645	file	IPL	rItemPopList	file.IPL.directory-row	8	item count	+0x04	4	u32		lists	Count four-byte entries and then check a separate word of 255.	FTF532
+FTF646	file	IPS	rItemPopSet	file.IPS.header	52	version	+0x04	4	u32		extent	0x2003 in the measured placement resources.	FTF526
+FTF647	file	IPS	rItemPopSet	file.IPS.header	52	area count	+0x08	4	u32		lists	The same number of eight-byte area rows begins each section.	FTF526
+FTF648	file	IPS	rItemPopSet	file.IPS.header	52	payload length	+0x0C	4	u32		extent	Add 52 to obtain total size.	FTF526
+FTF649	file	IPS	rItemPopSet	file.IPS.header	52	first section	+0x10	4	u32		sections	Offset zero from payload base. Area rows locate 36-byte records.	FTF526
+FTF650	file	IPS	rItemPopSet	file.IPS.header	52	first size	+0x18	4	u32		sections	Size in bytes including its area directory.	FTF526
+FTF651	file	IPS	rItemPopSet	file.IPS.header	52	middle section	+0x1C	4	u32		sections	Starts after the first section. A second directory locates 28-byte records.	FTF526
+FTF652	file	IPS	rItemPopSet	file.IPS.header	52	middle size	+0x24	4	u32		sections	Size in bytes including both directory levels.	FTF526
+FTF653	file	IPS	rItemPopSet	file.IPS.header	52	third section	+0x28	4	u32		sections	Starts after the middle section. Area rows locate 20-byte records.	FTF526
+FTF654	file	IPS	rItemPopSet	file.IPS.header	52	third size	+0x30	4	u32		sections	Third end equals the payload length.	FTF526
+FTF655	file	IPS	rItemPopSet	file.IPS.directory-row	8	section-relative offset	+0x00	4	u32		lists	Both directory levels use the section base. The target follows all earlier lists in that section.	FTF526
+FTF656	file	IPS	rItemPopSet	file.IPS.directory-row	8	entry count	+0x04	4	u32		lists	Use stride 36, 8 or 20 at the first level. Middle-section nested entries have stride 28.	FTF526
+FTF657	file	SIS	rStageInfoSet	file.SIS.header		version	+0x04	4	u32		header	Version 6 in the measured population. The earlier study separates the runtime copies.	FTF539
+FTF658	file	SAI	rStageAreaInfo	file.SAI.header	12	version	+0x04	4	u32		extent	Version 7.	FTF550
+FTF659	file	SAI	rStageAreaInfo	file.SAI.header	12	row count	+0x08	4	u32		extent	26 bytes per record beginning at byte 12.	FTF550
+FTF660	file	SCD	rStageCameraData	file.SCD.header	40	version	+0x04	4	u32		directory	Version 19 with four count and position pairs.	FTF565
+FTF661	file	SCD	rStageCameraData	file.SCD.header	40	first count	+0x08	4	u32		directory	First of four counts. Pair zero count with zero offset.	FTF565
+FTF662	file	SCD	rStageCameraData	file.SCD.header	40	first offset	+0x18	4	u32		directory	First of four file offsets. Nonempty groups begin at or beyond byte 40.	FTF565
+FTF663	file	SDL	rScheduler	file.SDL.header		revision	+0x04	2	u16		header	Version 21 before the 16-bit count.	FTF517
+FTF664	file	SDL	rScheduler	file.SDL.header		entry count	+0x06	2	u16		header	The measured section limit admits at least 24 bytes per row after byte 24.	FTF517
+FTF665	file	SDL	rScheduler	file.SDL.header		manager key	+0x08	4	u32		header	0xE2316427. Changing only this key fails against the supplied context.	FTF517
+FTF666	file	SDL	rScheduler	file.SDL.header		section position	+0x14	4	u32		header	Bounded below by the end of the minimum fixed rows and below file size.	FTF517
+FTF667	file	LCM	rCameraList	file.LCM.header	1032	version	+0x04	2	u16		directory	Four in the tested camera resources.	FTF519
+FTF668	file	LCM	rCameraList	file.LCM.header	1032	slot count	+0x06	2	u16		directory	256 slots. Each occupies four bytes.	FTF519
+FTF669	file	LCM	rCameraList	file.LCM.header	1032	first slot	+0x08	4	u32		directory	Zero or an offset at or beyond 1032 with room for at least 156 bytes.	FTF519
+FTF670	file	PGRS	rGrass2	file.PGRS.header		header value	+0x04	4	u32		header	0x0305000A in this population.	FTF582
+FTF671	file	PGRS	rGrass2	file.PGRS.header		next word	+0x08	4	u32		header	Zero, followed by a word of one. No semantics assigned.	FTF582
+FTF672	file	GRW	rGrassWind	file.GRW.header		version	+0x04	2	u16		header	0xD44 in the measured files and the passing synthetic case.	FTF515
+FTF673	file	GRW	rGrassWind	file.GRW.header		inner position	+0x0C	4	u32		header	At or beyond 16 and below file length. Its consumer is still open.	FTF515
+FTF674	file	count-8	rGrass2Setting	file.count-8.header		child count	+0x00	4	u32		header	Eight is required by the grass settings reader. Treat it as a count.	FTF542
+FTF675	file	MOD	rModel	file.MOD.header		version	+0x04	2	u16		e6	0xE6 across empty and nonempty examples.	FTF580
+FTF676	file	MOD	rModel	file.MOD.header		part count	+0x08	2	u16		draw_bounds	Locate this many 48-byte draw records. Two zero-part files per build occupy 132 bytes.	FTF580
+FTF677	file	MOD	rModel	file.MOD.header		material count	+0x0A	2	u16		material_end	Count of 128-byte names before the part table.	FTF580
+FTF678	file	MOD	rModel	file.MOD.header		index extent word	+0x10	4	u32		index_extent	For a nonempty model the stored u16 count is this word minus one.	FTF580
+FTF679	file	MOD	rModel	file.MOD.header		vertex bytes	+0x18	4	u32		stream_end	Add to the vertex start to obtain the index start.	FTF580
+FTF680	file	MOD	rModel	file.MOD.header		names start	+0x30	4	u32		material_end	File offset of the material name field array.	FTF580
+FTF681	file	MOD	rModel	file.MOD.header		draw table	+0x34	4	u32		draw_bounds	Name table end. Nonempty draws fit before the vertex stream.	FTF580
+FTF682	file	MOD	rModel	file.MOD.header		vertex start	+0x38	4	u32		stream_end	Byte offset in the file.	FTF580
+FTF683	file	MOD	rModel	file.MOD.header		index start	+0x3C	4	u32		index_extent	Begin counting u16 indices here on a nonempty model.	FTF580
+FTF684	file	MOD	rModel	file.MOD.draw	48	material selector	+0x04	4	u32	0x00FFF000	material_selectors	Shift by twelve and mask to twelve bits. Value is below the material count.	FTF580
+FTF685	file	MOD	rModel	file.MOD.draw	48	strip offset	+0x18	4	u32		strips	Count from index base in two-byte units.	FTF580
+FTF686	file	MOD	rModel	file.MOD.draw	48	strip length	+0x1C	4	u32		strips	Strip end does not exceed the available index bytes.	FTF580
+FTF687	file	MRL	rMaterial	file.MRL.header	28	version	+0x04	4	u32		shader_id	Version 32 in the controlled files.	FTF592
+FTF688	file	MRL	rMaterial	file.MRL.header	28	material count	+0x08	4	u32		materials	Number of 60-byte material records.	FTF592
+FTF689	file	MRL	rMaterial	file.MRL.header	28	texture count	+0x0C	4	u32		textures	Number of 76-byte texture records.	FTF592
+FTF690	file	MRL	rMaterial	file.MRL.header	28	shader key	+0x10	4	u32		shader_id	0xCEC1AA61 also occurs at MFX +8.	FTF592
+FTF691	file	MRL	rMaterial	file.MRL.header	28	texture table	+0x14	4	u32		textures	At 28. Texture table end equals the next table start.	FTF592
+FTF692	file	MRL	rMaterial	file.MRL.header	28	material table	+0x18	4	u32		materials	Immediately after the texture table and bounded by the file.	FTF592
+FTF693	file	MRL	rMaterial	file.MRL.texture	76	texture class or zero	+0x00	4	u32		texture_or_zero	Zero and 0x241F5DEB both occur. Keep row order.	FTF592
+FTF694	file	MRL	rMaterial	file.MRL.material	60	optional length	+0x30	4	u32		parameter_offsets	Either zero with the final word zero, or a bounded positive length.	FTF592
+FTF695	file	MRL	rMaterial	file.MRL.material	60	first data offset	+0x34	4	u32		parameter_offsets	Four-byte aligned and after both directories.	FTF592
+FTF696	file	MRL	rMaterial	file.MRL.material	60	optional start	+0x38	4	u32		parameter_offsets	Zero when absent. Otherwise four-byte aligned with its extent bounded by file size.	FTF592
+FTF697	file	MFX	rLtShader	file.MFX.header	40	first version	+0x04	2	u16		tag	52 in the regional shader stores.	FTF591
+FTF698	file	MFX	rLtShader	file.MFX.header	40	second version	+0x06	2	u16		tag	100 in the observed pair.	FTF591
+FTF699	file	MFX	rLtShader	file.MFX.header	40	shared key	+0x08	4	u32		tag	0xCEC1AA61, equal to the measured MRL key.	FTF591
+FTF700	file	MFX	rLtShader	file.MFX.header	40	slot count	+0x0C	4	u32		directory	Count of nullable four-byte entries from byte 40.	FTF591
+FTF701	file	MFX	rLtShader	file.MFX.header	40	first boundary	+0x18	4	u32		sections	Directory targets precede this byte offset.	FTF591
+FTF702	file	MFX	rLtShader	file.MFX.header	40	third boundary	+0x1C	4	u32		sections	At or after the word at byte 32 and at or before the position at byte 36.	FTF591
+FTF703	file	MFX	rLtShader	file.MFX.header	40	second boundary	+0x20	4	u32		sections	At or after the position stored at byte 24 and at or before the position at byte 28.	FTF591
+FTF704	file	MFX	rLtShader	file.MFX.header	40	split point	+0x24	4	u32		sections	Inside the file. In the synthetic case this marks the start of the final transfer.	FTF591
+FTF705	file	TEX	rTexture	file.TEX.header	16	version	+0x04	4	u32	0x00000FFF	dimensions	0xA5 in the measured files.	FTF586
+FTF706	file	TEX	rTexture	file.TEX.header	16	texture kind	+0x04	4	u32	0xF0000000	kind	Kind 2 for one face, kind 6 for six. Preserve unrelated bits.	FTF586
+FTF707	file	TEX	rTexture	file.TEX.header	16	level count	+0x08	4	u32	0x0000003F	dimensions	Nonzero number of offsets per face.	FTF586
+FTF708	file	TEX	rTexture	file.TEX.header	16	width	+0x08	4	u32	0x0007FFC0	power_of_two	Bits 6 through 18 give a nonzero power of two.	FTF586
+FTF709	file	TEX	rTexture	file.TEX.header	16	height	+0x08	4	u32	0xFFF80000	power_of_two	Bits 19 through 31 give a nonzero power of two.	FTF586
+FTF710	file	TEX	rTexture	file.TEX.header	16	face count	+0x0C	1	u8		faces	One or six. Select a different directory location for each.	FTF586
+FTF711	file	TEX	rTexture	file.TEX.single-face		first level	+0x10	4	u32		single_offsets	First offset zero. All subsequent offsets strictly increase within the data after the table.	FTF586
+FTF712	file	TEX	rTexture	file.TEX.cube		first face level	+0x7C	4	u32		cube_offsets	Six times the level count in four-byte offsets. The first is zero.	FTF586
+FTF713	file	PTX	rLtProceduralTexture	file.PTX.header		version	+0x04	2	u16		version	Two in the procedural texture header.	FTF570
+FTF714	file	LMT	rMotionList	file.LMT.header		version	+0x04	2	u16		directory	Version 67.	FTF528
+FTF715	file	LMT	rMotionList	file.LMT.header		slot count	+0x06	2	u16		directory	Includes empty slots.	FTF528
+FTF716	file	LMT	rMotionList	file.LMT.header		first clip offset	+0x08	4	u32		aligned	Zero means empty. All nonzero clip offsets are 16-byte aligned.	FTF528
+FTF717	file	LMT	rMotionList	file.LMT.clip	56	track table	+0x00	4	u32		layout	The base lies after the clip header and before the event groups.	FTF528
+FTF718	file	LMT	rMotionList	file.LMT.clip	56	track count	+0x04	4	u32		tracks	Each record occupies 36 bytes.	FTF528
+FTF719	file	LMT	rMotionList	file.LMT.clip	56	position count	+0x08	4	u32		ticks	Equals the sum of run lengths in each of four event groups.	FTF528
+FTF720	file	LMT	rMotionList	file.LMT.clip	56	skip track fixups	+0x30	4	u32	0x01000000	replay	Synthetic bit 24 leaves track data and basis file offsets in place. Absent from the measured clips.	FTF528
+FTF721	file	LMT	rMotionList	file.LMT.clip	56	skip event fixups	+0x30	4	u32	0x02000000	replay	Synthetic bit 25 leaves the event child positions as file offsets. Absent from the measured clips.	FTF528
+FTF722	file	LMT	rMotionList	file.LMT.clip	56	event root	+0x34	4	u32		event_roots	Four consecutive 72-byte groups.	FTF528
+FTF723	file	LMT	rMotionList	file.LMT.track	36	key bytes	+0x08	4	u32		tracks	Measured length and key position can both be zero.	FTF528
+FTF724	file	LMT	rMotionList	file.LMT.track	36	key position	+0x0C	4	u32		tracks	For a positive byte length, fit between the fixed tracks and event root.	FTF528
+FTF725	file	LMT	rMotionList	file.LMT.track	36	basis position	+0x20	4	u32		tracks	Nullable. A nonzero offset admits at least 32 bytes before the event root.	FTF528
+FTF726	file	LMT	rMotionList	file.LMT.event-group	72	run count	+0x40	4	u32		events	Positive for each of the four groups in every measured nonempty clip.	FTF528
+FTF727	file	LMT	rMotionList	file.LMT.event-group	72	run list	+0x44	4	u32		events	Runs are consecutive, beginning directly after the four fixed groups.	FTF528
+FTF728	file	LMT	rMotionList	file.LMT.event-run	8	length	+0x04	4	u32		ticks	Group sum equals the clip position count. No time unit follows from this.	FTF528
+FTF729	file	EFL	rEffectList	file.EFL.header	48	version	+0x04	4	u32		version	Value 0x30111104.	FTF524
+FTF730	file	EFL	rEffectList	file.EFL.header	48	payload length	+0x08	4	u32		payload	The payload begins at 48 and accounts for the remaining bytes.	FTF524
+FTF731	file	EFL	rEffectList	file.EFL.header	48	declared count	+0x10	2	u16		rows	Sixteen times this count fits in the payload.	FTF524
+FTF732	file	EFL	rEffectList	file.EFL.header	48	bounded count	+0x12	2	u16		alignment	At most the declared count. The subset meaning remains open.	FTF524
+FTF733	file	EFL	rEffectList	file.EFL.header	48	boundary	+0x2C	4	u32		alignment	Multiple of sixteen and no larger than the payload length.	FTF524
+FTF734	file	EAN	rEffectAnim	file.EAN.header	16	version	+0x04	4	u32		header	0x20100924.	FTF523
+FTF735	file	EAN	rEffectAnim	file.EAN.header	16	payload bytes	+0x08	4	u32		header	Total size less 16.	FTF523
+FTF736	file	EAN	rEffectAnim	file.EAN.header	16	row count	+0x0C	4	u32		header	Count of 32-byte directory entries in the payload.	FTF523
+FTF737	file	EAN	rEffectAnim	file.EAN.row	32	relative start	+0x00	4	u32		offsets	Payload-relative start after the directory.	FTF523
+FTF738	file	EAN	rEffectAnim	file.EAN.row	32	subrecord count	+0x04	2	u16		records	Count times 24 gives the distance to the next start or payload end.	FTF523
+FTF739	file	MEF	rMhMotionEffect	file.MEF.header	12	version	+0x04	1	u8		rows	Low byte 9 on the measured files.	FTF560
+FTF740	file	MEF	rMhMotionEffect	file.MEF.header	12	row count	+0x08	4	u32		rows	The size equals 12 plus 72 times this count.	FTF560
+FTF741	file	CCL	rChainCol	file.CCL.header	16	entry count	+0x08	4	u32		extent	The declared payload is 64 times the count.	FTF588
+FTF742	file	CCL	rChainCol	file.CCL.header	16	payload bytes	+0x0C	4	u32		extent	Total length minus the header.	FTF588
+FTF743	file	CTC	rCnsTinyChain	file.CTC.header	60	version	+0x04	4	u32		size	22 in the tested files.	FTF536
+FTF744	file	CTC	rCnsTinyChain	file.CTC.header	60	first count	+0x10	4	u32		size	First contribution to the payload extent at 72 bytes per row.	FTF536
+FTF745	file	CTC	rCnsTinyChain	file.CTC.header	60	second count	+0x14	4	u32		size	Second contribution at 96 bytes per row.	FTF536
+FTF746	file	lmd	rLayoutMessage	file.lmd.header	36	version	+0x04	4	u32		header	0x1010B in the stock files. A separate callback controls the synthetic acceptance path.	FTF543
+FTF747	file	lmd	rLayoutMessage	file.lmd.header	36	index count	+0x08	4	u32		directory	Count eight-byte index rows. Using this as the text count gives false positives.	FTF543
+FTF748	file	lmd	rLayoutMessage	file.lmd.header	36	second count	+0x0C	4	u32		directory	Count the intermediate 16-byte rows.	FTF543
+FTF749	file	lmd	rLayoutMessage	file.lmd.header	36	text count	+0x10	4	u32		strings	Count the 12-byte descriptors. The reader converts both pointers in a one-key two-string control.	FTF543
+FTF750	file	lmd	rLayoutMessage	file.lmd.header	36	first table	+0x14	4	u32		header	Always 36 in the effective set.	FTF543
+FTF751	file	lmd	rLayoutMessage	file.lmd.header	36	second table	+0x18	4	u32		directory	Starts after the first eight-byte rows.	FTF543
+FTF752	file	lmd	rLayoutMessage	file.lmd.header	36	descriptor start	+0x1C	4	u32		directory	Starts immediately after the intermediate rows.	FTF543
+FTF753	file	lmd	rLayoutMessage	file.lmd.header	36	text bound	+0x20	4	u32		string_range	Descriptors and tested string extents stay within this position.	FTF543
+FTF754	file	lmd	rLayoutMessage	file.lmd.descriptor	12	text start	+0x00	4	u32		strings	Even file position at or beyond the end of all text descriptors.	FTF543
+FTF755	file	lmd	rLayoutMessage	file.lmd.descriptor	12	text length	+0x04	4	u32		strings	Count UTF-16 units. A zero unit follows the selected text.	FTF543
+FTF756	file	lmd	rLayoutMessage	file.lmd.descriptor	12	capacity	+0x08	4	u32		strings	Also in UTF-16 units. Check length against capacity and capacity against the upper bound.	FTF543
+FTF757	file	lfd	rLayoutFont	file.lfd.header	40	version	+0x04	4	u32		directory	Three in the tested fonts.	FTF527
+FTF758	file	lfd	rLayoutFont	file.lfd.header	40	glyph count	+0x08	4	u32		directory	Count of 20-byte rows.	FTF527
+FTF759	file	lfd	rLayoutFont	file.lfd.header	40	first row	+0x1C	4	u32		directory	Points to 40 and converts to a loaded address.	FTF527
+FTF760	file	lfd	rLayoutFont	file.lfd.header	40	next position	+0x20	4	u32		directory	First row plus 20 times the count. The test includes a boundary at end of input.	FTF527
+FTF761	file	lfd	rLayoutFont	file.lfd.glyph	20	glyph key	+0x00	4	u32		nondecreasing	Nondecreasing. Repeated keys occur in both Western builds. Keep all rows.	FTF527
+FTF762	file	lyt	rLayout	file.lyt.header	48	version	+0x04	4	u32		sections	0x70C.	FTF583
+FTF763	file	lyt	rLayout	file.lyt.header	48	tag 2 count	+0x08	4	u32		node_directory	Matches the node count for tag 2 and the number of final words.	FTF583
+FTF764	file	lyt	rLayout	file.lyt.header	48	texture count	+0x0C	4	u32		sections	Count eight-byte entries at the texture directory.	FTF583
+FTF765	file	lyt	rLayout	file.lyt.header	48	transform capacity	+0x10	4	u32		count_1	The count_1 control compares tag 1 alone. Add one transform for every tag 3 as well. See HPF030 for the complete check.	FTF583
+FTF766	file	lyt	rLayout	file.lyt.header	48	tag 0 count	+0x14	4	u32		node_directory	Matches the number of tag 0 nodes before the terminator.	FTF583
+FTF767	file	lyt	rLayout	file.lyt.header	48	tag 5 count	+0x18	4	u32		node_directory	Matches the number of tag 5 nodes.	FTF583
+FTF768	file	lyt	rLayout	file.lyt.header	48	tag 3 count	+0x1C	4	u32		node_directory	Matches the number of tag 3 nodes.	FTF583
+FTF769	file	lyt	rLayout	file.lyt.header	48	tag 4 count	+0x20	4	u32		node_directory	Matches the number of tag 4 nodes.	FTF583
+FTF770	file	lyt	rLayout	file.lyt.header	48	texture directory	+0x24	4	u32		sections	At or after byte 48. Its fixed extent precedes the nodes.	FTF583
+FTF771	file	lyt	rLayout	file.lyt.header	48	node list	+0x28	4	u32		node_end	Walk variable records until a word of 255.	FTF583
+FTF772	file	lyt	rLayout	file.lyt.header	48	final index	+0x2C	4	u32		index_space	Add four bytes per tag 2 node to reach the end of file.	FTF583
+FTF773	file	lyt	rLayout	file.lyt.node		tag	+0x00	4	u32		node_end	Tags 0 through 5 have sizes 108, 56, 40, 124, 48 and 136.	FTF583
+FTF774	file	lyt	rLayout	file.lyt.node		name offset	+0x0C	4	u32		node_end	All six tags use a file position when nonzero. A tag 0 with a zero key can have no name. See HPF031.	FTF583
+FTF775	file	lyt	rLayout	file.lyt.node		tag 3 reference	+0x14	4	u32		node_end	Tag 3 carries a nullable UTF-16 text position. Check both length words and the terminator when present. See HPF032.	FTF583
+FTF776	file	lanl	rLayoutAnimeList	file.lanl.header	12	version	+0x04	4	u32		directory	Five in the measured layout animation lists.	FTF562
+FTF777	file	lanl	rLayoutAnimeList	file.lanl.header	12	slot count	+0x08	4	u32		links	A directory of four-byte nullable file offsets follows. Nonzero entries allow at least 32 bytes.	FTF562
+FTF778	file	sksg	rSwkbdSubGroup	file.sksg.header	16	version	+0x04	4	u32		directory	One. The reader tests the lower-case tag.	FTF551
+FTF779	file	sksg	rSwkbdSubGroup	file.sksg.header	16	row count	+0x08	4	u32		directory	Count 12-byte rows.	FTF551
+FTF780	file	sksg	rSwkbdSubGroup	file.sksg.header	16	rows	+0x0C	4	u32		offsets	File offset 16. Convert the directory and each row offset at byte 8.	FTF551
+FTF781	file	skst	rSwkbdMessageStyleTable	file.skst.header	16	version	+0x04	4	u32		directory	One for the style table.	FTF576
+FTF782	file	skst	rSwkbdMessageStyleTable	file.skst.header	16	style count	+0x08	4	u32		directory	Count 40-byte rows.	FTF576
+FTF783	file	skst	rSwkbdMessageStyleTable	file.skst.header	16	rows	+0x0C	4	u32		offsets	File offset 16. Convert the directory and each row offset at byte zero.	FTF576
+FTF784	file	skmt	rSwkbdMessageTable	file.skmt.header	20	version	+0x04	4	u32		directory	One for the message table.	FTF569
+FTF785	file	skmt	rSwkbdMessageTable	file.skmt.header	20	total count	+0x08	4	u32		columns	Equals the sum of group counts.	FTF569
+FTF786	file	skmt	rSwkbdMessageTable	file.skmt.header	20	groups	+0x0C	4	u32		directory	Count of 20-byte table entries.	FTF569
+FTF787	file	skmt	rSwkbdMessageTable	file.skmt.header	20	directory	+0x10	4	u32		directory	File offset 20. The reader converts it to a pointer.	FTF569
+FTF788	file	skmt	rSwkbdMessageTable	file.skmt.group	20	row count	+0x00	4	u32		columns	Number of words in each of four arrays.	FTF569
+FTF789	file	skmt	rSwkbdMessageTable	file.skmt.group	20	first array	+0x04	4	u32		columns	Convert the array pointer and its nonzero elements.	FTF569
+FTF790	file	skmt	rSwkbdMessageTable	file.skmt.group	20	second array	+0x08	4	u32		columns	Convert the array pointer. Individual entries are unchanged in the test.	FTF569
+FTF791	file	skmt	rSwkbdMessageTable	file.skmt.group	20	third array	+0x0C	4	u32		columns	Convert the array pointer. Individual entries are unchanged in the test.	FTF569
+FTF792	file	skmt	rSwkbdMessageTable	file.skmt.group	20	fourth array	+0x10	4	u32		columns	Convert the array pointer and its nonzero elements.	FTF569
+FTF793	file	GMD	rGUIMessage	file.GMD.header	40	tested revision	+0x04	4	u32		replay	0x10201 in the synthetic Western message sample.	FTF594
+FTF794	file	GMD	rGUIMessage	file.GMD.header	40	first count	+0x14	4	u32		replay	Two entries. The reader retains each eight-byte key record with a rebuilt string pointer.	FTF594
+FTF795	file	GMD	rGUIMessage	file.GMD.header	40	second count	+0x18	4	u32		replay	Three entries. The reader builds a new pointer array into pool B.	FTF594
+FTF796	file	GMD	rGUIMessage	file.GMD.header	40	pool A bytes	+0x1C	4	u32		replay	Five bytes in this case, including two zero terminators.	FTF594
+FTF797	file	GMD	rGUIMessage	file.GMD.header	40	pool B bytes	+0x20	4	u32		replay	Seven bytes in this case, including three zero terminators.	FTF594
+FTF798	file	GMD	rGUIMessage	file.GMD.header	40	title length	+0x24	4	u32		replay	Three before the zero terminator. The title begins at 40.	FTF594
+FTF799	file	GUI	rGUI	file.GUI.header		tested revision	+0x04	4	u32		replay	The synthetic reader accepts 0x2150C and rejects a flipped low bit.	FTF596
+FTF800	file	GFD	rGUIFont	file.GFD.header		tested revision	+0x04	4	u32		replay	The synthetic reader accepts 0x10905 and rejects a flipped low bit.	FTF597
+FTF801	file	GII	rGUIIconInfo	file.GII.header		tested revision	+0x04	4	u32		replay	The synthetic reader accepts 0x10000 and rejects a flipped low bit.	FTF595
+FTF802	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	version	+0x04	4	u32		payload	Five. The controlled data-source path reads 48 header bytes.	FTF545
+FTF803	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	first halfword	+0x08	2	u16		replay	Value one reaches the synthetic resource at +0x64.	FTF545
+FTF804	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	range bound	+0x0C	4	u32		range_plus_one	The upper endpoint at byte 24 can exceed this by one. The unit remains open.	FTF545
+FTF805	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	rate field	+0x10	4	u32		replay	A supplied value 22050 reaches the synthetic instance at +0x70 unchanged.	FTF545
+FTF806	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	lower endpoint	+0x14	4	u32		range_plus_one	Never larger than the next endpoint in the measured set.	FTF545
+FTF807	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	upper endpoint	+0x18	4	u32		range_plus_one	No greater than the bound at byte 12 plus one.	FTF545
+FTF808	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	payload extent	+0x20	4	u32		payload	Adds to the word at 44 to give file size.	FTF545
+FTF809	file	MADP	rLtSoundSourceADPCM	file.MADP.header	48	payload position	+0x2C	4	u32		payload	This position plus the extent accounts for the file.	FTF545
+FTF810	file	SNDB	rLtSoundBank	file.SNDB.header	20	version	+0x04	4	u32		blocks	Eleven on this sound bank format.	FTF534
+FTF811	file	SNDB	rLtSoundBank	file.SNDB.header	20	group count	+0x08	4	u32		blocks	Number of 12-byte rows after the header.	FTF534
+FTF812	file	SNDB	rLtSoundBank	file.SNDB.header	20	upper bound	+0x0C	4	u32		group_starts	Group word at byte 4 is at most this value.	FTF534
+FTF813	file	SNDB	rLtSoundBank	file.SNDB.group	12	bounded word	+0x04	4	u32		group_starts	At or below the header bound.	FTF534
+FTF814	file	SNDB	rLtSoundBank	file.SNDB.group	12	unresolved word	+0x08	4	u32		slices	Cannot be assumed to be an additive count within the same bound.	FTF534
+FTF815	file	SREQ	rLtSoundRequest	file.SREQ.header	16	version	+0x04	4	u32		rows	Eight in the measured request resources.	FTF558
+FTF816	file	SREQ	rLtSoundRequest	file.SREQ.header	16	request count	+0x08	4	u32		rows	Count of 92-byte rows from byte 16.	FTF558
+FTF817	file	SREQ	rLtSoundRequest	file.SREQ.header	16	section end	+0x0C	4	u32		rows	End of the request rows. May precede file end.	FTF558
+FTF818	file	STRQ	rLtSoundStreamRequest	file.STRQ.header	24	version	+0x04	4	u32		blocks	34 for the measured stream requests.	FTF574
+FTF819	file	STRQ	rLtSoundStreamRequest	file.STRQ.header	24	first count	+0x08	4	u32		blocks	Number of 36-byte rows.	FTF574
+FTF820	file	STRQ	rLtSoundStreamRequest	file.STRQ.header	24	second count	+0x0C	4	u32		blocks	Number of 100-byte rows.	FTF574
+FTF821	file	STRQ	rLtSoundStreamRequest	file.STRQ.header	24	first base	+0x10	4	u32		blocks	At 24 in all measured files.	FTF574
+FTF822	file	STRQ	rLtSoundStreamRequest	file.STRQ.header	24	second base	+0x14	4	u32		labels	Immediately after the first rows. Their first words locate data after the second rows.	FTF574
+FTF823	file	SES	rMHSoundEmitter	file.SES.header	16	version	+0x04	4	u32		directory	0x20120623.	FTF559
+FTF824	file	SES	rMHSoundEmitter	file.SES.header	16	count	+0x08	4	u32		directory	Number of eight-byte directory entries. Their second words locate variable records.	FTF559
+FTF825	file	SES	rMHSoundEmitter	file.SES.record		extra count	+0x05	1	u8		extent	The complete span is 88 bytes plus 16 times this count.	FTF559
+FTF826	file	MSS	rMHSoundSequence	file.MSS.header	1040	version	+0x04	4	u32		directory	0x20120123 in motion sound data.	FTF563
+FTF827	file	MSS	rMHSoundSequence	file.MSS.header	1040	directory count	+0x08	4	u32	0x00FFFFFF	directory	Use the low 24 bits to bound eight-byte rows at 0x410.	FTF563
+FTF828	file	MSS	rMHSoundSequence	file.MSS.header	1040	first lookup	+0x10	2	u16		directory	Start of 512 u16 indices with 0xFFFF for absent entries.	FTF563
+FTF829	file	MSS	rMHSoundSequence	file.MSS.directory-row	8	token	+0x00	4	u32		ordered	Nondecreasing. A repeated token can point at a second block.	FTF563
+FTF830	file	MSS	rMHSoundSequence	file.MSS.directory-row	8	block	+0x04	4	u32		tokens	File position at or after the directory. Block begins with the same token.	FTF563
+FTF831	file	CFL	rLtSoundCategoryFilter	file.CFL.header	12	version	+0x04	2	u16		extent	One in the category filter.	FTF575
+FTF832	file	CFL	rLtSoundCategoryFilter	file.CFL.header	12	row count	+0x06	2	u16		extent	28 bytes per row plus the header.	FTF575
+FTF833	file	REV	rLtSoundReverb	file.REV.header	12	version	+0x04	2	u16		extent	Two in the reverb table.	FTF544
+FTF834	file	REV	rLtSoundReverb	file.REV.header	12	row count	+0x06	2	u16		extent	44 bytes per row plus the header.	FTF544
+FTF835	file	SCST	rSoundCurveSet	file.SCST.header	16	version	+0x04	4	u32		directory	Seventeen in the curve set.	FTF547
+FTF836	file	SCST	rSoundCurveSet	file.SCST.header	16	first count	+0x08	4	u32		directory	Count of eight-byte records before the second directory.	FTF547
+FTF837	file	SCST	rSoundCurveSet	file.SCST.header	16	second count	+0x0C	4	u32		directory	Number of increasing offsets. The first starts just after this directory.	FTF547
+FTF838	file	SDST	rSoundDirectionalSet	file.SDST.header	16	version	+0x04	4	u32		groups	Seven in the direction set.	FTF572
+FTF839	file	SDST	rSoundDirectionalSet	file.SDST.header	16	group count	+0x08	4	u32		groups	Equals the word at 12. Each eight-byte row leads to a bounded group.	FTF572
+FTF840	file	XFS	rSoundAttributeSe	file.XFS.header	24	version	+0x04	2	u16		header	Fifteen in the measured sound attributes.	FTF567
+FTF841	file	XFS	rSoundAttributeSe	file.XFS.header	24	definition bytes	+0x14	4	u32		header	Bound the definition section beginning after the header.	FTF567
+FTF842	file	EVT	rEventActorTbl	file.EVT.header	8	version	+0x04	1	u8		extent	Low byte one. The adjacent byte varies.	FTF541
+FTF843	file	EVT	rEventActorTbl	file.EVT.header	8	count	+0x06	2	u16		extent	Size equals eight plus 44 times this count.	FTF541
+FTF844	memory	register		runtime.descriptor	32	method table	+0x00	4	ptr32		replay	Contains the observed factory at table +0x08.	FTF001
+FTF845	memory	register		runtime.descriptor	32	name	+0x04	4	ptr32		replay	Addresses the registering class label.	FTF001
+FTF846	memory	register		runtime.descriptor	32	parent	+0x10	4	ptr32		replay	Matches the supplied parent descriptor.	FTF001
+FTF847	memory	register		runtime.descriptor	32	size	+0x18	4	u32	0x007FFFFF	replay	Low 23 bits match size supplied to initialization. Concrete resource paths use the observed size.	FTF001
+FTF848	memory	register		runtime.descriptor	32	pool selector	+0x18	4	u32	0x1F800000	replay	Six bits select a heap pointer in the tested factories.	FTF001
+FTF849	memory	register		runtime.descriptor	32	class key	+0x1C	4	u32		replay	Runtime registration agrees with the independently calculated type keys.	FTF001
+FTF850	memory	init_resource		runtime.resource-base	100	method table	+0x00	4	ptr32		replay	Base table is replaced by the derived constructor and restored on base cleanup.	FTF004
+FTF851	memory	init_resource		runtime.resource-base	100	marker	+0x04	2	u16		replay	Initialized to 0x5253, cleared by base cleanup.	FTF004
+FTF852	memory	init_resource		runtime.resource-base	100	adjacent halfword	+0x06	2	u16		replay	Cleared in both tested base paths.	FTF004
+FTF853	memory	init_resource		runtime.resource-base	100	first name byte	+0x08	1	u8		replay	Only the first byte is cleared in a 64-byte patterned region.	FTF004
+FTF854	memory	init_resource		runtime.resource-base	100	initial word	+0x48	4	u32		replay	Set to one in both patterned and zero-filled storage.	FTF004
+FTF855	memory	init_resource		runtime.resource-base	100	state word	+0x4C	4	u32		replay	Zero after base initialization.	FTF004
+FTF856	memory	init_resource		runtime.resource-base	100	flags	+0x50	4	u32		replay	Initialized to 0x200 in this routine. Do not extend the interpretation to every live state.	FTF004
+FTF857	memory	init_resource		runtime.resource-base	100	trailing word	+0x60	4	u32		replay	Initialized to 0xFFFFFFFF.	FTF004
+FTF858	memory	open_buffer		runtime.buffer	24	method table	+0x00	4	ptr32		replay	The first table entry closes the reader.	FTF006
+FTF859	memory	open_buffer		runtime.buffer	24	underlying stream	+0x04	4	ptr32		replay	Used for position, seek and read operations.	FTF006
+FTF860	memory	open_buffer		runtime.buffer	24	scratch	+0x08	4	ptr32		replay	Supplied at 128-byte alignment. Released on close.	FTF006
+FTF861	memory	open_buffer		runtime.buffer	24	cursor	+0x0C	4	u32		replay	Number of consumed bytes in scratch. Reset to zero on refill.	FTF006
+FTF862	memory	open_buffer		runtime.buffer	24	loaded count	+0x10	4	u32		replay	Actual bytes cached. Can be below capacity.	FTF006
+FTF863	memory	open_buffer		runtime.buffer	24	capacity	+0x14	4	u32		replay	The requested scratch size. The independent fixture uses 16 bytes.	FTF006
+FTF864	memory	mib	rQuestData	runtime.rQuestData	112	held bytes	+0x64	4	ptr32		replay	Synthetic valid and modified headers are preserved. An empty stream fails and one byte succeeds.	FTF516
+FTF865	memory	mib	rQuestData	runtime.rQuestData	112	length	+0x68	4	u32		replay	The reader keeps the supplied byte length.	FTF516
+FTF866	memory	emc	rEnemyCmd	runtime.rEnemyCmd	200	command buffer	+0x64	4	ptr32		replay	Base for resolving the command row offsets.	FTF590
+FTF867	memory	emc	rEnemyCmd	runtime.rEnemyCmd	200	first group	+0x68	4	ptr32		replay	23 nullable pointers to arrays of command pointers followed by null. Exercised every index.	FTF590
+FTF868	memory	emd	rEnemyData	runtime.rEnemyData	112	loaded data	+0x64	4	ptr32		replay	Runtime copy receives the optional tune pointer at +0xBC.	FTF512
+FTF869	memory	emd	rEnemyData	runtime.rEnemyData	112	tune dependency	+0x68	4	ptr32		replay	A miss leaves zero. A returned tune object produces a manager release on deletion.	FTF512
+FTF870	memory	mca	rLtSoundSourceADPCM	runtime.rLtSoundSourceADPCM	312	first value	+0x64	4	u32		replay	The halfword at MADP +8 becomes a word.	FTF545
+FTF871	memory	mca	rLtSoundSourceADPCM	runtime.rLtSoundSourceADPCM	312	rate copy	+0x70	4	u32		replay	Copied from the synthetic MADP header at byte 16.	FTF545
+FTF872	memory	mca	rLtSoundSourceADPCM	runtime.rLtSoundSourceADPCM	312	stream length	+0x7C	4	u32		replay	Equals the supplied length on the memory stream path.	FTF545
+FTF873	memory	mca	rLtSoundSourceADPCM	runtime.rLtSoundSourceADPCM	312	bound copy	+0x80	4	u32		replay	Loaded from word 12 of the synthetic header.	FTF545
+FTF874	memory	mca	rLtSoundSourceADPCM	runtime.rLtSoundSourceADPCM	312	upper endpoint	+0x88	4	u32		replay	From word 24 in the supplied header.	FTF545
+FTF875	memory	mca	rLtSoundSourceADPCM	runtime.rLtSoundSourceADPCM	312	held memory	+0x98	4	ptr32		replay	Allocation on the tested path uses length rounded up to 32 bytes.	FTF545
+FTF876	memory	dbp	rEnemyDtBasePos	runtime.rEnemyDtBasePos	152	first released field	+0x64	4	ptr32		replay	Pointer bits can outlive the tested allocation.	FTF486
+FTF877	memory	dbp	rEnemyDtBasePos	runtime.rEnemyDtBasePos	152	second released field	+0x70	4	ptr32		replay	Pointer bits unchanged after reset.	FTF486
+FTF878	memory	dbp	rEnemyDtBasePos	runtime.rEnemyDtBasePos	152	third released field	+0x74	4	ptr32		replay	Pointer bits unchanged after reset.	FTF486
+FTF879	memory	dbp	rEnemyDtBasePos	runtime.rEnemyDtBasePos	152	fourth released field	+0x78	4	ptr32		replay	Pointer bits unchanged after reset.	FTF486
+FTF880	memory	dbp	rEnemyDtBasePos	runtime.rEnemyDtBasePos	152	count	+0x88	4	u32		replay	Reset clears this word while the four pointer values persist.	FTF486
+FTF881	memory	tex	rTexture	runtime.rTexture	240	graphics child	+0xD0	4	ptr32		replay	A null allocation leaves this slot empty. A seeded child with two references loses one on reset.	FTF586;FTF499
+FTF882	memory	ptex	rLtProceduralTexture	runtime.rLtProceduralTexture	240	graphics child	+0xD0	4	ptr32		replay	The successful return in the failed-allocation case leaves this pointer null.	FTF570;FTF498
+FTF883	memory	gmd	rGUIMessage	runtime.rGUIMessage	160	first count	+0x78	4	u32		replay	Two entries for the synthetic message. USA and EUR only.	FTF594
+FTF884	memory	gmd	rGUIMessage	runtime.rGUIMessage	160	key array	+0x7C	4	ptr32		replay	Two key and pointer pairs with pointers into the first string pool.	FTF594
+FTF885	memory	gmd	rGUIMessage	runtime.rGUIMessage	160	first pool	+0x84	4	ptr32		replay	Allocation with two zero-terminated byte strings in this fixture.	FTF594
+FTF886	memory	gmd	rGUIMessage	runtime.rGUIMessage	160	second count	+0x88	4	u32		replay	Three entries for the synthetic case.	FTF594
+FTF887	memory	gmd	rGUIMessage	runtime.rGUIMessage	160	title	+0x8C	4	ptr32		replay	Three test bytes followed by zero.	FTF594
+FTF888	memory	gmd	rGUIMessage	runtime.rGUIMessage	160	second pool	+0x94	4	ptr32		replay	The test supplies three zero-terminated byte strings.	FTF594
+FTF889	memory	gmd	rGUIMessage	runtime.rGUIMessage	160	second pointer table	+0x98	4	ptr32		replay	Rebuilt from the lengths of strings in the second pool.	FTF594

@@ -1,0 +1,55 @@
+--- p7-jpn/source/native123/legacy/hud_numeric_native_bindings.S
++++ p7-usa/source/native123/legacy/hud_numeric_native_bindings.S
+@@ -14,15 +14,15 @@
+ .global hud_alloc_simple_shell
+ .global hud_alloc_simple_payload
+ hud_alloc_managed_shell:
+-    ldr r2,=0x010eb72c
++    ldr r2,=0x0110b8c4
+     mov r3,#0x24
+     b allocate_checked
+ hud_alloc_simple_shell:
+-    ldr r2,=0x010c7cb0
++    ldr r2,=0x010e8d20
+     mov r3,#0x24
+     b allocate_checked
+ hud_alloc_simple_payload:
+-    ldr r2,=0x010c7cb0
++    ldr r2,=0x010e8d20
+     mov r3,#0x20
+ allocate_checked:
+     push {r4-r7,r12,lr}
+@@ -42,17 +42,17 @@
+     tst r0,#3
+     bne denied
+     ldr r1,[r0]
+-    ldr r2,=0x00e42198
++    ldr r2,=0x00e6215c
+     cmp r1,r2
+     bne denied
+     ldr r2,[r1,#0x38]
+-    ldr r3,=0x0039e1e4
++    ldr r3,=0x003a8e90
+     cmp r2,r3
+     bne denied
+     ldr r12,[r1,r7]
+     cmp r7,#0x24
+-    ldreq r2,=0x0039e748
+-    ldrne r2,=0x0039e728
++    ldreq r2,=0x003a93f4
++    ldrne r2,=0x003a93d4
+     cmp r12,r2
+     bne denied
+     ldr r3,[r6,#0x1c]
+@@ -67,8 +67,8 @@
+ .align 2
+ hud_numeric_native_callbacks:
+     .word hud_alloc_managed_shell
+-    .word 0x00617650
++    .word 0x0062e030
+     .word hud_alloc_simple_shell
+-    .word 0x00622d90
++    .word 0x00639770
+     .word hud_alloc_simple_payload
+-    .word 0x00622d14
++    .word 0x006396f4

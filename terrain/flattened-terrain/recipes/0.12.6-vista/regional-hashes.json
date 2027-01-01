@@ -1,0 +1,3680 @@
+{
+  "EUR": {
+    "base": "94b7216112beff32ab1c98b24c8cc72352b529b138fcd73219243dc03b9689fc",
+    "files": {
+      "em_data": {
+        "action": "replace",
+        "length": 469431,
+        "original": "1db9c6ec8ac38a1783059e2d429d0ccf09d93104af821066335f7290ec50d66e",
+        "path": "load/mods/0004000000126100/romfs/data/em_data.arc",
+        "previous": "f66152bb6d5a3cb014073e0f4b9a2ea68a054314528efe341a2776a2310d90f2",
+        "result": "3a889d8f222c5c79c3f4e1c0c24f37b8d1290512b2e6f3cef5a979ff35b548a7"
+      },
+      "m01": {
+        "action": "replace",
+        "length": 2591132,
+        "original": "3f16f8ab8fa1ee15eaa08d6d109491efe425c06883b5c1dd94a38c5297b491a7",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01.arc",
+        "previous": "6623e2e7f3fd2a8dced3caa6a1644f22187c492673ff7d7d6533456060096c62",
+        "result": "f337bfbf708d0fcb26cd3c7593559b3955d1cd558051684446de0d6068c2e08b"
+      },
+      "m01a04": {
+        "action": "keep",
+        "length": 700049,
+        "original": "48deae422a6875030bde7ea3148cb7308b7d8931bfc59375e675b5ea0f18ea6d",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a04.arc",
+        "previous": "dddb31d6fcbf0187eb9513f4645878e2215983deeb7a825dae909b5677a79207",
+        "result": "dddb31d6fcbf0187eb9513f4645878e2215983deeb7a825dae909b5677a79207"
+      },
+      "m01a06": {
+        "action": "keep",
+        "length": 635179,
+        "original": "518f36dd487ef2c4315018204af3e94aebd922be14a4889ef44dd8443dc11f0a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a06.arc",
+        "previous": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021",
+        "result": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021"
+      },
+      "m01a07": {
+        "action": "keep",
+        "length": 659489,
+        "original": "d7e8d89e0ce38509cec3f0fc771a29464dbf03ecd1c684e252ff37052553be2c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a07.arc",
+        "previous": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db",
+        "result": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db"
+      },
+      "m01a08": {
+        "action": "replace",
+        "length": 700270,
+        "original": "1c0e7411d11db8c9f63bbe5abd2f4e41d5b42049f6a3667c68dfe4b2d1260721",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a08.arc",
+        "previous": "b9aedad839853df1aa0a85df26546e1401fadb450fb5ace894d8bb69c5307419",
+        "result": "2b7303830f4ac84f34f2f5042527966c06b1aa06b7db8ac71aea1fbd46fd2b0b"
+      },
+      "m01a09": {
+        "action": "keep",
+        "length": 824300,
+        "original": "0187074fa84353b8896fa816328aad27bdcb8c5ee416bc17a0e713d62621421a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a09.arc",
+        "previous": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e",
+        "result": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e"
+      },
+      "m02": {
+        "action": "keep",
+        "length": 1982118,
+        "original": "06992f9f366746e5bbad1b51bf15685aa295dd866449bfdfe6e137367ce531b3",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02.arc",
+        "previous": "fb736215f578459f0d81a94dfe8c620c03990557dcf878c8b872c02eb3f4ecef",
+        "result": "fb736215f578459f0d81a94dfe8c620c03990557dcf878c8b872c02eb3f4ecef"
+      },
+      "m02a01": {
+        "action": "keep",
+        "length": 919740,
+        "original": "1df27dee7f290bd510b9d56b0ee4a5a36a769decaaf1bf4ddb1f4141f1f39874",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a01.arc",
+        "previous": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf",
+        "result": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf"
+      },
+      "m02a03": {
+        "action": "keep",
+        "length": 479020,
+        "original": "3af2852a3246db22117006137685af5345e4a1ce30226c64b23284fb158f61d0",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a03.arc",
+        "previous": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c",
+        "result": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c"
+      },
+      "m02a04": {
+        "action": "keep",
+        "length": 730229,
+        "original": "43a36b259694a3e4bc3dece7c415a82c663ff1642fbcc3d048de8126aa40ec87",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a04.arc",
+        "previous": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0",
+        "result": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0"
+      },
+      "m02a06": {
+        "action": "keep",
+        "length": 542756,
+        "original": "846245d37f4e3a99fc202e6e2c861292a7210acdb2a3becd2a45e9975d5c19bb",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a06.arc",
+        "previous": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa",
+        "result": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa"
+      },
+      "m02a07": {
+        "action": "keep",
+        "length": 686158,
+        "original": "330313b17b5845b97fc862de33d94f30f30bf208dbf07e25c3a69faa5bd8af5c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a07.arc",
+        "previous": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74",
+        "result": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74"
+      },
+      "m02a08": {
+        "action": "keep",
+        "length": 690100,
+        "original": "a8fcbfe6c276204634d1183df2de39cc0bbef209cd8bd091f88455e4e02a6b05",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a08.arc",
+        "previous": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52",
+        "result": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52"
+      },
+      "m02a09": {
+        "action": "keep",
+        "length": 779253,
+        "original": "b99cd0d0192e082ed0957a316fb46419823db7dad66f2da3bf0504543a6257a2",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a09.arc",
+        "previous": "ce34f0bdd0dca6c823cf78c8c556a5f5c85d3861452b5b2aac31615ec540d19b",
+        "result": "ce34f0bdd0dca6c823cf78c8c556a5f5c85d3861452b5b2aac31615ec540d19b"
+      },
+      "m04": {
+        "action": "keep",
+        "length": 1491543,
+        "original": "51e8cd27b51bbfaf11477a0536120ff22dd6d6e2861dbfca28a7c6ae8fc676f9",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m04.arc",
+        "previous": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5",
+        "result": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5"
+      },
+      "m04a03": {
+        "action": "keep",
+        "length": 579879,
+        "original": "d62b6bf6f3d5924e06cbe18ea6dde73c7dba7e4a8cde5b22ddc3fc46fca74367",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m04a03.arc",
+        "previous": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a",
+        "result": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a"
+      },
+      "m04a09": {
+        "action": "keep",
+        "length": 487667,
+        "original": "eaf9915935f49ddcc8d090253d35c824a8dada2b519f41b7099a13d0554eba12",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m04a09.arc",
+        "previous": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b",
+        "result": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b"
+      },
+      "m05": {
+        "action": "keep",
+        "length": 1574405,
+        "original": "ec170ccd9f87c0e5db7c2cc69c5db6150e6adb88eefce20ea143ed771fa8e979",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m05.arc",
+        "previous": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279",
+        "result": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279"
+      },
+      "m05a03": {
+        "action": "keep",
+        "length": 674794,
+        "original": "c4e34c8c9ba1d8e59f9f2a0239b2d41f23381c225db0df4ed4a83226f97bbb61",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m05a03.arc",
+        "previous": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b",
+        "result": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b"
+      },
+      "m05a05": {
+        "action": "keep",
+        "length": 773361,
+        "original": "97749e6b2958fdbd195f6d1b3206f1fca3a2c4a2416376378dca6b28f02b9f99",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m05a05.arc",
+        "previous": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e",
+        "result": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e"
+      },
+      "m15": {
+        "action": "keep",
+        "length": 2125439,
+        "original": "6c36e85528f1fb1859328741ccf9917e6fc844c7f64ffb490fc5f999cc5644a6",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15.arc",
+        "previous": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03",
+        "result": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03"
+      },
+      "m15a01": {
+        "action": "keep",
+        "length": 962599,
+        "original": "89f30aeb5888b6f7d4c42eb4fae0edd0aa6a31a4f5d152266212622bc9f9bc58",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a01.arc",
+        "previous": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25",
+        "result": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25"
+      },
+      "m15a02": {
+        "action": "keep",
+        "length": 757158,
+        "original": "949307f928ad364963484834eb5f1932a3707aeeb85f0f2d9818cc0448e4182c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a02.arc",
+        "previous": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250",
+        "result": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250"
+      },
+      "m15a03": {
+        "action": "keep",
+        "length": 482128,
+        "original": "3fc17e02343a7c745c7dc3521bfd3b27ac3a791cc470ce3e6cfd6085fbc007fc",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a03.arc",
+        "previous": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c",
+        "result": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c"
+      },
+      "m15a04": {
+        "action": "keep",
+        "length": 763938,
+        "original": "41486bd3b6453c8d6f4a620e49928a2ce882e2abb02b678b9a4ff8ea7a5dfb98",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a04.arc",
+        "previous": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2",
+        "result": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2"
+      },
+      "m15a06": {
+        "action": "keep",
+        "length": 398505,
+        "original": "1364a732a6c10756bb87736084d70a4fc7c009c262a0cddde49fee50062c788c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a06.arc",
+        "previous": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2",
+        "result": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2"
+      },
+      "m15a07": {
+        "action": "keep",
+        "length": 767840,
+        "original": "af0c562fd8ade86389e4af7c731c48259b7d37744b2f78010645b3f3a0118c98",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a07.arc",
+        "previous": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb",
+        "result": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb"
+      },
+      "m15a08": {
+        "action": "keep",
+        "length": 823214,
+        "original": "d28259ea4b7865477d46395f7d4a929e3b77473ecec9a77d6f11f4cbd1f23e7c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a08.arc",
+        "previous": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f",
+        "result": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f"
+      },
+      "m15a09": {
+        "action": "keep",
+        "length": 822602,
+        "original": "82f4a4a44b001e7ffbac28564def7275084ed950a37bfeec8241767b166e154a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a09.arc",
+        "previous": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df",
+        "result": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df"
+      },
+      "m17": {
+        "action": "keep",
+        "length": 2613002,
+        "original": "ce0a517b2a6759a1711fbc7614dda0088aff900eb80e278316b8e00aa900ad4c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17.arc",
+        "previous": "e2f575c17a35a5b48482a9e220a2d6d5e726fe6ea365d24d6d225df21ba8984a",
+        "result": "e2f575c17a35a5b48482a9e220a2d6d5e726fe6ea365d24d6d225df21ba8984a"
+      },
+      "m17a02": {
+        "action": "keep",
+        "length": 884886,
+        "original": "a0caca81113f4876010b5b00aa6832c443e1bcbfa73fc2d9a18e696bf4974790",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a02.arc",
+        "previous": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d",
+        "result": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d"
+      },
+      "m17a03": {
+        "action": "keep",
+        "length": 776403,
+        "original": "41f7baa00a2d3bd14548ced7d74dcc12d62800f1dc6d129c195f2c478eb8108a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a03.arc",
+        "previous": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7",
+        "result": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7"
+      },
+      "m17a04": {
+        "action": "keep",
+        "length": 917924,
+        "original": "2b9a5cfe32134ed053907852dc23609c1ca6d74f8c637c72c7c601d494580093",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a04.arc",
+        "previous": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3",
+        "result": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3"
+      },
+      "m17a05": {
+        "action": "keep",
+        "length": 639919,
+        "original": "cb413026ae6632b51cabd50bdd2e3352c28e140378188a32561c5f95a4556859",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a05.arc",
+        "previous": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501",
+        "result": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501"
+      },
+      "m17a10": {
+        "action": "keep",
+        "length": 819115,
+        "original": "2597196de612f31cdee1739db23739733eabb62aa36ecdde87e9710efc040611",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a10.arc",
+        "previous": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc",
+        "result": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc"
+      },
+      "m18": {
+        "action": "keep",
+        "length": 2616438,
+        "original": "635990a58ac3df2def0aa0fb71a48bbed2184f6416acd2e21442ced60c125b43",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18.arc",
+        "previous": "da331111ba1001d971a596c1d7771f7bbd7af05446acd45598d186a09d46b7e0",
+        "result": "da331111ba1001d971a596c1d7771f7bbd7af05446acd45598d186a09d46b7e0"
+      },
+      "m18a02": {
+        "action": "keep",
+        "length": 864443,
+        "original": "408f2c767d3996c10dfbc9cc5a88bd983e867f87d935ff36d164ff60461ed31c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a02.arc",
+        "previous": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e",
+        "result": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e"
+      },
+      "m18a03": {
+        "action": "keep",
+        "length": 822561,
+        "original": "5688b77a3f86c03305308bcc1499c75148674990c926d4e20910d80752d84344",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a03.arc",
+        "previous": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c",
+        "result": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c"
+      },
+      "m18a04": {
+        "action": "keep",
+        "length": 918819,
+        "original": "8e182b09394803cd817336536123e1bcdf77ccdd3c457d04af7482ff4d98451c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a04.arc",
+        "previous": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed",
+        "result": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed"
+      },
+      "m18a05": {
+        "action": "keep",
+        "length": 668060,
+        "original": "82d05a51d22474f37b47d91ad6a4dc75cb406f41a737147b589bc8432f754825",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a05.arc",
+        "previous": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a",
+        "result": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a"
+      },
+      "m18a07": {
+        "action": "keep",
+        "length": 909257,
+        "original": "ad0f26134f9c74d780102a692491561bd904af853cdb14eaeef6634dab612dd5",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a07.arc",
+        "previous": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9",
+        "result": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9"
+      },
+      "m18a10": {
+        "action": "keep",
+        "length": 833772,
+        "original": "14b7d9d8b9138943837172ba8be70f9845086eb81bc3b6f0eba027244946d807",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a10.arc",
+        "previous": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d",
+        "result": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d"
+      },
+      "quest00": {
+        "action": "replace",
+        "length": 465426,
+        "original": "583fe51496b9c0d5af2542adafb2635b22b219bbf9db91a9b1af56a7981a81cd",
+        "path": "load/mods/0004000000126100/romfs/loc/data/quest00.arc",
+        "previous": "69d6e7242fdb020a961034f248b73077fbfd48b06a299977241da971d83b553c",
+        "result": "f2f37acb5fcc4f86b1ee3171bd4d344e742cbb318d484cd9f02aeb05245cd047"
+      },
+      "quest01": {
+        "action": "replace",
+        "length": 635950,
+        "original": "d959a75d3597dd505c354cb12390247ca4a8f8bfa94e35e4865178e9de86bb52",
+        "path": "load/mods/0004000000126100/romfs/loc/data/quest01.arc",
+        "previous": "a4b5d2876de5637d95ceae8a760fb7b9e3058fce93b111f2984ded669dd2abac",
+        "result": "36a56282a4e505c2f10256fd6670bd57c859d7fe0839d48ce5596f1a40f655c9"
+      }
+    },
+    "members": {
+      "em_data": {
+        "em001": {
+          "after": "c0fe6e3815a71832a18ce1511919115167e9c978451a0db07115c6b09b1aa2f2",
+          "before": "8c7953520aca33efc8fe82b81844e1745cae906c9c9a4988d62e8774b2cbd642",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em001\\data\\em001",
+          "type": 168708308
+        },
+        "em002": {
+          "after": "c863827ffa6b1f8dd46027263d8561175428954905bae6593abff814d5915cf3",
+          "before": "0ad0ab4321d0af8a3b6792620f0a5e154e50590a529e43cd01e9b7bbfd4bf402",
+          "beforeLength": 8896,
+          "length": 8896,
+          "member": "enemy\\em002\\data\\em002",
+          "type": 168708308
+        },
+        "em003": {
+          "after": "70e56d28dafd1d92faf7fc6e72a8d82cf4aa35481692e2b47abddec7611ddffa",
+          "before": "090fe42835efddcd9858ead014617b7c77d511465607255fed62e2b8791dfd22",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em003\\data\\em003",
+          "type": 168708308
+        },
+        "em004": {
+          "after": "6d2b037793e5ea9187a4592f35d451697c441d82d59e3a095593052ff410917b",
+          "before": "3ab24dd575a7f1db5d66e9674bfec30e468067df02d2f60d0ecbe86bb43f0bad",
+          "beforeLength": 8896,
+          "length": 8896,
+          "member": "enemy\\em004\\data\\em004",
+          "type": 168708308
+        },
+        "em005": {
+          "after": "a03c89de7c15e5815729557be653767be6477d2c9925353fd1ff7ce514d01f85",
+          "before": "041353f775444f5d2aa06a8b89d0cd3f42a27a726620b2a645391a89a7e17e15",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em005\\data\\em005",
+          "type": 168708308
+        },
+        "em006": {
+          "after": "6b73c54eb67ad843cddd80c5a9881494576c69ac447e13a42e336cc958e91144",
+          "before": "90f3d242164ea393c84cdb232df26ea058eb58c4cf0e1af0fbf5e3dc685b9468",
+          "beforeLength": 8800,
+          "length": 8800,
+          "member": "enemy\\em006\\data\\em006",
+          "type": 168708308
+        },
+        "em007": {
+          "after": "f501218a1372bf8f26b2aeb9bc64dd5635385cfdc92f26ccd9f54e34d8eafdf3",
+          "before": "0da0caf378b74f3d84e045334b3fbe2efead7edcce0ce198f969355f57299bd0",
+          "beforeLength": 4802,
+          "length": 4802,
+          "member": "enemy\\em007\\data\\em007",
+          "type": 168708308
+        },
+        "em008": {
+          "after": "30ec9e0517c2dc6b0395f19b78629ad1f9b175130b6877e6343deae073aea53f",
+          "before": "ebc7aadf5ea60d0f70ace3cfcfdf8359e65f9705b984314a0c1939364e9c76e9",
+          "beforeLength": 4802,
+          "length": 4802,
+          "member": "enemy\\em008\\data\\em008",
+          "type": 168708308
+        },
+        "em009": {
+          "after": "87527136d66873ba96bcf0ad394d6557efe73075e899bde217f67f3547354321",
+          "before": "c7fdfcd94d279e882cd49747e7d0d8d106cb568e042df7580cc7605cb0bb6ef1",
+          "beforeLength": 10884,
+          "length": 10884,
+          "member": "enemy\\em009\\data\\em009",
+          "type": 168708308
+        },
+        "em010": {
+          "after": "f14ff2c65b15bb04faaac11400b3c309a3cf1ccb08740c179865cae971bb25f2",
+          "before": "07d6030bb751fda0951f2a2cd199a9b2f3ca6b816b50fbd53e832abbff83767d",
+          "beforeLength": 10884,
+          "length": 10884,
+          "member": "enemy\\em010\\data\\em010",
+          "type": 168708308
+        },
+        "em011": {
+          "after": "b6c69ce331495ca1ae766011f671a772d535f432553ad0cefc6b72424894ad04",
+          "before": "78b9dc1e4d7f3df7684ec8f7cbc729439379b4863a16d32c357220f1a250022a",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em011\\data\\em011",
+          "type": 168708308
+        },
+        "em012": {
+          "after": "4ac8dadf73851044191b2f9214428494caef9707a21bf67d5c5403012092df60",
+          "before": "9c56ba855ff9a1b4f28b06394502c691f41dd4c659340c34c911b57cea530006",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em012\\data\\em012",
+          "type": 168708308
+        },
+        "em015": {
+          "after": "6673dcc8cd83c17d0a11aed50f8b4a8cf490fddd88b6616991545e152499d973",
+          "before": "c63cea01da9a651717c9d8d99ff185f0724553155cde85212aef6b0b6d0f8a43",
+          "beforeLength": 10780,
+          "length": 10780,
+          "member": "enemy\\em015\\data\\em015",
+          "type": 168708308
+        },
+        "em017": {
+          "after": "38fe08fc2d8ba8099710bc641063aaf0048b9f6e2334ce734b0c4bcbad27655d",
+          "before": "b4473eb5a202f63e8e1d08e62da2da23003cccb9156df9decd644118640f91b7",
+          "beforeLength": 11952,
+          "length": 11952,
+          "member": "enemy\\em017\\data\\em017",
+          "type": 168708308
+        },
+        "em018": {
+          "after": "b661c6fabbc1062b1b8c90ed8bf99a5ff450de3d1aba4c26dfd4130a15631313",
+          "before": "e63b7767d9f91ab8080746bfbab04060563e5ef28b86b0b4ddbd4d9346e856c4",
+          "beforeLength": 11952,
+          "length": 11952,
+          "member": "enemy\\em018\\data\\em018",
+          "type": 168708308
+        },
+        "em019": {
+          "after": "1980f47b441f12c981235c5ff2b5f235cdd3881faa3fce3cd30fbeb582f1ae05",
+          "before": "fdcc50981ce64bef330e4013a9a3376c2fd77e0a593b04cad53c3539564f21ad",
+          "beforeLength": 19680,
+          "length": 19680,
+          "member": "enemy\\em019\\data\\em019",
+          "type": 168708308
+        },
+        "em020": {
+          "after": "d8b551d6c10b13418a0a093b4e59913b06aad74a3f6aab1469d568058d2a1fc4",
+          "before": "3062f6c0da51f440bed4d49c9630559b7c6f255c7dc43708f1f18c260be3204e",
+          "beforeLength": 11188,
+          "length": 11188,
+          "member": "enemy\\em020\\data\\em020",
+          "type": 168708308
+        },
+        "em025": {
+          "after": "b15241bc62b200c581494028d35d6ec8d6e4031ea980080e8421653452d262e8",
+          "before": "507b0ebd79783abb58deb26c26e617f28958a7d7cb83ac3178c8cbe7cea77f73",
+          "beforeLength": 16108,
+          "length": 16108,
+          "member": "enemy\\em025\\data\\em025",
+          "type": 168708308
+        },
+        "em026": {
+          "after": "4c75e30d804098471767839315028dae5394ee37d09090407234fdaeccf3b50a",
+          "before": "d0acfcfc9818c938d5a9e36b00d5936b1bb0246abc0e1d73f7f6ee4dfebaddc6",
+          "beforeLength": 14664,
+          "length": 14664,
+          "member": "enemy\\em026\\data\\em026",
+          "type": 168708308
+        },
+        "em028": {
+          "after": "4d5bd0afa3de88b9a72d3fac66dea62360bd44dc81aa704f9481bef551a620b0",
+          "before": "7f1f7fe76bace87d376b30bc1811bd1426b14b85f8130189bad155c0f91e4792",
+          "beforeLength": 9652,
+          "length": 9652,
+          "member": "enemy\\em028\\data\\em028",
+          "type": 168708308
+        },
+        "em029": {
+          "after": "d24077a0733e062fc60895f80352676ceb64171712aa3b29a9fac3aafab30223",
+          "before": "3b94204ef55ae79b4cf73ad80d29d7b3657693f8fe9bda82d663afb01ee38e11",
+          "beforeLength": 9356,
+          "length": 9356,
+          "member": "enemy\\em029\\data\\em029",
+          "type": 168708308
+        },
+        "em042": {
+          "after": "e75c088ce68d9dc036b5871d338ba7d267cbb583d0c5e4d5c71881e59a8314c7",
+          "before": "827874a6dc0d7d365eb2820273435ed5520606f8398a9cf834e3ae2e673617bb",
+          "beforeLength": 21560,
+          "length": 21560,
+          "member": "enemy\\em042\\data\\em042",
+          "type": 168708308
+        },
+        "em043": {
+          "after": "affc869d334e36a823275fba5f23d25eac01c3de41f06ff62f6faff4c169fcec",
+          "before": "d2017d0b6fd7d8cb62cc08407561a68751e4ad37d838c7f3e65f761d487fbfb7",
+          "beforeLength": 21528,
+          "length": 21528,
+          "member": "enemy\\em043\\data\\em043",
+          "type": 168708308
+        },
+        "em045": {
+          "after": "2892dd3e7f52dc31d9ac61d3c0637ac74fd375ea7d4d24d7a9e610f6f9b9141f",
+          "before": "2eb90654f73c1d828995b80ea34e156011355c734e23c016ef06b041f5fa4782",
+          "beforeLength": 19648,
+          "length": 19648,
+          "member": "enemy\\em045\\data\\em045",
+          "type": 168708308
+        },
+        "em050": {
+          "after": "d56eee87a41795cbe0d488d82aad068a0c063611faf2fbf53011b1d5892b15d9",
+          "before": "9cc68e8c7ca62ceef1fdf84ccd00ab051cd00a75109a1a56bd2b64d99bd4675d",
+          "beforeLength": 1200,
+          "length": 1200,
+          "member": "enemy\\em050\\data\\em050",
+          "type": 168708308
+        },
+        "em056": {
+          "after": "7dd026fbe31f875d011cc8b67c6889e2c23876264ae4b5aecf13aeb311f81376",
+          "before": "3706f15eea27a360e2cd9d49448cc3152f9ccbf9234466c8e3ffb9de47d5357b",
+          "beforeLength": 6016,
+          "length": 6016,
+          "member": "enemy\\em056\\data\\em056",
+          "type": 168708308
+        },
+        "em057": {
+          "after": "b08b32fd8a7170f4d0bbdd1dcb83de4a961cd682d5fefd31d7c66141e756fa53",
+          "before": "bd4e69ddb4f9b7f1aa48701f2dca594a55250448328fcbfc5682cf6583e1063b",
+          "beforeLength": 4532,
+          "length": 4532,
+          "member": "enemy\\em057\\data\\em057",
+          "type": 168708308
+        },
+        "em064": {
+          "after": "5c9b39df9bbbb1f429db184c42109c7f6fe2d71d65c05ee5ab207a94b0a41ebb",
+          "before": "057345999849244a20b1540fdb7293357bdec1abe3971e327e15c0e479033cf7",
+          "beforeLength": 2424,
+          "length": 2424,
+          "member": "enemy\\em064\\data\\em064",
+          "type": 168708308
+        },
+        "em080": {
+          "after": "3d45e448e8368f2bd45a8811eaf651335affceb6514ae2935186fb9810368332",
+          "before": "4e44cc1150de467751ff5e04850c0c4d7aa5175c75db9dfd99580dfb97774442",
+          "beforeLength": 19192,
+          "length": 19192,
+          "member": "enemy\\em080\\data\\em080",
+          "type": 168708308
+        },
+        "em088": {
+          "after": "c899baf6e34889b9ce75615200eb37400cec38a0912653204b3bab0f9b8272d6",
+          "before": "cd8868a77b854c11611704d45916d3940658362796c06c3e1b3a69af220c1554",
+          "beforeLength": 16460,
+          "length": 16460,
+          "member": "enemy\\em088\\data\\em088",
+          "type": 168708308
+        },
+        "em090": {
+          "after": "233e8d0af24634f0c0c2d9c3d863d2465875f0bd35bbf5af39dc5f3b8fba6037",
+          "before": "d30802ad6f4604306aee14cd7ff6686ad11dec4d839379447ab6fca8d8e15189",
+          "beforeLength": 11192,
+          "length": 11192,
+          "member": "enemy\\em090\\data\\em090",
+          "type": 168708308
+        },
+        "em094": {
+          "after": "529d29889f244034e60681f4c331b7c6a4e57fa84fdeec25d34e624942cc629a",
+          "before": "87ca5b62c9ecde050aa57a4410b486506b3b32f90bdd3740470e0b33e137096b",
+          "beforeLength": 16328,
+          "length": 16328,
+          "member": "enemy\\em094\\data\\em094",
+          "type": 168708308
+        },
+        "em095": {
+          "after": "97e5c67ee14ddc3b63668379f356cc406c5135ac09fb192b43cbda0d31b80657",
+          "before": "02a6942b4501e5961746a40164f604d153bd450cb462c6932d3149753ac2098e",
+          "beforeLength": 14664,
+          "length": 14664,
+          "member": "enemy\\em095\\data\\em095",
+          "type": 168708308
+        },
+        "em097": {
+          "after": "4a8b70878f27db76422ba225cc6b9eb4796323ce96f336363f83649d23eadbd7",
+          "before": "07ad1428279879b7b340b36f776566b710aa5b7d421ce465c85c61fdd908cb36",
+          "beforeLength": 9716,
+          "length": 9716,
+          "member": "enemy\\em097\\data\\em097",
+          "type": 168708308
+        },
+        "em103": {
+          "after": "6d6ffae159cf06b2a75dacc116a76b6e261be3055a38188a5f500e782ca5c653",
+          "before": "7a581cc09068a3b1ca4f2f0d08bfff3594873ccc53346d43d986acf70d964e80",
+          "beforeLength": 12152,
+          "length": 12152,
+          "member": "enemy\\em103\\data\\em103",
+          "type": 168708308
+        },
+        "em112": {
+          "after": "4df6a6ec79149fd5685ecf69647721176312e58d092d83958fcc462d605c32b1",
+          "before": "d21272ccd084c4340a8743b3a186ad317231bc4a27d301e4536578cebb2a901e",
+          "beforeLength": 19680,
+          "length": 19680,
+          "member": "enemy\\em112\\data\\em112",
+          "type": 168708308
+        },
+        "em113": {
+          "after": "37707b5838b6c57ed1473889798fbf58582e0ff7d866958b06c32cb5d26fb221",
+          "before": "15ec7687f3bf49a27ea941b9e69af16a5139eec583578f1b83cd1d01df975514",
+          "beforeLength": 21560,
+          "length": 21560,
+          "member": "enemy\\em113\\data\\em113",
+          "type": 168708308
+        },
+        "em121": {
+          "after": "a5be5efa233c59f8c8458bd3cfa30938e1edc8ef8a78ac0a5498f87c6d6739b8",
+          "before": "6693241c9da647d0ac2cc060b5065edba1a5a5596d4820888709983d3dbd8c78",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em121\\data\\em121",
+          "type": 168708308
+        },
+        "em122": {
+          "after": "e946c953bdc3c2a14d668602cdeca4251f9d64c1a9d5086d113eea9579809fc8",
+          "before": "6ded530b957495da92863ebbde761d6c7c02f1831ed610415dc31141d84f53c2",
+          "beforeLength": 16460,
+          "length": 16460,
+          "member": "enemy\\em122\\data\\em122",
+          "type": 168708308
+        }
+      },
+      "m01": {
+        "m01a08d-a-cam": {
+          "after": "20a40c0db49a38300c76899880e8799dcfd4c2199afa988326cd094dd6d9a63e",
+          "before": "eb349659132c54c9dc574cf0927e4d7096bee8f9d9231de900c5db40845e617d",
+          "beforeLength": 27886,
+          "length": 27886,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-cam",
+          "type": 1375500191
+        },
+        "m01a08d-a-g00": {
+          "after": "ed63d862cd8be771b7b6afd5e910d93b8ed5d1ddda642b41f4110631ffc5609d",
+          "before": "b62370f70ca828a23afa62e093cf1c58338dcb653ed0563c0963f16e24cd4757",
+          "beforeLength": 147912,
+          "length": 145082,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-g00",
+          "type": 1375500191
+        },
+        "m01a08d-a-g00-shell": {
+          "after": "8ff6c217501880ecd2e9001c951c5e80caf06d48bb374dbb156a9e592443f960",
+          "before": "c6877959e715c77e7cad785e73a8c5c916d3fba1f8bb3c56eec9dfb4d94a8d88",
+          "beforeLength": 64998,
+          "length": 64998,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-g00-shell",
+          "type": 1375500191
+        },
+        "m01a08d-a-w00": {
+          "after": "6e39bc1f0291f491795311930926e8264fa32e19e6caef57f3a02b3c6d1a05db",
+          "before": "a5510a0f4e5d57ec659b900af6258160566d7981868a43f4470ea7eb6b10b293",
+          "beforeLength": 57120,
+          "length": 50986,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-w00",
+          "type": 1375500191
+        },
+        "m01a08d-a-w00-shell": {
+          "after": "b49fbf150fb610f0b92107a4587761f04fa84d3bfac37906bc919a6a7b0fc460",
+          "before": "d6ead12a968622f2088c1dedb859b80f3598fbc95c8a9d23bedffaf73b6a4e89",
+          "beforeLength": 61194,
+          "length": 57024,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-w00-shell",
+          "type": 1375500191
+        },
+        "m01a08d-info": {
+          "after": "6f0e2edcf1415902f86a7005edc98f473f27fe82544e50a8b25d291291b934a2",
+          "before": "de8872f823b2fd8e26c85b00692a968e8d3d8ff5f3c6eb879514a2725a06ce01",
+          "beforeLength": 308,
+          "length": 308,
+          "member": "stage\\m01d\\m01a08d\\m01a08d-info",
+          "type": 106132949
+        },
+        "m01d": {
+          "after": "7fee061654cb107de91ec69f219efdf5875c14671be1227c69c288c437826ef7",
+          "before": "d67abdb0e1c6032714020a75f0914fb3034a4d4a2b90363f1ff3f7347182489f",
+          "beforeLength": 4784,
+          "length": 4784,
+          "member": "stage\\m01d\\m01d",
+          "type": 1383557809
+        }
+      },
+      "m01a08": {
+        "m01a08d": {
+          "after": "effe520d206de4f8c147cff0d070f74f6211bff30f4eb45f537d83f8b2f55077",
+          "before": "fa7e0dd0c66cd1bafeb70d786c1106a2e3f29275f92d1bc071e9027d64026417",
+          "beforeLength": 457918,
+          "length": 457918,
+          "member": "stage\\m01d\\m01a08d\\m01a08d",
+          "type": 1486968918
+        }
+      },
+      "quest00": {
+        "m00102": {
+          "after": "8d85628f5c753ba18a65a7f9b39f0899df0e3630bdd79325f7d8d405bd8fe7c7",
+          "before": "d324c196502bb17deba65fe46bb357b9404d42eb5ac5cd28b597d8bebda50228",
+          "beforeLength": 5536,
+          "length": 5536,
+          "member": "loc\\quest\\m00102",
+          "type": 465555854
+        },
+        "m00201": {
+          "after": "6e49d15410f25e9d7d760d7679977f443d230a7b957b698d1a8a4db12d5afa86",
+          "before": "8e577eab64d31dbe1866b3361c83ebb9a394b9dc2c2b39f15df4c603956d0967",
+          "beforeLength": 6496,
+          "length": 6496,
+          "member": "loc\\quest\\m00201",
+          "type": 465555854
+        },
+        "m00202": {
+          "after": "62bf6b8463a49bf1abaec1b463dcbb3750c32a5d09f3c8f6eb274dbd2d225a10",
+          "before": "4ca45330d0f80e054ccc7e59faef2b820ff8cad28d90b035d7f22d4193c0e418",
+          "beforeLength": 6208,
+          "length": 6208,
+          "member": "loc\\quest\\m00202",
+          "type": 465555854
+        },
+        "m00203": {
+          "after": "d926db13f93e92547f633fda8df641d253403c20e9db045932fafb1e55599467",
+          "before": "f00af64e95777473a9a0de80aa3daedc5c8da9b1ed8fe29fcb043e58da6938e8",
+          "beforeLength": 6112,
+          "length": 6112,
+          "member": "loc\\quest\\m00203",
+          "type": 465555854
+        },
+        "m00204": {
+          "after": "f0c1456525fcef7dd3ff8a99d1575ff2ee398ef522568fd5713cfdec956651eb",
+          "before": "5aaefc1466a150967952cfcdc6ccec926a63e3e8a99e23382554b825a5f4e2c6",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m00204",
+          "type": 465555854
+        },
+        "m00205": {
+          "after": "aa727315a3972ef06ec928d67524300620fa06093812f9eb16e91651bb66acda",
+          "before": "de8457a1f5a3fe336a5453681b860db7f7276abc7f5a820cb13dfcfa3da55ce3",
+          "beforeLength": 7104,
+          "length": 7104,
+          "member": "loc\\quest\\m00205",
+          "type": 465555854
+        },
+        "m00206": {
+          "after": "868eead3f238bed04f38b50a38eb76f7ee720e86c98234f7387ec958f37f4be4",
+          "before": "b5cbe01bf86c625e45846d345bae899bf6e29593810e4a7ef98f7ed89690e1d3",
+          "beforeLength": 8352,
+          "length": 8352,
+          "member": "loc\\quest\\m00206",
+          "type": 465555854
+        },
+        "m00207": {
+          "after": "7bfeb3aeaa14545c5c9021ca1a04f735e67a3a0505747f096705bd6fc2ac88c1",
+          "before": "171ec89e23dcbf42875886a2ffe7fc5fc779c41780e060b0974d707915e50708",
+          "beforeLength": 6624,
+          "length": 6624,
+          "member": "loc\\quest\\m00207",
+          "type": 465555854
+        },
+        "m00208": {
+          "after": "8dd39e0877c23c6f2e595df30eb75915b58ed78fb35f21110bbce9cdb6fd7bf7",
+          "before": "89a267f0db52ecae1c9c9adc0293d024562603c6a9a03b2df7efa464ecf388e6",
+          "beforeLength": 6496,
+          "length": 6496,
+          "member": "loc\\quest\\m00208",
+          "type": 465555854
+        },
+        "m00209": {
+          "after": "92f528f4518d4f9792ba1d5b3965fee74bdf70d0b617fba80195962e57f73520",
+          "before": "eee6b45c2231b81f2ba3d68629eaec0ced6836083f22aa99e48e9cc5db523dbd",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m00209",
+          "type": 465555854
+        },
+        "m00301": {
+          "after": "df4627ab0ed03e372036f9176b2552822ca18bd99a1f7ebf23435b65d74be58a",
+          "before": "f289a7246ca301458138dbb9a4b7578fd8f7feb6268a899048996e42ba1e8256",
+          "beforeLength": 6720,
+          "length": 6720,
+          "member": "loc\\quest\\m00301",
+          "type": 465555854
+        },
+        "m00302": {
+          "after": "8f780d4035fb59709aa207c0b9152dc4a9e2b753094d247a650e51c0ab3cfa91",
+          "before": "11c2b93bf130f07ad7f31d90075b523ee722c554b5eb1da2db02e28d78c0f06a",
+          "beforeLength": 6336,
+          "length": 6336,
+          "member": "loc\\quest\\m00302",
+          "type": 465555854
+        },
+        "m00414": {
+          "after": "6c4f61faa95aa212ac77f83f49ad3e11ff9638575db26ebd390ba20a4136abf0",
+          "before": "ab6d5d2d64b0a007b8877ebad392238434fb2ef6bd0c3d4b042a5a9de5b45c49",
+          "beforeLength": 8128,
+          "length": 8128,
+          "member": "loc\\quest\\m00414",
+          "type": 465555854
+        },
+        "m00501": {
+          "after": "07267d313d5355ee41f0ece4883dff6226fb50a41a70335fc673cc2d54a9fd04",
+          "before": "37591c6514d713470588a969ee99bfe078e96605a616abb36079d4c3ef753d34",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m00501",
+          "type": 465555854
+        },
+        "m00517": {
+          "after": "75e2b7c962be24e62b2b8c1c3b2e042c8f5b233c80e6c6b0b98eabf5caa90a93",
+          "before": "ce8c5e9f59ade85c018b2ee478ba8f35a6ebeee36a37e289c7d8528671d17e10",
+          "beforeLength": 6720,
+          "length": 6720,
+          "member": "loc\\quest\\m00517",
+          "type": 465555854
+        },
+        "m00604": {
+          "after": "06a73b75b016fa92280fc0545b46f2f7604914f6b8131107a24b2b26cf83294e",
+          "before": "11d415b5a2f3eb90395da83fdc8e7995c5a30a37328f6fc500194d4667a07698",
+          "beforeLength": 6496,
+          "length": 6496,
+          "member": "loc\\quest\\m00604",
+          "type": 465555854
+        },
+        "m00605": {
+          "after": "107701e761820d180135264ff8bb26ac2b14e8d439288a4d5b3acbe6bd8f9d96",
+          "before": "f01962dd9c408383cfa41738d9bc9e3f21bd0fe92d004818502536d1210569bd",
+          "beforeLength": 6752,
+          "length": 6752,
+          "member": "loc\\quest\\m00605",
+          "type": 465555854
+        },
+        "m00606": {
+          "after": "ea9221f2bc16a6d82026e4f668cdf9b1ffb9381fdf5cc791a6a56e7957dde2d7",
+          "before": "bf7d3f1b3c033b54fcf843b5b55e16115db105a06e9c4058cad2f943c72e0d41",
+          "beforeLength": 6432,
+          "length": 6432,
+          "member": "loc\\quest\\m00606",
+          "type": 465555854
+        },
+        "m00703": {
+          "after": "da666a97b048fea68a84f8800a96dece8a15ddce53f7d5f3dd7629fe56d0cc4b",
+          "before": "2fec1111e2de83b2d973d5778fe9fc9ed3e7df9398c7e6871ec202523b1eef9f",
+          "beforeLength": 6848,
+          "length": 6848,
+          "member": "loc\\quest\\m00703",
+          "type": 465555854
+        },
+        "m00707": {
+          "after": "e5b0be1abd176cf2eb6dc51d0b0340228474cbe648cee2f07770fd105275fe7d",
+          "before": "60774e1f6cd4845c28e2f257be0543628a70acec8fe0b2ac9e5f61debf6c1298",
+          "beforeLength": 6848,
+          "length": 6848,
+          "member": "loc\\quest\\m00707",
+          "type": 465555854
+        },
+        "m00819": {
+          "after": "13eb03de1a05938e0e66f03726401890dd8a4d95d2b1462891195fe0529d49dc",
+          "before": "e1fcb1a59be6cec34d3e40e187444bde5633f96148fd6f549138721985e2cc74",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m00819",
+          "type": 465555854
+        },
+        "m00910": {
+          "after": "ff56914564d0013081202e4a69107ec0056f4640ec5ac51255fc0df2dc0207db",
+          "before": "f0d68903b248d8bb1661b9e78c1d2600006bc068e407de4ca188da72c083f433",
+          "beforeLength": 7040,
+          "length": 7040,
+          "member": "loc\\quest\\m00910",
+          "type": 465555854
+        },
+        "m01019": {
+          "after": "e179dc0fd2d37e38153f7ac432392ab6097d81214483fe9cf26ad60cfb8c9c15",
+          "before": "e95f450534663defc4c6258ec41170d99e1b7299bbe94e610ba8d99567c6d879",
+          "beforeLength": 6592,
+          "length": 6592,
+          "member": "loc\\quest\\m01019",
+          "type": 465555854
+        },
+        "m01020": {
+          "after": "4d3a77f99c70a10c4c87c2b473aaae93b32ecb2de61957ebe41e9d8264085bca",
+          "before": "05e5e2bfefcef220fcc1912d787fa24856b30bbac2fab83327a92793bf47eff9",
+          "beforeLength": 6752,
+          "length": 6752,
+          "member": "loc\\quest\\m01020",
+          "type": 465555854
+        }
+      },
+      "quest01": {
+        "m10101": {
+          "after": "57ff528d19b668b0ed28aff090ec720a6ac3f5435df64ac542cb2a9a0f8f1e22",
+          "before": "5a3c7958809ffa1ba827777bf1637ade1bb372d293a8eefcaffd9c62f5d3b5d6",
+          "beforeLength": 6080,
+          "length": 6080,
+          "member": "loc\\quest\\m10101",
+          "type": 465555854
+        },
+        "m10103": {
+          "after": "25c8f5ce3b7ecfd36733a988bdf7ed594d715e4e620b52ae1a249617422d2831",
+          "before": "3111725fdd2b5f51bcbce2b7f3c5784510d0675728373c3ba9477d6829a20d25",
+          "beforeLength": 6432,
+          "length": 6432,
+          "member": "loc\\quest\\m10103",
+          "type": 465555854
+        },
+        "m10105": {
+          "after": "9b86112596a47a2d0fed9f2c1c38c6f92f32ab8be63c501e8b5aba43fb6f18f7",
+          "before": "afedc998f44dfa7ebef78ad800002c66c90ef79732abc645f5b2d8d3a4246271",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m10105",
+          "type": 465555854
+        },
+        "m10106": {
+          "after": "810d48a172440d06ebebe2d651d99cb4801dd9a5776465accafbfd3d6f2c48b8",
+          "before": "ca250b8af8ecb0dfd72c4bc9785ad724ecd1776ee39b67930646e3812ed11353",
+          "beforeLength": 5792,
+          "length": 5792,
+          "member": "loc\\quest\\m10106",
+          "type": 465555854
+        },
+        "m10110": {
+          "after": "1754ed82fefb4c7e66d1a3cf56dd1ce023da07a6be0636fc4b70c4ece928b5aa",
+          "before": "fadad0c7472d73373c638a8a3df910b3fafc5356a790bc004fbca28c865ca29e",
+          "beforeLength": 6144,
+          "length": 6144,
+          "member": "loc\\quest\\m10110",
+          "type": 465555854
+        },
+        "m10111": {
+          "after": "faece72c15bbc2a8fbfd76b327534357c277556deba6b9f2afa8ee8ffdad2f41",
+          "before": "f627f055d8faf9315d4e531404c1b9c4afc3131d97043620c5efe1ec9f74ece6",
+          "beforeLength": 6016,
+          "length": 6016,
+          "member": "loc\\quest\\m10111",
+          "type": 465555854
+        },
+        "m10112": {
+          "after": "2b8d20016012f6483344d39455813e6b33366040e14f3c6fc62d5e34e1dd491e",
+          "before": "df01227f938c97f6666e519d8a7bbe05831c845a12a050ac0e530ba5faa051d9",
+          "beforeLength": 6080,
+          "length": 6080,
+          "member": "loc\\quest\\m10112",
+          "type": 465555854
+        },
+        "m10116": {
+          "after": "2e6b10d0ce858194e2d1785a4224bd001c2021912a72d3559e2e1c0fc2ec485e",
+          "before": "a2e19f05be9f7e1138424b470fc399a2a44f3e94352afa0268d80ce2ae38d99c",
+          "beforeLength": 6240,
+          "length": 6240,
+          "member": "loc\\quest\\m10116",
+          "type": 465555854
+        },
+        "m10212": {
+          "after": "247d974c5f2ae2ea87e1e8330c8ba15df2649bc64b83c4453ae8504277f8f72e",
+          "before": "6776d3d00963d6e8a579bad945665fd02b5d4b83e7849d6ee2967e3777a579cf",
+          "beforeLength": 6208,
+          "length": 6208,
+          "member": "loc\\quest\\m10212",
+          "type": 465555854
+        },
+        "m10301": {
+          "after": "a523af95310c0edc7d3561b075430c2e075fce5ad095c92367ee7b807842c8e4",
+          "before": "5811e837f04ced040dd6f733cc945bccbd1c75dbcb6141101dbc3abb2a271fdf",
+          "beforeLength": 6336,
+          "length": 6336,
+          "member": "loc\\quest\\m10301",
+          "type": 465555854
+        },
+        "m10308": {
+          "after": "243731e10873916886d30e4990f504045c710e89b760631b08908d45fcd66237",
+          "before": "11b682011ac7a2f0d71b0ea6a2c3559f84589656a97a9c8ef57fab87a033a69a",
+          "beforeLength": 6336,
+          "length": 6336,
+          "member": "loc\\quest\\m10308",
+          "type": 465555854
+        },
+        "m10316": {
+          "after": "2c92f542bbe1bf7f5b7bf82e88e0ea671063f7871961a57ca7611af4f890c06d",
+          "before": "3aaeab22757ff4d7dd4bf8504ff27b5095561b54314dda2ffe4d9e42cc479ab8",
+          "beforeLength": 6368,
+          "length": 6368,
+          "member": "loc\\quest\\m10316",
+          "type": 465555854
+        },
+        "m10317": {
+          "after": "3b69575c118df8a7b40e301cee49d1587e90a17ec6777233452432375bfb9a8f",
+          "before": "863f97d22760f1168ab0191a796dedad5ac0801c858307fcd87dfb2a6476d7a2",
+          "beforeLength": 6592,
+          "length": 6592,
+          "member": "loc\\quest\\m10317",
+          "type": 465555854
+        },
+        "m10402": {
+          "after": "18cd9b105da5ee0756389031ef9434b6afc8b980f4cfcfe2ccc2b61197719d63",
+          "before": "f50717e2bbd2aa07c0b640e8d8124c4a7113efd3419c0635156f944ddb5de359",
+          "beforeLength": 5920,
+          "length": 5920,
+          "member": "loc\\quest\\m10402",
+          "type": 465555854
+        },
+        "m10407": {
+          "after": "4f35ab0a21e2693bc4a0997fc2cd8fff345d9f6be389903febd1d1df221e9bd2",
+          "before": "714978f3d2f99dd92c96b1a2cdee988743653c8698dd8a1c62bdf5fea17a6ab9",
+          "beforeLength": 6176,
+          "length": 6176,
+          "member": "loc\\quest\\m10407",
+          "type": 465555854
+        },
+        "m10415": {
+          "after": "9b0c47e89c187a01579c1e2182355738b5b939b4af419be805b0fa00561d03e0",
+          "before": "b5bc77db7bc125207f49dd29ad7b967c8f07a712cbc4c801317b474087815b44",
+          "beforeLength": 6240,
+          "length": 6240,
+          "member": "loc\\quest\\m10415",
+          "type": 465555854
+        },
+        "m10522": {
+          "after": "f2827a887c8fbcb2733bb36f2175297efeaa75c701455d000e76220d5c1d4922",
+          "before": "6e04fbe0b7fed404a8667d5b1c90792d01f9f8a83005e8fcff148fb69d4d0e8d",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m10522",
+          "type": 465555854
+        },
+        "m10523": {
+          "after": "80c0fbad030be895fb604a41ecba4b171de1042fd1f14e637d6d199df941b4ab",
+          "before": "c8f30b73bb7b6d4561652743adeed664fc4a41daa48d9c20c9b44a3fd5efaa93",
+          "beforeLength": 6592,
+          "length": 6592,
+          "member": "loc\\quest\\m10523",
+          "type": 465555854
+        },
+        "m10526": {
+          "after": "93af81ed7254b5b5a2c0ac224bde0d76672d0d0ab2e806b09962140f93198d50",
+          "before": "5d436582b749128ca2b605b70254571061bed6da8627db786344e2e148aaf3de",
+          "beforeLength": 6688,
+          "length": 6688,
+          "member": "loc\\quest\\m10526",
+          "type": 465555854
+        },
+        "m10708": {
+          "after": "ed71c9675d7c7972884764f84688c6199b5dd1c2f71819e2a8ca2295c08cbb10",
+          "before": "1a2e89e3dd32b2a55c4c4f2e682c3ebe5875f444b4a79a0dc7b3c0a4744587ca",
+          "beforeLength": 6528,
+          "length": 6528,
+          "member": "loc\\quest\\m10708",
+          "type": 465555854
+        },
+        "m10713": {
+          "after": "ba8fa9767b497f14b954d2fc1f06e67117cb11137d47236ede8eafc6957c213f",
+          "before": "9eadfb67076818b434de0338b6f0df2c1c3a0296da2b8ec3d35156570d28e98f",
+          "beforeLength": 6368,
+          "length": 6368,
+          "member": "loc\\quest\\m10713",
+          "type": 465555854
+        },
+        "m10804": {
+          "after": "ae90dc5535fa31b727b2f4a930c057975632d07a57651999ba185feccff42828",
+          "before": "d67da50cbfa44a0c7bc3ea364383a5b8b78a6513efb8005a1247c48332cdb882",
+          "beforeLength": 6464,
+          "length": 6464,
+          "member": "loc\\quest\\m10804",
+          "type": 465555854
+        },
+        "m10805": {
+          "after": "36d42ec6f6dc7ae349a529e6dd424ab5b5568b1630a8a87f8847e93138521e9d",
+          "before": "20843b1ac65310fb87bceee3ab66f2a9936a05d2d4283999ed69f0be1b8c3246",
+          "beforeLength": 6016,
+          "length": 6016,
+          "member": "loc\\quest\\m10805",
+          "type": 465555854
+        },
+        "m10807": {
+          "after": "da8aa12b3cc0819ebc55b9c9b6b6ee0d21443deda8b52232ec05820c0f940fbe",
+          "before": "8b3a9e4bc1697b149599fabbd96689638016bc10859273a90ba2b0e01194586b",
+          "beforeLength": 5920,
+          "length": 5920,
+          "member": "loc\\quest\\m10807",
+          "type": 465555854
+        },
+        "m10811": {
+          "after": "390869f048d4d1d301fd55729d1d73bad6955582251a13a52a74b4a7bb0ea688",
+          "before": "886a15ac965ae5280a861340ec12fdce8f2c15f898a553ae9941b1e74e8c820e",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m10811",
+          "type": 465555854
+        },
+        "m10818": {
+          "after": "65acedccc45c61145cdc55c61950e3c0ea808052fc264b5c5ae876fa3e568e75",
+          "before": "df8b2e2fdb0b1199bed64d944451973265cd9f7ce158851e3dfc4eaba4d68ea9",
+          "beforeLength": 6144,
+          "length": 6144,
+          "member": "loc\\quest\\m10818",
+          "type": 465555854
+        },
+        "m10834": {
+          "after": "17fe1bd6938a4cdb00e7e35314f1351296058deb96d859a464f9cb339e2ac76b",
+          "before": "0cbe173dde0fee861dc9afdb9d7caee1856b0e00a5b82e0c791ab0e59023a878",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m10834",
+          "type": 465555854
+        },
+        "m10901": {
+          "after": "1d3a9846b7f6987ce9e63fcb42a6a652236c32dbfd303e1228db36153f47f23e",
+          "before": "98e5be07985f5899a594361032deb0673bdebfc77cad1991ac801f5947ccd347",
+          "beforeLength": 6368,
+          "length": 6368,
+          "member": "loc\\quest\\m10901",
+          "type": 465555854
+        },
+        "m10919": {
+          "after": "ef56ad9360ea3c256b99ba60f881ff32cdd898db961d9015e515325fa248fc9a",
+          "before": "b5a7778a8e35e3597bbd449d3f517e331052a1d4fca7e926e29b6030dfdd5e07",
+          "beforeLength": 6624,
+          "length": 6624,
+          "member": "loc\\quest\\m10919",
+          "type": 465555854
+        },
+        "m11009": {
+          "after": "4e08ee0b090bac559559a63b83249f757e270dc680e7713974b4f59334bf86b8",
+          "before": "d31d5e8636190da4a5b76043efb1dba268f26ff74d183e94712cd4e2b962e971",
+          "beforeLength": 6528,
+          "length": 6528,
+          "member": "loc\\quest\\m11009",
+          "type": 465555854
+        },
+        "m11031": {
+          "after": "96875e0b0afa978d84d8d40293c57d1f46053652d56829fdd9d6ef63162bf099",
+          "before": "afcb2a707d0a0c039bf28f670af34ffb6964683f12a2b849bff1d1aac1027b6c",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m11031",
+          "type": 465555854
+        }
+      }
+    },
+    "packages": {
+      "Complete45": {
+        "entries": 45,
+        "path": "Azahar/EUR-Complete45-Azahar.zip",
+        "sha256": "9ea60a75c76254ef9165fbdaa2cc9a073e2e3eabe05283ebbcef264d51508bb9",
+        "size": 42268349
+      },
+      "Delta45": {
+        "entries": 5,
+        "path": "Azahar/EUR-Delta45-Azahar.zip",
+        "sha256": "1596f9d7e7f24d39101b7714f26902c1d8ba2a2622d38b90851b1d819a055382",
+        "size": 4863123
+      },
+      "Rollback": {
+        "entries": 5,
+        "path": "Azahar/EUR-Rollback-Azahar.zip",
+        "sha256": "3ace3139065785b51fa2caf548bcdf136631228c8409bef29af61e769bd7ce67",
+        "size": 4882937
+      }
+    },
+    "placementSummary": {
+      "changed": 441,
+      "changedByKind": {
+        "Boss": 10,
+        "EMD": 287,
+        "Invader": 1,
+        "Small": 143
+      },
+      "records": 467
+    },
+    "program": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+    "sourceInventory": "532723d1a2dfd4de4179a2cb859eed6110c282d650e50c184a52e81655e1de33",
+    "title": "0004000000126100"
+  },
+  "JPN": {
+    "base": "d0c9aad02077be648b154090b50c0f8ebfa71805dcbdb510e5c27cc5cab9c3e0",
+    "files": {
+      "em_data": {
+        "action": "replace",
+        "length": 469431,
+        "original": "1db9c6ec8ac38a1783059e2d429d0ccf09d93104af821066335f7290ec50d66e",
+        "path": "load/mods/000400000011D700/romfs/data/em_data.arc",
+        "previous": "f66152bb6d5a3cb014073e0f4b9a2ea68a054314528efe341a2776a2310d90f2",
+        "result": "3a889d8f222c5c79c3f4e1c0c24f37b8d1290512b2e6f3cef5a979ff35b548a7"
+      },
+      "m01": {
+        "action": "replace",
+        "length": 2591001,
+        "original": "41ef3a66095f7b93371a9a48b6e3f626b9a3d8cde2a5c35a7c5e1b05ef299a91",
+        "path": "load/mods/000400000011D700/romfs/data/m01.arc",
+        "previous": "1cb15493176adc666a3c9fda202f71e5b27b10a86d91795a264e0cb42d4b1ac1",
+        "result": "f300b36efca38edc229ae68fad03a7999b97f99216f3d8666a0f9532524e517d"
+      },
+      "m01a04": {
+        "action": "keep",
+        "length": 700043,
+        "original": "324901febe294817a67ac4fb1c44100a3b7ae1ae7167d72e59e45db113ecce1f",
+        "path": "load/mods/000400000011D700/romfs/data/m01a04.arc",
+        "previous": "2bfeb0745dbab7c6f2da1c686f1bbc812a870c8a10caeacdd8c6b89cc70cec7d",
+        "result": "2bfeb0745dbab7c6f2da1c686f1bbc812a870c8a10caeacdd8c6b89cc70cec7d"
+      },
+      "m01a06": {
+        "action": "keep",
+        "length": 635146,
+        "original": "786e80e6d3cdddebf049040da387332150afe4e2816d1554879cbcbb97738dfb",
+        "path": "load/mods/000400000011D700/romfs/data/m01a06.arc",
+        "previous": "a459a321896ed9f05e9794330331ded38a5de9b58c09c580a8870923684bbc7f",
+        "result": "a459a321896ed9f05e9794330331ded38a5de9b58c09c580a8870923684bbc7f"
+      },
+      "m01a07": {
+        "action": "keep",
+        "length": 659431,
+        "original": "a1bd32fdfedc61db2c72cade4f86d3f29fe15f2450567b7aad89aeb4d81da983",
+        "path": "load/mods/000400000011D700/romfs/data/m01a07.arc",
+        "previous": "08b0b793690ce8132554e0e23d6e2708f41cb06a422ea05729f1f29e48ee7921",
+        "result": "08b0b793690ce8132554e0e23d6e2708f41cb06a422ea05729f1f29e48ee7921"
+      },
+      "m01a08": {
+        "action": "replace",
+        "length": 700271,
+        "original": "c5080c0a6bc5575c2ce04e3bdffeb2976a2cd7a12f2913ecd95367332d8f84f7",
+        "path": "load/mods/000400000011D700/romfs/data/m01a08.arc",
+        "previous": "d941ff0b7e1c46a51daa8af6d2674c1438020d5ac0bac32e757b972a8993bad8",
+        "result": "fcb3c5cf5be606db7b584bc01ddc0c6b762185b17a5a9e60343036e954ee5df7"
+      },
+      "m01a09": {
+        "action": "keep",
+        "length": 824328,
+        "original": "e7297923bbded31d8e32450ecc4e6e6ca8b51c49ef6b1f9f88e53e6468d6f1cb",
+        "path": "load/mods/000400000011D700/romfs/data/m01a09.arc",
+        "previous": "437b55fbfc717bc65de39c58468f4b8cf9c229933cc1effc7046f9761f9c3f82",
+        "result": "437b55fbfc717bc65de39c58468f4b8cf9c229933cc1effc7046f9761f9c3f82"
+      },
+      "m02": {
+        "action": "keep",
+        "length": 1986410,
+        "original": "0badb44b3c4c0c5bb17062c84a1bfa3ed2ec757996ee502ad051cec8f3db0a58",
+        "path": "load/mods/000400000011D700/romfs/data/m02.arc",
+        "previous": "b5802c3a97a6405c1802f8b952be6028a54e6a73ed98628620fc1ac2292cbb64",
+        "result": "b5802c3a97a6405c1802f8b952be6028a54e6a73ed98628620fc1ac2292cbb64"
+      },
+      "m02a01": {
+        "action": "keep",
+        "length": 923974,
+        "original": "4bd9a3569570152220459e23d5d8f919f78ec3c435d29334da787d17458903b7",
+        "path": "load/mods/000400000011D700/romfs/data/m02a01.arc",
+        "previous": "b031e56684da3ffec5a6450130af99ba1b56582ff511bef37ce90aa025261d3e",
+        "result": "b031e56684da3ffec5a6450130af99ba1b56582ff511bef37ce90aa025261d3e"
+      },
+      "m02a03": {
+        "action": "keep",
+        "length": 485486,
+        "original": "965f92b544e82d50bbcbe149c8b00b15380c300f57094072a8f3f983942bdc0a",
+        "path": "load/mods/000400000011D700/romfs/data/m02a03.arc",
+        "previous": "19f31872b17c5a356fb069a2a395130da46400e11862d506576863e7e75141d8",
+        "result": "19f31872b17c5a356fb069a2a395130da46400e11862d506576863e7e75141d8"
+      },
+      "m02a04": {
+        "action": "keep",
+        "length": 734987,
+        "original": "1b36798d9f5215f37696b8645dd49943828e080967c734e3a24f15b23cecfc14",
+        "path": "load/mods/000400000011D700/romfs/data/m02a04.arc",
+        "previous": "9d35f9acfc19cfeef4487f9aed5b3e537e33d2003d015e350b9562b4eab6105d",
+        "result": "9d35f9acfc19cfeef4487f9aed5b3e537e33d2003d015e350b9562b4eab6105d"
+      },
+      "m02a06": {
+        "action": "keep",
+        "length": 547795,
+        "original": "3f727a84f7c6bad439f55a5b63a3ea5903454d3abebb9ca3e5f4d6bb243dd9c3",
+        "path": "load/mods/000400000011D700/romfs/data/m02a06.arc",
+        "previous": "033d2092aad6031203ac131cda87581907ce3bb82b11a259868a6bd6349f76f2",
+        "result": "033d2092aad6031203ac131cda87581907ce3bb82b11a259868a6bd6349f76f2"
+      },
+      "m02a07": {
+        "action": "keep",
+        "length": 690435,
+        "original": "1d2b7ea292b03dabe33422bf9927265627726fd001c849690fa2e8673340db57",
+        "path": "load/mods/000400000011D700/romfs/data/m02a07.arc",
+        "previous": "041f0a88e4bd692c35edc41b29a72c91fa349f6bf4b45cbc63ad2dec478dbf8c",
+        "result": "041f0a88e4bd692c35edc41b29a72c91fa349f6bf4b45cbc63ad2dec478dbf8c"
+      },
+      "m02a08": {
+        "action": "keep",
+        "length": 694773,
+        "original": "9c050ccaa2ad4b48fee3f31897fe9bc17ca48446e11c2a97d1d29fdc5c0a51ef",
+        "path": "load/mods/000400000011D700/romfs/data/m02a08.arc",
+        "previous": "f99acc5ad4a9f7643aa6d09f3de4116e4314cfddeea4c1b812a8f0f310799104",
+        "result": "f99acc5ad4a9f7643aa6d09f3de4116e4314cfddeea4c1b812a8f0f310799104"
+      },
+      "m02a09": {
+        "action": "keep",
+        "length": 783665,
+        "original": "a6b86cd7392b7f9b12eebfb905f20869be048e86b8069e5706c379b3206f726a",
+        "path": "load/mods/000400000011D700/romfs/data/m02a09.arc",
+        "previous": "d5faac56a1cee9b8d85b864855a849325940cdb118045b082f8fb9d1f609c807",
+        "result": "d5faac56a1cee9b8d85b864855a849325940cdb118045b082f8fb9d1f609c807"
+      },
+      "m04": {
+        "action": "keep",
+        "length": 1495341,
+        "original": "506bc24a774835d5ea4faaa79e9b6e1cc396a04b76901acd20023ffdd877c924",
+        "path": "load/mods/000400000011D700/romfs/data/m04.arc",
+        "previous": "8e83d36ab5b4f1d6a7e177586267b5aef1cb6848905122e7867372386df383a8",
+        "result": "8e83d36ab5b4f1d6a7e177586267b5aef1cb6848905122e7867372386df383a8"
+      },
+      "m04a03": {
+        "action": "keep",
+        "length": 584051,
+        "original": "7539ea32fb5bdfbfc042efbe77cc15b679c62c6fc44fc2d62969c381276a9267",
+        "path": "load/mods/000400000011D700/romfs/data/m04a03.arc",
+        "previous": "0201eb4785240eb6a6e694d153bba263ed7b07984293acf43ff4061481107b73",
+        "result": "0201eb4785240eb6a6e694d153bba263ed7b07984293acf43ff4061481107b73"
+      },
+      "m04a09": {
+        "action": "keep",
+        "length": 491365,
+        "original": "d6f2e3a2f64c43d852bdd42fa85986ac5fd54a0da7b16d5d5fe4850a32b1211f",
+        "path": "load/mods/000400000011D700/romfs/data/m04a09.arc",
+        "previous": "b603bb692422de749c5cbc85062f5b7cb870944f3196f8f5b9463a7d74979da6",
+        "result": "b603bb692422de749c5cbc85062f5b7cb870944f3196f8f5b9463a7d74979da6"
+      },
+      "m05": {
+        "action": "keep",
+        "length": 1577651,
+        "original": "c2f1ef397c1da303b2aec28cd9313a0997e4e377216af522613105a0736f2167",
+        "path": "load/mods/000400000011D700/romfs/data/m05.arc",
+        "previous": "8f7c415997d2b2e196b718563321c3b5c7d3e53c7fc6071f63594d57be05cf3d",
+        "result": "8f7c415997d2b2e196b718563321c3b5c7d3e53c7fc6071f63594d57be05cf3d"
+      },
+      "m05a03": {
+        "action": "keep",
+        "length": 679190,
+        "original": "05fdbef8d6e706caede98a4cad7b85bdcf48d0124d95d1cd28a0f4b28aa7d884",
+        "path": "load/mods/000400000011D700/romfs/data/m05a03.arc",
+        "previous": "92c9b4ae4534b584b9ad78085a2d5bd041a58c15815ca8e1b63b54827572bc90",
+        "result": "92c9b4ae4534b584b9ad78085a2d5bd041a58c15815ca8e1b63b54827572bc90"
+      },
+      "m05a05": {
+        "action": "keep",
+        "length": 777418,
+        "original": "61ebb09718dfb1f8306ec08e0c9247844add84953c854f68094648fd0483d29d",
+        "path": "load/mods/000400000011D700/romfs/data/m05a05.arc",
+        "previous": "cb14f3c5ef85ec21d64ec822357ecb9dfe5b9827e2c94f42dfc43bb64137f897",
+        "result": "cb14f3c5ef85ec21d64ec822357ecb9dfe5b9827e2c94f42dfc43bb64137f897"
+      },
+      "m15": {
+        "action": "keep",
+        "length": 2129678,
+        "original": "ab2bd9c1d0aed8d173a0ace79843aa76b8f466dbba8882c1006defdeefad33f4",
+        "path": "load/mods/000400000011D700/romfs/data/m15.arc",
+        "previous": "869b18a0254246a5a3f9b50da544bbcbe501924426daa4283e47b0d862f461ec",
+        "result": "869b18a0254246a5a3f9b50da544bbcbe501924426daa4283e47b0d862f461ec"
+      },
+      "m15a01": {
+        "action": "keep",
+        "length": 966839,
+        "original": "99039662137d81ffb9ea8d375bffd5b49fc2fad74b5a4855463cfcc285a78e7f",
+        "path": "load/mods/000400000011D700/romfs/data/m15a01.arc",
+        "previous": "b1f98652d4a29f614861d9a4d1a2778f256efe8110eb619943c288ef8e57c505",
+        "result": "b1f98652d4a29f614861d9a4d1a2778f256efe8110eb619943c288ef8e57c505"
+      },
+      "m15a02": {
+        "action": "keep",
+        "length": 760735,
+        "original": "b6bf38b7063c308a1bfad4aa5a9deb6bf52f637d06775e06e4db2ec33895e299",
+        "path": "load/mods/000400000011D700/romfs/data/m15a02.arc",
+        "previous": "3162ef1997999baebba2eb0d93d6cbe26f5c0630e5f5ede67c359fdbcc329685",
+        "result": "3162ef1997999baebba2eb0d93d6cbe26f5c0630e5f5ede67c359fdbcc329685"
+      },
+      "m15a03": {
+        "action": "keep",
+        "length": 488632,
+        "original": "18e076e48dd5b201a4c00598cd1a3401a459746dcfc6777b35d076465dd1e97b",
+        "path": "load/mods/000400000011D700/romfs/data/m15a03.arc",
+        "previous": "ba158f3897f9087f94c462d08b2027bb19cd26dea162584423c5436f793f4344",
+        "result": "ba158f3897f9087f94c462d08b2027bb19cd26dea162584423c5436f793f4344"
+      },
+      "m15a04": {
+        "action": "keep",
+        "length": 768699,
+        "original": "9a15749a2400f61e2a912b0b319fb76be5e4257da02904cb876fdb98baa4e3cb",
+        "path": "load/mods/000400000011D700/romfs/data/m15a04.arc",
+        "previous": "4bee6a81f60a180a4a484bbbb70044666354bbcace53e00ba20ec56d4b13dcc2",
+        "result": "4bee6a81f60a180a4a484bbbb70044666354bbcace53e00ba20ec56d4b13dcc2"
+      },
+      "m15a06": {
+        "action": "keep",
+        "length": 402230,
+        "original": "fee1fa9995a42f9897d3845295f1f17960fa7ad4e9d992e18ee708fd55865736",
+        "path": "load/mods/000400000011D700/romfs/data/m15a06.arc",
+        "previous": "df494f15996b691bb8059f535c08d45c3ede142b5565107b327b853ff682eef1",
+        "result": "df494f15996b691bb8059f535c08d45c3ede142b5565107b327b853ff682eef1"
+      },
+      "m15a07": {
+        "action": "keep",
+        "length": 772163,
+        "original": "eb8d4bc17d8910bebd96ee70e2c0dc1f1e2050b0f26e832a30d62be1b9f7ad99",
+        "path": "load/mods/000400000011D700/romfs/data/m15a07.arc",
+        "previous": "f04e766c381363597fad90d57572d384a45c103e7eebad6c3360728b1dd4716e",
+        "result": "f04e766c381363597fad90d57572d384a45c103e7eebad6c3360728b1dd4716e"
+      },
+      "m15a08": {
+        "action": "keep",
+        "length": 827674,
+        "original": "73513dfb95678b77df3aa44f6277fac8cdd33e3a65130cd1f34809c4662856f3",
+        "path": "load/mods/000400000011D700/romfs/data/m15a08.arc",
+        "previous": "fa51afc731a8895cfc17b2279525f7ce355ed5f6648cbdf600c214671ad15df4",
+        "result": "fa51afc731a8895cfc17b2279525f7ce355ed5f6648cbdf600c214671ad15df4"
+      },
+      "m15a09": {
+        "action": "keep",
+        "length": 827252,
+        "original": "0a65eb8ea66ba152d4970bf5e6d04f974201863e2c9a2729014c206ec7bc4e98",
+        "path": "load/mods/000400000011D700/romfs/data/m15a09.arc",
+        "previous": "6d8b00d4392ca21427f8e5ff29ecb79d07a6d08e6647b7263d17f8ef5aca2422",
+        "result": "6d8b00d4392ca21427f8e5ff29ecb79d07a6d08e6647b7263d17f8ef5aca2422"
+      },
+      "m17": {
+        "action": "keep",
+        "length": 2617019,
+        "original": "c1dfe83fedf1b885ff388ee32db0708f461e5cbdcf23cf0aacdb106f269faca2",
+        "path": "load/mods/000400000011D700/romfs/data/m17.arc",
+        "previous": "89984db10503e39394a7663c91f2e81eb7a2181c63da31953d754f6afa95da25",
+        "result": "89984db10503e39394a7663c91f2e81eb7a2181c63da31953d754f6afa95da25"
+      },
+      "m17a02": {
+        "action": "keep",
+        "length": 889505,
+        "original": "3fd2806a25fa050c1e336b46ee9c7843417ec7e20ce8296bb4cc032aafd34065",
+        "path": "load/mods/000400000011D700/romfs/data/m17a02.arc",
+        "previous": "f1855747ab200d0e4899557d48fe481beed99e7f7dc1dfccfd735f447dc7875e",
+        "result": "f1855747ab200d0e4899557d48fe481beed99e7f7dc1dfccfd735f447dc7875e"
+      },
+      "m17a03": {
+        "action": "keep",
+        "length": 780276,
+        "original": "08c1070819d557707c35021d53192911f863bb34e7a615311f944c6f5c6fb760",
+        "path": "load/mods/000400000011D700/romfs/data/m17a03.arc",
+        "previous": "4d242045a1072de1090cf7ad05712c9395ffd08467097766c64df36626c53e5a",
+        "result": "4d242045a1072de1090cf7ad05712c9395ffd08467097766c64df36626c53e5a"
+      },
+      "m17a04": {
+        "action": "keep",
+        "length": 922922,
+        "original": "a1aba91bd02e1ca7d19c28453c4fe131fb827e25dd18b794b69610a4659cc452",
+        "path": "load/mods/000400000011D700/romfs/data/m17a04.arc",
+        "previous": "f35539215cea6050b76ef5898c14e32b2fb6aa7e06c7fc7a9b8e6de9bc96312a",
+        "result": "f35539215cea6050b76ef5898c14e32b2fb6aa7e06c7fc7a9b8e6de9bc96312a"
+      },
+      "m17a05": {
+        "action": "keep",
+        "length": 644470,
+        "original": "b32cf4fcc010de689ab692ef0168b1b4f1fe12ab30c4cf456e60862442f8c912",
+        "path": "load/mods/000400000011D700/romfs/data/m17a05.arc",
+        "previous": "37487eceda35493cdd6db0696c2c2c2e22b27db5489bf3f375b96b08665d98b2",
+        "result": "37487eceda35493cdd6db0696c2c2c2e22b27db5489bf3f375b96b08665d98b2"
+      },
+      "m17a10": {
+        "action": "keep",
+        "length": 823830,
+        "original": "a24f4712194b681b936c85d63fcceacbf0759fa1ab1b5ea59030e08373540d1b",
+        "path": "load/mods/000400000011D700/romfs/data/m17a10.arc",
+        "previous": "cfd8a7365af74882509deae228d1599ca0ce660de74bab1ade0e8878c057f895",
+        "result": "cfd8a7365af74882509deae228d1599ca0ce660de74bab1ade0e8878c057f895"
+      },
+      "m18": {
+        "action": "keep",
+        "length": 2620541,
+        "original": "b54a218255c6b2c39b9d534170099528b4c326bae150dafd82095f5d33c6899f",
+        "path": "load/mods/000400000011D700/romfs/data/m18.arc",
+        "previous": "fe1c796a45a29a5fc6ee2d10a109d213f193347b85c93b9b60b3bbc8909f8190",
+        "result": "fe1c796a45a29a5fc6ee2d10a109d213f193347b85c93b9b60b3bbc8909f8190"
+      },
+      "m18a02": {
+        "action": "keep",
+        "length": 868938,
+        "original": "8c8683d4452aa4ec05dd85a6f88ef844c67c714310cfcf1eefdcbf341aebb485",
+        "path": "load/mods/000400000011D700/romfs/data/m18a02.arc",
+        "previous": "51bb2433be45e408b9a2c289e6fa88fc0956b334cfb506e241fb7c6852e68c7a",
+        "result": "51bb2433be45e408b9a2c289e6fa88fc0956b334cfb506e241fb7c6852e68c7a"
+      },
+      "m18a03": {
+        "action": "keep",
+        "length": 826878,
+        "original": "ff5f2139d2aa87bd234f63c3207383a698b2c84c1114fb08e700faa6967dc9b5",
+        "path": "load/mods/000400000011D700/romfs/data/m18a03.arc",
+        "previous": "7b38e8ba66960aa314489842121edef614b351f341e3bf7561865b3f70521bfb",
+        "result": "7b38e8ba66960aa314489842121edef614b351f341e3bf7561865b3f70521bfb"
+      },
+      "m18a04": {
+        "action": "keep",
+        "length": 924321,
+        "original": "021cee044e0275ab71c2551b306e3557b51e6d6a0f4000dbd43e806ca435d863",
+        "path": "load/mods/000400000011D700/romfs/data/m18a04.arc",
+        "previous": "8a2c953449f8e05cddcbf78cd0aecdbdcfac4d336c5f6dee5be0aeb98202bce3",
+        "result": "8a2c953449f8e05cddcbf78cd0aecdbdcfac4d336c5f6dee5be0aeb98202bce3"
+      },
+      "m18a05": {
+        "action": "keep",
+        "length": 672476,
+        "original": "d6d93bbf7cc058cba7c16180a1e798aa835f76b026db879f9026d2302bd38a22",
+        "path": "load/mods/000400000011D700/romfs/data/m18a05.arc",
+        "previous": "161e8dcedf6b251b470186ec6d78547c23cb2d21a5e1893d872ef14ef0b1320c",
+        "result": "161e8dcedf6b251b470186ec6d78547c23cb2d21a5e1893d872ef14ef0b1320c"
+      },
+      "m18a07": {
+        "action": "keep",
+        "length": 914783,
+        "original": "8e5c1e57c9cc9949179806b129d1bd182e9af45b6e0a47939456ec67490e9cdb",
+        "path": "load/mods/000400000011D700/romfs/data/m18a07.arc",
+        "previous": "b6b8d51c8120fd19815a4bac651947120ec49228f73e04b10b132e76f49fb1c5",
+        "result": "b6b8d51c8120fd19815a4bac651947120ec49228f73e04b10b132e76f49fb1c5"
+      },
+      "m18a10": {
+        "action": "keep",
+        "length": 838795,
+        "original": "cd6e912f0dff288d70f0c2560499676f4403337fcf2abb155cf35c1be92e9faa",
+        "path": "load/mods/000400000011D700/romfs/data/m18a10.arc",
+        "previous": "2e3a41bee7acfbe792e29617fac465d3167cf7323226b9070e72613d66feb59b",
+        "result": "2e3a41bee7acfbe792e29617fac465d3167cf7323226b9070e72613d66feb59b"
+      },
+      "quest00": {
+        "action": "replace",
+        "length": 239748,
+        "original": "44729f2a6929f70dd6de0f25220bad1c4c28f9da80f8fd08a9d9526aa6895fa6",
+        "path": "load/mods/000400000011D700/romfs/data/quest00.arc",
+        "previous": "e9eeb5a67eed9543f6a665f4cad7c32365a236eb4ddf92256df4f2951587579e",
+        "result": "353f2906cc700d54fb033033c22fe81d082be54bb677b291cf2e3c64b4f4021c"
+      },
+      "quest01": {
+        "action": "replace",
+        "length": 328252,
+        "original": "d2fb49c0ba0efcd812de387984dab3ad895ef51d0c3e723d160fb08248ea4d74",
+        "path": "load/mods/000400000011D700/romfs/data/quest01.arc",
+        "previous": "073f9716c6e5bcb1365df5a9046f0cf04e43fb2f94d25e87b84a93835c90b3e3",
+        "result": "d0163d1c2da917725650e32c89c74c23a759ef376a1a9ca4d96b1909cfdb3def"
+      }
+    },
+    "members": {
+      "em_data": {
+        "em001": {
+          "after": "c0fe6e3815a71832a18ce1511919115167e9c978451a0db07115c6b09b1aa2f2",
+          "before": "8c7953520aca33efc8fe82b81844e1745cae906c9c9a4988d62e8774b2cbd642",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em001\\data\\em001",
+          "type": 168708308
+        },
+        "em002": {
+          "after": "c863827ffa6b1f8dd46027263d8561175428954905bae6593abff814d5915cf3",
+          "before": "0ad0ab4321d0af8a3b6792620f0a5e154e50590a529e43cd01e9b7bbfd4bf402",
+          "beforeLength": 8896,
+          "length": 8896,
+          "member": "enemy\\em002\\data\\em002",
+          "type": 168708308
+        },
+        "em003": {
+          "after": "70e56d28dafd1d92faf7fc6e72a8d82cf4aa35481692e2b47abddec7611ddffa",
+          "before": "090fe42835efddcd9858ead014617b7c77d511465607255fed62e2b8791dfd22",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em003\\data\\em003",
+          "type": 168708308
+        },
+        "em004": {
+          "after": "6d2b037793e5ea9187a4592f35d451697c441d82d59e3a095593052ff410917b",
+          "before": "3ab24dd575a7f1db5d66e9674bfec30e468067df02d2f60d0ecbe86bb43f0bad",
+          "beforeLength": 8896,
+          "length": 8896,
+          "member": "enemy\\em004\\data\\em004",
+          "type": 168708308
+        },
+        "em005": {
+          "after": "a03c89de7c15e5815729557be653767be6477d2c9925353fd1ff7ce514d01f85",
+          "before": "041353f775444f5d2aa06a8b89d0cd3f42a27a726620b2a645391a89a7e17e15",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em005\\data\\em005",
+          "type": 168708308
+        },
+        "em006": {
+          "after": "6b73c54eb67ad843cddd80c5a9881494576c69ac447e13a42e336cc958e91144",
+          "before": "90f3d242164ea393c84cdb232df26ea058eb58c4cf0e1af0fbf5e3dc685b9468",
+          "beforeLength": 8800,
+          "length": 8800,
+          "member": "enemy\\em006\\data\\em006",
+          "type": 168708308
+        },
+        "em007": {
+          "after": "f501218a1372bf8f26b2aeb9bc64dd5635385cfdc92f26ccd9f54e34d8eafdf3",
+          "before": "0da0caf378b74f3d84e045334b3fbe2efead7edcce0ce198f969355f57299bd0",
+          "beforeLength": 4802,
+          "length": 4802,
+          "member": "enemy\\em007\\data\\em007",
+          "type": 168708308
+        },
+        "em008": {
+          "after": "30ec9e0517c2dc6b0395f19b78629ad1f9b175130b6877e6343deae073aea53f",
+          "before": "ebc7aadf5ea60d0f70ace3cfcfdf8359e65f9705b984314a0c1939364e9c76e9",
+          "beforeLength": 4802,
+          "length": 4802,
+          "member": "enemy\\em008\\data\\em008",
+          "type": 168708308
+        },
+        "em009": {
+          "after": "87527136d66873ba96bcf0ad394d6557efe73075e899bde217f67f3547354321",
+          "before": "c7fdfcd94d279e882cd49747e7d0d8d106cb568e042df7580cc7605cb0bb6ef1",
+          "beforeLength": 10884,
+          "length": 10884,
+          "member": "enemy\\em009\\data\\em009",
+          "type": 168708308
+        },
+        "em010": {
+          "after": "f14ff2c65b15bb04faaac11400b3c309a3cf1ccb08740c179865cae971bb25f2",
+          "before": "07d6030bb751fda0951f2a2cd199a9b2f3ca6b816b50fbd53e832abbff83767d",
+          "beforeLength": 10884,
+          "length": 10884,
+          "member": "enemy\\em010\\data\\em010",
+          "type": 168708308
+        },
+        "em011": {
+          "after": "b6c69ce331495ca1ae766011f671a772d535f432553ad0cefc6b72424894ad04",
+          "before": "78b9dc1e4d7f3df7684ec8f7cbc729439379b4863a16d32c357220f1a250022a",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em011\\data\\em011",
+          "type": 168708308
+        },
+        "em012": {
+          "after": "4ac8dadf73851044191b2f9214428494caef9707a21bf67d5c5403012092df60",
+          "before": "9c56ba855ff9a1b4f28b06394502c691f41dd4c659340c34c911b57cea530006",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em012\\data\\em012",
+          "type": 168708308
+        },
+        "em015": {
+          "after": "6673dcc8cd83c17d0a11aed50f8b4a8cf490fddd88b6616991545e152499d973",
+          "before": "c63cea01da9a651717c9d8d99ff185f0724553155cde85212aef6b0b6d0f8a43",
+          "beforeLength": 10780,
+          "length": 10780,
+          "member": "enemy\\em015\\data\\em015",
+          "type": 168708308
+        },
+        "em017": {
+          "after": "38fe08fc2d8ba8099710bc641063aaf0048b9f6e2334ce734b0c4bcbad27655d",
+          "before": "b4473eb5a202f63e8e1d08e62da2da23003cccb9156df9decd644118640f91b7",
+          "beforeLength": 11952,
+          "length": 11952,
+          "member": "enemy\\em017\\data\\em017",
+          "type": 168708308
+        },
+        "em018": {
+          "after": "b661c6fabbc1062b1b8c90ed8bf99a5ff450de3d1aba4c26dfd4130a15631313",
+          "before": "e63b7767d9f91ab8080746bfbab04060563e5ef28b86b0b4ddbd4d9346e856c4",
+          "beforeLength": 11952,
+          "length": 11952,
+          "member": "enemy\\em018\\data\\em018",
+          "type": 168708308
+        },
+        "em019": {
+          "after": "1980f47b441f12c981235c5ff2b5f235cdd3881faa3fce3cd30fbeb582f1ae05",
+          "before": "fdcc50981ce64bef330e4013a9a3376c2fd77e0a593b04cad53c3539564f21ad",
+          "beforeLength": 19680,
+          "length": 19680,
+          "member": "enemy\\em019\\data\\em019",
+          "type": 168708308
+        },
+        "em020": {
+          "after": "d8b551d6c10b13418a0a093b4e59913b06aad74a3f6aab1469d568058d2a1fc4",
+          "before": "3062f6c0da51f440bed4d49c9630559b7c6f255c7dc43708f1f18c260be3204e",
+          "beforeLength": 11188,
+          "length": 11188,
+          "member": "enemy\\em020\\data\\em020",
+          "type": 168708308
+        },
+        "em025": {
+          "after": "b15241bc62b200c581494028d35d6ec8d6e4031ea980080e8421653452d262e8",
+          "before": "507b0ebd79783abb58deb26c26e617f28958a7d7cb83ac3178c8cbe7cea77f73",
+          "beforeLength": 16108,
+          "length": 16108,
+          "member": "enemy\\em025\\data\\em025",
+          "type": 168708308
+        },
+        "em026": {
+          "after": "4c75e30d804098471767839315028dae5394ee37d09090407234fdaeccf3b50a",
+          "before": "d0acfcfc9818c938d5a9e36b00d5936b1bb0246abc0e1d73f7f6ee4dfebaddc6",
+          "beforeLength": 14664,
+          "length": 14664,
+          "member": "enemy\\em026\\data\\em026",
+          "type": 168708308
+        },
+        "em028": {
+          "after": "4d5bd0afa3de88b9a72d3fac66dea62360bd44dc81aa704f9481bef551a620b0",
+          "before": "7f1f7fe76bace87d376b30bc1811bd1426b14b85f8130189bad155c0f91e4792",
+          "beforeLength": 9652,
+          "length": 9652,
+          "member": "enemy\\em028\\data\\em028",
+          "type": 168708308
+        },
+        "em029": {
+          "after": "d24077a0733e062fc60895f80352676ceb64171712aa3b29a9fac3aafab30223",
+          "before": "3b94204ef55ae79b4cf73ad80d29d7b3657693f8fe9bda82d663afb01ee38e11",
+          "beforeLength": 9356,
+          "length": 9356,
+          "member": "enemy\\em029\\data\\em029",
+          "type": 168708308
+        },
+        "em042": {
+          "after": "e75c088ce68d9dc036b5871d338ba7d267cbb583d0c5e4d5c71881e59a8314c7",
+          "before": "827874a6dc0d7d365eb2820273435ed5520606f8398a9cf834e3ae2e673617bb",
+          "beforeLength": 21560,
+          "length": 21560,
+          "member": "enemy\\em042\\data\\em042",
+          "type": 168708308
+        },
+        "em043": {
+          "after": "affc869d334e36a823275fba5f23d25eac01c3de41f06ff62f6faff4c169fcec",
+          "before": "d2017d0b6fd7d8cb62cc08407561a68751e4ad37d838c7f3e65f761d487fbfb7",
+          "beforeLength": 21528,
+          "length": 21528,
+          "member": "enemy\\em043\\data\\em043",
+          "type": 168708308
+        },
+        "em045": {
+          "after": "2892dd3e7f52dc31d9ac61d3c0637ac74fd375ea7d4d24d7a9e610f6f9b9141f",
+          "before": "2eb90654f73c1d828995b80ea34e156011355c734e23c016ef06b041f5fa4782",
+          "beforeLength": 19648,
+          "length": 19648,
+          "member": "enemy\\em045\\data\\em045",
+          "type": 168708308
+        },
+        "em050": {
+          "after": "d56eee87a41795cbe0d488d82aad068a0c063611faf2fbf53011b1d5892b15d9",
+          "before": "9cc68e8c7ca62ceef1fdf84ccd00ab051cd00a75109a1a56bd2b64d99bd4675d",
+          "beforeLength": 1200,
+          "length": 1200,
+          "member": "enemy\\em050\\data\\em050",
+          "type": 168708308
+        },
+        "em056": {
+          "after": "7dd026fbe31f875d011cc8b67c6889e2c23876264ae4b5aecf13aeb311f81376",
+          "before": "3706f15eea27a360e2cd9d49448cc3152f9ccbf9234466c8e3ffb9de47d5357b",
+          "beforeLength": 6016,
+          "length": 6016,
+          "member": "enemy\\em056\\data\\em056",
+          "type": 168708308
+        },
+        "em057": {
+          "after": "b08b32fd8a7170f4d0bbdd1dcb83de4a961cd682d5fefd31d7c66141e756fa53",
+          "before": "bd4e69ddb4f9b7f1aa48701f2dca594a55250448328fcbfc5682cf6583e1063b",
+          "beforeLength": 4532,
+          "length": 4532,
+          "member": "enemy\\em057\\data\\em057",
+          "type": 168708308
+        },
+        "em064": {
+          "after": "5c9b39df9bbbb1f429db184c42109c7f6fe2d71d65c05ee5ab207a94b0a41ebb",
+          "before": "057345999849244a20b1540fdb7293357bdec1abe3971e327e15c0e479033cf7",
+          "beforeLength": 2424,
+          "length": 2424,
+          "member": "enemy\\em064\\data\\em064",
+          "type": 168708308
+        },
+        "em080": {
+          "after": "3d45e448e8368f2bd45a8811eaf651335affceb6514ae2935186fb9810368332",
+          "before": "4e44cc1150de467751ff5e04850c0c4d7aa5175c75db9dfd99580dfb97774442",
+          "beforeLength": 19192,
+          "length": 19192,
+          "member": "enemy\\em080\\data\\em080",
+          "type": 168708308
+        },
+        "em088": {
+          "after": "c899baf6e34889b9ce75615200eb37400cec38a0912653204b3bab0f9b8272d6",
+          "before": "cd8868a77b854c11611704d45916d3940658362796c06c3e1b3a69af220c1554",
+          "beforeLength": 16460,
+          "length": 16460,
+          "member": "enemy\\em088\\data\\em088",
+          "type": 168708308
+        },
+        "em090": {
+          "after": "233e8d0af24634f0c0c2d9c3d863d2465875f0bd35bbf5af39dc5f3b8fba6037",
+          "before": "d30802ad6f4604306aee14cd7ff6686ad11dec4d839379447ab6fca8d8e15189",
+          "beforeLength": 11192,
+          "length": 11192,
+          "member": "enemy\\em090\\data\\em090",
+          "type": 168708308
+        },
+        "em094": {
+          "after": "529d29889f244034e60681f4c331b7c6a4e57fa84fdeec25d34e624942cc629a",
+          "before": "87ca5b62c9ecde050aa57a4410b486506b3b32f90bdd3740470e0b33e137096b",
+          "beforeLength": 16328,
+          "length": 16328,
+          "member": "enemy\\em094\\data\\em094",
+          "type": 168708308
+        },
+        "em095": {
+          "after": "97e5c67ee14ddc3b63668379f356cc406c5135ac09fb192b43cbda0d31b80657",
+          "before": "02a6942b4501e5961746a40164f604d153bd450cb462c6932d3149753ac2098e",
+          "beforeLength": 14664,
+          "length": 14664,
+          "member": "enemy\\em095\\data\\em095",
+          "type": 168708308
+        },
+        "em097": {
+          "after": "4a8b70878f27db76422ba225cc6b9eb4796323ce96f336363f83649d23eadbd7",
+          "before": "07ad1428279879b7b340b36f776566b710aa5b7d421ce465c85c61fdd908cb36",
+          "beforeLength": 9716,
+          "length": 9716,
+          "member": "enemy\\em097\\data\\em097",
+          "type": 168708308
+        },
+        "em103": {
+          "after": "6d6ffae159cf06b2a75dacc116a76b6e261be3055a38188a5f500e782ca5c653",
+          "before": "7a581cc09068a3b1ca4f2f0d08bfff3594873ccc53346d43d986acf70d964e80",
+          "beforeLength": 12152,
+          "length": 12152,
+          "member": "enemy\\em103\\data\\em103",
+          "type": 168708308
+        },
+        "em112": {
+          "after": "4df6a6ec79149fd5685ecf69647721176312e58d092d83958fcc462d605c32b1",
+          "before": "d21272ccd084c4340a8743b3a186ad317231bc4a27d301e4536578cebb2a901e",
+          "beforeLength": 19680,
+          "length": 19680,
+          "member": "enemy\\em112\\data\\em112",
+          "type": 168708308
+        },
+        "em113": {
+          "after": "37707b5838b6c57ed1473889798fbf58582e0ff7d866958b06c32cb5d26fb221",
+          "before": "15ec7687f3bf49a27ea941b9e69af16a5139eec583578f1b83cd1d01df975514",
+          "beforeLength": 21560,
+          "length": 21560,
+          "member": "enemy\\em113\\data\\em113",
+          "type": 168708308
+        },
+        "em121": {
+          "after": "a5be5efa233c59f8c8458bd3cfa30938e1edc8ef8a78ac0a5498f87c6d6739b8",
+          "before": "6693241c9da647d0ac2cc060b5065edba1a5a5596d4820888709983d3dbd8c78",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em121\\data\\em121",
+          "type": 168708308
+        },
+        "em122": {
+          "after": "e946c953bdc3c2a14d668602cdeca4251f9d64c1a9d5086d113eea9579809fc8",
+          "before": "6ded530b957495da92863ebbde761d6c7c02f1831ed610415dc31141d84f53c2",
+          "beforeLength": 16460,
+          "length": 16460,
+          "member": "enemy\\em122\\data\\em122",
+          "type": 168708308
+        }
+      },
+      "m01": {
+        "m01a08d-a-cam": {
+          "after": "a0efbe1529a4e535dd6f43634c72939ed8539eb6f678744b65332776b90f53fe",
+          "before": "2baab4d6e6acd496db6483122365a1b93ba9dc303df5a512e1daa766ae0b2dd4",
+          "beforeLength": 27886,
+          "length": 27886,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-cam",
+          "type": 1375500191
+        },
+        "m01a08d-a-g00": {
+          "after": "2efde8991beb49690c92a7fb9f2a4f9c5a1fedf2d6d6456585ac2b57474216cc",
+          "before": "7fb2433ddcdcc40e025978901671d58f68e0b2c835b127ef72bc9b0d28a42083",
+          "beforeLength": 147912,
+          "length": 145082,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-g00",
+          "type": 1375500191
+        },
+        "m01a08d-a-g00-shell": {
+          "after": "0f0afb4b48ad1eabf34635cbb0432a19ec74df699783b6e3c992a8a903bedce3",
+          "before": "e6b40efc9a7fb6304288b6a66994cfa81c063e051efd2b5a940409995c7b1abb",
+          "beforeLength": 64998,
+          "length": 64998,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-g00-shell",
+          "type": 1375500191
+        },
+        "m01a08d-a-w00": {
+          "after": "8c5654f1ea220e3d1f648d1fa590ca93ae26efc38984d0e06d4e6ee6aa1c026d",
+          "before": "aeaba83189920c0a7fa5a275728f9ae451983b46f32768787d31c56c5e3c848e",
+          "beforeLength": 57120,
+          "length": 50986,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-w00",
+          "type": 1375500191
+        },
+        "m01a08d-a-w00-shell": {
+          "after": "be796ce9319206de205422bcbf4e8cdcf75aec4f9e20974d0cc057028a51fbdd",
+          "before": "163e027de1252836a8c85cb63e7bb995ca72ef2bb64c1a4e43ec8001eebe7065",
+          "beforeLength": 61194,
+          "length": 57024,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-w00-shell",
+          "type": 1375500191
+        },
+        "m01a08d-info": {
+          "after": "6f0e2edcf1415902f86a7005edc98f473f27fe82544e50a8b25d291291b934a2",
+          "before": "de8872f823b2fd8e26c85b00692a968e8d3d8ff5f3c6eb879514a2725a06ce01",
+          "beforeLength": 308,
+          "length": 308,
+          "member": "stage\\m01d\\m01a08d\\m01a08d-info",
+          "type": 106132949
+        },
+        "m01d": {
+          "after": "7fee061654cb107de91ec69f219efdf5875c14671be1227c69c288c437826ef7",
+          "before": "d67abdb0e1c6032714020a75f0914fb3034a4d4a2b90363f1ff3f7347182489f",
+          "beforeLength": 4784,
+          "length": 4784,
+          "member": "stage\\m01d\\m01d",
+          "type": 1383557809
+        }
+      },
+      "m01a08": {
+        "m01a08d": {
+          "after": "01ad50e565ace1621bcef9a08a05476f5ebb44ac25d5f4da0f271ffc20175155",
+          "before": "5167df44546d9f3a7ed279147e1862b93364cd1a67c84f14d33d43bd4a4ae531",
+          "beforeLength": 457918,
+          "length": 457918,
+          "member": "stage\\m01d\\m01a08d\\m01a08d",
+          "type": 1486968918
+        }
+      },
+      "quest00": {
+        "m00102": {
+          "after": "cd61b85dff53d93bdbf81775893a87d17aafd178f4f15478a67005f2c2c99d7f",
+          "before": "4924e81c23c5618975cffa22425736a99fd8c6dafc5a1fcbfb87b338fdef649f",
+          "beforeLength": 2336,
+          "length": 2336,
+          "member": "quest\\m00102",
+          "type": 465555854
+        },
+        "m00201": {
+          "after": "0b1132624b0225368ae43fa761573b7f18c700673e37d803184e118db5889331",
+          "before": "2accf24d85f5ce59010cd52e896d9f7c1d1ee2d0ef2cfafcb8271e8b58317608",
+          "beforeLength": 2912,
+          "length": 2912,
+          "member": "quest\\m00201",
+          "type": 465555854
+        },
+        "m00202": {
+          "after": "de28f1e6f3ce59fc7c2537c396ce6d9f5cb8b85a54efce75589364eef8a3156e",
+          "before": "6289b1023353204912bfed2f4e03ceafceb0c60e6d0b2831eec09f56c46eff15",
+          "beforeLength": 3360,
+          "length": 3360,
+          "member": "quest\\m00202",
+          "type": 465555854
+        },
+        "m00203": {
+          "after": "38a769c91f2d911d085617dfbdfa3d0f2a9449e174a9a00f4e57bb8f4d587954",
+          "before": "f1bcb13ab2cadc5f980c8ac0f7a617ac594d1357363c75f9836e87300fc3af67",
+          "beforeLength": 3136,
+          "length": 3136,
+          "member": "quest\\m00203",
+          "type": 465555854
+        },
+        "m00204": {
+          "after": "c8d000104936051cb522c06be31335d610fe1c6cc13e59c52d28d088380225e9",
+          "before": "8930d60dde6a52c6dcc7037c957d2cb668d1d03423a156a4ddfc7ccc87ff75be",
+          "beforeLength": 3520,
+          "length": 3520,
+          "member": "quest\\m00204",
+          "type": 465555854
+        },
+        "m00205": {
+          "after": "231ed54515af98a76b9ca1978fbd8f075599714ef1ca3e2ad38d592542e4458b",
+          "before": "ef4bbc54767527f4affa00ab64b20b35a1579df5f6dcaa298becce72a5d46067",
+          "beforeLength": 4000,
+          "length": 4000,
+          "member": "quest\\m00205",
+          "type": 465555854
+        },
+        "m00206": {
+          "after": "4dd0328673a9dd2357f71d2b54611a219d788ec4b52fc35d7179369621de72e0",
+          "before": "5d7edece0abe57ceb6204244e649775c55b108417e4949cf7d8f964d2b8f3e56",
+          "beforeLength": 4800,
+          "length": 4800,
+          "member": "quest\\m00206",
+          "type": 465555854
+        },
+        "m00207": {
+          "after": "bbd0f5e0663e24069a64cabdd68a2271ba3c16d0f052fff3bbc66966e1f52d60",
+          "before": "cec32e1c544cc94be1b8a2902258d1caa57f7e3cb1f8848a5f220468f99d4981",
+          "beforeLength": 3200,
+          "length": 3200,
+          "member": "quest\\m00207",
+          "type": 465555854
+        },
+        "m00208": {
+          "after": "79792f8495a48ce72ac19941f5160aeb006e4597b988eb77d9e2eb8679546a8e",
+          "before": "b329f016f1619d81232af3ec8eb3fe66b2a34dd1506239de79586e1a1d1e7cfb",
+          "beforeLength": 3456,
+          "length": 3456,
+          "member": "quest\\m00208",
+          "type": 465555854
+        },
+        "m00209": {
+          "after": "61e5ee963252dca38c928c9a6dd157cd796a01e98c921c8dd50e44f32b367b97",
+          "before": "40192a4c33e3618e162e2a3b1b9dd408460533216795e525978ec889b83217a5",
+          "beforeLength": 3200,
+          "length": 3200,
+          "member": "quest\\m00209",
+          "type": 465555854
+        },
+        "m00301": {
+          "after": "095086ea666239b84a84f9909e2828ad6ebff8b57cc54ed79d3588b63c343eee",
+          "before": "39bf210d0b57b8ba8adf1948fe8ce4f69ee6ad883daefb7048fd9ec24f4e8eb7",
+          "beforeLength": 3360,
+          "length": 3360,
+          "member": "quest\\m00301",
+          "type": 465555854
+        },
+        "m00302": {
+          "after": "112df67090e5c94543c303ba6fc336fd487686255edd0fbdbbd724ac2545f225",
+          "before": "1471ae7a740f2ae234a6724bd22fe623de1965a0f4ed7b7cc82cb874041f8324",
+          "beforeLength": 3104,
+          "length": 3104,
+          "member": "quest\\m00302",
+          "type": 465555854
+        },
+        "m00414": {
+          "after": "ca3d9ce6c6a8262e3062479b771e8ed7b502b656227edaeb671cb40979213d50",
+          "before": "f3ded81abaaa8f6034c3c3fe5a70f45bd04b93a2766938279f57ecd0adbbd4d0",
+          "beforeLength": 4672,
+          "length": 4672,
+          "member": "quest\\m00414",
+          "type": 465555854
+        },
+        "m00501": {
+          "after": "561ae13a69e431b2ea6ec4c359d42e5f6002e0af834f0e0fe47aebace42cc143",
+          "before": "2b520448555ff90164f49dc8b035a858c33e141c9294b5da78b989b6c3ac2e8c",
+          "beforeLength": 2912,
+          "length": 2912,
+          "member": "quest\\m00501",
+          "type": 465555854
+        },
+        "m00517": {
+          "after": "4731b132a2e0db3c19085607872ff732ba277158e5fc4eed6ba9d9487d04c358",
+          "before": "c04fe946ad2b18dac4bd2b0b7955b4a4381e48aa43c7762f4daf60dab3eaa82e",
+          "beforeLength": 3296,
+          "length": 3296,
+          "member": "quest\\m00517",
+          "type": 465555854
+        },
+        "m00604": {
+          "after": "4860768e6f96a078aa4433c1b03398f4ccac209f474c69477bca46f613192e0e",
+          "before": "c8f3e9221115f6ca3eb47ee990e633dcabe037ced3feebaa81408bb14cd5affd",
+          "beforeLength": 3104,
+          "length": 3104,
+          "member": "quest\\m00604",
+          "type": 465555854
+        },
+        "m00605": {
+          "after": "1b34aa987468b16881409347ab0847a152216826a4924b99535b65239146c8ad",
+          "before": "5fc1fdb8a6c1592603b6b43ed74af4881c02e06ca7b62cf16d4e87230d0352a4",
+          "beforeLength": 3232,
+          "length": 3232,
+          "member": "quest\\m00605",
+          "type": 465555854
+        },
+        "m00606": {
+          "after": "6fc2eaff59fcd0abe9aec678a442649204f010aa462d740bfe756b54a5c04f78",
+          "before": "3492fe2bf2cd0f894eae7c23750f8998e9645129bce7fe873f5fb37762428c78",
+          "beforeLength": 3040,
+          "length": 3040,
+          "member": "quest\\m00606",
+          "type": 465555854
+        },
+        "m00703": {
+          "after": "d3f81e82cf034aea718cc4fe95030901d94d9f90a7f9bf27baa10ae4cbf5056a",
+          "before": "f520499bdb4907135c7270ae1f844e4b2e68b0db42ad285580b28c446331a442",
+          "beforeLength": 3424,
+          "length": 3424,
+          "member": "quest\\m00703",
+          "type": 465555854
+        },
+        "m00707": {
+          "after": "7ed306efced72ed2d78f710dd5584deced5a521a5126098a50ec35797c8235d6",
+          "before": "27bdb40359e5fe8d4ab365e437817edebca4b14cb5474ded8dd807a01f24f322",
+          "beforeLength": 3296,
+          "length": 3296,
+          "member": "quest\\m00707",
+          "type": 465555854
+        },
+        "m00819": {
+          "after": "483490ec2809e001650f5c489a8a65ec1e7abd9eb9feb248705ee97cb4ef504f",
+          "before": "fdc5f18ac1a7b8cf9d843fccfec7e23f20617c2e4f9dd7739f0e68d85f13c602",
+          "beforeLength": 2944,
+          "length": 2944,
+          "member": "quest\\m00819",
+          "type": 465555854
+        },
+        "m00910": {
+          "after": "11cadf98e0f1beae664d8e0435b6a1fcf4f338524509d16cbb4901df390af04a",
+          "before": "e07509e79cf2b39ab9031d154e5c36bbcc503389bfe0ff90c12f7ed363e45ec4",
+          "beforeLength": 3360,
+          "length": 3360,
+          "member": "quest\\m00910",
+          "type": 465555854
+        },
+        "m01019": {
+          "after": "88a31995c092e6816d93b62905ec6811df1685ee88132f42f78d2761b5d988a3",
+          "before": "6952e3a55e95e17cb14dfcec71dd98e763dc48ffdff70ec3f47c9efce25508c6",
+          "beforeLength": 3200,
+          "length": 3200,
+          "member": "quest\\m01019",
+          "type": 465555854
+        },
+        "m01020": {
+          "after": "3b34f0a99c9033963baa8f3cca051e201badd56c9d3cdf06f996452f03268006",
+          "before": "21b706c211e3d1895983fb15da201247c1f14f6c4ddc79d76b4ad0cdd673cc95",
+          "beforeLength": 3200,
+          "length": 3200,
+          "member": "quest\\m01020",
+          "type": 465555854
+        }
+      },
+      "quest01": {
+        "m10101": {
+          "after": "b8b5e9630f159ebc942c1b6656cbb525c63f52e13ec3ea54979af773d5bd0753",
+          "before": "2880c0966c2d95f415d7ffc06e554d41c7934b1edc6adfa3c1d2bb17696a1fec",
+          "beforeLength": 2752,
+          "length": 2752,
+          "member": "quest\\m10101",
+          "type": 465555854
+        },
+        "m10103": {
+          "after": "2a66dc72ffd27293e974451d3c356c4903fb9722cef875b7cfb252e74359b059",
+          "before": "868337f0949bd44abdb26803d0d6e91015fa1772f439740aedf4627205915290",
+          "beforeLength": 3104,
+          "length": 3104,
+          "member": "quest\\m10103",
+          "type": 465555854
+        },
+        "m10105": {
+          "after": "93eb104da24f33f40d5998b7f915ca7c75edf009cc078a56d151b0817270939d",
+          "before": "16162cdd2b49981541b2e8cbe0f4f2d888840c2eb0a17c81c5cf36ffc1c1c245",
+          "beforeLength": 2784,
+          "length": 2784,
+          "member": "quest\\m10105",
+          "type": 465555854
+        },
+        "m10106": {
+          "after": "b4cb29e8bc6a6ae60d4f03c0794168617e4b7376116e2dde6cf268d5dc855674",
+          "before": "1a23d7830decea030c1c0d59247238ede3529526a6e94a5c712933ab689e357d",
+          "beforeLength": 2880,
+          "length": 2880,
+          "member": "quest\\m10106",
+          "type": 465555854
+        },
+        "m10110": {
+          "after": "bee64c97777cdef5bf982087e35563c86aaa9f1f36abe3963007bd57f1bff9ae",
+          "before": "5ab6a82ff25cc65826f8ff2ffb85deae8947ac79f6ef97c3cc06e2b3924d33d0",
+          "beforeLength": 2816,
+          "length": 2816,
+          "member": "quest\\m10110",
+          "type": 465555854
+        },
+        "m10111": {
+          "after": "fded26d23950ebb7bf63f8a1068ab93ea45c6680e02f38751cca09e3acb52d42",
+          "before": "433ce62fd07c49b0a9f5223ba534a69939449d527f2700ac7abedcb7e84c72f6",
+          "beforeLength": 2848,
+          "length": 2848,
+          "member": "quest\\m10111",
+          "type": 465555854
+        },
+        "m10112": {
+          "after": "80f4842d9e364260f6277e6b040a947c5703816284700a5a436f1faff9fcadaa",
+          "before": "34f4b170645ab2c2358959d64c97961bef6b61ce89f2e6813fcd9ddf50a5557b",
+          "beforeLength": 2784,
+          "length": 2784,
+          "member": "quest\\m10112",
+          "type": 465555854
+        },
+        "m10116": {
+          "after": "a184a01d36e6e2a523c647c55ba7b1db86a532d2f026c02f8a62d01f902d1b6a",
+          "before": "4561b3fcae3d15d5a4a4906d0bfe3cc89abc72b70d73fa5a3252962f5fbc1fbc",
+          "beforeLength": 2784,
+          "length": 2784,
+          "member": "quest\\m10116",
+          "type": 465555854
+        },
+        "m10212": {
+          "after": "20774da4aaac5e5d558d76f91862c6712fd40c59357e23334987df30c4c4d7aa",
+          "before": "98a7c9bdb0b8dc4928ee02f234be6f9363fd078b16bef2afbb8d7e686c3bc015",
+          "beforeLength": 2848,
+          "length": 2848,
+          "member": "quest\\m10212",
+          "type": 465555854
+        },
+        "m10301": {
+          "after": "d818cd4c281fc922c0451f24ba153862d06ad8bac14507b1c6c466e1be98d970",
+          "before": "cb4494549c4ca68da7209229a899d2f4b808eb4e92097a690fa6130f383102f6",
+          "beforeLength": 2784,
+          "length": 2784,
+          "member": "quest\\m10301",
+          "type": 465555854
+        },
+        "m10308": {
+          "after": "54deb2e582a447462659eef64ad9d37a8584c7110a20902f8a7e7d865ea4dda3",
+          "before": "3a1c62ac8c9c232e01e7b1c67a66b00bcb951b6715dcd21d130000f7295f1c06",
+          "beforeLength": 2880,
+          "length": 2880,
+          "member": "quest\\m10308",
+          "type": 465555854
+        },
+        "m10316": {
+          "after": "e02504e2c1d5b0a0581faed607e82df64c1c296e46acd29b83d2d6ee4a18c297",
+          "before": "5b2f24ff3d240cbd9c6e928b9a2a62d56611d46b826786b96e28c3bbf25e7031",
+          "beforeLength": 2816,
+          "length": 2816,
+          "member": "quest\\m10316",
+          "type": 465555854
+        },
+        "m10317": {
+          "after": "7cd19d4626279e60831f485c0e408f6f4248be3bff8b9c4371baa411b49146ab",
+          "before": "a16d8e11d72dca128c2167fa5add719c47674df3f00129cd1c5fcaa8ddb8c5ae",
+          "beforeLength": 2944,
+          "length": 2944,
+          "member": "quest\\m10317",
+          "type": 465555854
+        },
+        "m10402": {
+          "after": "175ad8ce2e2062965a4f7e1cababb5c1f91fd992d71907155d8780094b015613",
+          "before": "1c9a87693eacf6a624d3158c859d0520de595f825826f096f24eb573cbd34562",
+          "beforeLength": 2688,
+          "length": 2688,
+          "member": "quest\\m10402",
+          "type": 465555854
+        },
+        "m10407": {
+          "after": "759dc14635c762eaefc56f72303a60275ebe04cbaae6b71c7b2268fb9b1b5244",
+          "before": "31f0ddc88d4e9c1b6757a5bd6ed71fbfca916553148fd9ac8192f0df4a13ffdd",
+          "beforeLength": 2784,
+          "length": 2784,
+          "member": "quest\\m10407",
+          "type": 465555854
+        },
+        "m10415": {
+          "after": "3de04b0e5a16f5931a3eabf2e30ca79dd2f997afe3ff4abf7df6c26389cfb7fe",
+          "before": "d2f0608658bbf026879e9a26f50885c6533611deb856b211385fee621c8b56e4",
+          "beforeLength": 2912,
+          "length": 2912,
+          "member": "quest\\m10415",
+          "type": 465555854
+        },
+        "m10522": {
+          "after": "5cf38341f4038726f02b3e9ebe1ae3844bd242d813d2bad011cd68039f14393b",
+          "before": "783d1f61fc4c0a62037abb6c822116221af48e93a02a0fdc809eb473a3dcc803",
+          "beforeLength": 2912,
+          "length": 2912,
+          "member": "quest\\m10522",
+          "type": 465555854
+        },
+        "m10523": {
+          "after": "ea905c1a9f0e127b66894399a17c1e298f52b253e53196ca451fec49afeee1bd",
+          "before": "3f1a39c83d0ac94859794c2482433ade33ac2247856bdb8485ecf812776ba604",
+          "beforeLength": 3008,
+          "length": 3008,
+          "member": "quest\\m10523",
+          "type": 465555854
+        },
+        "m10526": {
+          "after": "cd0c9348852a9496cddf9e7230eadf46e294633de1a480e37d33a314fe5c8180",
+          "before": "ae78e623247a2c207ea8b732628ad99de88a2a6753f1083d370134f89ed58b6e",
+          "beforeLength": 3104,
+          "length": 3104,
+          "member": "quest\\m10526",
+          "type": 465555854
+        },
+        "m10708": {
+          "after": "71cf78cce64b9af394c4626d7efc412d936c05861e91a80ce3afab5c121468bf",
+          "before": "d0a224571a96f4a7559bdc585ab6d8c31fb95fdcf8ecc7592bfe18c4ddf5ac95",
+          "beforeLength": 2848,
+          "length": 2848,
+          "member": "quest\\m10708",
+          "type": 465555854
+        },
+        "m10713": {
+          "after": "bb437d90a532f4ae84abdef441532c0f81c0cb0f5a426f3e12d5a1d8d105f9c7",
+          "before": "1472e9111f9d5e03e7d612e61c7fb0b894f933f9612762b33f1b3a23f480fb61",
+          "beforeLength": 2816,
+          "length": 2816,
+          "member": "quest\\m10713",
+          "type": 465555854
+        },
+        "m10804": {
+          "after": "978757996ad95531b1cefd7fe99c1b14d44b54a8129fb4836bbeabbd4a8e3776",
+          "before": "d50c1c05713915aba76e1b33044ea6d675ecd618c0201ca8002adea721bd8555",
+          "beforeLength": 2880,
+          "length": 2880,
+          "member": "quest\\m10804",
+          "type": 465555854
+        },
+        "m10805": {
+          "after": "0a335185ba87a68ba92f3dd921d4e4b4cc62d446987e62b477b8db1d653f2f69",
+          "before": "df35d002512e7a3c629880d7006adf55219c07c795b2a8cb00d3dbe72fc9701d",
+          "beforeLength": 2752,
+          "length": 2752,
+          "member": "quest\\m10805",
+          "type": 465555854
+        },
+        "m10807": {
+          "after": "f640d92eabafeb4c321a502bbe09e5abafe11d82efeb2b63a6da062026602fdc",
+          "before": "ce245031a6b474c90a15e18aa3da3c9bdbb6818dae27428768319f83c4adf4d8",
+          "beforeLength": 2656,
+          "length": 2656,
+          "member": "quest\\m10807",
+          "type": 465555854
+        },
+        "m10811": {
+          "after": "90027eb8648666e962f45ebb9ee77c395a69b5958c2bd3f3201d1a315ce9aaf0",
+          "before": "f658f1c559ec85266655f779e0df5e9fad364f22e40c1e3f7335ca68985e4fef",
+          "beforeLength": 2912,
+          "length": 2912,
+          "member": "quest\\m10811",
+          "type": 465555854
+        },
+        "m10818": {
+          "after": "efbe5baed29e421bd7960c2d9bf738b64777b8e0672ea0e0e04d263a176dbc14",
+          "before": "98979744b78c9fa342a8d493d891262f60a0633f8461f71d690ea807f2a46e03",
+          "beforeLength": 2944,
+          "length": 2944,
+          "member": "quest\\m10818",
+          "type": 465555854
+        },
+        "m10834": {
+          "after": "27606e518989fe3d33377fe42d52215e89ba3eecb875bf7afacf0d47440eb58a",
+          "before": "982662d50d732ef53a30727bca2a350a529d56583e699e4b49338fd7f5a75283",
+          "beforeLength": 2944,
+          "length": 2944,
+          "member": "quest\\m10834",
+          "type": 465555854
+        },
+        "m10901": {
+          "after": "d44d34b7f09a01b408ee9c76fe26a24a63a24d086f14c123c4ddc1afd1ee1659",
+          "before": "59e09429a025f7338314494ee3850afe338e6b0788a8ceef9b2b7bbaffb3970f",
+          "beforeLength": 2880,
+          "length": 2880,
+          "member": "quest\\m10901",
+          "type": 465555854
+        },
+        "m10919": {
+          "after": "a5d3cddeb38d6eb8cabb427ca1795c04ca6d9f8481366dd8a0718228a085f5a5",
+          "before": "49f372b3e63da8f68a7919e14263d5a45b2c8b9bb2a9a9bf99546df777d5a31b",
+          "beforeLength": 3072,
+          "length": 3072,
+          "member": "quest\\m10919",
+          "type": 465555854
+        },
+        "m11009": {
+          "after": "9c02311b5399d85592725f6436afea865c5e727b331e820a9cbc989f996ca022",
+          "before": "3b3f03037676406a1ba1c323153dc4e1065156507ae16eba276a1fceeaef6eef",
+          "beforeLength": 2784,
+          "length": 2784,
+          "member": "quest\\m11009",
+          "type": 465555854
+        },
+        "m11031": {
+          "after": "014c4e27855878b8649c132a4fc3d6831bd617bb6486ef3fb5bf67043ce34139",
+          "before": "1c298f90e48ff5d0001943789852e2e0643db2df1cfe66db445eedb73c079f11",
+          "beforeLength": 2784,
+          "length": 2784,
+          "member": "quest\\m11031",
+          "type": 465555854
+        }
+      }
+    },
+    "packages": {
+      "Complete45": {
+        "entries": 45,
+        "path": "Azahar/JPN-Complete45-Azahar.zip",
+        "sha256": "0a1267f3565c4d04ec11d2608677c232bad0d25e439ac1c6828c043522b7f4a3",
+        "size": 41896574
+      },
+      "Delta45": {
+        "entries": 5,
+        "path": "Azahar/JPN-Delta45-Azahar.zip",
+        "sha256": "a30dafb015b501f4a2b75114bce756bcc7c7218684d03fe2e0c060f7b4db30c7",
+        "size": 4329585
+      },
+      "Rollback": {
+        "entries": 5,
+        "path": "Azahar/JPN-Rollback-Azahar.zip",
+        "sha256": "c12fd48049c4ade678d10e1adfd2f011e4c0e7026fa45965c358a944abd4ea24",
+        "size": 4349313
+      }
+    },
+    "placementSummary": {
+      "changed": 441,
+      "changedByKind": {
+        "Boss": 10,
+        "EMD": 287,
+        "Invader": 1,
+        "Small": 143
+      },
+      "records": 467
+    },
+    "program": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+    "sourceInventory": "532723d1a2dfd4de4179a2cb859eed6110c282d650e50c184a52e81655e1de33",
+    "title": "000400000011D700"
+  },
+  "USA": {
+    "base": "a67a1f218a545bf32018cfd0a5e0ed394c205600e89e0e3add5dbabfaba92036",
+    "files": {
+      "em_data": {
+        "action": "replace",
+        "length": 469431,
+        "original": "1db9c6ec8ac38a1783059e2d429d0ccf09d93104af821066335f7290ec50d66e",
+        "path": "load/mods/0004000000126300/romfs/data/em_data.arc",
+        "previous": "f66152bb6d5a3cb014073e0f4b9a2ea68a054314528efe341a2776a2310d90f2",
+        "result": "3a889d8f222c5c79c3f4e1c0c24f37b8d1290512b2e6f3cef5a979ff35b548a7"
+      },
+      "m01": {
+        "action": "replace",
+        "length": 2591132,
+        "original": "3f16f8ab8fa1ee15eaa08d6d109491efe425c06883b5c1dd94a38c5297b491a7",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01.arc",
+        "previous": "6623e2e7f3fd2a8dced3caa6a1644f22187c492673ff7d7d6533456060096c62",
+        "result": "f337bfbf708d0fcb26cd3c7593559b3955d1cd558051684446de0d6068c2e08b"
+      },
+      "m01a04": {
+        "action": "keep",
+        "length": 700049,
+        "original": "48deae422a6875030bde7ea3148cb7308b7d8931bfc59375e675b5ea0f18ea6d",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a04.arc",
+        "previous": "dddb31d6fcbf0187eb9513f4645878e2215983deeb7a825dae909b5677a79207",
+        "result": "dddb31d6fcbf0187eb9513f4645878e2215983deeb7a825dae909b5677a79207"
+      },
+      "m01a06": {
+        "action": "keep",
+        "length": 635179,
+        "original": "518f36dd487ef2c4315018204af3e94aebd922be14a4889ef44dd8443dc11f0a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a06.arc",
+        "previous": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021",
+        "result": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021"
+      },
+      "m01a07": {
+        "action": "keep",
+        "length": 659489,
+        "original": "d7e8d89e0ce38509cec3f0fc771a29464dbf03ecd1c684e252ff37052553be2c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a07.arc",
+        "previous": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db",
+        "result": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db"
+      },
+      "m01a08": {
+        "action": "replace",
+        "length": 700270,
+        "original": "1c0e7411d11db8c9f63bbe5abd2f4e41d5b42049f6a3667c68dfe4b2d1260721",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a08.arc",
+        "previous": "b9aedad839853df1aa0a85df26546e1401fadb450fb5ace894d8bb69c5307419",
+        "result": "2b7303830f4ac84f34f2f5042527966c06b1aa06b7db8ac71aea1fbd46fd2b0b"
+      },
+      "m01a09": {
+        "action": "keep",
+        "length": 824300,
+        "original": "0187074fa84353b8896fa816328aad27bdcb8c5ee416bc17a0e713d62621421a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a09.arc",
+        "previous": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e",
+        "result": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e"
+      },
+      "m02": {
+        "action": "keep",
+        "length": 1982118,
+        "original": "06992f9f366746e5bbad1b51bf15685aa295dd866449bfdfe6e137367ce531b3",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02.arc",
+        "previous": "fb736215f578459f0d81a94dfe8c620c03990557dcf878c8b872c02eb3f4ecef",
+        "result": "fb736215f578459f0d81a94dfe8c620c03990557dcf878c8b872c02eb3f4ecef"
+      },
+      "m02a01": {
+        "action": "keep",
+        "length": 919740,
+        "original": "1df27dee7f290bd510b9d56b0ee4a5a36a769decaaf1bf4ddb1f4141f1f39874",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a01.arc",
+        "previous": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf",
+        "result": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf"
+      },
+      "m02a03": {
+        "action": "keep",
+        "length": 479020,
+        "original": "3af2852a3246db22117006137685af5345e4a1ce30226c64b23284fb158f61d0",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a03.arc",
+        "previous": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c",
+        "result": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c"
+      },
+      "m02a04": {
+        "action": "keep",
+        "length": 730229,
+        "original": "43a36b259694a3e4bc3dece7c415a82c663ff1642fbcc3d048de8126aa40ec87",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a04.arc",
+        "previous": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0",
+        "result": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0"
+      },
+      "m02a06": {
+        "action": "keep",
+        "length": 542756,
+        "original": "846245d37f4e3a99fc202e6e2c861292a7210acdb2a3becd2a45e9975d5c19bb",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a06.arc",
+        "previous": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa",
+        "result": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa"
+      },
+      "m02a07": {
+        "action": "keep",
+        "length": 686158,
+        "original": "330313b17b5845b97fc862de33d94f30f30bf208dbf07e25c3a69faa5bd8af5c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a07.arc",
+        "previous": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74",
+        "result": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74"
+      },
+      "m02a08": {
+        "action": "keep",
+        "length": 690100,
+        "original": "a8fcbfe6c276204634d1183df2de39cc0bbef209cd8bd091f88455e4e02a6b05",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a08.arc",
+        "previous": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52",
+        "result": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52"
+      },
+      "m02a09": {
+        "action": "keep",
+        "length": 779253,
+        "original": "b99cd0d0192e082ed0957a316fb46419823db7dad66f2da3bf0504543a6257a2",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a09.arc",
+        "previous": "ce34f0bdd0dca6c823cf78c8c556a5f5c85d3861452b5b2aac31615ec540d19b",
+        "result": "ce34f0bdd0dca6c823cf78c8c556a5f5c85d3861452b5b2aac31615ec540d19b"
+      },
+      "m04": {
+        "action": "keep",
+        "length": 1491543,
+        "original": "51e8cd27b51bbfaf11477a0536120ff22dd6d6e2861dbfca28a7c6ae8fc676f9",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m04.arc",
+        "previous": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5",
+        "result": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5"
+      },
+      "m04a03": {
+        "action": "keep",
+        "length": 579879,
+        "original": "d62b6bf6f3d5924e06cbe18ea6dde73c7dba7e4a8cde5b22ddc3fc46fca74367",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m04a03.arc",
+        "previous": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a",
+        "result": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a"
+      },
+      "m04a09": {
+        "action": "keep",
+        "length": 487667,
+        "original": "eaf9915935f49ddcc8d090253d35c824a8dada2b519f41b7099a13d0554eba12",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m04a09.arc",
+        "previous": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b",
+        "result": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b"
+      },
+      "m05": {
+        "action": "keep",
+        "length": 1574405,
+        "original": "ec170ccd9f87c0e5db7c2cc69c5db6150e6adb88eefce20ea143ed771fa8e979",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m05.arc",
+        "previous": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279",
+        "result": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279"
+      },
+      "m05a03": {
+        "action": "keep",
+        "length": 674794,
+        "original": "c4e34c8c9ba1d8e59f9f2a0239b2d41f23381c225db0df4ed4a83226f97bbb61",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m05a03.arc",
+        "previous": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b",
+        "result": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b"
+      },
+      "m05a05": {
+        "action": "keep",
+        "length": 773361,
+        "original": "97749e6b2958fdbd195f6d1b3206f1fca3a2c4a2416376378dca6b28f02b9f99",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m05a05.arc",
+        "previous": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e",
+        "result": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e"
+      },
+      "m15": {
+        "action": "keep",
+        "length": 2125439,
+        "original": "6c36e85528f1fb1859328741ccf9917e6fc844c7f64ffb490fc5f999cc5644a6",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15.arc",
+        "previous": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03",
+        "result": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03"
+      },
+      "m15a01": {
+        "action": "keep",
+        "length": 962599,
+        "original": "89f30aeb5888b6f7d4c42eb4fae0edd0aa6a31a4f5d152266212622bc9f9bc58",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a01.arc",
+        "previous": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25",
+        "result": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25"
+      },
+      "m15a02": {
+        "action": "keep",
+        "length": 757158,
+        "original": "949307f928ad364963484834eb5f1932a3707aeeb85f0f2d9818cc0448e4182c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a02.arc",
+        "previous": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250",
+        "result": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250"
+      },
+      "m15a03": {
+        "action": "keep",
+        "length": 482128,
+        "original": "3fc17e02343a7c745c7dc3521bfd3b27ac3a791cc470ce3e6cfd6085fbc007fc",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a03.arc",
+        "previous": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c",
+        "result": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c"
+      },
+      "m15a04": {
+        "action": "keep",
+        "length": 763938,
+        "original": "41486bd3b6453c8d6f4a620e49928a2ce882e2abb02b678b9a4ff8ea7a5dfb98",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a04.arc",
+        "previous": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2",
+        "result": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2"
+      },
+      "m15a06": {
+        "action": "keep",
+        "length": 398505,
+        "original": "1364a732a6c10756bb87736084d70a4fc7c009c262a0cddde49fee50062c788c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a06.arc",
+        "previous": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2",
+        "result": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2"
+      },
+      "m15a07": {
+        "action": "keep",
+        "length": 767840,
+        "original": "af0c562fd8ade86389e4af7c731c48259b7d37744b2f78010645b3f3a0118c98",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a07.arc",
+        "previous": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb",
+        "result": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb"
+      },
+      "m15a08": {
+        "action": "keep",
+        "length": 823214,
+        "original": "d28259ea4b7865477d46395f7d4a929e3b77473ecec9a77d6f11f4cbd1f23e7c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a08.arc",
+        "previous": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f",
+        "result": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f"
+      },
+      "m15a09": {
+        "action": "keep",
+        "length": 822602,
+        "original": "82f4a4a44b001e7ffbac28564def7275084ed950a37bfeec8241767b166e154a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a09.arc",
+        "previous": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df",
+        "result": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df"
+      },
+      "m17": {
+        "action": "keep",
+        "length": 2613002,
+        "original": "ce0a517b2a6759a1711fbc7614dda0088aff900eb80e278316b8e00aa900ad4c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17.arc",
+        "previous": "e2f575c17a35a5b48482a9e220a2d6d5e726fe6ea365d24d6d225df21ba8984a",
+        "result": "e2f575c17a35a5b48482a9e220a2d6d5e726fe6ea365d24d6d225df21ba8984a"
+      },
+      "m17a02": {
+        "action": "keep",
+        "length": 884886,
+        "original": "a0caca81113f4876010b5b00aa6832c443e1bcbfa73fc2d9a18e696bf4974790",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a02.arc",
+        "previous": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d",
+        "result": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d"
+      },
+      "m17a03": {
+        "action": "keep",
+        "length": 776403,
+        "original": "41f7baa00a2d3bd14548ced7d74dcc12d62800f1dc6d129c195f2c478eb8108a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a03.arc",
+        "previous": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7",
+        "result": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7"
+      },
+      "m17a04": {
+        "action": "keep",
+        "length": 917924,
+        "original": "2b9a5cfe32134ed053907852dc23609c1ca6d74f8c637c72c7c601d494580093",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a04.arc",
+        "previous": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3",
+        "result": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3"
+      },
+      "m17a05": {
+        "action": "keep",
+        "length": 639919,
+        "original": "cb413026ae6632b51cabd50bdd2e3352c28e140378188a32561c5f95a4556859",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a05.arc",
+        "previous": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501",
+        "result": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501"
+      },
+      "m17a10": {
+        "action": "keep",
+        "length": 819115,
+        "original": "2597196de612f31cdee1739db23739733eabb62aa36ecdde87e9710efc040611",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a10.arc",
+        "previous": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc",
+        "result": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc"
+      },
+      "m18": {
+        "action": "keep",
+        "length": 2616438,
+        "original": "635990a58ac3df2def0aa0fb71a48bbed2184f6416acd2e21442ced60c125b43",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18.arc",
+        "previous": "da331111ba1001d971a596c1d7771f7bbd7af05446acd45598d186a09d46b7e0",
+        "result": "da331111ba1001d971a596c1d7771f7bbd7af05446acd45598d186a09d46b7e0"
+      },
+      "m18a02": {
+        "action": "keep",
+        "length": 864443,
+        "original": "408f2c767d3996c10dfbc9cc5a88bd983e867f87d935ff36d164ff60461ed31c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a02.arc",
+        "previous": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e",
+        "result": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e"
+      },
+      "m18a03": {
+        "action": "keep",
+        "length": 822561,
+        "original": "5688b77a3f86c03305308bcc1499c75148674990c926d4e20910d80752d84344",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a03.arc",
+        "previous": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c",
+        "result": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c"
+      },
+      "m18a04": {
+        "action": "keep",
+        "length": 918819,
+        "original": "8e182b09394803cd817336536123e1bcdf77ccdd3c457d04af7482ff4d98451c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a04.arc",
+        "previous": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed",
+        "result": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed"
+      },
+      "m18a05": {
+        "action": "keep",
+        "length": 668060,
+        "original": "82d05a51d22474f37b47d91ad6a4dc75cb406f41a737147b589bc8432f754825",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a05.arc",
+        "previous": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a",
+        "result": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a"
+      },
+      "m18a07": {
+        "action": "keep",
+        "length": 909257,
+        "original": "ad0f26134f9c74d780102a692491561bd904af853cdb14eaeef6634dab612dd5",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a07.arc",
+        "previous": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9",
+        "result": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9"
+      },
+      "m18a10": {
+        "action": "keep",
+        "length": 833772,
+        "original": "14b7d9d8b9138943837172ba8be70f9845086eb81bc3b6f0eba027244946d807",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a10.arc",
+        "previous": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d",
+        "result": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d"
+      },
+      "quest00": {
+        "action": "replace",
+        "length": 465426,
+        "original": "583fe51496b9c0d5af2542adafb2635b22b219bbf9db91a9b1af56a7981a81cd",
+        "path": "load/mods/0004000000126300/romfs/loc/data/quest00.arc",
+        "previous": "69d6e7242fdb020a961034f248b73077fbfd48b06a299977241da971d83b553c",
+        "result": "f2f37acb5fcc4f86b1ee3171bd4d344e742cbb318d484cd9f02aeb05245cd047"
+      },
+      "quest01": {
+        "action": "replace",
+        "length": 635950,
+        "original": "d959a75d3597dd505c354cb12390247ca4a8f8bfa94e35e4865178e9de86bb52",
+        "path": "load/mods/0004000000126300/romfs/loc/data/quest01.arc",
+        "previous": "a4b5d2876de5637d95ceae8a760fb7b9e3058fce93b111f2984ded669dd2abac",
+        "result": "36a56282a4e505c2f10256fd6670bd57c859d7fe0839d48ce5596f1a40f655c9"
+      }
+    },
+    "members": {
+      "em_data": {
+        "em001": {
+          "after": "c0fe6e3815a71832a18ce1511919115167e9c978451a0db07115c6b09b1aa2f2",
+          "before": "8c7953520aca33efc8fe82b81844e1745cae906c9c9a4988d62e8774b2cbd642",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em001\\data\\em001",
+          "type": 168708308
+        },
+        "em002": {
+          "after": "c863827ffa6b1f8dd46027263d8561175428954905bae6593abff814d5915cf3",
+          "before": "0ad0ab4321d0af8a3b6792620f0a5e154e50590a529e43cd01e9b7bbfd4bf402",
+          "beforeLength": 8896,
+          "length": 8896,
+          "member": "enemy\\em002\\data\\em002",
+          "type": 168708308
+        },
+        "em003": {
+          "after": "70e56d28dafd1d92faf7fc6e72a8d82cf4aa35481692e2b47abddec7611ddffa",
+          "before": "090fe42835efddcd9858ead014617b7c77d511465607255fed62e2b8791dfd22",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em003\\data\\em003",
+          "type": 168708308
+        },
+        "em004": {
+          "after": "6d2b037793e5ea9187a4592f35d451697c441d82d59e3a095593052ff410917b",
+          "before": "3ab24dd575a7f1db5d66e9674bfec30e468067df02d2f60d0ecbe86bb43f0bad",
+          "beforeLength": 8896,
+          "length": 8896,
+          "member": "enemy\\em004\\data\\em004",
+          "type": 168708308
+        },
+        "em005": {
+          "after": "a03c89de7c15e5815729557be653767be6477d2c9925353fd1ff7ce514d01f85",
+          "before": "041353f775444f5d2aa06a8b89d0cd3f42a27a726620b2a645391a89a7e17e15",
+          "beforeLength": 14400,
+          "length": 14400,
+          "member": "enemy\\em005\\data\\em005",
+          "type": 168708308
+        },
+        "em006": {
+          "after": "6b73c54eb67ad843cddd80c5a9881494576c69ac447e13a42e336cc958e91144",
+          "before": "90f3d242164ea393c84cdb232df26ea058eb58c4cf0e1af0fbf5e3dc685b9468",
+          "beforeLength": 8800,
+          "length": 8800,
+          "member": "enemy\\em006\\data\\em006",
+          "type": 168708308
+        },
+        "em007": {
+          "after": "f501218a1372bf8f26b2aeb9bc64dd5635385cfdc92f26ccd9f54e34d8eafdf3",
+          "before": "0da0caf378b74f3d84e045334b3fbe2efead7edcce0ce198f969355f57299bd0",
+          "beforeLength": 4802,
+          "length": 4802,
+          "member": "enemy\\em007\\data\\em007",
+          "type": 168708308
+        },
+        "em008": {
+          "after": "30ec9e0517c2dc6b0395f19b78629ad1f9b175130b6877e6343deae073aea53f",
+          "before": "ebc7aadf5ea60d0f70ace3cfcfdf8359e65f9705b984314a0c1939364e9c76e9",
+          "beforeLength": 4802,
+          "length": 4802,
+          "member": "enemy\\em008\\data\\em008",
+          "type": 168708308
+        },
+        "em009": {
+          "after": "87527136d66873ba96bcf0ad394d6557efe73075e899bde217f67f3547354321",
+          "before": "c7fdfcd94d279e882cd49747e7d0d8d106cb568e042df7580cc7605cb0bb6ef1",
+          "beforeLength": 10884,
+          "length": 10884,
+          "member": "enemy\\em009\\data\\em009",
+          "type": 168708308
+        },
+        "em010": {
+          "after": "f14ff2c65b15bb04faaac11400b3c309a3cf1ccb08740c179865cae971bb25f2",
+          "before": "07d6030bb751fda0951f2a2cd199a9b2f3ca6b816b50fbd53e832abbff83767d",
+          "beforeLength": 10884,
+          "length": 10884,
+          "member": "enemy\\em010\\data\\em010",
+          "type": 168708308
+        },
+        "em011": {
+          "after": "b6c69ce331495ca1ae766011f671a772d535f432553ad0cefc6b72424894ad04",
+          "before": "78b9dc1e4d7f3df7684ec8f7cbc729439379b4863a16d32c357220f1a250022a",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em011\\data\\em011",
+          "type": 168708308
+        },
+        "em012": {
+          "after": "4ac8dadf73851044191b2f9214428494caef9707a21bf67d5c5403012092df60",
+          "before": "9c56ba855ff9a1b4f28b06394502c691f41dd4c659340c34c911b57cea530006",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em012\\data\\em012",
+          "type": 168708308
+        },
+        "em015": {
+          "after": "6673dcc8cd83c17d0a11aed50f8b4a8cf490fddd88b6616991545e152499d973",
+          "before": "c63cea01da9a651717c9d8d99ff185f0724553155cde85212aef6b0b6d0f8a43",
+          "beforeLength": 10780,
+          "length": 10780,
+          "member": "enemy\\em015\\data\\em015",
+          "type": 168708308
+        },
+        "em017": {
+          "after": "38fe08fc2d8ba8099710bc641063aaf0048b9f6e2334ce734b0c4bcbad27655d",
+          "before": "b4473eb5a202f63e8e1d08e62da2da23003cccb9156df9decd644118640f91b7",
+          "beforeLength": 11952,
+          "length": 11952,
+          "member": "enemy\\em017\\data\\em017",
+          "type": 168708308
+        },
+        "em018": {
+          "after": "b661c6fabbc1062b1b8c90ed8bf99a5ff450de3d1aba4c26dfd4130a15631313",
+          "before": "e63b7767d9f91ab8080746bfbab04060563e5ef28b86b0b4ddbd4d9346e856c4",
+          "beforeLength": 11952,
+          "length": 11952,
+          "member": "enemy\\em018\\data\\em018",
+          "type": 168708308
+        },
+        "em019": {
+          "after": "1980f47b441f12c981235c5ff2b5f235cdd3881faa3fce3cd30fbeb582f1ae05",
+          "before": "fdcc50981ce64bef330e4013a9a3376c2fd77e0a593b04cad53c3539564f21ad",
+          "beforeLength": 19680,
+          "length": 19680,
+          "member": "enemy\\em019\\data\\em019",
+          "type": 168708308
+        },
+        "em020": {
+          "after": "d8b551d6c10b13418a0a093b4e59913b06aad74a3f6aab1469d568058d2a1fc4",
+          "before": "3062f6c0da51f440bed4d49c9630559b7c6f255c7dc43708f1f18c260be3204e",
+          "beforeLength": 11188,
+          "length": 11188,
+          "member": "enemy\\em020\\data\\em020",
+          "type": 168708308
+        },
+        "em025": {
+          "after": "b15241bc62b200c581494028d35d6ec8d6e4031ea980080e8421653452d262e8",
+          "before": "507b0ebd79783abb58deb26c26e617f28958a7d7cb83ac3178c8cbe7cea77f73",
+          "beforeLength": 16108,
+          "length": 16108,
+          "member": "enemy\\em025\\data\\em025",
+          "type": 168708308
+        },
+        "em026": {
+          "after": "4c75e30d804098471767839315028dae5394ee37d09090407234fdaeccf3b50a",
+          "before": "d0acfcfc9818c938d5a9e36b00d5936b1bb0246abc0e1d73f7f6ee4dfebaddc6",
+          "beforeLength": 14664,
+          "length": 14664,
+          "member": "enemy\\em026\\data\\em026",
+          "type": 168708308
+        },
+        "em028": {
+          "after": "4d5bd0afa3de88b9a72d3fac66dea62360bd44dc81aa704f9481bef551a620b0",
+          "before": "7f1f7fe76bace87d376b30bc1811bd1426b14b85f8130189bad155c0f91e4792",
+          "beforeLength": 9652,
+          "length": 9652,
+          "member": "enemy\\em028\\data\\em028",
+          "type": 168708308
+        },
+        "em029": {
+          "after": "d24077a0733e062fc60895f80352676ceb64171712aa3b29a9fac3aafab30223",
+          "before": "3b94204ef55ae79b4cf73ad80d29d7b3657693f8fe9bda82d663afb01ee38e11",
+          "beforeLength": 9356,
+          "length": 9356,
+          "member": "enemy\\em029\\data\\em029",
+          "type": 168708308
+        },
+        "em042": {
+          "after": "e75c088ce68d9dc036b5871d338ba7d267cbb583d0c5e4d5c71881e59a8314c7",
+          "before": "827874a6dc0d7d365eb2820273435ed5520606f8398a9cf834e3ae2e673617bb",
+          "beforeLength": 21560,
+          "length": 21560,
+          "member": "enemy\\em042\\data\\em042",
+          "type": 168708308
+        },
+        "em043": {
+          "after": "affc869d334e36a823275fba5f23d25eac01c3de41f06ff62f6faff4c169fcec",
+          "before": "d2017d0b6fd7d8cb62cc08407561a68751e4ad37d838c7f3e65f761d487fbfb7",
+          "beforeLength": 21528,
+          "length": 21528,
+          "member": "enemy\\em043\\data\\em043",
+          "type": 168708308
+        },
+        "em045": {
+          "after": "2892dd3e7f52dc31d9ac61d3c0637ac74fd375ea7d4d24d7a9e610f6f9b9141f",
+          "before": "2eb90654f73c1d828995b80ea34e156011355c734e23c016ef06b041f5fa4782",
+          "beforeLength": 19648,
+          "length": 19648,
+          "member": "enemy\\em045\\data\\em045",
+          "type": 168708308
+        },
+        "em050": {
+          "after": "d56eee87a41795cbe0d488d82aad068a0c063611faf2fbf53011b1d5892b15d9",
+          "before": "9cc68e8c7ca62ceef1fdf84ccd00ab051cd00a75109a1a56bd2b64d99bd4675d",
+          "beforeLength": 1200,
+          "length": 1200,
+          "member": "enemy\\em050\\data\\em050",
+          "type": 168708308
+        },
+        "em056": {
+          "after": "7dd026fbe31f875d011cc8b67c6889e2c23876264ae4b5aecf13aeb311f81376",
+          "before": "3706f15eea27a360e2cd9d49448cc3152f9ccbf9234466c8e3ffb9de47d5357b",
+          "beforeLength": 6016,
+          "length": 6016,
+          "member": "enemy\\em056\\data\\em056",
+          "type": 168708308
+        },
+        "em057": {
+          "after": "b08b32fd8a7170f4d0bbdd1dcb83de4a961cd682d5fefd31d7c66141e756fa53",
+          "before": "bd4e69ddb4f9b7f1aa48701f2dca594a55250448328fcbfc5682cf6583e1063b",
+          "beforeLength": 4532,
+          "length": 4532,
+          "member": "enemy\\em057\\data\\em057",
+          "type": 168708308
+        },
+        "em064": {
+          "after": "5c9b39df9bbbb1f429db184c42109c7f6fe2d71d65c05ee5ab207a94b0a41ebb",
+          "before": "057345999849244a20b1540fdb7293357bdec1abe3971e327e15c0e479033cf7",
+          "beforeLength": 2424,
+          "length": 2424,
+          "member": "enemy\\em064\\data\\em064",
+          "type": 168708308
+        },
+        "em080": {
+          "after": "3d45e448e8368f2bd45a8811eaf651335affceb6514ae2935186fb9810368332",
+          "before": "4e44cc1150de467751ff5e04850c0c4d7aa5175c75db9dfd99580dfb97774442",
+          "beforeLength": 19192,
+          "length": 19192,
+          "member": "enemy\\em080\\data\\em080",
+          "type": 168708308
+        },
+        "em088": {
+          "after": "c899baf6e34889b9ce75615200eb37400cec38a0912653204b3bab0f9b8272d6",
+          "before": "cd8868a77b854c11611704d45916d3940658362796c06c3e1b3a69af220c1554",
+          "beforeLength": 16460,
+          "length": 16460,
+          "member": "enemy\\em088\\data\\em088",
+          "type": 168708308
+        },
+        "em090": {
+          "after": "233e8d0af24634f0c0c2d9c3d863d2465875f0bd35bbf5af39dc5f3b8fba6037",
+          "before": "d30802ad6f4604306aee14cd7ff6686ad11dec4d839379447ab6fca8d8e15189",
+          "beforeLength": 11192,
+          "length": 11192,
+          "member": "enemy\\em090\\data\\em090",
+          "type": 168708308
+        },
+        "em094": {
+          "after": "529d29889f244034e60681f4c331b7c6a4e57fa84fdeec25d34e624942cc629a",
+          "before": "87ca5b62c9ecde050aa57a4410b486506b3b32f90bdd3740470e0b33e137096b",
+          "beforeLength": 16328,
+          "length": 16328,
+          "member": "enemy\\em094\\data\\em094",
+          "type": 168708308
+        },
+        "em095": {
+          "after": "97e5c67ee14ddc3b63668379f356cc406c5135ac09fb192b43cbda0d31b80657",
+          "before": "02a6942b4501e5961746a40164f604d153bd450cb462c6932d3149753ac2098e",
+          "beforeLength": 14664,
+          "length": 14664,
+          "member": "enemy\\em095\\data\\em095",
+          "type": 168708308
+        },
+        "em097": {
+          "after": "4a8b70878f27db76422ba225cc6b9eb4796323ce96f336363f83649d23eadbd7",
+          "before": "07ad1428279879b7b340b36f776566b710aa5b7d421ce465c85c61fdd908cb36",
+          "beforeLength": 9716,
+          "length": 9716,
+          "member": "enemy\\em097\\data\\em097",
+          "type": 168708308
+        },
+        "em103": {
+          "after": "6d6ffae159cf06b2a75dacc116a76b6e261be3055a38188a5f500e782ca5c653",
+          "before": "7a581cc09068a3b1ca4f2f0d08bfff3594873ccc53346d43d986acf70d964e80",
+          "beforeLength": 12152,
+          "length": 12152,
+          "member": "enemy\\em103\\data\\em103",
+          "type": 168708308
+        },
+        "em112": {
+          "after": "4df6a6ec79149fd5685ecf69647721176312e58d092d83958fcc462d605c32b1",
+          "before": "d21272ccd084c4340a8743b3a186ad317231bc4a27d301e4536578cebb2a901e",
+          "beforeLength": 19680,
+          "length": 19680,
+          "member": "enemy\\em112\\data\\em112",
+          "type": 168708308
+        },
+        "em113": {
+          "after": "37707b5838b6c57ed1473889798fbf58582e0ff7d866958b06c32cb5d26fb221",
+          "before": "15ec7687f3bf49a27ea941b9e69af16a5139eec583578f1b83cd1d01df975514",
+          "beforeLength": 21560,
+          "length": 21560,
+          "member": "enemy\\em113\\data\\em113",
+          "type": 168708308
+        },
+        "em121": {
+          "after": "a5be5efa233c59f8c8458bd3cfa30938e1edc8ef8a78ac0a5498f87c6d6739b8",
+          "before": "6693241c9da647d0ac2cc060b5065edba1a5a5596d4820888709983d3dbd8c78",
+          "beforeLength": 19080,
+          "length": 19080,
+          "member": "enemy\\em121\\data\\em121",
+          "type": 168708308
+        },
+        "em122": {
+          "after": "e946c953bdc3c2a14d668602cdeca4251f9d64c1a9d5086d113eea9579809fc8",
+          "before": "6ded530b957495da92863ebbde761d6c7c02f1831ed610415dc31141d84f53c2",
+          "beforeLength": 16460,
+          "length": 16460,
+          "member": "enemy\\em122\\data\\em122",
+          "type": 168708308
+        }
+      },
+      "m01": {
+        "m01a08d-a-cam": {
+          "after": "20a40c0db49a38300c76899880e8799dcfd4c2199afa988326cd094dd6d9a63e",
+          "before": "eb349659132c54c9dc574cf0927e4d7096bee8f9d9231de900c5db40845e617d",
+          "beforeLength": 27886,
+          "length": 27886,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-cam",
+          "type": 1375500191
+        },
+        "m01a08d-a-g00": {
+          "after": "ed63d862cd8be771b7b6afd5e910d93b8ed5d1ddda642b41f4110631ffc5609d",
+          "before": "b62370f70ca828a23afa62e093cf1c58338dcb653ed0563c0963f16e24cd4757",
+          "beforeLength": 147912,
+          "length": 145082,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-g00",
+          "type": 1375500191
+        },
+        "m01a08d-a-g00-shell": {
+          "after": "8ff6c217501880ecd2e9001c951c5e80caf06d48bb374dbb156a9e592443f960",
+          "before": "c6877959e715c77e7cad785e73a8c5c916d3fba1f8bb3c56eec9dfb4d94a8d88",
+          "beforeLength": 64998,
+          "length": 64998,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-g00-shell",
+          "type": 1375500191
+        },
+        "m01a08d-a-w00": {
+          "after": "6e39bc1f0291f491795311930926e8264fa32e19e6caef57f3a02b3c6d1a05db",
+          "before": "a5510a0f4e5d57ec659b900af6258160566d7981868a43f4470ea7eb6b10b293",
+          "beforeLength": 57120,
+          "length": 50986,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-w00",
+          "type": 1375500191
+        },
+        "m01a08d-a-w00-shell": {
+          "after": "b49fbf150fb610f0b92107a4587761f04fa84d3bfac37906bc919a6a7b0fc460",
+          "before": "d6ead12a968622f2088c1dedb859b80f3598fbc95c8a9d23bedffaf73b6a4e89",
+          "beforeLength": 61194,
+          "length": 57024,
+          "member": "stage\\m01d\\m01a08d\\collision\\m01a08d-a-w00-shell",
+          "type": 1375500191
+        },
+        "m01a08d-info": {
+          "after": "6f0e2edcf1415902f86a7005edc98f473f27fe82544e50a8b25d291291b934a2",
+          "before": "de8872f823b2fd8e26c85b00692a968e8d3d8ff5f3c6eb879514a2725a06ce01",
+          "beforeLength": 308,
+          "length": 308,
+          "member": "stage\\m01d\\m01a08d\\m01a08d-info",
+          "type": 106132949
+        },
+        "m01d": {
+          "after": "7fee061654cb107de91ec69f219efdf5875c14671be1227c69c288c437826ef7",
+          "before": "d67abdb0e1c6032714020a75f0914fb3034a4d4a2b90363f1ff3f7347182489f",
+          "beforeLength": 4784,
+          "length": 4784,
+          "member": "stage\\m01d\\m01d",
+          "type": 1383557809
+        }
+      },
+      "m01a08": {
+        "m01a08d": {
+          "after": "effe520d206de4f8c147cff0d070f74f6211bff30f4eb45f537d83f8b2f55077",
+          "before": "fa7e0dd0c66cd1bafeb70d786c1106a2e3f29275f92d1bc071e9027d64026417",
+          "beforeLength": 457918,
+          "length": 457918,
+          "member": "stage\\m01d\\m01a08d\\m01a08d",
+          "type": 1486968918
+        }
+      },
+      "quest00": {
+        "m00102": {
+          "after": "8d85628f5c753ba18a65a7f9b39f0899df0e3630bdd79325f7d8d405bd8fe7c7",
+          "before": "d324c196502bb17deba65fe46bb357b9404d42eb5ac5cd28b597d8bebda50228",
+          "beforeLength": 5536,
+          "length": 5536,
+          "member": "loc\\quest\\m00102",
+          "type": 465555854
+        },
+        "m00201": {
+          "after": "6e49d15410f25e9d7d760d7679977f443d230a7b957b698d1a8a4db12d5afa86",
+          "before": "8e577eab64d31dbe1866b3361c83ebb9a394b9dc2c2b39f15df4c603956d0967",
+          "beforeLength": 6496,
+          "length": 6496,
+          "member": "loc\\quest\\m00201",
+          "type": 465555854
+        },
+        "m00202": {
+          "after": "62bf6b8463a49bf1abaec1b463dcbb3750c32a5d09f3c8f6eb274dbd2d225a10",
+          "before": "4ca45330d0f80e054ccc7e59faef2b820ff8cad28d90b035d7f22d4193c0e418",
+          "beforeLength": 6208,
+          "length": 6208,
+          "member": "loc\\quest\\m00202",
+          "type": 465555854
+        },
+        "m00203": {
+          "after": "d926db13f93e92547f633fda8df641d253403c20e9db045932fafb1e55599467",
+          "before": "f00af64e95777473a9a0de80aa3daedc5c8da9b1ed8fe29fcb043e58da6938e8",
+          "beforeLength": 6112,
+          "length": 6112,
+          "member": "loc\\quest\\m00203",
+          "type": 465555854
+        },
+        "m00204": {
+          "after": "f0c1456525fcef7dd3ff8a99d1575ff2ee398ef522568fd5713cfdec956651eb",
+          "before": "5aaefc1466a150967952cfcdc6ccec926a63e3e8a99e23382554b825a5f4e2c6",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m00204",
+          "type": 465555854
+        },
+        "m00205": {
+          "after": "aa727315a3972ef06ec928d67524300620fa06093812f9eb16e91651bb66acda",
+          "before": "de8457a1f5a3fe336a5453681b860db7f7276abc7f5a820cb13dfcfa3da55ce3",
+          "beforeLength": 7104,
+          "length": 7104,
+          "member": "loc\\quest\\m00205",
+          "type": 465555854
+        },
+        "m00206": {
+          "after": "868eead3f238bed04f38b50a38eb76f7ee720e86c98234f7387ec958f37f4be4",
+          "before": "b5cbe01bf86c625e45846d345bae899bf6e29593810e4a7ef98f7ed89690e1d3",
+          "beforeLength": 8352,
+          "length": 8352,
+          "member": "loc\\quest\\m00206",
+          "type": 465555854
+        },
+        "m00207": {
+          "after": "7bfeb3aeaa14545c5c9021ca1a04f735e67a3a0505747f096705bd6fc2ac88c1",
+          "before": "171ec89e23dcbf42875886a2ffe7fc5fc779c41780e060b0974d707915e50708",
+          "beforeLength": 6624,
+          "length": 6624,
+          "member": "loc\\quest\\m00207",
+          "type": 465555854
+        },
+        "m00208": {
+          "after": "8dd39e0877c23c6f2e595df30eb75915b58ed78fb35f21110bbce9cdb6fd7bf7",
+          "before": "89a267f0db52ecae1c9c9adc0293d024562603c6a9a03b2df7efa464ecf388e6",
+          "beforeLength": 6496,
+          "length": 6496,
+          "member": "loc\\quest\\m00208",
+          "type": 465555854
+        },
+        "m00209": {
+          "after": "92f528f4518d4f9792ba1d5b3965fee74bdf70d0b617fba80195962e57f73520",
+          "before": "eee6b45c2231b81f2ba3d68629eaec0ced6836083f22aa99e48e9cc5db523dbd",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m00209",
+          "type": 465555854
+        },
+        "m00301": {
+          "after": "df4627ab0ed03e372036f9176b2552822ca18bd99a1f7ebf23435b65d74be58a",
+          "before": "f289a7246ca301458138dbb9a4b7578fd8f7feb6268a899048996e42ba1e8256",
+          "beforeLength": 6720,
+          "length": 6720,
+          "member": "loc\\quest\\m00301",
+          "type": 465555854
+        },
+        "m00302": {
+          "after": "8f780d4035fb59709aa207c0b9152dc4a9e2b753094d247a650e51c0ab3cfa91",
+          "before": "11c2b93bf130f07ad7f31d90075b523ee722c554b5eb1da2db02e28d78c0f06a",
+          "beforeLength": 6336,
+          "length": 6336,
+          "member": "loc\\quest\\m00302",
+          "type": 465555854
+        },
+        "m00414": {
+          "after": "6c4f61faa95aa212ac77f83f49ad3e11ff9638575db26ebd390ba20a4136abf0",
+          "before": "ab6d5d2d64b0a007b8877ebad392238434fb2ef6bd0c3d4b042a5a9de5b45c49",
+          "beforeLength": 8128,
+          "length": 8128,
+          "member": "loc\\quest\\m00414",
+          "type": 465555854
+        },
+        "m00501": {
+          "after": "07267d313d5355ee41f0ece4883dff6226fb50a41a70335fc673cc2d54a9fd04",
+          "before": "37591c6514d713470588a969ee99bfe078e96605a616abb36079d4c3ef753d34",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m00501",
+          "type": 465555854
+        },
+        "m00517": {
+          "after": "75e2b7c962be24e62b2b8c1c3b2e042c8f5b233c80e6c6b0b98eabf5caa90a93",
+          "before": "ce8c5e9f59ade85c018b2ee478ba8f35a6ebeee36a37e289c7d8528671d17e10",
+          "beforeLength": 6720,
+          "length": 6720,
+          "member": "loc\\quest\\m00517",
+          "type": 465555854
+        },
+        "m00604": {
+          "after": "06a73b75b016fa92280fc0545b46f2f7604914f6b8131107a24b2b26cf83294e",
+          "before": "11d415b5a2f3eb90395da83fdc8e7995c5a30a37328f6fc500194d4667a07698",
+          "beforeLength": 6496,
+          "length": 6496,
+          "member": "loc\\quest\\m00604",
+          "type": 465555854
+        },
+        "m00605": {
+          "after": "107701e761820d180135264ff8bb26ac2b14e8d439288a4d5b3acbe6bd8f9d96",
+          "before": "f01962dd9c408383cfa41738d9bc9e3f21bd0fe92d004818502536d1210569bd",
+          "beforeLength": 6752,
+          "length": 6752,
+          "member": "loc\\quest\\m00605",
+          "type": 465555854
+        },
+        "m00606": {
+          "after": "ea9221f2bc16a6d82026e4f668cdf9b1ffb9381fdf5cc791a6a56e7957dde2d7",
+          "before": "bf7d3f1b3c033b54fcf843b5b55e16115db105a06e9c4058cad2f943c72e0d41",
+          "beforeLength": 6432,
+          "length": 6432,
+          "member": "loc\\quest\\m00606",
+          "type": 465555854
+        },
+        "m00703": {
+          "after": "da666a97b048fea68a84f8800a96dece8a15ddce53f7d5f3dd7629fe56d0cc4b",
+          "before": "2fec1111e2de83b2d973d5778fe9fc9ed3e7df9398c7e6871ec202523b1eef9f",
+          "beforeLength": 6848,
+          "length": 6848,
+          "member": "loc\\quest\\m00703",
+          "type": 465555854
+        },
+        "m00707": {
+          "after": "e5b0be1abd176cf2eb6dc51d0b0340228474cbe648cee2f07770fd105275fe7d",
+          "before": "60774e1f6cd4845c28e2f257be0543628a70acec8fe0b2ac9e5f61debf6c1298",
+          "beforeLength": 6848,
+          "length": 6848,
+          "member": "loc\\quest\\m00707",
+          "type": 465555854
+        },
+        "m00819": {
+          "after": "13eb03de1a05938e0e66f03726401890dd8a4d95d2b1462891195fe0529d49dc",
+          "before": "e1fcb1a59be6cec34d3e40e187444bde5633f96148fd6f549138721985e2cc74",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m00819",
+          "type": 465555854
+        },
+        "m00910": {
+          "after": "ff56914564d0013081202e4a69107ec0056f4640ec5ac51255fc0df2dc0207db",
+          "before": "f0d68903b248d8bb1661b9e78c1d2600006bc068e407de4ca188da72c083f433",
+          "beforeLength": 7040,
+          "length": 7040,
+          "member": "loc\\quest\\m00910",
+          "type": 465555854
+        },
+        "m01019": {
+          "after": "e179dc0fd2d37e38153f7ac432392ab6097d81214483fe9cf26ad60cfb8c9c15",
+          "before": "e95f450534663defc4c6258ec41170d99e1b7299bbe94e610ba8d99567c6d879",
+          "beforeLength": 6592,
+          "length": 6592,
+          "member": "loc\\quest\\m01019",
+          "type": 465555854
+        },
+        "m01020": {
+          "after": "4d3a77f99c70a10c4c87c2b473aaae93b32ecb2de61957ebe41e9d8264085bca",
+          "before": "05e5e2bfefcef220fcc1912d787fa24856b30bbac2fab83327a92793bf47eff9",
+          "beforeLength": 6752,
+          "length": 6752,
+          "member": "loc\\quest\\m01020",
+          "type": 465555854
+        }
+      },
+      "quest01": {
+        "m10101": {
+          "after": "57ff528d19b668b0ed28aff090ec720a6ac3f5435df64ac542cb2a9a0f8f1e22",
+          "before": "5a3c7958809ffa1ba827777bf1637ade1bb372d293a8eefcaffd9c62f5d3b5d6",
+          "beforeLength": 6080,
+          "length": 6080,
+          "member": "loc\\quest\\m10101",
+          "type": 465555854
+        },
+        "m10103": {
+          "after": "25c8f5ce3b7ecfd36733a988bdf7ed594d715e4e620b52ae1a249617422d2831",
+          "before": "3111725fdd2b5f51bcbce2b7f3c5784510d0675728373c3ba9477d6829a20d25",
+          "beforeLength": 6432,
+          "length": 6432,
+          "member": "loc\\quest\\m10103",
+          "type": 465555854
+        },
+        "m10105": {
+          "after": "9b86112596a47a2d0fed9f2c1c38c6f92f32ab8be63c501e8b5aba43fb6f18f7",
+          "before": "afedc998f44dfa7ebef78ad800002c66c90ef79732abc645f5b2d8d3a4246271",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m10105",
+          "type": 465555854
+        },
+        "m10106": {
+          "after": "810d48a172440d06ebebe2d651d99cb4801dd9a5776465accafbfd3d6f2c48b8",
+          "before": "ca250b8af8ecb0dfd72c4bc9785ad724ecd1776ee39b67930646e3812ed11353",
+          "beforeLength": 5792,
+          "length": 5792,
+          "member": "loc\\quest\\m10106",
+          "type": 465555854
+        },
+        "m10110": {
+          "after": "1754ed82fefb4c7e66d1a3cf56dd1ce023da07a6be0636fc4b70c4ece928b5aa",
+          "before": "fadad0c7472d73373c638a8a3df910b3fafc5356a790bc004fbca28c865ca29e",
+          "beforeLength": 6144,
+          "length": 6144,
+          "member": "loc\\quest\\m10110",
+          "type": 465555854
+        },
+        "m10111": {
+          "after": "faece72c15bbc2a8fbfd76b327534357c277556deba6b9f2afa8ee8ffdad2f41",
+          "before": "f627f055d8faf9315d4e531404c1b9c4afc3131d97043620c5efe1ec9f74ece6",
+          "beforeLength": 6016,
+          "length": 6016,
+          "member": "loc\\quest\\m10111",
+          "type": 465555854
+        },
+        "m10112": {
+          "after": "2b8d20016012f6483344d39455813e6b33366040e14f3c6fc62d5e34e1dd491e",
+          "before": "df01227f938c97f6666e519d8a7bbe05831c845a12a050ac0e530ba5faa051d9",
+          "beforeLength": 6080,
+          "length": 6080,
+          "member": "loc\\quest\\m10112",
+          "type": 465555854
+        },
+        "m10116": {
+          "after": "2e6b10d0ce858194e2d1785a4224bd001c2021912a72d3559e2e1c0fc2ec485e",
+          "before": "a2e19f05be9f7e1138424b470fc399a2a44f3e94352afa0268d80ce2ae38d99c",
+          "beforeLength": 6240,
+          "length": 6240,
+          "member": "loc\\quest\\m10116",
+          "type": 465555854
+        },
+        "m10212": {
+          "after": "247d974c5f2ae2ea87e1e8330c8ba15df2649bc64b83c4453ae8504277f8f72e",
+          "before": "6776d3d00963d6e8a579bad945665fd02b5d4b83e7849d6ee2967e3777a579cf",
+          "beforeLength": 6208,
+          "length": 6208,
+          "member": "loc\\quest\\m10212",
+          "type": 465555854
+        },
+        "m10301": {
+          "after": "a523af95310c0edc7d3561b075430c2e075fce5ad095c92367ee7b807842c8e4",
+          "before": "5811e837f04ced040dd6f733cc945bccbd1c75dbcb6141101dbc3abb2a271fdf",
+          "beforeLength": 6336,
+          "length": 6336,
+          "member": "loc\\quest\\m10301",
+          "type": 465555854
+        },
+        "m10308": {
+          "after": "243731e10873916886d30e4990f504045c710e89b760631b08908d45fcd66237",
+          "before": "11b682011ac7a2f0d71b0ea6a2c3559f84589656a97a9c8ef57fab87a033a69a",
+          "beforeLength": 6336,
+          "length": 6336,
+          "member": "loc\\quest\\m10308",
+          "type": 465555854
+        },
+        "m10316": {
+          "after": "2c92f542bbe1bf7f5b7bf82e88e0ea671063f7871961a57ca7611af4f890c06d",
+          "before": "3aaeab22757ff4d7dd4bf8504ff27b5095561b54314dda2ffe4d9e42cc479ab8",
+          "beforeLength": 6368,
+          "length": 6368,
+          "member": "loc\\quest\\m10316",
+          "type": 465555854
+        },
+        "m10317": {
+          "after": "3b69575c118df8a7b40e301cee49d1587e90a17ec6777233452432375bfb9a8f",
+          "before": "863f97d22760f1168ab0191a796dedad5ac0801c858307fcd87dfb2a6476d7a2",
+          "beforeLength": 6592,
+          "length": 6592,
+          "member": "loc\\quest\\m10317",
+          "type": 465555854
+        },
+        "m10402": {
+          "after": "18cd9b105da5ee0756389031ef9434b6afc8b980f4cfcfe2ccc2b61197719d63",
+          "before": "f50717e2bbd2aa07c0b640e8d8124c4a7113efd3419c0635156f944ddb5de359",
+          "beforeLength": 5920,
+          "length": 5920,
+          "member": "loc\\quest\\m10402",
+          "type": 465555854
+        },
+        "m10407": {
+          "after": "4f35ab0a21e2693bc4a0997fc2cd8fff345d9f6be389903febd1d1df221e9bd2",
+          "before": "714978f3d2f99dd92c96b1a2cdee988743653c8698dd8a1c62bdf5fea17a6ab9",
+          "beforeLength": 6176,
+          "length": 6176,
+          "member": "loc\\quest\\m10407",
+          "type": 465555854
+        },
+        "m10415": {
+          "after": "9b0c47e89c187a01579c1e2182355738b5b939b4af419be805b0fa00561d03e0",
+          "before": "b5bc77db7bc125207f49dd29ad7b967c8f07a712cbc4c801317b474087815b44",
+          "beforeLength": 6240,
+          "length": 6240,
+          "member": "loc\\quest\\m10415",
+          "type": 465555854
+        },
+        "m10522": {
+          "after": "f2827a887c8fbcb2733bb36f2175297efeaa75c701455d000e76220d5c1d4922",
+          "before": "6e04fbe0b7fed404a8667d5b1c90792d01f9f8a83005e8fcff148fb69d4d0e8d",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m10522",
+          "type": 465555854
+        },
+        "m10523": {
+          "after": "80c0fbad030be895fb604a41ecba4b171de1042fd1f14e637d6d199df941b4ab",
+          "before": "c8f30b73bb7b6d4561652743adeed664fc4a41daa48d9c20c9b44a3fd5efaa93",
+          "beforeLength": 6592,
+          "length": 6592,
+          "member": "loc\\quest\\m10523",
+          "type": 465555854
+        },
+        "m10526": {
+          "after": "93af81ed7254b5b5a2c0ac224bde0d76672d0d0ab2e806b09962140f93198d50",
+          "before": "5d436582b749128ca2b605b70254571061bed6da8627db786344e2e148aaf3de",
+          "beforeLength": 6688,
+          "length": 6688,
+          "member": "loc\\quest\\m10526",
+          "type": 465555854
+        },
+        "m10708": {
+          "after": "ed71c9675d7c7972884764f84688c6199b5dd1c2f71819e2a8ca2295c08cbb10",
+          "before": "1a2e89e3dd32b2a55c4c4f2e682c3ebe5875f444b4a79a0dc7b3c0a4744587ca",
+          "beforeLength": 6528,
+          "length": 6528,
+          "member": "loc\\quest\\m10708",
+          "type": 465555854
+        },
+        "m10713": {
+          "after": "ba8fa9767b497f14b954d2fc1f06e67117cb11137d47236ede8eafc6957c213f",
+          "before": "9eadfb67076818b434de0338b6f0df2c1c3a0296da2b8ec3d35156570d28e98f",
+          "beforeLength": 6368,
+          "length": 6368,
+          "member": "loc\\quest\\m10713",
+          "type": 465555854
+        },
+        "m10804": {
+          "after": "ae90dc5535fa31b727b2f4a930c057975632d07a57651999ba185feccff42828",
+          "before": "d67da50cbfa44a0c7bc3ea364383a5b8b78a6513efb8005a1247c48332cdb882",
+          "beforeLength": 6464,
+          "length": 6464,
+          "member": "loc\\quest\\m10804",
+          "type": 465555854
+        },
+        "m10805": {
+          "after": "36d42ec6f6dc7ae349a529e6dd424ab5b5568b1630a8a87f8847e93138521e9d",
+          "before": "20843b1ac65310fb87bceee3ab66f2a9936a05d2d4283999ed69f0be1b8c3246",
+          "beforeLength": 6016,
+          "length": 6016,
+          "member": "loc\\quest\\m10805",
+          "type": 465555854
+        },
+        "m10807": {
+          "after": "da8aa12b3cc0819ebc55b9c9b6b6ee0d21443deda8b52232ec05820c0f940fbe",
+          "before": "8b3a9e4bc1697b149599fabbd96689638016bc10859273a90ba2b0e01194586b",
+          "beforeLength": 5920,
+          "length": 5920,
+          "member": "loc\\quest\\m10807",
+          "type": 465555854
+        },
+        "m10811": {
+          "after": "390869f048d4d1d301fd55729d1d73bad6955582251a13a52a74b4a7bb0ea688",
+          "before": "886a15ac965ae5280a861340ec12fdce8f2c15f898a553ae9941b1e74e8c820e",
+          "beforeLength": 6400,
+          "length": 6400,
+          "member": "loc\\quest\\m10811",
+          "type": 465555854
+        },
+        "m10818": {
+          "after": "65acedccc45c61145cdc55c61950e3c0ea808052fc264b5c5ae876fa3e568e75",
+          "before": "df8b2e2fdb0b1199bed64d944451973265cd9f7ce158851e3dfc4eaba4d68ea9",
+          "beforeLength": 6144,
+          "length": 6144,
+          "member": "loc\\quest\\m10818",
+          "type": 465555854
+        },
+        "m10834": {
+          "after": "17fe1bd6938a4cdb00e7e35314f1351296058deb96d859a464f9cb339e2ac76b",
+          "before": "0cbe173dde0fee861dc9afdb9d7caee1856b0e00a5b82e0c791ab0e59023a878",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m10834",
+          "type": 465555854
+        },
+        "m10901": {
+          "after": "1d3a9846b7f6987ce9e63fcb42a6a652236c32dbfd303e1228db36153f47f23e",
+          "before": "98e5be07985f5899a594361032deb0673bdebfc77cad1991ac801f5947ccd347",
+          "beforeLength": 6368,
+          "length": 6368,
+          "member": "loc\\quest\\m10901",
+          "type": 465555854
+        },
+        "m10919": {
+          "after": "ef56ad9360ea3c256b99ba60f881ff32cdd898db961d9015e515325fa248fc9a",
+          "before": "b5a7778a8e35e3597bbd449d3f517e331052a1d4fca7e926e29b6030dfdd5e07",
+          "beforeLength": 6624,
+          "length": 6624,
+          "member": "loc\\quest\\m10919",
+          "type": 465555854
+        },
+        "m11009": {
+          "after": "4e08ee0b090bac559559a63b83249f757e270dc680e7713974b4f59334bf86b8",
+          "before": "d31d5e8636190da4a5b76043efb1dba268f26ff74d183e94712cd4e2b962e971",
+          "beforeLength": 6528,
+          "length": 6528,
+          "member": "loc\\quest\\m11009",
+          "type": 465555854
+        },
+        "m11031": {
+          "after": "96875e0b0afa978d84d8d40293c57d1f46053652d56829fdd9d6ef63162bf099",
+          "before": "afcb2a707d0a0c039bf28f670af34ffb6964683f12a2b849bff1d1aac1027b6c",
+          "beforeLength": 6304,
+          "length": 6304,
+          "member": "loc\\quest\\m11031",
+          "type": 465555854
+        }
+      }
+    },
+    "packages": {
+      "Complete45": {
+        "entries": 45,
+        "path": "Azahar/USA-Complete45-Azahar.zip",
+        "sha256": "16cbdcfb3aec94beb424fa4558a2f81c0ea3bda8a9e6b1ea527173609e1bd257",
+        "size": 42268349
+      },
+      "Delta45": {
+        "entries": 5,
+        "path": "Azahar/USA-Delta45-Azahar.zip",
+        "sha256": "f04add3762e1cf47bf56e61f172bff800f0c9387386be2efae9d171dd5ef1498",
+        "size": 4863123
+      },
+      "Rollback": {
+        "entries": 5,
+        "path": "Azahar/USA-Rollback-Azahar.zip",
+        "sha256": "ffd8d2675321f64d604167c43cdb77dd39b04b58cc8b5c98ed0c5891c49b7960",
+        "size": 4882937
+      }
+    },
+    "placementSummary": {
+      "changed": 441,
+      "changedByKind": {
+        "Boss": 10,
+        "EMD": 287,
+        "Invader": 1,
+        "Small": 143
+      },
+      "records": 467
+    },
+    "program": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+    "sourceInventory": "532723d1a2dfd4de4179a2cb859eed6110c282d650e50c184a52e81655e1de33",
+    "title": "0004000000126300"
+  }
+}

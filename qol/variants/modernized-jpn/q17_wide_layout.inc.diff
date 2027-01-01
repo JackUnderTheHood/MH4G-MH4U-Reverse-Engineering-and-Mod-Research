@@ -1,0 +1,65 @@
+--- meadow-jpn/source/q17_wide_layout.inc
++++ modernized-jpn/source/q17_wide_layout.inc
+@@ -1,4 +1,3 @@
+-extern "C" bool ValorBlueShieldRequested();
+ // JPN v1.2 assigns ui203 and ui204 in the same quest HUD initializer as ui202.
+ constexpr u32 partyHud = 0x01064eb8;
+ constexpr u32 fieldHud = 0x0106502c;
+@@ -106,17 +105,13 @@
+             const bool chargeBlade = binding.key == questKeys[chargeBladeSlot];
+             const bool gunlance = binding.key == questKeys[13];
+             if (kind == 1) {
+-                // The native red holder is hidden during Valor. Keep its transform
+-                // for the separate blue sprite, without showing red descendants.
+-                const bool holderVisible = (Field(data + 0x24) & 1) != 0;
+-                if (!holderVisible && (parent || !chargeBlade || key != shieldHolderKey)) continue;
++                if (!(Field(data + 0x24) & 1)) continue;
+                 auto childOwner = owner;
+                 if (!parent && (chargeBlade || (gunlance && key == shellMeterHolderKey))) {
+                     childOwner = Own({binding.slot, binding.layout, binding.root, binding.key, {node, data}, key, kind},
+                                      key == shieldHolderKey);
+                     if (!childOwner) return false;
+                 }
+-                if (!holderVisible) continue;
+                 const bool note = !parent && binding.layout == horn.layout
+                     && horn.Contains(key, Field<float>(data + 4));
+                 if (!Read(binding, Field(node + 0x20), node, depth + 1, childOwner, layered || note))
+@@ -125,36 +120,15 @@
+             }
+             if (kind == 2 && binding.slot >= partyHud && binding.slot < partyHud + 32) continue;
+             if (kind != 0) return false;
+-            // The blue icon is a root sprite. Reserve its actual footprint under
+-            // the native holder, which the later Valor draw follows after Commit.
+-            // Reconstruct its centre each pass, never from last frame's shifted X.
+-            const bool blue = chargeBlade && !parent && key == 0xffed0e5d;
+-            if (!(Field(data + 0x58) & shown) && !(blue && ValorBlueShieldRequested())) continue;
++            if (!(Field(data + 0x58) & shown)) continue;
+             Rect rect{};
+             if (!Bounds(binding.layout, {node, data}, rect)) return false;
+-            auto paneOwner = owner;
+-            if (blue) {
+-                for (unsigned i = 0; i < targetCount; ++i) {
+-                    const auto& holder = targets[i].binding;
+-                    if (holder.layout != binding.layout || holder.paneKey != shieldHolderKey) continue;
+-                    const auto flash = Field(holder.pane.node + 0x20);
+-                    const auto icon = Object(flash) ? Field(flash + 0x14) : 0u;
+-                    const Pane native{icon, Object(icon) ? Field(icon + 8) : 0u};
+-                    Rect box{};
+-                    if (!Current(native, shieldNames[1]) || Field(icon + 0x1c) != holder.pane.node ||
+-                        !Bounds(binding.layout, native, box, false, holder.pane.node)) return false;
+-                    rect = Moved(rect, {(box.left + box.right - rect.left - rect.right) * 0.5f,
+-                                        (box.top + box.bottom - rect.top - rect.bottom) * 0.5f});
+-                    paneOwner = static_cast<u8>(i + 1);
+-                    break;
+-                }
+-                if (!paneOwner) return false;
+-            }
+             if (rect.right == rect.left || rect.bottom == rect.top) continue;
+             const bool extractGlow = binding.layout == foregroundExtracts
+                 && (key == 0x48cf33d2 || key == 0x3fc80344 || key == 0xa6c152fe);
+             const bool hit = !layered && !extractGlow
+                 && (Overlap(rect, extension[0]) || Overlap(rect, extension[1]));
++            auto paneOwner = owner;
+             const bool overload = binding.key == questKeys[warningSlot] && key == overloadName;
+             if ((hit || overload) && !paneOwner && !parent) {
+                 switch (binding.key) {

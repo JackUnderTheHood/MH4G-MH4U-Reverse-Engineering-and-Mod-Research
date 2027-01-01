@@ -1,0 +1,57 @@
+--- p7-jpn/source/native123/glyph_geometry.hpp
++++ modernized-jpn/source/native123/glyph_geometry.hpp
+@@ -16,6 +16,12 @@
+ constexpr unsigned CompactBit = 1024;
+ #include "common/mh4g_digits/glyph_bounds.inc"
+ constexpr unsigned MaxGlyphInstances = DigitWire::Capacity * (5 * 2 + 1);
++// AABBGGRR. Carry the red flare's opacity and changing tint into violet.
++// The digit ink stays in Number::rgba, independent of the flare.
++inline uint32_t VioletPulseColor(uint32_t color) {
++    const unsigned r = color & 255u, b = (color >> 16) & 255u;
++    return (color & 0xff00ff00u) | (r << 16) | ((r + b) >> 1);
++}
+ inline unsigned LayoutGlyphs(const DigitWire::Frame& frame, View v, Glyph (&glyphs)[MaxGlyphInstances], unsigned* ranges=nullptr) {
+     unsigned count = 0;
+     if (frame.count > DigitWire::Capacity || frame.weight >= DigitWire::WeightCount ||
+@@ -42,32 +48,24 @@
+         // The 72-em atlas is drawn at 24 em per 720 screen rows. Its cell includes padding.
+         constexpr float em = 24.f * 240 / 720;
+         float w = em * n.scaleX, h = (128.f / 72) * em * n.scaleY;
+-        if (n.critical > 0.f && n.critical <= 1.f) {
+-            const auto& pulse = RedPulse[unsigned(550.f * (1.f-n.critical)+.5f)];
++        const bool negative = n.critical < 0.f;
++        const float glow = negative ? -n.critical : n.critical;
++        if (glow > 0.f && glow <= 1.f) {
++            const auto& pulse = RedPulse[unsigned(550.f * (1.f-glow)+.5f)];
+             w *= pulse.scale;
+             h *= pulse.scale;
+             const float rx = 2.6f*w*pulse.width;
+             constexpr float thin = .35f/3.f; // logical 240 lines from 720
+             const float ry = thin + (2.6f*em*n.scaleY*pulse.scale-thin)*pulse.height;
+-            if (pulse.color >> 24)
+-                place(n.x-rx,n.y-ry,2.f*rx,2.f*ry,pulse.color,HaloBit,0);
++            if (pulse.color >> 24) {
++                // Both GX and the software screen callback select the same A8 mask.
++                const uint32_t ink = negative ? VioletPulseColor(pulse.color) : pulse.color;
++                place(n.x-rx,n.y-ry,2.f*rx,2.f*ry,ink,HaloBit,0);
++            }
+         }
+         const float advance = 0.574f * w;
+         const float numberWidth = w + (length-1)*advance;
+         float left = n.x - numberWidth/2, top = n.y - h/2;
+-        const bool negative = n.critical < 0;
+-        const float glow = negative ? -n.critical : n.critical;
+-        if (negative && glow <= 1.f) {
+-            const float elapsed = 550.f * (1.f - glow);
+-            const float flatten = elapsed < 240.f ? elapsed / 240.f : 1.f;
+-            const float stretch = elapsed > 240.f ? (elapsed - 240.f) / 310.f : 0.f;
+-            const float haloWidth = numberWidth * (1.3f + .35f*flatten + 1.2f*stretch);
+-            const float haloHeight = h * (1.f - .45f*flatten - .48f*stretch);
+-            const unsigned alpha = unsigned(175.f * glow);
+-            const unsigned rgb = 0x00d64488;
+-            place(n.x-haloWidth/2, n.y-haloHeight/2-.32f*h, haloWidth, haloHeight,
+-                  (alpha << 24) | rgb, HaloBit | (negative ? NegativeHaloBit : 0), 0);
+-        }
+         const bool compact = sampleScale * (n.scaleX > n.scaleY ? n.scaleX : n.scaleY) <= 2.5f;
+         const float cellX = compact ? 36.f : 72.f, cellY = compact ? 64.f : 128.f;
+         const unsigned bank = (frame.weight << WeightShift) | (compact ? CompactBit : 0);

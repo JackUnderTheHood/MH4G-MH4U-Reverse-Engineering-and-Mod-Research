@@ -1,0 +1,11 @@
+--- meadow-jpn/source/shared_action_setter.hpp
++++ qol-usa/source/shared_action_setter.hpp
+@@ -4,8 +4,6 @@
+ namespace SharedAdapter {
+ using BeforeActionReplace = void (*)(const ReplayFrame&);
+ bool AttachActionSetter();
+-using ItemActionObserver = void (*)(ReplayFrame&);
+-void SetItemActionObserver(ItemActionObserver observer);
+ // Publish before the gathering group becomes active; null removes the observer.
+ void SetGatheringActionObserver(BeforeActionReplace observer);
+ }

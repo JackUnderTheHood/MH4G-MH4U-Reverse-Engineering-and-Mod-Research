@@ -1,0 +1,17 @@
+--- qol-usa/MH4GMods.plgInfo
++++ qol-eur/MH4GMods.plgInfo
+@@ -4,11 +4,11 @@
+   Minor: 1
+   Revision: 8
+ Targets:
+-  - 0x00126300
+-Title: MH4U Mods - 1.1.8-usa-test.1
++  - 0x00126100
++Title: MH4U Mods - 1.1.8-eur-test.1
+ Summary: Shared Adapter, Gathering QoL, General QoL, Charge Blade GP and Life Honing.
+ Description: |
+-  Unified plugin for MH4U USA v1.1, including GP Circular Effect.
++  Unified plugin for MH4U EUR v1.1, including GP Circular Effect.
+ Compatibility: Any
+ MemorySize: 5MiB
+ UsePrivateMemory: false

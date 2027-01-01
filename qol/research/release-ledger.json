@@ -1,0 +1,317 @@
+{
+  "scope": "Historical manifest identities. Offline packaging or gameplay status is documented separately in releases.md.",
+  "releases": [
+    {
+      "version": "1.1.2",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "e64c100896356f0a14efdbb6cd9534de1b2847354e509ea9f7b79b1790106684",
+      "elf_sha256": "177c601eaee756a7eea2c3ee0af426ada9ded76b455b871f09938749d44c77da",
+      "plugin_sha256": "46f397f6fd85ff935e9574dd5d44910cb7d7c6d92b422f00bd83889d48dcc3ae",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5"
+      },
+      "accepted_receipt_sha256": "1e97548ffb7940095c54f615f5357bffc53aefe01e910c95fad1c6b1f25cf1c5",
+      "manifest_sha256": "fd517cdce21662fecda5ffb16894e8d65bbb0dbf6e77a1edfb4657b3819b245b"
+    },
+    {
+      "version": "1.1.2",
+      "variant": "standard",
+      "region": "usa",
+      "game_version": "1.1",
+      "title_id": "0004000000126300",
+      "zip_name": "MH4U_USA_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "1ae3bbbfda943c3679d7c56f17bf1b6ef5218c480eb0508356c9bffba563f94f",
+      "elf_sha256": "59336810ed4ef601e9af719995617770a48c9b69155d9470f75f13e2091bf9f2",
+      "plugin_sha256": "3930095e427def9f6dba2ae5458e29bd77017aef38a1d54c5f96fdf3fe32469c",
+      "native_sha256": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+      "archive_sha256": {
+        "load/mods/0004000000126300/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "b466a56614840dc17586dc5c764ef0f96efa22f417945fe7b13e68f317d49c45",
+      "manifest_sha256": "fd517cdce21662fecda5ffb16894e8d65bbb0dbf6e77a1edfb4657b3819b245b"
+    },
+    {
+      "version": "1.1.2",
+      "variant": "standard",
+      "region": "eur",
+      "game_version": "1.1",
+      "title_id": "0004000000126100",
+      "zip_name": "MH4U_EUR_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "b1e59c1c2e3de27700a57dbbb3d438fc1325a4a8730aa90da6f136e8c1ca338b",
+      "elf_sha256": "6ddf8f216502058246054cccd6e07b2ca86a21202deb122e56bb602a5dbb71c6",
+      "plugin_sha256": "d1decc0bb52d2a67c998adf350b0335daef20136fcd9210c67fb3bd8f5ec5ebb",
+      "native_sha256": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+      "archive_sha256": {
+        "load/mods/0004000000126100/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "4a688fa50cd0f8ec443aa9e45c33b6cb6152fb6219ee44033f0752776dd834f5",
+      "manifest_sha256": "fd517cdce21662fecda5ffb16894e8d65bbb0dbf6e77a1edfb4657b3819b245b"
+    },
+    {
+      "version": "1.1.3",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "3c808366a1f877c7e0edf0536363abcc6519cd034a81d8bf7dc4cb086edb2f6b",
+      "elf_sha256": "244a209f64c5a01f2149f9f9615b38e1c100de4e8e3ed72c4e915a9206798987",
+      "plugin_sha256": "586d5e646449709327f48860bec5a425b0e0a26b7d1f6e9d9edf137be1e11ef5",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5"
+      },
+      "accepted_receipt_sha256": "895b83b9e74934e7cfcdee49399e46d5b3687c23ee2969b35a0faf6e4396f6da",
+      "manifest_sha256": "809e756eb04b37f771d7069e753ecc17512387eeac6b879d6d2b47032cca3ca1"
+    },
+    {
+      "version": "1.1.3",
+      "variant": "standard",
+      "region": "usa",
+      "game_version": "1.1",
+      "title_id": "0004000000126300",
+      "zip_name": "MH4U_USA_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "4b31634a95c58bed96fb0945ea8ba2399d87cfe606c8bc78977bcf5c0ffa2335",
+      "elf_sha256": "2b00ffe0f3106d6f20b27c0cd766514e206fe5eb71349102ca8779ec604f77fb",
+      "plugin_sha256": "0751e1a812cd547bf455be83617a2803f6a3158ffe881e081c1a6821c5c0ef75",
+      "native_sha256": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+      "archive_sha256": {
+        "load/mods/0004000000126300/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "d7ade975879d0d32c255dd4d6766f9f4210da2dfad58a97fc915984795e15777",
+      "manifest_sha256": "809e756eb04b37f771d7069e753ecc17512387eeac6b879d6d2b47032cca3ca1"
+    },
+    {
+      "version": "1.1.3",
+      "variant": "standard",
+      "region": "eur",
+      "game_version": "1.1",
+      "title_id": "0004000000126100",
+      "zip_name": "MH4U_EUR_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "7a13656643197b30e143d8b3c56a79471b14741ca62c8c4efc4f5c9df5aee749",
+      "elf_sha256": "7d296fcd21be932ca4581cbfab92897eda977fe894589e042e8a15c14b3bf21b",
+      "plugin_sha256": "d12bce88340c1ca3ca96710d3ec0f266a49605fd1e2b7731f0f210ae372bcb9c",
+      "native_sha256": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+      "archive_sha256": {
+        "load/mods/0004000000126100/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "64bfca8f346c822068b96f0ede7d07f7aabc2a59ada1509b9870cb8f838ff1aa",
+      "manifest_sha256": "809e756eb04b37f771d7069e753ecc17512387eeac6b879d6d2b47032cca3ca1"
+    },
+    {
+      "version": "1.1.7",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "09a5eda67e3b4b2080ee15de5ded59da47d2db18771e4702de66796eff12d8a3",
+      "elf_sha256": "a7c00ba5b3726d555ad9238f4d393ce24f9409715b002203165d0c73d3eafcfd",
+      "plugin_sha256": "95228e9f269cd6b7d026d84845ecb066f68937c8bc5b4c356bb7987d5321f9f7",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5"
+      },
+      "accepted_receipt_sha256": "b3694d7bfc9ce150385185b9fc754f131d5a4862275065e8f59a65c8341d2c8d",
+      "manifest_sha256": "2ec4833cb97bace4120a48fa02f81dbfa1a382fae6503c6aabdf6bc162a57794"
+    },
+    {
+      "version": "1.1.7",
+      "variant": "standard",
+      "region": "usa",
+      "game_version": "1.1",
+      "title_id": "0004000000126300",
+      "zip_name": "MH4U_USA_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "695c137fd8de68d7404536982c1e498d650562127736d990822ae47f21fc27f8",
+      "elf_sha256": "2cf276b87b9898e2c34b352222732b2170a967eff9012f4ef1ecad979de14315",
+      "plugin_sha256": "20a281127b2ea9a9940df8fe218a73cc4d13bf400d0bd5b6993d9f64d1fba7ac",
+      "native_sha256": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+      "archive_sha256": {
+        "load/mods/0004000000126300/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "e686e9a8f32b7d9d40da4a23fed5b70ab65322f417cd94936f7e8459abae8b14",
+      "manifest_sha256": "2ec4833cb97bace4120a48fa02f81dbfa1a382fae6503c6aabdf6bc162a57794"
+    },
+    {
+      "version": "1.1.7",
+      "variant": "standard",
+      "region": "eur",
+      "game_version": "1.1",
+      "title_id": "0004000000126100",
+      "zip_name": "MH4U_EUR_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "9110d34a1a892284744619b273053dd9128ab28d9a8470adf2374b87062eb1a1",
+      "elf_sha256": "aaf16dd35685076af2873f19b49a3a37150735bdd8c83a5859b467b8281eeffb",
+      "plugin_sha256": "10e2f6161ba44e60ddf396d83b867622021c1340b78b8d32f3962834f76c8b0e",
+      "native_sha256": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+      "archive_sha256": {
+        "load/mods/0004000000126100/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "e99e7cc3ce689f776990ce087bc396f84a51c30f1faa3f95ab6d106f52da757d",
+      "manifest_sha256": "2ec4833cb97bace4120a48fa02f81dbfa1a382fae6503c6aabdf6bc162a57794"
+    },
+    {
+      "version": "1.1.8",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "f791303c6cc020621d099dce7e546811dcea586b140b2dccda6c1b47b11fad9d",
+      "elf_sha256": "856b99f9a3318761fd4c1a264d87af7dde859e462c90cfd3f491a0f03eb25900",
+      "plugin_sha256": "f7379f6e31a462f8557d9f3ed3ca9d7a07c9a32d42aa9cc9f7ab69e2626cf487",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5"
+      },
+      "accepted_receipt_sha256": "546c2aae56679d078001bf17d42b61b204b4cd17499da6368c064ec948405709",
+      "manifest_sha256": "5128655301c6c0485028c1a57245e23a66c1d0a71d2ac367630243a9f4c94619"
+    },
+    {
+      "version": "1.1.8",
+      "variant": "standard",
+      "region": "usa",
+      "game_version": "1.1",
+      "title_id": "0004000000126300",
+      "zip_name": "MH4U_USA_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "8478403d6e0d2ab6678c04a476fba4122c5d4ce081cbfb15a8f0523c9a2d30ac",
+      "elf_sha256": "92a977b51c096f3e6229d288b0ffb13e4ea6c7f3c138805731f38fa227fb99e3",
+      "plugin_sha256": "3aad512775675df8b174e42d0705f7ee03d2d47f24309aad995c4a473e54224f",
+      "native_sha256": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+      "archive_sha256": {
+        "load/mods/0004000000126300/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "8778f8b57712fdbb16695bae0157adccd14580c7dc0cafb04d83a178b18692d2",
+      "manifest_sha256": "5128655301c6c0485028c1a57245e23a66c1d0a71d2ac367630243a9f4c94619"
+    },
+    {
+      "version": "1.1.8",
+      "variant": "standard",
+      "region": "eur",
+      "game_version": "1.1",
+      "title_id": "0004000000126100",
+      "zip_name": "MH4U_EUR_v1.1_QoL_Azahar.zip",
+      "zip_sha256": "96b5be4bd707a58b4c5a9c21a54f538d1b62e2c0f3ce9a752ebe5ad8d56cbc8e",
+      "elf_sha256": "56cebeb22d5f66e3d0e321fec478e852f8c134f25df5bd8eb9fbf961c77e0211",
+      "plugin_sha256": "43c248de7ab082bcdde2e164f9ae99a5e21ed6ec6983d75d25ef70fd16a09b88",
+      "native_sha256": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+      "archive_sha256": {
+        "load/mods/0004000000126100/romfs/data/pl_w14.arc": "419fff8505e4ef7aff650a55cb77b518005ad9997edc22b0f9243a9683409cab"
+      },
+      "accepted_receipt_sha256": "901f9780d2b2e1da57ec89da439a80a99231d084f98b844418db7d6f240aa474",
+      "manifest_sha256": "5128655301c6c0485028c1a57245e23a66c1d0a71d2ac367630243a9f4c94619"
+    },
+    {
+      "version": "1.1.9",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "07491a018c5b49ad81b99aa7eb2b833afc5604f3ae6fda08b3244eca00975837",
+      "elf_sha256": "c6d87e6a7613f4c264801f766babae7f9c833da3bfad13ca7f86d613c94908d9",
+      "plugin_sha256": "0aa3cf37dc5e736c2666ecccffe39250252dc6d6029ef665bc869072acdda84e",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5",
+        "load/mods/000400000011D700/romfs/data/core_quest.arc": "a8c235c0dd286bf3aa14cd14fb9308992bd35536301a1e5a8beffda95efa0827"
+      },
+      "accepted_receipt_sha256": "0fe97e75c6f067e0ca83e1d95393de2ba14a7c4f2d35fe94ef3fc6aa1b151ad8",
+      "manifest_sha256": "cce97fa3e1872b6a7378c6e1485e299e2d11e4b7ae42c5c0f962d3e244e82984"
+    },
+    {
+      "version": "1.1.10",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "145b75091a877526c20edadae30ea64b47d9c7d1e75115e441d7670690550ab5",
+      "elf_sha256": "ed688eeacebbf72bcef1181274ff47d606b49d213a2949fb0ad6ce5bd9ec25cd",
+      "plugin_sha256": "00ba2fa382477848d57ce34ea861ed0b10e7351c0f4dec66b731d06a5114dd8a",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5",
+        "load/mods/000400000011D700/romfs/data/core_quest.arc": "bdf5ffd3e602dc04a5c145546e4430dfd475425de6570a6cc82b7e10b7412c69"
+      },
+      "accepted_receipt_sha256": "368183613a871e77b15be67332380607ff09b1fbfcc7d732d82aab2ea1dda0e6",
+      "manifest_sha256": "4c10c97e1d373d82515288c3517df32207be59ccb816038b4d88578933ff0ce8"
+    },
+    {
+      "version": "1.1.10",
+      "variant": "rise_sharpness_gauge",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "3f1c4abe17a6cef19284547baa89d9cbdf386e83391c28ec0500e1a0d60eef15",
+      "elf_sha256": "0819796f563ed362f82259eb0724e7d7c010881a990a2a320942a0b4c43ba2f7",
+      "plugin_sha256": "c134f1ff23ea60c53e8707a7600145f78e1f60ce407064e786ae48d35b5639bd",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5",
+        "load/mods/000400000011D700/romfs/data/core_quest.arc": "bdf5ffd3e602dc04a5c145546e4430dfd475425de6570a6cc82b7e10b7412c69"
+      },
+      "accepted_receipt_sha256": "dc5149733a9ddaafc60f3e60884413067d3d77cbc260bc73c220e1c2d698a02a",
+      "manifest_sha256": "7bbe9314ad13c0529abacafa4568d408f98eeed7157357ae0f60abc6243b10d2"
+    },
+    {
+      "version": "1.1.11",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "520fcdcdc9a7f9ca0dded2a1c9ee1e4c6a414f479c2360d8aba4ca5dd70a9746",
+      "elf_sha256": "2b1a1510bc5b9e2fdd98cf44687652d060c8a928eda889d4e3e0e82b0e6177cc",
+      "plugin_sha256": "4561d568875ffc3c661e5ceeb6d75779b47fd8419cde6506dde7f44b2ddfac7a",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5",
+        "load/mods/000400000011D700/romfs/data/core_quest.arc": "bdf5ffd3e602dc04a5c145546e4430dfd475425de6570a6cc82b7e10b7412c69"
+      },
+      "accepted_receipt_sha256": "41e9b886e2a7f74b35309fccd3f40f10a0329078c07ee948a9daaa75f499835f",
+      "manifest_sha256": "69037224f98a2758cfa29fc5fcdda03d602e27c1d732cada8b59a336a66a2528"
+    },
+    {
+      "version": "1.1.12",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "81b6ecda2133b76c165569c819f7404789efc861099e3cd3b388f34548d32b51",
+      "elf_sha256": "b13628b20e3d3fb14be628e060b54dd80c6d0103c55d4f0fc85e04aff13aa909",
+      "plugin_sha256": "d76678c7562764a417517fce8babdfb0a765b972c1a8dbe5688a7b21cc33f5d1",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5",
+        "load/mods/000400000011D700/romfs/data/core_quest.arc": "bdf5ffd3e602dc04a5c145546e4430dfd475425de6570a6cc82b7e10b7412c69"
+      },
+      "accepted_receipt_sha256": "559469e02466b6ecd68720534c1f5cd347356e4f2866d5f93dab02f0f8451079",
+      "manifest_sha256": "e2bc67fce6b2f9a1d938cf89d60eb528fb1c195d6694a1cc8b8c9d88e268a5cb"
+    },
+    {
+      "version": "1.1.13",
+      "variant": "standard",
+      "region": "jpn",
+      "game_version": "1.2",
+      "title_id": "000400000011D700",
+      "zip_name": "MH4G_JPN_v1.2_QoL_Azahar.zip",
+      "zip_sha256": "b19e744b8492829579e3ee24a9021af3c992bee850ec49f544338a49e24cb412",
+      "elf_sha256": "80b2926ce2fccd8eeade36b514f06750a51a173ff21e968e13cff2cc74005a42",
+      "plugin_sha256": "8ac3987318cfdc3872fb50267a1f7ebd8b123a187c16a3d3c26c5e14d5b82c89",
+      "native_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+      "archive_sha256": {
+        "load/mods/000400000011D700/romfs/data/pl_w14.arc": "fb3e84826b77f6dcfa7fc970f9a2dbca961ed97ecd8fbd3c0de76e97c11dc4c5",
+        "load/mods/000400000011D700/romfs/data/core_quest.arc": "8fcf222ce03d30cff00ae8c94d1cd5af49f7f0416c6f7de7a514421434788a35"
+      },
+      "accepted_receipt_sha256": "a1e7ce884d20633613bb17707ca85e50d5ba26ad87453e99b96a20065552c964",
+      "manifest_sha256": "cc56da39aa73269cacda60d45194af6db4425fc4d794b91f7b9ce3c7ed1b73d1"
+    }
+  ]
+}

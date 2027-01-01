@@ -1,0 +1,147 @@
+--- modernized-usa/source/box.hpp
++++ modernized-eur/source/box.hpp
+@@ -1,4 +1,4 @@
+-#define REGION_TITLE 0x00126300u
++#define REGION_TITLE 0x00126100u
+ #include <stdint.h>
+ #include "menu.cpp"
+ #include "transmog_file.hpp"
+@@ -53,7 +53,7 @@
+     if (!game) return;
+     // The local card scene builds a disposable copy
+     // shared by the card pose and its equipment queues. Never edit the card.
+-    if (caller == 0x9fbd98 && snapshot == reinterpret_cast<Byte*>(0x109e970u)) {
++    if (caller == 0x9fbdd0 && snapshot == reinterpret_cast<Byte*>(0x109e970u)) {
+         auto* character = *reinterpret_cast<Byte**>(characterOwner);
+         const unsigned slot = game[0xa4];
+         if (character && slot < Wardrobe::slots && At<Word>(character, 0x50) == slot &&
+@@ -61,9 +61,9 @@
+             TransmogSlotPreview(slot, character + 0x5c, snapshot);
+         return;
+     }
+-    if (caller == 0xb2a2b8 && snapshot == game + 0xa8) {
++    if (caller == 0xb2a308 && snapshot == game + 0xa8) {
+         Wardrobe::Restore(avatar);
+-    } else if (caller == 0x65e3e0 && game[0x2f] < 4 &&
++    } else if (caller == 0x65e408 && game[0x2f] < 4 &&
+                snapshot == reinterpret_cast<Byte*>(0x109d8c4u + 0xA6C + 0x190 * game[0x2f])) {
+         Wardrobe::Restore(avatar);
+     }
+@@ -118,14 +118,14 @@
+ }
+ 
+ extern "C" const Byte* TransmogPigmentModel(const Byte* original, Byte* record, Word caller) {
+-    if (caller != 0xb088cc && caller != 0xb0a970) return original;
++    if (caller != 0xb0891c && caller != 0xb0a9c0) return original;
+     return PigmentDefinition<true>(record, original);
+ }
+ 
+ extern "C" const Byte* TransmogPigmentTable(const Byte* original, Byte* record, Word caller) {
+     switch (caller) {
+-        case 0xb089d4: case 0xb0aa2c:
+-        case 0xb46054: case 0xb461f4: case 0xb46294:
++        case 0xb08a24: case 0xb0aa7c:
++        case 0xb460a4: case 0xb46244: case 0xb462e4:
+             return PigmentDefinition<false>(record, original);
+         default: return original;  // Includes both native dye writers.
+     }
+@@ -133,7 +133,7 @@
+ 
+ extern "C" unsigned TransmogPigmentSwatch(unsigned color, Byte* record, Word caller) {
+     switch (caller) {
+-        case 0x22c33c: case 0xaa6050: case 0xaa6120: case 0xaa620c: break;
++        case 0x22c33c: case 0xaa60a4: case 0xaa6174: case 0xaa6260: break;
+         default: return color;
+     }
+     // Custom and cycling modes retain the game's own color and mode.
+@@ -255,7 +255,7 @@
+     PaintIcon(icon);
+     const bool donor = displayTime >= 180.0f;
+     At<Word>(At<Byte*>(name.entry, 8), 0x38) = donor ? donorColor : baseColor;
+-    const auto writer = binding.base.part == weaponPart ? 0x5a97f4u : 0x5a909cu;
++    const auto writer = binding.base.part == weaponPart ? 0x5a981cu : 0x5a90c4u;
+     reinterpret_cast<void (*)(Node*, Word, Word)>(writer)(
+         &name, binding.base.kind, donor ? binding.donor : binding.base.id);
+     Refresh(name, At<Byte*>(name.entry, 0x14));
+@@ -326,7 +326,7 @@
+     if (iconList) {
+         auto* first = At<Byte*>(iconList.entry, 0x20);
+         if (first)
+-            reinterpret_cast<void (*)(IconRows*, Byte*)>(0xde3e80u)(&icons, first);
++            reinterpret_cast<void (*)(IconRows*, Byte*)>(0xde3ed0u)(&icons, first);
+     }
+     // The game stores chest through legs before head. The visual order is
+     // weapon, head, chest, arms, waist, legs. Keep the talisman untouched.
+@@ -346,7 +346,7 @@
+         auto& name = At<Node>(ui, 0x20 + 8 * (43 + row));
+         if (!IsText(name)) continue;
+         At<Word>(At<Byte*>(name.entry, 8), 0x38) = donor ? donorColor : baseColor;
+-        const auto writer = row ? 0x5a909cu : 0x5a97f4u;
++        const auto writer = row ? 0x5a90c4u : 0x5a981cu;
+         reinterpret_cast<void (*)(Node*, Word, Word)>(writer)(&name, kind, donor ? look : id);
+         Refresh(name, At<Byte*>(name.entry, 0x14));
+     }
+@@ -527,9 +527,9 @@
+         At<Word>(layout,0x14)==431 && At<Word>(layout,0x1c)==57 && At<Word>(layout,0x20)==57) {
+         using Register = unsigned (*)(Byte*, unsigned, unsigned, Byte*);
+         // ui415 uses the bottom screen (1) in the original home list.
+-        first += reinterpret_cast<Register>(0xc0f424u)(mgr,1,first,resource);
+-    }
+-    reinterpret_cast<void (*)(Byte*)>(0xbe2718u)(resource);
++        first += reinterpret_cast<Register>(0xc0f474u)(mgr,1,first,resource);
++    }
++    reinterpret_cast<void (*)(Byte*)>(0xbe2768u)(resource);
+     return first;
+ }
+ 
+@@ -578,7 +578,7 @@
+     for (unsigned i = 0; i < 8; ++i) {
+         const auto group = controls[i * 2 + 1] & 0xffffu;
+         if (group >= 4) return false;
+-        auto node = Find(i < 5 ? findTransform : 0xae5dccu, panel[group], controls[i * 2]);
++        auto node = Find(i < 5 ? findTransform : 0xae5e20u, panel[group], controls[i * 2]);
+         if (!node || !At<Byte*>(node.entry, 8)) return false;
+     }
+     return true;
+@@ -596,7 +596,7 @@
+         !HallControlsReady()) return;
+ 
+     // Finish the two operations the compact box skipped.
+-    reinterpret_cast<void (*)(Byte*)>(0x59e5a8u)(panel);
++    reinterpret_cast<void (*)(Byte*)>(0x59e5d0u)(panel);
+     StartHallHunterCamera(camera, local);
+     menu[0x1d54 + 6] = 0;
+     // Keep full mode across subpage releases. Both stock box exit paths
+@@ -806,7 +806,7 @@
+ 
+ void CloseSearchKeyboard() {
+     if (OwnsKeyboard())
+-        reinterpret_cast<void (*)(Byte*)>(0x2b5dd8)(search.game);
++        reinterpret_cast<void (*)(Byte*)>(0x2b5df8)(search.game);
+     search.game = search.keyboard = nullptr;
+ }
+ 
+@@ -816,12 +816,12 @@
+     if (!game || !keyboard || At<Byte*>(game, 0x2fbc) != keyboard ||
+         game[0x2fc0] || At<Word>(keyboard, 0x520) != 4 ||
+         !*reinterpret_cast<Byte**>(characterOwner)) return false;
+-    if (!reinterpret_cast<int (*)(Byte*, unsigned, unsigned, unsigned)>(0x2b5768)(
++    if (!reinterpret_cast<int (*)(Byte*, unsigned, unsigned, unsigned)>(0x2b5788)(
+             game, 1, queryLimit, 1)) return false;
+     if (At<Byte*>(keyboard, 0x14) != game + 0x3004) return false;
+     search.game = game;
+     search.keyboard = keyboard;
+-    if (!reinterpret_cast<int (*)(Byte*, unsigned, const char16_t*)>(0x2b59bc)(
++    if (!reinterpret_cast<int (*)(Byte*, unsigned, const char16_t*)>(0x2b59dc)(
+             game, 0, search.query)) {
+         CloseSearchKeyboard();
+         return false;
+@@ -927,7 +927,7 @@
+         SetCatalogTitle(Message(Msg::searchUnavailable));
+         return;
+     }
+-    const int result = reinterpret_cast<int (*)(Byte*)>(0x2b58c8)(search.game);
++    const int result = reinterpret_cast<int (*)(Byte*)>(0x2b58e8)(search.game);
+     if (!result) return;
+     if (result == 1) {
+         auto* text = reinterpret_cast<const char16_t* (*)(Byte*)>(0x2afc2c)(search.game);

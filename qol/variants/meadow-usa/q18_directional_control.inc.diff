@@ -1,0 +1,42 @@
+--- meadow-jpn/source/q18_directional_control.inc
++++ meadow-usa/source/q18_directional_control.inc
+@@ -3,11 +3,11 @@
+ namespace QoL {
+ using namespace CTRPluginFramework;
+ namespace {
+-constexpr u32 cancelDirectionCall = 0x00b0de40;
+-constexpr u32 orientedStickSector = 0x00b13fb4;
+-constexpr u32 screenStickSector = 0x00b24124;
++constexpr u32 cancelDirectionCall = 0x00b25058;
++constexpr u32 orientedStickSector = 0x00b2b1cc;
++constexpr u32 screenStickSector = 0x00b3b350;
+ constexpr u32 cancelRows[] = {
+-    0x0102a788, 0x0102a7ca, 0x0102a80c, 0x0102a84e, 0x0102a8bc, 0x0102a92a,
++    0x01049d60, 0x01049da2, 0x01049de4, 0x01049e26, 0x01049e94, 0x01049f02,
+ };
+ 
+ Hook directionalControlHook;
+@@ -30,8 +30,8 @@
+     frame->next = orientedStickSector;
+     const u32 player = frame->r[0];
+     if (!directionalControlEnabled.load(std::memory_order_acquire) || !player
+-        || player != *reinterpret_cast<volatile const u32*>(0x0106c3f4)
+-        || *reinterpret_cast<volatile const u32*>(player) != 0x00e4f8f8
++        || player != *reinterpret_cast<volatile const u32*>(0x0108bb8c)
++        || *reinterpret_cast<volatile const u32*>(player) != 0x00e6fefc
+         || frame->r[1] != 0 || frame->r[2] != 0xa38e || frame->r[3] != 0xdc72
+         || !IsDischargeCancel(frame->r[4])) return;
+ 
+@@ -44,9 +44,9 @@
+ namespace {
+ bool AttachDirectionalControl() {
+     constexpr struct { u32 address, word; } guards[] = {
+-        {0x00b0d840, 0x00b0de10}, {0x00b0de18, 0xeb001892}, {0x00b0de24, 0x0a000017},
+-        {0x00b0de44, 0xe3500000}, {0x00b13fb4, 0xe92d41f0},
+-        {0x00b24124, 0xe5900e30}, {0x00b24134, 0xe35c0032}, {0x00b24158, 0xe1500001},
++        {0x00b24a58, 0x00b25028}, {0x00b25030, 0xeb001892}, {0x00b2503c, 0x0a000017},
++        {0x00b2505c, 0xe3500000}, {0x00b2b1cc, 0xe92d41f0},
++        {0x00b3b350, 0xe5900e30}, {0x00b3b360, 0xe35c0032}, {0x00b3b384, 0xe1500001},
+     };
+     for (const auto& guard : guards) {
+         if (!SharedAdapter::NativeWord(guard.address, guard.word)) return false;

@@ -1,0 +1,13 @@
+--- p7-jpn/source/native123/upper_pass.S
++++ p7-usa/source/native123/upper_pass.S
+@@ -31,8 +31,8 @@
+     msr cpsr_fs,r4
+     pop {r0-r12,lr}
+ stock:
+-    ldr lr,=0xbe11d4
+-    ldr pc,=0xd61f5c
++    ldr lr,=0x00bfb23c
++    ldr pc,=0x00d809bc
+ .ltorg
+ 
+ @ r0..r1 is one aligned, mapped, complete PICA list. Track the high-byte

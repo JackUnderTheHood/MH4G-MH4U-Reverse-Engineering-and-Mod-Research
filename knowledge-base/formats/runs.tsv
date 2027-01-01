@@ -1,0 +1,37 @@
+region	family	experiment	runs
+jpn	dispatch	empty deletion	87
+jpn	dispatch	empty movie	1
+jpn	dispatch	factory	174
+jpn	dispatch	initializer	80
+jpn	dispatch	input prefix	86
+jpn	dispatch	null factory	2
+jpn	dispatch	suffix getter	87
+jpn	dispatch	type getter	87
+jpn	streams	delete	208
+jpn	streams	fresh	208
+jpn	streams	slot 3c	34
+jpn	streams	stream	174
+usa	dispatch	empty deletion	91
+usa	dispatch	empty movie	1
+usa	dispatch	factory	182
+usa	dispatch	initializer	84
+usa	dispatch	input prefix	90
+usa	dispatch	null factory	2
+usa	dispatch	suffix getter	91
+usa	dispatch	type getter	91
+usa	streams	delete	224
+usa	streams	fresh	224
+usa	streams	slot 3c	38
+usa	streams	stream	190
+eur	dispatch	empty deletion	91
+eur	dispatch	empty movie	1
+eur	dispatch	factory	182
+eur	dispatch	initializer	84
+eur	dispatch	input prefix	90
+eur	dispatch	null factory	2
+eur	dispatch	suffix getter	91
+eur	dispatch	type getter	91
+eur	streams	delete	224
+eur	streams	fresh	224
+eur	streams	slot 3c	38
+eur	streams	stream	190

@@ -1,0 +1,68 @@
+--- meadow-usa/source/q17_sharpness_hud.inc
++++ meadow-eur/source/q17_sharpness_hud.inc
+@@ -56,7 +56,7 @@
+ Pane Lookup(u32 layout, u32 key) {
+     struct Binding { u32 layout, node; } out{};
+     const u32 name[] = {key, 0};
+-    Native<0x00ae5ad8>(&out, layout, name);
++    Native<0x00ae5b2c>(&out, layout, name);
+     if (out.layout != layout || !Object(out.node)) return {};
+     const Pane pane{out.node, Field(out.node + 8)};
+     return Current(pane, key) ? pane : Pane{};
+@@ -78,7 +78,7 @@
+ void Refresh(u32 layout, Pane pane) {
+     const auto cache = Field(pane.node + 0xc);
+     if (Object(cache) && Field(cache + 0xc) == pane.node) Field<u8>(cache + 0x12) = 3;
+-    else if (!cache && Reserve(layout, 1)) Native<0x00ae6b78>(layout, pane.node);
++    else if (!cache && Reserve(layout, 1)) Native<0x00ae6bcc>(layout, pane.node);
+ }
+ 
+ void Show(u32 layout, Pane pane, bool on) {
+@@ -634,7 +634,7 @@
+     const int current = Field<s16>(state + 0x294), cap = Field<s16>(state + 0x296);
+     if (tier >= sizeof(tierColors) / sizeof(*tierColors) || cap <= 0 || cap > 450
+         || current < 0 || current > cap) return false;
+-    const auto row = Native<0x002f0f14, u32>(items, body + 0x1c0);
++    const auto row = Native<0x002f0f34, u32>(items, body + 0x1c0);
+     constexpr u32 table = 0x00f581e4;
+     if (row < table || row >= table + 14u * 119 || (row - table) % 14) return false;
+     int ends[7];
+@@ -649,7 +649,7 @@
+     const auto base = blade.native[0].data;
+     Rect stock{};
+     Size size{};
+-    constexpr u32 extractMask = 0x01c00000; // The native three-extract predicate at 0x00b41758.
++    constexpr u32 extractMask = 0x01c00000; // The native three-extract predicate at 0x00b417a8.
+     const bool tripleExtracts = kind == 19 && (Field(state + 0x1f4) & extractMask) == extractMask;
+     if (!Bounds(layout, blade.native[0], stock, false) || !FitSword(layout, stock, kind, tripleExtracts, size))
+         return false;
+@@ -696,13 +696,13 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void Q17HudPolicy(ReplayFrame* frame, unsigned) {
+-    frame->lr = 0x00b82830;
+-    frame->next = 0x00b84120;
++    frame->lr = 0x00b82880;
++    frame->next = 0x00b84170;
+     const bool on = enabled.load(std::memory_order_acquire);
+     if (!on && !blade.displayed && !LayoutShifted()) return;
+     RestoreOffsets();
+     RestoreBlade();
+-    frame->r[0] = Native<0x00b84120, u32>();
++    frame->r[0] = Native<0x00b84170, u32>();
+     frame->next = frame->lr;
+     if (!on || !Update()) { Feedback::Reset(); HideBlade(); }
+ }
+@@ -714,9 +714,9 @@
+     const bool on = !enabled.load(std::memory_order_acquire);
+     if (on && !hook.IsEnabled()) {
+         constexpr struct { u32 address, word; } guards[] = {
+-            {0x00b8282c, 0xeb00063b}, {0x00b84120, 0xe92d4ff0},
+-            {0x00b842f0, 0xeb002c91},
+-            {0x002f0f14, 0xe92d4030}, {0x00ae5ad8, 0xe92d4070}, {0x00ae6b78, 0xe52d4004},
++            {0x00b8287c, 0xeb00063b}, {0x00b84170, 0xe92d4ff0},
++            {0x00b84340, 0xeb002c91},
++            {0x002f0f34, 0xe92d4030}, {0x00ae5b2c, 0xe92d4070}, {0x00ae6bcc, 0xe52d4004},
+         };
+         for (const auto& guard : guards) {
+             if (!SharedAdapter::NativeWord(guard.address, guard.word)) {

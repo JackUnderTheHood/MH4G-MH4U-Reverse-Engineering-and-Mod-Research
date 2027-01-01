@@ -1,0 +1,88 @@
+--- meadow-jpn/source/main.cpp
++++ meadow-usa/source/main.cpp
+@@ -9,15 +9,15 @@
+ #include "feature_settings.inc"
+ #include "terrain.inc"
+ #include "valor_ed.hpp"
+-#include "start_menu.hpp"
++#include "valor_text.inc"
++#include "box.hpp"
++#include "install.hpp"
+ 
+ // Keep ordinary HID input. Leave ir:rst and extended input to the game.
+ extern "C" bool hidShouldUseIrrst(void) { return false; }
+ 
+ 
+ namespace CTRPluginFramework {
+-extern "C" bool InstallLocaleRoutes();
+-extern "C" bool SetTransmogEnabled(bool);
+ 
+ extern "C" void __real__ZN18CTRPluginFramework11Preferences12LoadSettingsEv();
+ extern "C" void __wrap__ZN18CTRPluginFramework11Preferences12LoadSettingsEv() {
+@@ -37,7 +37,7 @@
+     if (!active) return false;
+     const u32 v=__atomic_load_n(&result,__ATOMIC_ACQUIRE);
+     const unsigned lang=v&255, detail=(v>>8)&255;
+-    const char* const langs[]={"pending","JA","ZH"};
++    const char* const langs[]={"pending","EN","FR","ES","DE","IT"};
+     const char* const reason[]={"Waiting for resources","OK","Core read failed","Unknown font layout",
+         "Lobby ARC mismatch","Quest ARC mismatch","Concurrent selection","Waiting for language",
+         "Locale route failed","START check failed","Too many font sheets"};
+@@ -47,14 +47,13 @@
+     auto hex=[&](u32 x){for(int i=28;i>=0;i-=4)buf[p++]="0123456789ABCDEF"[(x>>i)&15u];};
+     auto dec=[&](unsigned x){if(x>=10)buf[p++]='0'+x/10;buf[p++]='0'+x%10;};
+     (void)dec;
+-    text("JPN   1.2.7    R2 OK\n");
++    text("USA   1.2.7    R2 OK\n");
+     text("START ");text(start?"OK":"failed");
+     text("    Appearance ");text(Startup126::appearance?"OK":"failed");
+     text("\nValor ");text(ValorED::Choice(false)!=~0u?"ready":"unavailable");
+     text("    Language ");text(lang<sizeof(langs)/sizeof(langs[0])?langs[lang]:"?");
+     text("\n");text(!route?reason[8]:!start?reason[9]:detail<sizeof(reason)/sizeof(reason[0])?reason[detail]:"Unknown");
+-    text("\nFont pages ");dec(v>>24);text("   Retries ");dec((v>>16)&255);
+-    text("   ");text(hint==2?"ZH":hint==1?"JA":"AUTO");
++    
+     text("\nResident guard  ");if(firstBad)hex(firstBad);else text("OK");
+     u32 mask=Startup126::blocked;
+     for(unsigned i=0;i<26;++i) {
+@@ -94,20 +93,19 @@
+ }
+ 
+ int main() {
+-    if (Process::GetTitleID() != 0x000400000011D700ULL)
++    if (Process::GetTitleID() != 0x0004000000126300ULL)
+         return 0;
+ 
+-    PluginMenu menu("MH4G mods", "MH4G JPN v1.2 unified 3GX.");
++    PluginMenu menu("MH4U mods", "MH4U USA v1.1 unified 3GX.");
+     // Yield between frames; this SDK otherwise polls input without sleeping.
+     menu.OnOpening = OpenDiagnostics126;
+     menu.SynchronizeWithFrame(true);
+     Startup126::Prepare();
+-    const bool native = Process::GetTitleID() == 0x000400000011D700ULL;
++    const bool native = Process::GetTitleID() == 0x0004000000126300ULL;
+     if (!native) return 0;
+     menu.Append(Inactive(!Startup126::blocked ? "Shared Adapter: baseline matches" :
+                                 "Shared Adapter: unexpected base code"));
+ 
+-    const bool localized = native && InstallLocaleRoutes();
+     if (native) InstallGpCircularEffect();
+     ChargeBladeGp::AppendMenu(menu, native);
+     LifeHoning::AppendMenu(menu, native);
+@@ -115,13 +113,11 @@
+     Native123::AddTo(menu);
+     Flattened::append(menu, native);
+     FeatureSettings::Restore();
+-    if (native) SetTransmogEnabled(true);
+-    if (localized) StartMenu::Install(menu);
+-    // Only restore previously saved choices. START is not a gameplay dependency.
++    const bool localized = native && StartMenu::InstallWesternMenus(menu);
+     const bool menuReady = localized && StartMenu::Read(StartMenu::ready);
+-    ValorED::Install(localized && !(Startup126::blocked & (1u<<17)));
++    ValorED::Install(native && !(Startup126::blocked & (1u<<17)));
+     StartMenu::RestoreBladeStyle();
+-    Startup126::Report(localized,menuReady,
++    Startup126::Report(true,menuReady,
+         __atomic_load_n(&StartMenu::transmogEnabled,__ATOMIC_ACQUIRE));
+     const int result = menu.Run();
+     Native123::End();

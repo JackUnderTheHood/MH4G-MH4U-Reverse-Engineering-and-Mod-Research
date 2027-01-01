@@ -1,0 +1,50 @@
+--- modernized-jpn/source/main.cpp
++++ modernized-usa/source/main.cpp
+@@ -7,15 +7,14 @@
+ #include "shared_adapter.hpp"
+ #include "native123_adapter.hpp"
+ #include "feature_settings.inc"
+-#include "start_menu.hpp"
++#include "box.hpp"
++#include "install.hpp"
+ 
+ // Keep ordinary HID input. Leave ir:rst and extended input to the game.
+ extern "C" bool hidShouldUseIrrst(void) { return false; }
+ 
+ 
+ namespace CTRPluginFramework {
+-extern "C" bool InstallLocaleRoutes();
+-extern "C" bool SetTransmogEnabled(bool);
+ 
+ extern "C" void __real__ZN18CTRPluginFramework11Preferences12LoadSettingsEv();
+ extern "C" void __wrap__ZN18CTRPluginFramework11Preferences12LoadSettingsEv() {
+@@ -39,10 +38,10 @@
+ }
+ 
+ int main() {
+-    if (Process::GetTitleID() != 0x000400000011D700ULL)
++    if (Process::GetTitleID() != 0x0004000000126300ULL)
+         return 0;
+ 
+-    PluginMenu menu("MH4G mods", "MH4G JPN v1.2 unified 3GX.");
++    PluginMenu menu("MH4U mods", "MH4U USA v1.1 unified 3GX.");
+     // Yield between frames; this SDK otherwise polls input without sleeping.
+     menu.OnOpening = StartMenu::RejectOverlay;
+     menu.SynchronizeWithFrame(true);
+@@ -50,15 +49,13 @@
+     menu.Append(Inactive(native ? "Shared Adapter: baseline matches" :
+                                 "Shared Adapter: unexpected base code"));
+ 
+-    const bool localized = native && InstallLocaleRoutes();
+     if (native) InstallGpCircularEffect();
+     ChargeBladeGp::AppendMenu(menu, native);
+     LifeHoning::AppendMenu(menu, native);
+     QoL::AppendMenu(menu, native);
+     Native123::AddTo(menu);
+     FeatureSettings::Restore();
+-    if (native) SetTransmogEnabled(true);
+-    if (localized) StartMenu::Install(menu);
++    if (native) StartMenu::InstallWesternMenus(menu);
+     const int result = menu.Run();
+     Native123::End();
+     return result;

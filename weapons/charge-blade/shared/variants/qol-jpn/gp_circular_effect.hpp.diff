@@ -1,0 +1,11 @@
+--- meadow-jpn/source/gp_circular_effect.hpp
++++ qol-jpn/source/gp_circular_effect.hpp
+@@ -1,8 +1,6 @@
+-#include <3ds/types.h>
+ #pragma once
+ 
+ namespace CTRPluginFramework {
+-extern u32 gpDamageGuardWords[3];
+ void InstallGpCircularEffect();
+ bool GpCircularEffectReady();
+ }

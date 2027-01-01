@@ -1,0 +1,29 @@
+--- p7-jpn/source/palico_projectiles.inc
++++ p7-eur/source/palico_projectiles.inc
+@@ -3,17 +3,17 @@
+ 
+ bool NativePalicoThrownContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x0097cae4, 0xebf339c9) && NativeWord(0x0064b260, 0xebfffc10) &&
+-           NativeWord(0x00c431b4, 0xebf54597) && NativeWord(0x00c43254, 0x00e4cf98) &&
+-           NativeWord(0x00c42958, 0xe3a00004) && NativeWord(0x00c429d4, 0xebf54781) &&
+-           NativeWord(0x00c42cd0, 0xe3a01004) && NativeWord(0x00c42cec, 0xebf546bb);
++    return NativeWord(0x00993424, 0xebf33a71) && NativeWord(0x00661e40, 0xebfffc10) &&
++           NativeWord(0x00c5e2b4, 0xebf533a7) && NativeWord(0x00c5e354, 0x00e6d59c) &&
++           NativeWord(0x00c5da58, 0xe3a00004) && NativeWord(0x00c5dad4, 0xebf53591) &&
++           NativeWord(0x00c5ddd0, 0xe3a01004) && NativeWord(0x00c5ddec, 0xebf534cb);
+ }
+ 
+ bool NativePalicoCarrierBombContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x0097f508, 0xebf33087) && NativeWord(0x0097f524, 0xebf33080) &&
+-           NativeWord(0x00c5d5c0, 0xebf4dc94) && NativeWord(0x00c5d608, 0x00e4d778) &&
+-           NativeWord(0x00c5d130, 0xebe7bd5f) && NativeWord(0x00c5d15c, 0xebe7bd54) &&
+-           NativeWord(0x00c5d484, 0xebe7bc8a) && NativeWord(0x00c5d4c0, 0xebe7bc7b) &&
+-           NativeWord(0x00c5d4ec, 0xeae9e8e7) && NativeWord(0x00c5d4f4, 0xe5807f7b);
++    return NativeWord(0x00995e48, 0xebf3312f) && NativeWord(0x00995e64, 0xebf33128) &&
++           NativeWord(0x00c786b8, 0xebf4caa6) && NativeWord(0x00c78700, 0x00e6dd7c) &&
++           NativeWord(0x00c78228, 0xebe7ac19) && NativeWord(0x00c78254, 0xebe7ac0e) &&
++           NativeWord(0x00c7857c, 0xebe7ab44) && NativeWord(0x00c785b8, 0xebe7ab35) &&
++           NativeWord(0x00c785e4, 0xeae9e8e7) && NativeWord(0x00c785ec, 0xe5807f7b);
+ }

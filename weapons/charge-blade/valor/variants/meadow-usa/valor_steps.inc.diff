@@ -1,0 +1,316 @@
+--- meadow-jpn/source/valor_steps.inc
++++ meadow-usa/source/valor_steps.inc
+@@ -1,15 +1,15 @@
+ constexpr u32 firstStepCommand = 0xb6;
+-constexpr u32 stepUpdateSite = 0x00afb584, stepUpdateWord = 0xe92d4030;
+-constexpr u32 stepAttackSite = 0x00cab43c, stepAttackWord = 0xe0817285;
++constexpr u32 stepUpdateSite = 0x00b12780, stepUpdateWord = 0xe92d4030;
++constexpr u32 stepAttackSite = 0x00cc64e4, stepAttackWord = 0xe0817285;
+ constexpr u32 stepCarriers[] = {0x9e, 0xa0, 0x9f};
+ constexpr u32 stepGuard = 0x10;
+ constexpr u32 keepStepFacing = 0x10000;
+-constexpr u32 stepSoundConditionSite = 0x003c8fcc, stepSoundConditionWord = 0xeb1d90ac;
+-
+-constexpr u32 airLaunchSite = 0x00b4e488, airLaunchWord = 0xe12fff32;
+-
+-constexpr u32 impactAirSetupSite = 0x00b32454, impactAirUpdateSite = 0x00b32528;
+-constexpr u32 impactAirSetupWord = 0xebffc3d3, impactAirUpdateWord = 0xe12fff32;
++constexpr u32 stepSoundConditionSite = 0x003da2c0, stepSoundConditionWord = 0xeb1da87a;
++
++constexpr u32 airLaunchSite = 0x00b65768, airLaunchWord = 0xe12fff32;
++
++constexpr u32 impactAirSetupSite = 0x00b49734, impactAirUpdateSite = 0x00b49808;
++constexpr u32 impactAirSetupWord = 0xebffc3a6, impactAirUpdateWord = 0xe12fff32;
+ Hook stepUpdateHook, stepAttackHook, stepSoundConditionHook, airLaunchHook, impactAirSetupHook, impactAirUpdateHook;
+ 
+ struct StepSession {
+@@ -30,9 +30,9 @@
+ constexpr MotionRow StepAttackRow(u32 blend, u32 commands, s16 hit) {
+     return {0x05b3, 0x80000000u | blend, 20, 0x0588, 0x80000006u, 40, commands, 1, 1, hit};
+ }
+-constexpr MotionRow stepAttackEmpty[] = {StepAttackRow(16, 0x0102c196, 0x0e), StepAttackRow(18, 0x0102c196, 0x0e)};
+-constexpr MotionRow stepAttackLoaded[] = {StepAttackRow(16, 0x0102c25c, 0x0e), StepAttackRow(18, 0x0102c25c, 0x0e)};
+-constexpr MotionRow stepAttackNoDebit[] = {StepAttackRow(16, 0x0102c322, 0x16), StepAttackRow(18, 0x0102c322, 0x16)};
++constexpr MotionRow stepAttackEmpty[] = {StepAttackRow(16, 0x0104b76e, 0x0e), StepAttackRow(18, 0x0104b76e, 0x0e)};
++constexpr MotionRow stepAttackLoaded[] = {StepAttackRow(16, 0x0104b834, 0x0e), StepAttackRow(18, 0x0104b834, 0x0e)};
++constexpr MotionRow stepAttackNoDebit[] = {StepAttackRow(16, 0x0104b8fa, 0x16), StepAttackRow(18, 0x0104b8fa, 0x16)};
+ 
+ u32 CommandTable(const Actor& actor) { return Field(actor.weapon + 0x100); }
+ 
+@@ -95,13 +95,13 @@
+     if (table < 0x01100000u) return table;
+     const auto hint = previousOverlay.load(std::memory_order_relaxed);
+     if (IsPrivateOverlay(commandOverlays[hint], table)) return commandOverlays[hint].stock;
+-    if (table == u32(redLoadedII)) return 0x01029cb4;
+-    if (table == u32(redEmptyII)) return 0x0102bf86;
++    if (table == u32(redLoadedII)) return 0x0104928c;
++    if (table == u32(redEmptyII)) return 0x0104b55e;
+     if (table == u32(sheatheContactRoll)) return 0;
+     if (table == u32(edIIEmptySteps) || table == u32(edIIEmptySheathe) || table == u32(edIIEmptyInactive))
+-        return 0x0102bf86;
++        return 0x0104b55e;
+     if (table == u32(edIILoadedSteps) || table == u32(edIILoadedSheathe) || table == u32(edIILoadedInactive))
+-        return 0x01029cb4;
++        return 0x0104928c;
+     for (unsigned i = 0; i < commandCount; ++i) {
+         if (!IsPrivateOverlay(commandOverlays[i], table)) continue;
+         previousOverlay.store(i, std::memory_order_relaxed);
+@@ -134,7 +134,7 @@
+     return ActiveStepTable(table) || StepTable(stepping.form, stepping.direction, false) == table;
+ }
+ 
+-// Resolve each current header from the same bank. 0x00cbc69c is a
++// Resolve each current header from the same bank. 0x00cd7b88 is a
+ // read-only table lookup. No header survives the command or action check.
+ bool StepHeaders(const Actor& actor, u8 form, u32 direction, u32 count) {
+     const u32 bank = Field(actor.player + 0xc18);
+@@ -142,7 +142,7 @@
+     const u32 first = (form ? 0x0e : 0x5a) + direction;
+     const u32 positions = form ? 59 : 57;
+     for (u32 i = 0; i < count; ++i) {
+-        const u32 h = Native<0x00cbc69c, u32>(bank, first + i);
++        const u32 h = Native<0x00cd7b88, u32>(bank, first + i);
+         if (!Heap(h) || Field(h + 4) != 21 || Field(h + 8) != positions ||
+             Field(h + 0x30) != 0x00800000) return false;
+     }
+@@ -170,7 +170,7 @@
+ 
+ void CloseStepGuard(const Actor& actor) {
+     if (!stepping.guarding) return;
+-    Native<0x00b039b0>(actor.player, stepGuard);
++    Native<0x00b1abc8>(actor.player, stepGuard);
+     stepping.guarding = false;
+ }
+ 
+@@ -184,7 +184,7 @@
+ void RememberImpact(const SharedAdapter::ReplayFrame& frame) {
+     const u32 player = frame.r[0];
+     if (impactReentry.actor.player == player) impactReentry = {};
+-    if (frame.lr != 0x00b0ca48 || frame.r[1] != 6 || frame.r[2] - 0x66 > 1 ||
++    if (frame.lr != 0x00b23c60 || frame.r[1] != 6 || frame.r[2] - 0x66 > 1 ||
+         !enabled.load(std::memory_order_acquire)) return;
+     const auto actor = Blade(player);
+     if (actor.player && Field<u8>(actor.body + 0x370) == 2 &&
+@@ -205,7 +205,7 @@
+ }
+ 
+ u32 ImpactAirTable(const Actor& actor) {
+-    if (!Native<0x00af12ec, u32>(actor.player)) return u32(impactAirUndrawn);
++    if (!Native<0x00b084d0, u32>(actor.player)) return u32(impactAirUndrawn);
+     const bool active = ValorActive(actor);
+     if (Field<u8>(actor.weapon) == axeForm) return u32(active ? impactAirAxe : impactAirAxeInactive);
+     return u32(active ? impactAirSword : impactAirSwordInactive);
+@@ -236,7 +236,7 @@
+     const bool valorEnabled = enabled.load(std::memory_order_acquire);
+     // Native/red mode needs no remap for an ordinary stock command table.
+     // Let previous private sessions and their in-flight cleanup run normally.
+-    if (!valorEnabled && table < 0x01100000u && table != 0x01029cb4 && table != 0x0102bf86 &&
++    if (!valorEnabled && table < 0x01100000u && table != 0x0104928c && table != 0x0104b55e &&
+         !Same(stepping.actor, actor) && !Same(session.actor, actor)) return;
+     const u32 original = NativeTable(table);
+     const auto motion = Field<u16>(actor.player + 0x244);
+@@ -250,28 +250,28 @@
+             Field(actor.weapon + 0x100) = ImpactAirTable(actor);
+         } else {
+             if (!valorEnabled && inFlight && Field<float>(actor.player + 0x290) >= 40.0f)
+-                Native<0x00ca8d30>(actor.player, 0u);
++                Native<0x00cc3dd8>(actor.player, 0u);
+             else
+-                Native<0x00b53cec>(actor.player, 0u, 0u);
++                Native<0x00b6afcc>(actor.player, 0u, 0u);
+         }
+         return;
+     }
+     // Ordinary ledges keep their native delay and pending input state. MHXX
+     // buffers the stowed draw until clock 10, including nonzero launch actions.
+-    if (table == 0x00f0fc02u || table == 0x00f0fc70u ||
++    if (table == 0x00f2f9f2u || table == 0x00f2fa60u ||
+         table == u32(stowedLedge[0]) || table == u32(stowedLedge[1])) {
+-        const bool second = table == 0x00f0fc70u || table == u32(stowedLedge[1]);
++        const bool second = table == 0x00f2fa60u || table == u32(stowedLedge[1]);
+         const bool stowed = valorEnabled && Field<u8>(actor.weapon) == 1 &&
+-                            !Native<0x00af12ec, u32>(actor.player);
++                            !Native<0x00b084d0, u32>(actor.player);
+         Field(actor.weapon + 0x100) = stowed ? u32(stowedLedge[second]) :
+-                                      (second ? 0x00f0fc70u : 0x00f0fc02u);
++                                      (second ? 0x00f2fa60u : 0x00f2f9f2u);
+         return;
+     }
+     if (table == u32(commonAirLaunch) || table == u32(commonAirLaunch + 1)) {
+         // MHXX 2E2D58 rejects the draw chord with a drawn weapon. Leave X
+         // and all subsequent rows in the same priority order.
+-        if (!valorEnabled) Native<0x00ca8d30>(actor.player, 10u);
+-        else Field(actor.weapon + 0x100) = Native<0x00af12ec, u32>(actor.player)
++        if (!valorEnabled) Native<0x00cc3dd8>(actor.player, 10u);
++        else Field(actor.weapon + 0x100) = Native<0x00b084d0, u32>(actor.player)
+             ? u32(commonAirLaunch + 1) : u32(commonAirLaunch);
+         return;
+     }
+@@ -291,7 +291,7 @@
+         }
+         if (next == table) return;
+         if (table && next) SwitchGroundCommands(actor, table, next);
+-        else Native<0x00b53cec>(actor.player, next, 0u);
++        else Native<0x00b6afcc>(actor.player, next, 0u);
+         return;
+     }
+     if (session.chain.stage != native && Same(session.actor, actor) && InAxeII(actor)) {
+@@ -308,7 +308,7 @@
+             const bool sameRecovery = inRecovery &&
+                 (table == u32(edIIIRecoverySteps) || table == u32(edIIIRecoveryInactive));
+             if (next && (sameSwing || sameRecovery)) SwitchGroundCommands(actor, table, next);
+-            else Native<0x00b53cec>(actor.player, next, 0u);
++            else Native<0x00b6afcc>(actor.player, next, 0u);
+         }
+         return;
+     }
+@@ -323,9 +323,9 @@
+             }
+         }
+     }
+-    if ((original == 0x0102bf86 || original == 0x01029cb4) && InAxeII(actor) && InIISwing(actor) &&
++    if ((original == 0x0104b55e || original == 0x0104928c) && InAxeII(actor) && InIISwing(actor) &&
+         (enabledCommands || (mixed && canStep))) {
+-        const bool empty = original == 0x0102bf86;
++        const bool empty = original == 0x0104b55e;
+         if (mixed) next = u32(empty ? redEmptyII : redLoadedII);
+         else if (!canStep) next = u32(empty ? edIIEmptyInactive : edIILoadedInactive);
+         else if (StepMotionsAvailable(actor, axeForm)) next = u32(empty ? edIIEmptySteps : edIILoadedSteps);
+@@ -369,14 +369,14 @@
+         }
+     }
+     if (table == next) return;
+-    if (original == 0x0102bf86 || original == 0x01029cb4 || original == axeIdleTable ||
+-        original == axeSlashFollowupTable || original == 0x0102bed6 || original == 0x0102c196 ||
+-        original == 0x0102c25c || original == 0x0102c322 || original == 0x01029ff8 ||
++    if (original == 0x0104b55e || original == 0x0104928c || original == axeIdleTable ||
++        original == axeSlashFollowupTable || original == 0x0104b4ae || original == 0x0104b76e ||
++        original == 0x0104b834 || original == 0x0104b8fa || original == 0x010495d0 ||
+         original == swordMediumGuardTable) {
+         SwitchGroundCommands(actor, table, next);
+         return;
+     }
+-    if (original == 0x0102c9c0 && (table == original || next == original)) {
++    if (original == 0x0104bf98 && (table == original || next == original)) {
+         // The two roundslash continuations exchange native buffer slots.
+         auto& first = Field<u8>(actor.weapon + 0x110);
+         auto& second = Field<u8>(actor.weapon + 0x111);
+@@ -439,7 +439,7 @@
+     const u32 direction = privateCommand ? variant : stepCommand ? StockStepDirection(actor, form, frame.r[2]) : 3;
+     const bool begin = direction < 3 && (!privateCommand || StepFromTable(actor)) &&
+         ExtraRoutes(actor) && InputAvailable() &&
+-        StepMotionAvailable(actor, form, direction) && Native<0x00b082c0, u32>(actor.player, 150u);
++        StepMotionAvailable(actor, form, direction) && Native<0x00b1f4d8, u32>(actor.player, 150u);
+     if (privateCommand && !begin) {
+         frame.next = frame.lr;
+         return true;
+@@ -455,7 +455,7 @@
+             CloseStepGuard(actor);
+         }
+         if (IsCurrentStepTable(CommandTable(actor)))
+-            Native<0x00b53cec>(actor.player, 0u, 0u);
++            Native<0x00b6afcc>(actor.player, 0u, 0u);
+         stepping = {};
+     }
+     const u32 table = CommandTable(actor);
+@@ -464,10 +464,10 @@
+     if (begin) {
+         if (InAxeII(actor)) ClearSwing(actor);
+         u32 facing = keepStepFacing;
+-        if (form == 1 && Native<0x00af3870, u32>(actor.player, 0u)) {
++        if (form == 1 && Native<0x00b0aa6c, u32>(actor.player, 0u)) {
+             // The three source root tracks travel along local +Z, +X and -X.
+             constexpr u32 rootOffsets[] = {0, 0x4000, 0xc000};
+-            const u32 camera = Native<0x00af9a70, u32>(actor.player);
++            const u32 camera = Native<0x00b10c6c, u32>(actor.player);
+             const auto padAngle = Field<u16>(actor.body + 0x3c0);
+             facing = u16(camera + padAngle - 0x4000u - rootOffsets[direction]);
+         }
+@@ -490,7 +490,7 @@
+         return;
+     }
+     const u32 bank = Field(player + 0xc18);
+-    if (!Heap(bank) || !Heap(Native<0x00cbc69c, u32>(bank, 0xb3u))) {
++    if (!Heap(bank) || !Heap(Native<0x00cd7b88, u32>(bank, 0xb3u))) {
+         stepAttack = {};
+         return;
+     }
+@@ -503,14 +503,14 @@
+ extern "C" __attribute__((used, noinline))
+ void ValorStepSoundConditionPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     frame->lr = stepSoundConditionSite + 4;
+-    frame->next = 0x00b2d284;
++    frame->next = 0x00b444b0;
+     if (frame->r[1] != 0x33) return;
+     const auto actor = Blade(frame->r[0]);
+     if (!actor.player) return;
+     const u32 motion = Field<u16>(actor.player + 0x244);
+     if (motion - 0x050e > 2 && motion - 0x055a > 2 && motion - 0x05b4 > 2) return;
+     // The MHXX MSS condition selects the stock 8-bit equipment bank.
+-    frame->r[0] = Native<0x002f4ecc, u32>(0u, actor.player) == 1;
++    frame->r[0] = Native<0x002f9b9c, u32>(0u, actor.player) == 1;
+     frame->next = frame->lr;
+ }
+ FRAME_REPLAY(ValorStepSoundConditionReplay, 0, ValorStepSoundConditionPolicy)
+@@ -519,7 +519,7 @@
+ // The six non-looping clips all use option 0x11. The skill tests use
+ // the upcoming clock (00262DBC, 00A5F4AC), not the GP or root cursor.
+ inline void StepDistance(u32 player, u32 direction) {
+-    if (!Native<0x00b2cc44, u32>(player)) return;
++    if (!Native<0x00b43e70, u32>(player)) return;
+     const float elapsed = Field<float>(player + 0x14);
+     const float now = Field<float>(player + 0x28c);
+     const float rate = Field<float>(player + 0x29c);
+@@ -530,10 +530,10 @@
+     if (!(next + 0.0005f >= 4.0f)) return;
+     const bool tail = next + 0.0005f >= 17.0f;
+     if (direction == 0) {
+-        Native<0x00b13750>(player, tail ? 1.0f : 6.6f);
++        Native<0x00b2a968>(player, tail ? 1.0f : 6.6f);
+     } else {
+         const float speed = tail ? 1.0f : 6.0f;
+-        Native<0x00b13688>(player, direction == 1 ? speed : -speed);
++        Native<0x00b2a8a0>(player, direction == 1 ? speed : -speed);
+     }
+ }
+ 
+@@ -556,32 +556,32 @@
+                 stepping.motion = motion;
+                 // Install one native evade timer after successful motion admission.
+                 // The JPN scale matches MHXX mode 0, plus MH4G's own Evasion +3.
+-                Native<0x00b20c10>(player, 0u);
++                Native<0x00b37e3c>(player, 0u);
+                 // The shared native evade setup applies the 150 stamina debit and movement flags.
+-                Native<0x00b0b4cc>(player, 0u, 0u, 0u);
+-                Native<0x00b20a8c>(player, form ? 3u : 0u, 1u);
++                Native<0x00b226e4>(player, 0u, 0u, 0u);
++                Native<0x00b37cb8>(player, form ? 3u : 0u, 1u);
+                 Field<u8>(actor.body + 5) = 1;
+                 if (form) {
+                     if (stepping.facing != keepStepFacing) {
+                         Field(actor.body + 0x24) = stepping.facing;
+                         Field(actor.weapon + 0xb0) = stepping.facing;
+                     }
+-                    Native<0x00b56160>(player, stepGuard);
++                    Native<0x00b6d440>(player, stepGuard);
+                     stepping.guarding = true;
+                     ChargeBladeGp::ObserveSharedWindow({player, actor.weapon, Field(actor.body + 0x370)});
+                 }
+                 return true;
+             }
+         } else if (stepping.motion == Field<u16>(player + 0x244) && stepping.motion &&
+-                   !Native<0x00af1d90, u32>(player)) {
++                   !Native<0x00b08f8c, u32>(player)) {
+             StepDistance(player, stepping.direction);
+             if (Field<float>(player + 0x28c) >= 20.0f) CloseStepGuard(actor);
+             return true;
+         }
+     }
+     CloseStepGuard(actor);
+-    Native<0x00b53cec>(player, 0u, 0u);
++    Native<0x00b6afcc>(player, 0u, 0u);
+     stepping = {};
+-    Native<0x00aff5a4>(player);
++    Native<0x00b167bc>(player);
+     return true;
+ }

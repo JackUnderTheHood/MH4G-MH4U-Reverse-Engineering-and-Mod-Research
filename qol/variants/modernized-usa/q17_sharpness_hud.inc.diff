@@ -1,0 +1,51 @@
+--- meadow-usa/source/q17_sharpness_hud.inc
++++ modernized-usa/source/q17_sharpness_hud.inc
+@@ -271,7 +271,7 @@
+     return {x + Min(x0, x1), y + Min(y0, y1), x + Max(x0, x1), y + Max(y0, y1)};
+ }
+ 
+-bool Bounds(u32 layout, Pane pane, Rect& rect, bool opaque = true, u32 hiddenHolder = 0) {
++bool Bounds(u32 layout, Pane pane, Rect& rect, bool opaque = true) {
+     const unsigned anchor = Field(pane.data + 0x58) & 0xf;
+     if (anchor > 8) return false;
+     // HUD positions increase leftward and upward, while sprite size grows rightward and down.
+@@ -284,7 +284,7 @@
+     for (unsigned depth = 0; parent && depth < 4; ++depth) {
+         if (!Object(parent) || Field<u8>(parent + 0x10) != 1) return false;
+         const auto transform = Field(parent + 8);
+-        if (!Object(transform) || (parent != hiddenHolder && !(Field(transform + 0x24) & 1))) return false;
++        if (!Object(transform) || !(Field(transform + 0x24) & 1)) return false;
+         rect = Transform(rect, -Field<float>(transform), -Field<float>(transform + 4),
+                          Field<float>(transform + 0x10), Field<float>(transform + 0x14),
+                          Field<float>(transform + 0x1c));
+@@ -667,10 +667,7 @@
+     Place(layout, blade.custom[1], x - handleWidth * size.x, y,
+           (frameWidth - handleWidth - pointWidth) * size.x, 1.0f);
+     Place(layout, blade.custom[2], x - (frameWidth - pointWidth) * size.x, y, pointWidth * size.x, 1.0f);
+-    int painted = current;
+-    unsigned paintTier = tier;
+-    Feedback::BandSample(player, body, state, row, cap, painted, paintTier);
+-    const auto color = tierColors[paintTier];
++    const auto color = tierColors[tier];
+     for (unsigned i = 0; i < 3; ++i) Tint(layout, blade.custom[i], color);
+     const float start = x - fillInset * size.x;
+     const float center = y + fillCenterOffset;
+@@ -678,14 +675,14 @@
+     int lower = 0;
+     for (unsigned i = 0; i < 7; ++i) {
+         const int high = ends[i] < cap ? ends[i] : cap;
+-        const int filled = painted < high ? painted : high;
++        const int filled = current < high ? current : high;
+         Place(layout, blade.custom[3 + i], start - lower * scale, center,
+               Max(0.0f, (filled - lower) * scale), 1.0f);
+         lower = high;
+     }
+-    const float edge = start - painted * scale;
+-    Place(layout, blade.custom[10], edge, center, (cap - painted) * scale, 1.0f);
+-    const float sheen = Min(1.5f * size.x, painted * scale);
++    const float edge = start - current * scale;
++    Place(layout, blade.custom[10], edge, center, (cap - current) * scale, 1.0f);
++    const float sheen = Min(1.5f * size.x, current * scale);
+     Place(layout, blade.custom[11], edge + sheen, center, sheen, 1.0f);
+     Tint(layout, blade.custom[11], Highlight(color));
+     blade.displayed = true;

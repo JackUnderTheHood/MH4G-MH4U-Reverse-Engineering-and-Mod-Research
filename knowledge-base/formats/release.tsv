@@ -1,0 +1,111 @@
+region	class_name	method	offsets	allocations	after
+jpn	rChainCol	release	+0x74	1	cleared
+jpn	rStageInfoSet	release	+0x8C	1	cleared
+jpn	rEnemyData	release	+0x64	1	cleared
+jpn	rEnemyDtBaseBui	release	+0x64	1	cleared
+jpn	rSwkbdMessageStyleTable	release	+0x64	1	cleared
+jpn	rConvexHull	release	+0x7C	1	cleared
+jpn	rTexture	decrement	+0xD0	0	cleared
+jpn	rGrass	release	+0x9C	1	cleared
+jpn	rMaterial	release	+0x64	1	cleared
+jpn	rSwkbdSubGroup	release	+0x64	1	cleared
+jpn	rLtProceduralTexture	decrement	+0xD0	0	cleared
+jpn	rEnemyCmd	release	+0x64	1	cleared
+jpn	rEnemyTuneData	release	+0x64	1	cleared
+jpn	rChain	release	+0x74	1	cleared
+jpn	rEnemyDtTune	release	+0x68	1	cleared
+jpn	rEnemyDtBaseMap	release	+0x7C	1	cleared
+jpn	rGeometry2	child	+0x6C	0	cleared
+jpn	rCollision	release	+0xC4	1	cleared
+jpn	rCnsTinyChain	release	+0xA0	1	cleared
+jpn	rEnemyDtBasePos	release	+0x64,+0x70,+0x74,+0x78	4	retained
+jpn	rModel	release	+0x6C	1	cleared
+jpn	rEmSetData	release	+0x68	1	cleared
+jpn	rGeometry2Group	release	+0x7C	1	cleared
+jpn	rCollisionHeightField	child	+0x6C	0	cleared
+jpn	rLayoutMessage	release	+0x64	1	cleared
+jpn	rLtShader	release	+0x64	1	cleared
+jpn	rLayoutAnimeList	release	+0x64	1	cleared
+jpn	rSwkbdMessageTable	release	+0x64	1	cleared
+jpn	rArchive	release	+0x64	1	cleared
+jpn	rDynamicSbc	release	+0x68	1	cleared
+jpn	rEnemyDtBaseEtc	release		7	
+jpn	rMotionList	release	+0x64	1	cleared
+jpn	rRenderTargetTexture	decrement	+0xD0	0	cleared
+jpn	rEnemyAtkHitData	release	+0x64	1	cleared
+usa	rChainCol	release	+0x74	1	cleared
+usa	rStageInfoSet	release	+0x8C	1	cleared
+usa	rEnemyData	release	+0x64	1	cleared
+usa	rEnemyDtBaseBui	release	+0x64	1	cleared
+usa	rSwkbdMessageStyleTable	release	+0x64	1	cleared
+usa	rConvexHull	release	+0x7C	1	cleared
+usa	rTexture	decrement	+0xD0	0	cleared
+usa	rGrass	release	+0x9C	1	cleared
+usa	rMaterial	release	+0x64	1	cleared
+usa	rSwkbdSubGroup	release	+0x64	1	cleared
+usa	rLtProceduralTexture	decrement	+0xD0	0	cleared
+usa	rEnemyCmd	release	+0x64	1	cleared
+usa	rEnemyTuneData	release	+0x64	1	cleared
+usa	rChain	release	+0x74	1	cleared
+usa	rEnemyDtTune	release	+0x68	1	cleared
+usa	rEnemyDtBaseMap	release	+0x7C	1	cleared
+usa	rGeometry2	child	+0x6C	0	cleared
+usa	rCollision	release	+0xC4	1	cleared
+usa	rCnsTinyChain	release	+0xA0	1	cleared
+usa	rEnemyDtBasePos	release	+0x64,+0x70,+0x74,+0x78	4	retained
+usa	rModel	release	+0x6C	1	cleared
+usa	rEmSetData	release	+0x68	1	cleared
+usa	rGeometry2Group	release	+0x7C	1	cleared
+usa	rCollisionHeightField	child	+0x6C	0	cleared
+usa	rLayoutMessage	release	+0x64	1	cleared
+usa	rLtShader	release	+0x64	1	cleared
+usa	rLayoutAnimeList	release	+0x64	1	cleared
+usa	rSwkbdMessageTable	release	+0x64	1	cleared
+usa	rArchive	release	+0x64	1	cleared
+usa	rDynamicSbc	release	+0x68	1	cleared
+usa	rEnemyDtBaseEtc	release		7	
+usa	rMotionList	release	+0x64	1	cleared
+usa	rRenderTargetTexture	decrement	+0xD0	0	cleared
+usa	rEnemyAtkHitData	release	+0x64	1	cleared
+usa	rGUI	loaded		1	
+usa	rGUIFont	loaded		4	
+usa	rGUIIconInfo	loaded		1	
+usa	rGUIMessage	loaded		5	
+eur	rChainCol	release	+0x74	1	cleared
+eur	rStageInfoSet	release	+0x8C	1	cleared
+eur	rEnemyData	release	+0x64	1	cleared
+eur	rEnemyDtBaseBui	release	+0x64	1	cleared
+eur	rSwkbdMessageStyleTable	release	+0x64	1	cleared
+eur	rConvexHull	release	+0x7C	1	cleared
+eur	rTexture	decrement	+0xD0	0	cleared
+eur	rGrass	release	+0x9C	1	cleared
+eur	rMaterial	release	+0x64	1	cleared
+eur	rSwkbdSubGroup	release	+0x64	1	cleared
+eur	rLtProceduralTexture	decrement	+0xD0	0	cleared
+eur	rEnemyCmd	release	+0x64	1	cleared
+eur	rEnemyTuneData	release	+0x64	1	cleared
+eur	rChain	release	+0x74	1	cleared
+eur	rEnemyDtTune	release	+0x68	1	cleared
+eur	rEnemyDtBaseMap	release	+0x7C	1	cleared
+eur	rGeometry2	child	+0x6C	0	cleared
+eur	rCollision	release	+0xC4	1	cleared
+eur	rCnsTinyChain	release	+0xA0	1	cleared
+eur	rEnemyDtBasePos	release	+0x64,+0x70,+0x74,+0x78	4	retained
+eur	rModel	release	+0x6C	1	cleared
+eur	rEmSetData	release	+0x68	1	cleared
+eur	rGeometry2Group	release	+0x7C	1	cleared
+eur	rCollisionHeightField	child	+0x6C	0	cleared
+eur	rLayoutMessage	release	+0x64	1	cleared
+eur	rLtShader	release	+0x64	1	cleared
+eur	rLayoutAnimeList	release	+0x64	1	cleared
+eur	rSwkbdMessageTable	release	+0x64	1	cleared
+eur	rArchive	release	+0x64	1	cleared
+eur	rDynamicSbc	release	+0x68	1	cleared
+eur	rEnemyDtBaseEtc	release		7	
+eur	rMotionList	release	+0x64	1	cleared
+eur	rRenderTargetTexture	decrement	+0xD0	0	cleared
+eur	rEnemyAtkHitData	release	+0x64	1	cleared
+eur	rGUI	loaded		1	
+eur	rGUIFont	loaded		4	
+eur	rGUIIconInfo	loaded		1	
+eur	rGUIMessage	loaded		5	

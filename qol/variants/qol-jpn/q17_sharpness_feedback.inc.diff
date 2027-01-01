@@ -1,0 +1,132 @@
+--- modernized-jpn/source/q17_sharpness_feedback.inc
++++ qol-jpn/source/q17_sharpness_feedback.inc
+@@ -10,17 +10,7 @@
+ 
+ enum Event : unsigned { Idle, Down, Up, Full };
+ enum Layer : unsigned { Outline, Refill, Circle, Star, Layers };
+-// Only the game-thread action and HUD callbacks touch this session. The
+-// toggle publishes availability through enabled and readyState as before.
+-bool cueAvailable = false;
+-struct SharpenCue {
+-    u32 body, item;
+-    int before, target;
+-    bool deferred, writing, flashed;
+-};
+ struct Session {
+-    SharpenCue cue;
+-    int polishTarget;
+     u32 layout, root, player, state, row;
+     Pane layer[Layers];
+     int amount, cap, prior;
+@@ -71,61 +61,7 @@
+     for (unsigned i = 0; i < 3; ++i)
+         if (!noticeHooks[i].IsEnabled() &&
+             !SharedAdapter::AttachReplay(noticeHooks[i], sites[i], words[i], replay[i])) return false;
+-    // Optional. A foreign sharpening patch leaves the regular Q17 events intact.
+-    cueAvailable = QoL::Q12::AttachSharpenCue();
+     return true;
+-}
+-
+-// Event ownership is one guarded sharpening attempt, never a timer or a
+-// blanket "ignore next recovery". A preview never changes the gauge value.
+-void CancelCue() {
+-    if (fx.cue.flashed && fx.cue.deferred && fx.polishTarget) fx.time = 46.0f;
+-    fx.cue = {};
+-}
+-
+-void ArmCue(u32 player, u32 body, u32 state, u32 item, bool deferred, bool full) {
+-    if (!cueAvailable || !enabled.load(std::memory_order_acquire) ||
+-        !state || readyState.load(std::memory_order_acquire) != state ||
+-        fx.player != player || fx.state != state || fx.cue.body ||
+-        Field<s16>(state + 0x296) != fx.cap || Field(player + 0x11a8) != 0x005a0000) return;
+-    const int before = Field<s16>(state + 0x294);
+-    if (before < 0 || before > fx.cap || before != fx.amount || pending.load(std::memory_order_acquire)) return;
+-    const u32 stock = item == 0x305 ? 100u : 150u;
+-    const int delta = full ? Whetstone::Delta(item, before, fx.cap, stock, 0) : stock;
+-    const int target = before + delta < fx.cap ? before + delta : fx.cap;
+-    fx.cue = {body, item, before, target, deferred, !deferred, false};
+-}
+-
+-void FlashCue() {
+-    auto& cue = fx.cue;
+-    if (cue.flashed) return;
+-    cue.flashed = true;
+-    fx.event = Up;
+-    fx.prior = cue.before;
+-    fx.polishTarget = cue.target;
+-    fx.time = 0;
+-}
+-
+-// Called strictly on return from this attempt's original updater, before
+-// handing control to the next native action. Leave all other notices alone.
+-void CommitCue(bool atEnd) {
+-    auto& cue = fx.cue;
+-    const int current = Field<s16>(fx.state + 0x294);
+-    const auto tier = Field<u8>(fx.state + 0x293);
+-    const auto message = pending.load(std::memory_order_acquire);
+-    if (!cue.writing || tier > 6 || current < cue.before || current > fx.cap ||
+-        (current == cue.before && message != Full) || message == Down ||
+-        Field<s16>(fx.state + 0x296) != fx.cap) { CancelCue(); return; }
+-    if (message == Up || message == Full) pending.store(0, std::memory_order_release);
+-    cue.target = current;
+-    cue.writing = false;
+-    fx.amount = current;
+-    fx.tier = tier;
+-    if (atEnd) {
+-        if (!cue.flashed) FlashCue(); // A motion that never submitted the normal flash.
+-        else if (fx.polishTarget) fx.polishTarget = current;
+-        fx.cue = {};
+-    }
+ }
+ 
+ struct Key { float frame, value; };
+@@ -205,9 +141,6 @@
+         Show(fx.layout, fx.layer[Star], false);
+         return;
+     }
+-    // The permanent bands still use the real amount. Only the transient
+-    // light can run ahead of a deferred Q12 write.
+-    if (fx.polishTarget) edge = start - fx.polishTarget * scale;
+     if (fx.time < 19) Draw(Outline, x, y, frameWidth, bladeHeight, white, Sample(restore));
+     else Show(fx.layout, fx.layer[Outline], false);
+     if (fx.time < 23) {
+@@ -217,11 +150,7 @@
+     const float tip = Max(start - fillWidth + 2.0f, Min(start - 6.0f, edge));
+     if (fx.time < 15 || fx.time > 21) {
+         const float ring = Sample(diameter) * 0.16f;
+-        // Give the existing ring a visible leading edge, even for a one-unit
+-        // refill or an already full blade. Keep the peak at 8 and end at 46.
+-        const float alpha = fx.polishTarget && fx.time < 8
+-            ? 85.0f + 170.0f * (fx.time / 8.0f) : Sample(pulse);
+-        Draw(Circle, tip, y, ring, ring, white, alpha);
++        Draw(Circle, tip, y, ring, ring, white, Sample(pulse));
+     } else Show(fx.layout, fx.layer[Circle], false);
+     if (fx.time > 11 && fx.time < 41) {
+         const float star = Sample(span) * 0.16f;
+@@ -255,10 +184,6 @@
+         readyLayout.store(layout, std::memory_order_release);
+         readyState.store(state, std::memory_order_release);
+     }
+-    if (fx.cue.body && (Field(player + 0xe30) != fx.cue.body ||
+-        Field(player + 0x11a8) != 0x005a0000 || Field<u8>(fx.cue.body + 0x371) != 0 ||
+-        Field<u16>(fx.cue.body + 0x372) != 0x5a || Field<u16>(state + 0x586) != fx.cue.item))
+-        CancelCue();
+     // A notice arriving after an empty read stays queued for the next HUD update.
+     const unsigned message = pending.load(std::memory_order_relaxed)
+         ? pending.exchange(0, std::memory_order_acq_rel) : 0;
+@@ -268,7 +193,6 @@
+     else if ((current == cap && fx.amount < cap) || message == Full) event = Full;
+     else if (tier > fx.tier || message == Up) event = Up;
+     if (event != Idle) {
+-        fx.polishTarget = 0;
+         fx.event = event;
+         fx.lost = fx.tier;
+         fx.prior = fx.amount;
+@@ -278,7 +202,6 @@
+     if (fx.event == Idle) return;
+     if (fx.time >= 46.0f) {
+         for (auto pane : fx.layer) Show(layout, pane, false);
+-        fx.polishTarget = 0;
+         fx.event = Idle;
+         return;
+     }

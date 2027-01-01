@@ -1,0 +1,38 @@
+--- meadow-jpn/source/valor_event_sound.inc
++++ meadow-usa/source/valor_event_sound.inc
+@@ -7,22 +7,22 @@
+ bool ValorEventBank(const Actor& actor) {
+     if (!actor.player || Field(localPlayer) != actor.player) return false;
+     const auto req = Field(actor.player + 0xe08);
+-    if (!Heap(req) || Field(req) != 0x00e4170c || Field(req + 0x5c) != 0x2618de3f) return false;
++    if (!Heap(req) || Field(req) != 0x00e616d0 || Field(req + 0x5c) != 0x2618de3f) return false;
+     const u32 rows = Field(req + 0x68);
+     return (rows == 73 || rows == 76 || rows == 78) &&
+         Field<u16>(req + 0x88) == 0x102u + rows - 32u;
+ }
+ 
+ bool PlayValorEvent(const Actor& actor, u32 request) {
+-    const u32 sound = Field(0x00fad88c);
++    const u32 sound = Field(0x00fccd6c);
+     if (!Heap(sound) || !ValorEventBank(actor)) return false;
+-    Native<0x002f7f48>(sound, 5u, request, actor.player, 0u, 0xffu);
++    Native<0x002fcda0>(sound, 5u, request, actor.player, 0u, 0xffu);
+     return true;
+ }
+ 
+ void PlayActivationVoice(const Actor& actor) {
+     const auto voice = Field(actor.player + 0xdf8);
+-    if (!Heap(voice) || Field(voice) != 0x00e4170c || Field(voice + 0x5c) != 0x2618de3f) return;
++    if (!Heap(voice) || Field(voice) != 0x00e616d0 || Field(voice + 0x5c) != 0x2618de3f) return;
+     constexpr char path[] = "sound\\se\\pl\\vo\\m01\\snd_pl_vo_m01";
+     constexpr unsigned first = sizeof("sound\\se\\pl\\vo\\") - 1;
+     constexpr unsigned last = sizeof(path) - 4;
+@@ -45,6 +45,6 @@
+         }
+     }
+     // A different actor's reverberant take would change the selected voice. Keep the actor's own 05.
+-    const auto sound = Field(0x00fad88c);
+-    if (Heap(sound)) Native<0x002f7f48>(sound, 1u, 2u, actor.player, 0u, 0xffu);
++    const auto sound = Field(0x00fccd6c);
++    if (Heap(sound)) Native<0x002fcda0>(sound, 1u, 2u, actor.player, 0u, 0xffu);
+ }

@@ -1,0 +1,34 @@
+{
+  "equal_member_bytes": true,
+  "files_per_class": 110,
+  "regional_checks": {
+    "eur": {
+      "EMD_checks": 671,
+      "EMD_files": 110,
+      "EMD_max_steps": 19032,
+      "ETD_checks": 953,
+      "ETD_files": 110,
+      "ETD_max_steps": 1544,
+      "profile_runs": 1280
+    },
+    "jpn": {
+      "EMD_checks": 671,
+      "EMD_files": 110,
+      "EMD_max_steps": 19032,
+      "ETD_checks": 953,
+      "ETD_files": 110,
+      "ETD_max_steps": 1544,
+      "profile_runs": 1280
+    },
+    "usa": {
+      "EMD_checks": 671,
+      "EMD_files": 110,
+      "EMD_max_steps": 19032,
+      "ETD_checks": 953,
+      "ETD_files": 110,
+      "ETD_max_steps": 1544,
+      "profile_runs": 1280
+    }
+  },
+  "unique_cutoff_sets": 32
+}

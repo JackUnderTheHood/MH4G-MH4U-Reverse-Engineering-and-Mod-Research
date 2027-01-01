@@ -1,0 +1,1163 @@
+{
+  "EUR": {
+    "base": "63582045eb9e8d4a2efd1515e1db8a390e9ee7ed5daeea4488617b8bfabded3d",
+    "files": {
+      "em_data": {
+        "action": "keep",
+        "length": 470899,
+        "original": "1db9c6ec8ac38a1783059e2d429d0ccf09d93104af821066335f7290ec50d66e",
+        "path": "load/mods/0004000000126100/romfs/data/em_data.arc",
+        "previous": "b7a6939d53c547ae20866bf59e45d2e772d8283710945d3106efd3897961115f",
+        "result": "b7a6939d53c547ae20866bf59e45d2e772d8283710945d3106efd3897961115f"
+      },
+      "m01": {
+        "action": "keep",
+        "length": 2639107,
+        "original": "3f16f8ab8fa1ee15eaa08d6d109491efe425c06883b5c1dd94a38c5297b491a7",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01.arc",
+        "previous": "75339b72e28ffe15953a1b42a996fa84557f5b7f0daee1a1b10e50e0934f7956",
+        "result": "75339b72e28ffe15953a1b42a996fa84557f5b7f0daee1a1b10e50e0934f7956"
+      },
+      "m01a04": {
+        "action": "keep",
+        "length": 709062,
+        "original": "48deae422a6875030bde7ea3148cb7308b7d8931bfc59375e675b5ea0f18ea6d",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a04.arc",
+        "previous": "b2e1ed366edfc7c24196dac3fb87140ab3e64e62019c9c253aa488f96c7fd7c4",
+        "result": "b2e1ed366edfc7c24196dac3fb87140ab3e64e62019c9c253aa488f96c7fd7c4"
+      },
+      "m01a06": {
+        "action": "keep",
+        "length": 635179,
+        "original": "518f36dd487ef2c4315018204af3e94aebd922be14a4889ef44dd8443dc11f0a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a06.arc",
+        "previous": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021",
+        "result": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021"
+      },
+      "m01a07": {
+        "action": "keep",
+        "length": 659489,
+        "original": "d7e8d89e0ce38509cec3f0fc771a29464dbf03ecd1c684e252ff37052553be2c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a07.arc",
+        "previous": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db",
+        "result": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db"
+      },
+      "m01a08": {
+        "action": "keep",
+        "length": 705833,
+        "original": "1c0e7411d11db8c9f63bbe5abd2f4e41d5b42049f6a3667c68dfe4b2d1260721",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a08.arc",
+        "previous": "b9aedad839853df1aa0a85df26546e1401fadb450fb5ace894d8bb69c5307419",
+        "result": "b9aedad839853df1aa0a85df26546e1401fadb450fb5ace894d8bb69c5307419"
+      },
+      "m01a09": {
+        "action": "keep",
+        "length": 824300,
+        "original": "0187074fa84353b8896fa816328aad27bdcb8c5ee416bc17a0e713d62621421a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m01a09.arc",
+        "previous": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e",
+        "result": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e"
+      },
+      "m02": {
+        "action": "keep",
+        "length": 1995367,
+        "original": "06992f9f366746e5bbad1b51bf15685aa295dd866449bfdfe6e137367ce531b3",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02.arc",
+        "previous": "91c093e83d48b2b922cb32f3e824ca8ce2e3b39fc1700bd2c1c9348d94bb8372",
+        "result": "91c093e83d48b2b922cb32f3e824ca8ce2e3b39fc1700bd2c1c9348d94bb8372"
+      },
+      "m02a01": {
+        "action": "keep",
+        "length": 919740,
+        "original": "1df27dee7f290bd510b9d56b0ee4a5a36a769decaaf1bf4ddb1f4141f1f39874",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a01.arc",
+        "previous": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf",
+        "result": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf"
+      },
+      "m02a03": {
+        "action": "keep",
+        "length": 479020,
+        "original": "3af2852a3246db22117006137685af5345e4a1ce30226c64b23284fb158f61d0",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a03.arc",
+        "previous": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c",
+        "result": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c"
+      },
+      "m02a04": {
+        "action": "keep",
+        "length": 730229,
+        "original": "43a36b259694a3e4bc3dece7c415a82c663ff1642fbcc3d048de8126aa40ec87",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a04.arc",
+        "previous": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0",
+        "result": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0"
+      },
+      "m02a06": {
+        "action": "keep",
+        "length": 542756,
+        "original": "846245d37f4e3a99fc202e6e2c861292a7210acdb2a3becd2a45e9975d5c19bb",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a06.arc",
+        "previous": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa",
+        "result": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa"
+      },
+      "m02a07": {
+        "action": "keep",
+        "length": 686158,
+        "original": "330313b17b5845b97fc862de33d94f30f30bf208dbf07e25c3a69faa5bd8af5c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a07.arc",
+        "previous": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74",
+        "result": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74"
+      },
+      "m02a08": {
+        "action": "keep",
+        "length": 690100,
+        "original": "a8fcbfe6c276204634d1183df2de39cc0bbef209cd8bd091f88455e4e02a6b05",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a08.arc",
+        "previous": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52",
+        "result": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52"
+      },
+      "m02a09": {
+        "action": "keep",
+        "length": 779365,
+        "original": "b99cd0d0192e082ed0957a316fb46419823db7dad66f2da3bf0504543a6257a2",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m02a09.arc",
+        "previous": "2be7bf9aa6ec8d0544b5898a3610870ec503534cb9271e0e3ecac8d21747bbfb",
+        "result": "2be7bf9aa6ec8d0544b5898a3610870ec503534cb9271e0e3ecac8d21747bbfb"
+      },
+      "m04": {
+        "action": "keep",
+        "length": 1491543,
+        "original": "51e8cd27b51bbfaf11477a0536120ff22dd6d6e2861dbfca28a7c6ae8fc676f9",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m04.arc",
+        "previous": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5",
+        "result": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5"
+      },
+      "m04a03": {
+        "action": "keep",
+        "length": 579879,
+        "original": "d62b6bf6f3d5924e06cbe18ea6dde73c7dba7e4a8cde5b22ddc3fc46fca74367",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m04a03.arc",
+        "previous": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a",
+        "result": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a"
+      },
+      "m04a09": {
+        "action": "keep",
+        "length": 487667,
+        "original": "eaf9915935f49ddcc8d090253d35c824a8dada2b519f41b7099a13d0554eba12",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m04a09.arc",
+        "previous": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b",
+        "result": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b"
+      },
+      "m05": {
+        "action": "keep",
+        "length": 1574405,
+        "original": "ec170ccd9f87c0e5db7c2cc69c5db6150e6adb88eefce20ea143ed771fa8e979",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m05.arc",
+        "previous": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279",
+        "result": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279"
+      },
+      "m05a03": {
+        "action": "keep",
+        "length": 674794,
+        "original": "c4e34c8c9ba1d8e59f9f2a0239b2d41f23381c225db0df4ed4a83226f97bbb61",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m05a03.arc",
+        "previous": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b",
+        "result": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b"
+      },
+      "m05a05": {
+        "action": "keep",
+        "length": 773361,
+        "original": "97749e6b2958fdbd195f6d1b3206f1fca3a2c4a2416376378dca6b28f02b9f99",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m05a05.arc",
+        "previous": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e",
+        "result": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e"
+      },
+      "m15": {
+        "action": "keep",
+        "length": 2125439,
+        "original": "6c36e85528f1fb1859328741ccf9917e6fc844c7f64ffb490fc5f999cc5644a6",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15.arc",
+        "previous": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03",
+        "result": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03"
+      },
+      "m15a01": {
+        "action": "keep",
+        "length": 962599,
+        "original": "89f30aeb5888b6f7d4c42eb4fae0edd0aa6a31a4f5d152266212622bc9f9bc58",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a01.arc",
+        "previous": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25",
+        "result": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25"
+      },
+      "m15a02": {
+        "action": "keep",
+        "length": 757158,
+        "original": "949307f928ad364963484834eb5f1932a3707aeeb85f0f2d9818cc0448e4182c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a02.arc",
+        "previous": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250",
+        "result": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250"
+      },
+      "m15a03": {
+        "action": "keep",
+        "length": 482128,
+        "original": "3fc17e02343a7c745c7dc3521bfd3b27ac3a791cc470ce3e6cfd6085fbc007fc",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a03.arc",
+        "previous": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c",
+        "result": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c"
+      },
+      "m15a04": {
+        "action": "keep",
+        "length": 763938,
+        "original": "41486bd3b6453c8d6f4a620e49928a2ce882e2abb02b678b9a4ff8ea7a5dfb98",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a04.arc",
+        "previous": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2",
+        "result": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2"
+      },
+      "m15a06": {
+        "action": "keep",
+        "length": 398505,
+        "original": "1364a732a6c10756bb87736084d70a4fc7c009c262a0cddde49fee50062c788c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a06.arc",
+        "previous": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2",
+        "result": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2"
+      },
+      "m15a07": {
+        "action": "keep",
+        "length": 767840,
+        "original": "af0c562fd8ade86389e4af7c731c48259b7d37744b2f78010645b3f3a0118c98",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a07.arc",
+        "previous": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb",
+        "result": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb"
+      },
+      "m15a08": {
+        "action": "keep",
+        "length": 823214,
+        "original": "d28259ea4b7865477d46395f7d4a929e3b77473ecec9a77d6f11f4cbd1f23e7c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a08.arc",
+        "previous": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f",
+        "result": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f"
+      },
+      "m15a09": {
+        "action": "keep",
+        "length": 822602,
+        "original": "82f4a4a44b001e7ffbac28564def7275084ed950a37bfeec8241767b166e154a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m15a09.arc",
+        "previous": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df",
+        "result": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df"
+      },
+      "m17": {
+        "action": "replace",
+        "length": 2613002,
+        "original": "ce0a517b2a6759a1711fbc7614dda0088aff900eb80e278316b8e00aa900ad4c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17.arc",
+        "previous": "dcf8d7025d89b0a7184c7f3a04e79fdd7407a396f6c807247f47c81111316bff",
+        "result": "e2f575c17a35a5b48482a9e220a2d6d5e726fe6ea365d24d6d225df21ba8984a"
+      },
+      "m17a02": {
+        "action": "keep",
+        "length": 884886,
+        "original": "a0caca81113f4876010b5b00aa6832c443e1bcbfa73fc2d9a18e696bf4974790",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a02.arc",
+        "previous": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d",
+        "result": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d"
+      },
+      "m17a03": {
+        "action": "keep",
+        "length": 776403,
+        "original": "41f7baa00a2d3bd14548ced7d74dcc12d62800f1dc6d129c195f2c478eb8108a",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a03.arc",
+        "previous": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7",
+        "result": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7"
+      },
+      "m17a04": {
+        "action": "keep",
+        "length": 917924,
+        "original": "2b9a5cfe32134ed053907852dc23609c1ca6d74f8c637c72c7c601d494580093",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a04.arc",
+        "previous": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3",
+        "result": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3"
+      },
+      "m17a05": {
+        "action": "keep",
+        "length": 639919,
+        "original": "cb413026ae6632b51cabd50bdd2e3352c28e140378188a32561c5f95a4556859",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a05.arc",
+        "previous": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501",
+        "result": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501"
+      },
+      "m17a10": {
+        "action": "keep",
+        "length": 819115,
+        "original": "2597196de612f31cdee1739db23739733eabb62aa36ecdde87e9710efc040611",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m17a10.arc",
+        "previous": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc",
+        "result": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc"
+      },
+      "m18": {
+        "action": "replace",
+        "length": 2616438,
+        "original": "635990a58ac3df2def0aa0fb71a48bbed2184f6416acd2e21442ced60c125b43",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18.arc",
+        "previous": "dec69bcfe5ec94b89f86fea58bdd49cbe31995cfa3cde226cab58161312341f0",
+        "result": "da331111ba1001d971a596c1d7771f7bbd7af05446acd45598d186a09d46b7e0"
+      },
+      "m18a02": {
+        "action": "keep",
+        "length": 864443,
+        "original": "408f2c767d3996c10dfbc9cc5a88bd983e867f87d935ff36d164ff60461ed31c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a02.arc",
+        "previous": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e",
+        "result": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e"
+      },
+      "m18a03": {
+        "action": "keep",
+        "length": 822561,
+        "original": "5688b77a3f86c03305308bcc1499c75148674990c926d4e20910d80752d84344",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a03.arc",
+        "previous": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c",
+        "result": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c"
+      },
+      "m18a04": {
+        "action": "keep",
+        "length": 918819,
+        "original": "8e182b09394803cd817336536123e1bcdf77ccdd3c457d04af7482ff4d98451c",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a04.arc",
+        "previous": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed",
+        "result": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed"
+      },
+      "m18a05": {
+        "action": "keep",
+        "length": 668060,
+        "original": "82d05a51d22474f37b47d91ad6a4dc75cb406f41a737147b589bc8432f754825",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a05.arc",
+        "previous": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a",
+        "result": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a"
+      },
+      "m18a07": {
+        "action": "keep",
+        "length": 909257,
+        "original": "ad0f26134f9c74d780102a692491561bd904af853cdb14eaeef6634dab612dd5",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a07.arc",
+        "previous": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9",
+        "result": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9"
+      },
+      "m18a10": {
+        "action": "keep",
+        "length": 833772,
+        "original": "14b7d9d8b9138943837172ba8be70f9845086eb81bc3b6f0eba027244946d807",
+        "path": "load/mods/0004000000126100/romfs/loc/data/m18a10.arc",
+        "previous": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d",
+        "result": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d"
+      },
+      "quest00": {
+        "action": "keep",
+        "length": 465999,
+        "original": "583fe51496b9c0d5af2542adafb2635b22b219bbf9db91a9b1af56a7981a81cd",
+        "path": "load/mods/0004000000126100/romfs/loc/data/quest00.arc",
+        "previous": "dbffa9c7acc26970b1d28ea48e1f9394fa900a9fba084b01f49e7182f74789ce",
+        "result": "dbffa9c7acc26970b1d28ea48e1f9394fa900a9fba084b01f49e7182f74789ce"
+      },
+      "quest01": {
+        "action": "keep",
+        "length": 636445,
+        "original": "d959a75d3597dd505c354cb12390247ca4a8f8bfa94e35e4865178e9de86bb52",
+        "path": "load/mods/0004000000126100/romfs/loc/data/quest01.arc",
+        "previous": "f4b1d6063a8f5f40f6c16860b25291c707d8dc2ba4b0d94bf0cfde59fd45514b",
+        "result": "f4b1d6063a8f5f40f6c16860b25291c707d8dc2ba4b0d94bf0cfde59fd45514b"
+      }
+    },
+    "packages": {
+      "Complete45": {
+        "entries": 45,
+        "path": "Azahar/EUR-Complete45-Azahar.zip",
+        "sha256": "027c5273417a4dfc418b5545a98b2ae50a9c7b56df8da668e863adfad2674410",
+        "size": 42346797
+      },
+      "Delta45": {
+        "entries": 2,
+        "path": "Azahar/EUR-Delta45-Azahar.zip",
+        "sha256": "f9cd05e53c8abe41f99fe14246b572f402d6f512e5a2d6841b8d3e9338dc20d4",
+        "size": 5229810
+      },
+      "Rollback": {
+        "entries": 2,
+        "path": "Azahar/EUR-Rollback-Azahar.zip",
+        "sha256": "fcad8f244e269e20c4f91c48fa95b1d76d9a7e1e2c5c24326cbe47091e2ec1e6",
+        "size": 5245196
+      }
+    },
+    "program": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+    "title": "0004000000126100"
+  },
+  "JPN": {
+    "base": "40fa19b1b3faa6446ea4fedc5234393f90715c6b1b6409699f0072313851a674",
+    "files": {
+      "em_data": {
+        "action": "keep",
+        "length": 470899,
+        "original": "1db9c6ec8ac38a1783059e2d429d0ccf09d93104af821066335f7290ec50d66e",
+        "path": "load/mods/000400000011D700/romfs/data/em_data.arc",
+        "previous": "b7a6939d53c547ae20866bf59e45d2e772d8283710945d3106efd3897961115f",
+        "result": "b7a6939d53c547ae20866bf59e45d2e772d8283710945d3106efd3897961115f"
+      },
+      "m01": {
+        "action": "keep",
+        "length": 2638980,
+        "original": "41ef3a66095f7b93371a9a48b6e3f626b9a3d8cde2a5c35a7c5e1b05ef299a91",
+        "path": "load/mods/000400000011D700/romfs/data/m01.arc",
+        "previous": "b6b1a84ee3e600d0df59696c71e9cc08900b7c58afac7d29c1cb159749b6bda3",
+        "result": "b6b1a84ee3e600d0df59696c71e9cc08900b7c58afac7d29c1cb159749b6bda3"
+      },
+      "m01a04": {
+        "action": "keep",
+        "length": 709048,
+        "original": "324901febe294817a67ac4fb1c44100a3b7ae1ae7167d72e59e45db113ecce1f",
+        "path": "load/mods/000400000011D700/romfs/data/m01a04.arc",
+        "previous": "c2f573962689dc3eab1202ae432ca272546873d07782a0b285ca3294e092de01",
+        "result": "c2f573962689dc3eab1202ae432ca272546873d07782a0b285ca3294e092de01"
+      },
+      "m01a06": {
+        "action": "keep",
+        "length": 635146,
+        "original": "786e80e6d3cdddebf049040da387332150afe4e2816d1554879cbcbb97738dfb",
+        "path": "load/mods/000400000011D700/romfs/data/m01a06.arc",
+        "previous": "a459a321896ed9f05e9794330331ded38a5de9b58c09c580a8870923684bbc7f",
+        "result": "a459a321896ed9f05e9794330331ded38a5de9b58c09c580a8870923684bbc7f"
+      },
+      "m01a07": {
+        "action": "keep",
+        "length": 659431,
+        "original": "a1bd32fdfedc61db2c72cade4f86d3f29fe15f2450567b7aad89aeb4d81da983",
+        "path": "load/mods/000400000011D700/romfs/data/m01a07.arc",
+        "previous": "08b0b793690ce8132554e0e23d6e2708f41cb06a422ea05729f1f29e48ee7921",
+        "result": "08b0b793690ce8132554e0e23d6e2708f41cb06a422ea05729f1f29e48ee7921"
+      },
+      "m01a08": {
+        "action": "keep",
+        "length": 705835,
+        "original": "c5080c0a6bc5575c2ce04e3bdffeb2976a2cd7a12f2913ecd95367332d8f84f7",
+        "path": "load/mods/000400000011D700/romfs/data/m01a08.arc",
+        "previous": "d941ff0b7e1c46a51daa8af6d2674c1438020d5ac0bac32e757b972a8993bad8",
+        "result": "d941ff0b7e1c46a51daa8af6d2674c1438020d5ac0bac32e757b972a8993bad8"
+      },
+      "m01a09": {
+        "action": "keep",
+        "length": 824328,
+        "original": "e7297923bbded31d8e32450ecc4e6e6ca8b51c49ef6b1f9f88e53e6468d6f1cb",
+        "path": "load/mods/000400000011D700/romfs/data/m01a09.arc",
+        "previous": "437b55fbfc717bc65de39c58468f4b8cf9c229933cc1effc7046f9761f9c3f82",
+        "result": "437b55fbfc717bc65de39c58468f4b8cf9c229933cc1effc7046f9761f9c3f82"
+      },
+      "m02": {
+        "action": "keep",
+        "length": 1999660,
+        "original": "0badb44b3c4c0c5bb17062c84a1bfa3ed2ec757996ee502ad051cec8f3db0a58",
+        "path": "load/mods/000400000011D700/romfs/data/m02.arc",
+        "previous": "12840f58493cbdb3fbd3a88922aadb6bacfea6ba21b9f0cb4ed8aef2dad0a6e8",
+        "result": "12840f58493cbdb3fbd3a88922aadb6bacfea6ba21b9f0cb4ed8aef2dad0a6e8"
+      },
+      "m02a01": {
+        "action": "keep",
+        "length": 923974,
+        "original": "4bd9a3569570152220459e23d5d8f919f78ec3c435d29334da787d17458903b7",
+        "path": "load/mods/000400000011D700/romfs/data/m02a01.arc",
+        "previous": "b031e56684da3ffec5a6450130af99ba1b56582ff511bef37ce90aa025261d3e",
+        "result": "b031e56684da3ffec5a6450130af99ba1b56582ff511bef37ce90aa025261d3e"
+      },
+      "m02a03": {
+        "action": "keep",
+        "length": 485486,
+        "original": "965f92b544e82d50bbcbe149c8b00b15380c300f57094072a8f3f983942bdc0a",
+        "path": "load/mods/000400000011D700/romfs/data/m02a03.arc",
+        "previous": "19f31872b17c5a356fb069a2a395130da46400e11862d506576863e7e75141d8",
+        "result": "19f31872b17c5a356fb069a2a395130da46400e11862d506576863e7e75141d8"
+      },
+      "m02a04": {
+        "action": "keep",
+        "length": 734987,
+        "original": "1b36798d9f5215f37696b8645dd49943828e080967c734e3a24f15b23cecfc14",
+        "path": "load/mods/000400000011D700/romfs/data/m02a04.arc",
+        "previous": "9d35f9acfc19cfeef4487f9aed5b3e537e33d2003d015e350b9562b4eab6105d",
+        "result": "9d35f9acfc19cfeef4487f9aed5b3e537e33d2003d015e350b9562b4eab6105d"
+      },
+      "m02a06": {
+        "action": "keep",
+        "length": 547795,
+        "original": "3f727a84f7c6bad439f55a5b63a3ea5903454d3abebb9ca3e5f4d6bb243dd9c3",
+        "path": "load/mods/000400000011D700/romfs/data/m02a06.arc",
+        "previous": "033d2092aad6031203ac131cda87581907ce3bb82b11a259868a6bd6349f76f2",
+        "result": "033d2092aad6031203ac131cda87581907ce3bb82b11a259868a6bd6349f76f2"
+      },
+      "m02a07": {
+        "action": "keep",
+        "length": 690435,
+        "original": "1d2b7ea292b03dabe33422bf9927265627726fd001c849690fa2e8673340db57",
+        "path": "load/mods/000400000011D700/romfs/data/m02a07.arc",
+        "previous": "041f0a88e4bd692c35edc41b29a72c91fa349f6bf4b45cbc63ad2dec478dbf8c",
+        "result": "041f0a88e4bd692c35edc41b29a72c91fa349f6bf4b45cbc63ad2dec478dbf8c"
+      },
+      "m02a08": {
+        "action": "keep",
+        "length": 694773,
+        "original": "9c050ccaa2ad4b48fee3f31897fe9bc17ca48446e11c2a97d1d29fdc5c0a51ef",
+        "path": "load/mods/000400000011D700/romfs/data/m02a08.arc",
+        "previous": "f99acc5ad4a9f7643aa6d09f3de4116e4314cfddeea4c1b812a8f0f310799104",
+        "result": "f99acc5ad4a9f7643aa6d09f3de4116e4314cfddeea4c1b812a8f0f310799104"
+      },
+      "m02a09": {
+        "action": "keep",
+        "length": 783778,
+        "original": "a6b86cd7392b7f9b12eebfb905f20869be048e86b8069e5706c379b3206f726a",
+        "path": "load/mods/000400000011D700/romfs/data/m02a09.arc",
+        "previous": "3863a1ff81983e6da361c22e0d9c7d4dd5e249840d03ba8548e9aef8658c0202",
+        "result": "3863a1ff81983e6da361c22e0d9c7d4dd5e249840d03ba8548e9aef8658c0202"
+      },
+      "m04": {
+        "action": "keep",
+        "length": 1495341,
+        "original": "506bc24a774835d5ea4faaa79e9b6e1cc396a04b76901acd20023ffdd877c924",
+        "path": "load/mods/000400000011D700/romfs/data/m04.arc",
+        "previous": "8e83d36ab5b4f1d6a7e177586267b5aef1cb6848905122e7867372386df383a8",
+        "result": "8e83d36ab5b4f1d6a7e177586267b5aef1cb6848905122e7867372386df383a8"
+      },
+      "m04a03": {
+        "action": "keep",
+        "length": 584051,
+        "original": "7539ea32fb5bdfbfc042efbe77cc15b679c62c6fc44fc2d62969c381276a9267",
+        "path": "load/mods/000400000011D700/romfs/data/m04a03.arc",
+        "previous": "0201eb4785240eb6a6e694d153bba263ed7b07984293acf43ff4061481107b73",
+        "result": "0201eb4785240eb6a6e694d153bba263ed7b07984293acf43ff4061481107b73"
+      },
+      "m04a09": {
+        "action": "keep",
+        "length": 491365,
+        "original": "d6f2e3a2f64c43d852bdd42fa85986ac5fd54a0da7b16d5d5fe4850a32b1211f",
+        "path": "load/mods/000400000011D700/romfs/data/m04a09.arc",
+        "previous": "b603bb692422de749c5cbc85062f5b7cb870944f3196f8f5b9463a7d74979da6",
+        "result": "b603bb692422de749c5cbc85062f5b7cb870944f3196f8f5b9463a7d74979da6"
+      },
+      "m05": {
+        "action": "keep",
+        "length": 1577651,
+        "original": "c2f1ef397c1da303b2aec28cd9313a0997e4e377216af522613105a0736f2167",
+        "path": "load/mods/000400000011D700/romfs/data/m05.arc",
+        "previous": "8f7c415997d2b2e196b718563321c3b5c7d3e53c7fc6071f63594d57be05cf3d",
+        "result": "8f7c415997d2b2e196b718563321c3b5c7d3e53c7fc6071f63594d57be05cf3d"
+      },
+      "m05a03": {
+        "action": "keep",
+        "length": 679190,
+        "original": "05fdbef8d6e706caede98a4cad7b85bdcf48d0124d95d1cd28a0f4b28aa7d884",
+        "path": "load/mods/000400000011D700/romfs/data/m05a03.arc",
+        "previous": "92c9b4ae4534b584b9ad78085a2d5bd041a58c15815ca8e1b63b54827572bc90",
+        "result": "92c9b4ae4534b584b9ad78085a2d5bd041a58c15815ca8e1b63b54827572bc90"
+      },
+      "m05a05": {
+        "action": "keep",
+        "length": 777418,
+        "original": "61ebb09718dfb1f8306ec08e0c9247844add84953c854f68094648fd0483d29d",
+        "path": "load/mods/000400000011D700/romfs/data/m05a05.arc",
+        "previous": "cb14f3c5ef85ec21d64ec822357ecb9dfe5b9827e2c94f42dfc43bb64137f897",
+        "result": "cb14f3c5ef85ec21d64ec822357ecb9dfe5b9827e2c94f42dfc43bb64137f897"
+      },
+      "m15": {
+        "action": "keep",
+        "length": 2129678,
+        "original": "ab2bd9c1d0aed8d173a0ace79843aa76b8f466dbba8882c1006defdeefad33f4",
+        "path": "load/mods/000400000011D700/romfs/data/m15.arc",
+        "previous": "869b18a0254246a5a3f9b50da544bbcbe501924426daa4283e47b0d862f461ec",
+        "result": "869b18a0254246a5a3f9b50da544bbcbe501924426daa4283e47b0d862f461ec"
+      },
+      "m15a01": {
+        "action": "keep",
+        "length": 966839,
+        "original": "99039662137d81ffb9ea8d375bffd5b49fc2fad74b5a4855463cfcc285a78e7f",
+        "path": "load/mods/000400000011D700/romfs/data/m15a01.arc",
+        "previous": "b1f98652d4a29f614861d9a4d1a2778f256efe8110eb619943c288ef8e57c505",
+        "result": "b1f98652d4a29f614861d9a4d1a2778f256efe8110eb619943c288ef8e57c505"
+      },
+      "m15a02": {
+        "action": "keep",
+        "length": 760735,
+        "original": "b6bf38b7063c308a1bfad4aa5a9deb6bf52f637d06775e06e4db2ec33895e299",
+        "path": "load/mods/000400000011D700/romfs/data/m15a02.arc",
+        "previous": "3162ef1997999baebba2eb0d93d6cbe26f5c0630e5f5ede67c359fdbcc329685",
+        "result": "3162ef1997999baebba2eb0d93d6cbe26f5c0630e5f5ede67c359fdbcc329685"
+      },
+      "m15a03": {
+        "action": "keep",
+        "length": 488632,
+        "original": "18e076e48dd5b201a4c00598cd1a3401a459746dcfc6777b35d076465dd1e97b",
+        "path": "load/mods/000400000011D700/romfs/data/m15a03.arc",
+        "previous": "ba158f3897f9087f94c462d08b2027bb19cd26dea162584423c5436f793f4344",
+        "result": "ba158f3897f9087f94c462d08b2027bb19cd26dea162584423c5436f793f4344"
+      },
+      "m15a04": {
+        "action": "keep",
+        "length": 768699,
+        "original": "9a15749a2400f61e2a912b0b319fb76be5e4257da02904cb876fdb98baa4e3cb",
+        "path": "load/mods/000400000011D700/romfs/data/m15a04.arc",
+        "previous": "4bee6a81f60a180a4a484bbbb70044666354bbcace53e00ba20ec56d4b13dcc2",
+        "result": "4bee6a81f60a180a4a484bbbb70044666354bbcace53e00ba20ec56d4b13dcc2"
+      },
+      "m15a06": {
+        "action": "keep",
+        "length": 402230,
+        "original": "fee1fa9995a42f9897d3845295f1f17960fa7ad4e9d992e18ee708fd55865736",
+        "path": "load/mods/000400000011D700/romfs/data/m15a06.arc",
+        "previous": "df494f15996b691bb8059f535c08d45c3ede142b5565107b327b853ff682eef1",
+        "result": "df494f15996b691bb8059f535c08d45c3ede142b5565107b327b853ff682eef1"
+      },
+      "m15a07": {
+        "action": "keep",
+        "length": 772163,
+        "original": "eb8d4bc17d8910bebd96ee70e2c0dc1f1e2050b0f26e832a30d62be1b9f7ad99",
+        "path": "load/mods/000400000011D700/romfs/data/m15a07.arc",
+        "previous": "f04e766c381363597fad90d57572d384a45c103e7eebad6c3360728b1dd4716e",
+        "result": "f04e766c381363597fad90d57572d384a45c103e7eebad6c3360728b1dd4716e"
+      },
+      "m15a08": {
+        "action": "keep",
+        "length": 827674,
+        "original": "73513dfb95678b77df3aa44f6277fac8cdd33e3a65130cd1f34809c4662856f3",
+        "path": "load/mods/000400000011D700/romfs/data/m15a08.arc",
+        "previous": "fa51afc731a8895cfc17b2279525f7ce355ed5f6648cbdf600c214671ad15df4",
+        "result": "fa51afc731a8895cfc17b2279525f7ce355ed5f6648cbdf600c214671ad15df4"
+      },
+      "m15a09": {
+        "action": "keep",
+        "length": 827252,
+        "original": "0a65eb8ea66ba152d4970bf5e6d04f974201863e2c9a2729014c206ec7bc4e98",
+        "path": "load/mods/000400000011D700/romfs/data/m15a09.arc",
+        "previous": "6d8b00d4392ca21427f8e5ff29ecb79d07a6d08e6647b7263d17f8ef5aca2422",
+        "result": "6d8b00d4392ca21427f8e5ff29ecb79d07a6d08e6647b7263d17f8ef5aca2422"
+      },
+      "m17": {
+        "action": "replace",
+        "length": 2617019,
+        "original": "c1dfe83fedf1b885ff388ee32db0708f461e5cbdcf23cf0aacdb106f269faca2",
+        "path": "load/mods/000400000011D700/romfs/data/m17.arc",
+        "previous": "2f9ccaf128eb2491d543beaeee0b310f2f059f9e39b8c4c9bf12f502f6104f65",
+        "result": "89984db10503e39394a7663c91f2e81eb7a2181c63da31953d754f6afa95da25"
+      },
+      "m17a02": {
+        "action": "keep",
+        "length": 889505,
+        "original": "3fd2806a25fa050c1e336b46ee9c7843417ec7e20ce8296bb4cc032aafd34065",
+        "path": "load/mods/000400000011D700/romfs/data/m17a02.arc",
+        "previous": "f1855747ab200d0e4899557d48fe481beed99e7f7dc1dfccfd735f447dc7875e",
+        "result": "f1855747ab200d0e4899557d48fe481beed99e7f7dc1dfccfd735f447dc7875e"
+      },
+      "m17a03": {
+        "action": "keep",
+        "length": 780276,
+        "original": "08c1070819d557707c35021d53192911f863bb34e7a615311f944c6f5c6fb760",
+        "path": "load/mods/000400000011D700/romfs/data/m17a03.arc",
+        "previous": "4d242045a1072de1090cf7ad05712c9395ffd08467097766c64df36626c53e5a",
+        "result": "4d242045a1072de1090cf7ad05712c9395ffd08467097766c64df36626c53e5a"
+      },
+      "m17a04": {
+        "action": "keep",
+        "length": 922922,
+        "original": "a1aba91bd02e1ca7d19c28453c4fe131fb827e25dd18b794b69610a4659cc452",
+        "path": "load/mods/000400000011D700/romfs/data/m17a04.arc",
+        "previous": "f35539215cea6050b76ef5898c14e32b2fb6aa7e06c7fc7a9b8e6de9bc96312a",
+        "result": "f35539215cea6050b76ef5898c14e32b2fb6aa7e06c7fc7a9b8e6de9bc96312a"
+      },
+      "m17a05": {
+        "action": "keep",
+        "length": 644470,
+        "original": "b32cf4fcc010de689ab692ef0168b1b4f1fe12ab30c4cf456e60862442f8c912",
+        "path": "load/mods/000400000011D700/romfs/data/m17a05.arc",
+        "previous": "37487eceda35493cdd6db0696c2c2c2e22b27db5489bf3f375b96b08665d98b2",
+        "result": "37487eceda35493cdd6db0696c2c2c2e22b27db5489bf3f375b96b08665d98b2"
+      },
+      "m17a10": {
+        "action": "keep",
+        "length": 823830,
+        "original": "a24f4712194b681b936c85d63fcceacbf0759fa1ab1b5ea59030e08373540d1b",
+        "path": "load/mods/000400000011D700/romfs/data/m17a10.arc",
+        "previous": "cfd8a7365af74882509deae228d1599ca0ce660de74bab1ade0e8878c057f895",
+        "result": "cfd8a7365af74882509deae228d1599ca0ce660de74bab1ade0e8878c057f895"
+      },
+      "m18": {
+        "action": "replace",
+        "length": 2620541,
+        "original": "b54a218255c6b2c39b9d534170099528b4c326bae150dafd82095f5d33c6899f",
+        "path": "load/mods/000400000011D700/romfs/data/m18.arc",
+        "previous": "6e6a0359632f49770220f9e46062cfdd64494844b965a1d785b04eb0e8a305e5",
+        "result": "fe1c796a45a29a5fc6ee2d10a109d213f193347b85c93b9b60b3bbc8909f8190"
+      },
+      "m18a02": {
+        "action": "keep",
+        "length": 868938,
+        "original": "8c8683d4452aa4ec05dd85a6f88ef844c67c714310cfcf1eefdcbf341aebb485",
+        "path": "load/mods/000400000011D700/romfs/data/m18a02.arc",
+        "previous": "51bb2433be45e408b9a2c289e6fa88fc0956b334cfb506e241fb7c6852e68c7a",
+        "result": "51bb2433be45e408b9a2c289e6fa88fc0956b334cfb506e241fb7c6852e68c7a"
+      },
+      "m18a03": {
+        "action": "keep",
+        "length": 826878,
+        "original": "ff5f2139d2aa87bd234f63c3207383a698b2c84c1114fb08e700faa6967dc9b5",
+        "path": "load/mods/000400000011D700/romfs/data/m18a03.arc",
+        "previous": "7b38e8ba66960aa314489842121edef614b351f341e3bf7561865b3f70521bfb",
+        "result": "7b38e8ba66960aa314489842121edef614b351f341e3bf7561865b3f70521bfb"
+      },
+      "m18a04": {
+        "action": "keep",
+        "length": 924321,
+        "original": "021cee044e0275ab71c2551b306e3557b51e6d6a0f4000dbd43e806ca435d863",
+        "path": "load/mods/000400000011D700/romfs/data/m18a04.arc",
+        "previous": "8a2c953449f8e05cddcbf78cd0aecdbdcfac4d336c5f6dee5be0aeb98202bce3",
+        "result": "8a2c953449f8e05cddcbf78cd0aecdbdcfac4d336c5f6dee5be0aeb98202bce3"
+      },
+      "m18a05": {
+        "action": "keep",
+        "length": 672476,
+        "original": "d6d93bbf7cc058cba7c16180a1e798aa835f76b026db879f9026d2302bd38a22",
+        "path": "load/mods/000400000011D700/romfs/data/m18a05.arc",
+        "previous": "161e8dcedf6b251b470186ec6d78547c23cb2d21a5e1893d872ef14ef0b1320c",
+        "result": "161e8dcedf6b251b470186ec6d78547c23cb2d21a5e1893d872ef14ef0b1320c"
+      },
+      "m18a07": {
+        "action": "keep",
+        "length": 914783,
+        "original": "8e5c1e57c9cc9949179806b129d1bd182e9af45b6e0a47939456ec67490e9cdb",
+        "path": "load/mods/000400000011D700/romfs/data/m18a07.arc",
+        "previous": "b6b8d51c8120fd19815a4bac651947120ec49228f73e04b10b132e76f49fb1c5",
+        "result": "b6b8d51c8120fd19815a4bac651947120ec49228f73e04b10b132e76f49fb1c5"
+      },
+      "m18a10": {
+        "action": "keep",
+        "length": 838795,
+        "original": "cd6e912f0dff288d70f0c2560499676f4403337fcf2abb155cf35c1be92e9faa",
+        "path": "load/mods/000400000011D700/romfs/data/m18a10.arc",
+        "previous": "2e3a41bee7acfbe792e29617fac465d3167cf7323226b9070e72613d66feb59b",
+        "result": "2e3a41bee7acfbe792e29617fac465d3167cf7323226b9070e72613d66feb59b"
+      },
+      "quest00": {
+        "action": "keep",
+        "length": 240322,
+        "original": "44729f2a6929f70dd6de0f25220bad1c4c28f9da80f8fd08a9d9526aa6895fa6",
+        "path": "load/mods/000400000011D700/romfs/data/quest00.arc",
+        "previous": "c9c508df1455ba0f56eef31130fcbb9293a5d9c8209513a076674a7c297bc600",
+        "result": "c9c508df1455ba0f56eef31130fcbb9293a5d9c8209513a076674a7c297bc600"
+      },
+      "quest01": {
+        "action": "keep",
+        "length": 328647,
+        "original": "d2fb49c0ba0efcd812de387984dab3ad895ef51d0c3e723d160fb08248ea4d74",
+        "path": "load/mods/000400000011D700/romfs/data/quest01.arc",
+        "previous": "a6c2e5b0652d9c969a9e870160d856ea4f7acb1a448245757f75476321155e35",
+        "result": "a6c2e5b0652d9c969a9e870160d856ea4f7acb1a448245757f75476321155e35"
+      }
+    },
+    "packages": {
+      "Complete45": {
+        "entries": 45,
+        "path": "Azahar/JPN-Complete45-Azahar.zip",
+        "sha256": "e8dce986c32a6b65abc30724fba0a1ffd1e80b714965bf3237c80558d5f28854",
+        "size": 41974922
+      },
+      "Delta45": {
+        "entries": 2,
+        "path": "Azahar/JPN-Delta45-Azahar.zip",
+        "sha256": "57c86e83814b5c96db8977d8396f85ac522f759d9ce9e44621b017ebd3777a1d",
+        "size": 5237914
+      },
+      "Rollback": {
+        "entries": 2,
+        "path": "Azahar/JPN-Rollback-Azahar.zip",
+        "sha256": "dcf47e30a13f4339d1039488f9b5ed294ee639fec6571146acd9d8c44a18b7b6",
+        "size": 5253298
+      }
+    },
+    "program": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+    "title": "000400000011D700"
+  },
+  "USA": {
+    "base": "e41ac585f63510e54bd7aa2cbb144239748ba1e6ffb62ed3acba0239886ac876",
+    "files": {
+      "em_data": {
+        "action": "keep",
+        "length": 470899,
+        "original": "1db9c6ec8ac38a1783059e2d429d0ccf09d93104af821066335f7290ec50d66e",
+        "path": "load/mods/0004000000126300/romfs/data/em_data.arc",
+        "previous": "b7a6939d53c547ae20866bf59e45d2e772d8283710945d3106efd3897961115f",
+        "result": "b7a6939d53c547ae20866bf59e45d2e772d8283710945d3106efd3897961115f"
+      },
+      "m01": {
+        "action": "keep",
+        "length": 2639107,
+        "original": "3f16f8ab8fa1ee15eaa08d6d109491efe425c06883b5c1dd94a38c5297b491a7",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01.arc",
+        "previous": "75339b72e28ffe15953a1b42a996fa84557f5b7f0daee1a1b10e50e0934f7956",
+        "result": "75339b72e28ffe15953a1b42a996fa84557f5b7f0daee1a1b10e50e0934f7956"
+      },
+      "m01a04": {
+        "action": "keep",
+        "length": 709062,
+        "original": "48deae422a6875030bde7ea3148cb7308b7d8931bfc59375e675b5ea0f18ea6d",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a04.arc",
+        "previous": "b2e1ed366edfc7c24196dac3fb87140ab3e64e62019c9c253aa488f96c7fd7c4",
+        "result": "b2e1ed366edfc7c24196dac3fb87140ab3e64e62019c9c253aa488f96c7fd7c4"
+      },
+      "m01a06": {
+        "action": "keep",
+        "length": 635179,
+        "original": "518f36dd487ef2c4315018204af3e94aebd922be14a4889ef44dd8443dc11f0a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a06.arc",
+        "previous": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021",
+        "result": "acbf10ad6a5e7c6522b538be2f49a23b0a549a41a2511588766dd1529281a021"
+      },
+      "m01a07": {
+        "action": "keep",
+        "length": 659489,
+        "original": "d7e8d89e0ce38509cec3f0fc771a29464dbf03ecd1c684e252ff37052553be2c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a07.arc",
+        "previous": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db",
+        "result": "b89c28ef2d11f9551239eab3b04aafefde3057660800774099992891d7d0d9db"
+      },
+      "m01a08": {
+        "action": "keep",
+        "length": 705833,
+        "original": "1c0e7411d11db8c9f63bbe5abd2f4e41d5b42049f6a3667c68dfe4b2d1260721",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a08.arc",
+        "previous": "b9aedad839853df1aa0a85df26546e1401fadb450fb5ace894d8bb69c5307419",
+        "result": "b9aedad839853df1aa0a85df26546e1401fadb450fb5ace894d8bb69c5307419"
+      },
+      "m01a09": {
+        "action": "keep",
+        "length": 824300,
+        "original": "0187074fa84353b8896fa816328aad27bdcb8c5ee416bc17a0e713d62621421a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m01a09.arc",
+        "previous": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e",
+        "result": "e2c7c98aac2c6856da8616d2692ee401714cb89790e3c569a619583850ebf75e"
+      },
+      "m02": {
+        "action": "keep",
+        "length": 1995367,
+        "original": "06992f9f366746e5bbad1b51bf15685aa295dd866449bfdfe6e137367ce531b3",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02.arc",
+        "previous": "91c093e83d48b2b922cb32f3e824ca8ce2e3b39fc1700bd2c1c9348d94bb8372",
+        "result": "91c093e83d48b2b922cb32f3e824ca8ce2e3b39fc1700bd2c1c9348d94bb8372"
+      },
+      "m02a01": {
+        "action": "keep",
+        "length": 919740,
+        "original": "1df27dee7f290bd510b9d56b0ee4a5a36a769decaaf1bf4ddb1f4141f1f39874",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a01.arc",
+        "previous": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf",
+        "result": "8c682391763abc6d19f6d9803511e959d8333b8c50dcee2093d3d39d70eec1bf"
+      },
+      "m02a03": {
+        "action": "keep",
+        "length": 479020,
+        "original": "3af2852a3246db22117006137685af5345e4a1ce30226c64b23284fb158f61d0",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a03.arc",
+        "previous": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c",
+        "result": "8ddd398098c966658321d0fd89aeba9b8ac7beff8c734e8f0e558a731436626c"
+      },
+      "m02a04": {
+        "action": "keep",
+        "length": 730229,
+        "original": "43a36b259694a3e4bc3dece7c415a82c663ff1642fbcc3d048de8126aa40ec87",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a04.arc",
+        "previous": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0",
+        "result": "d798e6f450d4ec40b4c725f9eafd820e33d2a073e8a388be3ab9b6a763d7adb0"
+      },
+      "m02a06": {
+        "action": "keep",
+        "length": 542756,
+        "original": "846245d37f4e3a99fc202e6e2c861292a7210acdb2a3becd2a45e9975d5c19bb",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a06.arc",
+        "previous": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa",
+        "result": "538fad66640376eb963357c0e00321130130326aeb55bb43d58d4d7a726352aa"
+      },
+      "m02a07": {
+        "action": "keep",
+        "length": 686158,
+        "original": "330313b17b5845b97fc862de33d94f30f30bf208dbf07e25c3a69faa5bd8af5c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a07.arc",
+        "previous": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74",
+        "result": "d032b047e70959a0316fc5013bfb189b9817c95e73b4dc6114b8190c21087e74"
+      },
+      "m02a08": {
+        "action": "keep",
+        "length": 690100,
+        "original": "a8fcbfe6c276204634d1183df2de39cc0bbef209cd8bd091f88455e4e02a6b05",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a08.arc",
+        "previous": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52",
+        "result": "c47835ae4f5fef8a37671a43e811cf1a63f8a199d5ae8d0a393ce71dd0141e52"
+      },
+      "m02a09": {
+        "action": "keep",
+        "length": 779365,
+        "original": "b99cd0d0192e082ed0957a316fb46419823db7dad66f2da3bf0504543a6257a2",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m02a09.arc",
+        "previous": "2be7bf9aa6ec8d0544b5898a3610870ec503534cb9271e0e3ecac8d21747bbfb",
+        "result": "2be7bf9aa6ec8d0544b5898a3610870ec503534cb9271e0e3ecac8d21747bbfb"
+      },
+      "m04": {
+        "action": "keep",
+        "length": 1491543,
+        "original": "51e8cd27b51bbfaf11477a0536120ff22dd6d6e2861dbfca28a7c6ae8fc676f9",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m04.arc",
+        "previous": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5",
+        "result": "433c4c2a4989094bbca1420335186b7fd5fde13fc3a2ab7a3786b77e4dd2d2c5"
+      },
+      "m04a03": {
+        "action": "keep",
+        "length": 579879,
+        "original": "d62b6bf6f3d5924e06cbe18ea6dde73c7dba7e4a8cde5b22ddc3fc46fca74367",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m04a03.arc",
+        "previous": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a",
+        "result": "c284c2f03337b950b7d03b8785e3ca21e2b5a85a7d015afffe142179095b224a"
+      },
+      "m04a09": {
+        "action": "keep",
+        "length": 487667,
+        "original": "eaf9915935f49ddcc8d090253d35c824a8dada2b519f41b7099a13d0554eba12",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m04a09.arc",
+        "previous": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b",
+        "result": "5d4530f008cff869af8ce931b03cf7d724fa0c51cf9d7028fe985b9711d38e3b"
+      },
+      "m05": {
+        "action": "keep",
+        "length": 1574405,
+        "original": "ec170ccd9f87c0e5db7c2cc69c5db6150e6adb88eefce20ea143ed771fa8e979",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m05.arc",
+        "previous": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279",
+        "result": "8c821b1183221372d951402e5bea53026109678ef811fe81ea374b3581aa6279"
+      },
+      "m05a03": {
+        "action": "keep",
+        "length": 674794,
+        "original": "c4e34c8c9ba1d8e59f9f2a0239b2d41f23381c225db0df4ed4a83226f97bbb61",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m05a03.arc",
+        "previous": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b",
+        "result": "c839976af94aa2e9203a670e51ded76ee4af89f2e1293775a7939c473947116b"
+      },
+      "m05a05": {
+        "action": "keep",
+        "length": 773361,
+        "original": "97749e6b2958fdbd195f6d1b3206f1fca3a2c4a2416376378dca6b28f02b9f99",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m05a05.arc",
+        "previous": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e",
+        "result": "3e863aa5abe372d1be4a7549bee90d58154934adf389afa71e5bb1fdfcd5d98e"
+      },
+      "m15": {
+        "action": "keep",
+        "length": 2125439,
+        "original": "6c36e85528f1fb1859328741ccf9917e6fc844c7f64ffb490fc5f999cc5644a6",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15.arc",
+        "previous": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03",
+        "result": "6095b94754224cbe37c2d74665bbc117b98579a30e3e7c2c3ea91e16b4172f03"
+      },
+      "m15a01": {
+        "action": "keep",
+        "length": 962599,
+        "original": "89f30aeb5888b6f7d4c42eb4fae0edd0aa6a31a4f5d152266212622bc9f9bc58",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a01.arc",
+        "previous": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25",
+        "result": "c40e19a49bb7b97053b5c728ede42462ab03c43273e807524b3e7914f8ac0a25"
+      },
+      "m15a02": {
+        "action": "keep",
+        "length": 757158,
+        "original": "949307f928ad364963484834eb5f1932a3707aeeb85f0f2d9818cc0448e4182c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a02.arc",
+        "previous": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250",
+        "result": "783f60912386c02e97d30692b85942ad2362eb3b0e3495a5a9097291dde09250"
+      },
+      "m15a03": {
+        "action": "keep",
+        "length": 482128,
+        "original": "3fc17e02343a7c745c7dc3521bfd3b27ac3a791cc470ce3e6cfd6085fbc007fc",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a03.arc",
+        "previous": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c",
+        "result": "a260383e55cf1cc776a7ffe05ba29c65bfbcce539462dc074f13f5f9875f883c"
+      },
+      "m15a04": {
+        "action": "keep",
+        "length": 763938,
+        "original": "41486bd3b6453c8d6f4a620e49928a2ce882e2abb02b678b9a4ff8ea7a5dfb98",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a04.arc",
+        "previous": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2",
+        "result": "1a2dd927828dbde5751c17e8ba4ec1298a7a2ab098fe51640581eddc2680a2a2"
+      },
+      "m15a06": {
+        "action": "keep",
+        "length": 398505,
+        "original": "1364a732a6c10756bb87736084d70a4fc7c009c262a0cddde49fee50062c788c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a06.arc",
+        "previous": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2",
+        "result": "ffcac4b808da5312bd9f71d820369e7b1d161feced3d3b0c39294e25e4855de2"
+      },
+      "m15a07": {
+        "action": "keep",
+        "length": 767840,
+        "original": "af0c562fd8ade86389e4af7c731c48259b7d37744b2f78010645b3f3a0118c98",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a07.arc",
+        "previous": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb",
+        "result": "8a5c8b0ababe0a54fca7a9e175d1fcc2e8c4d8a559be3ad1e302120684aa43cb"
+      },
+      "m15a08": {
+        "action": "keep",
+        "length": 823214,
+        "original": "d28259ea4b7865477d46395f7d4a929e3b77473ecec9a77d6f11f4cbd1f23e7c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a08.arc",
+        "previous": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f",
+        "result": "b54054e621e113470e284df92dea27f4003a776d0ff08e793e0bf5fe1668670f"
+      },
+      "m15a09": {
+        "action": "keep",
+        "length": 822602,
+        "original": "82f4a4a44b001e7ffbac28564def7275084ed950a37bfeec8241767b166e154a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m15a09.arc",
+        "previous": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df",
+        "result": "9b5eb1aeb4dcc7e33df471257b5462f779148bfdaee36dd51ac1b5beb4e694df"
+      },
+      "m17": {
+        "action": "replace",
+        "length": 2613002,
+        "original": "ce0a517b2a6759a1711fbc7614dda0088aff900eb80e278316b8e00aa900ad4c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17.arc",
+        "previous": "dcf8d7025d89b0a7184c7f3a04e79fdd7407a396f6c807247f47c81111316bff",
+        "result": "e2f575c17a35a5b48482a9e220a2d6d5e726fe6ea365d24d6d225df21ba8984a"
+      },
+      "m17a02": {
+        "action": "keep",
+        "length": 884886,
+        "original": "a0caca81113f4876010b5b00aa6832c443e1bcbfa73fc2d9a18e696bf4974790",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a02.arc",
+        "previous": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d",
+        "result": "d51d6f30a55ce81ee1e1bdbd0a8c6f3aeb5eeff63e3279a9776de0284cbd8a6d"
+      },
+      "m17a03": {
+        "action": "keep",
+        "length": 776403,
+        "original": "41f7baa00a2d3bd14548ced7d74dcc12d62800f1dc6d129c195f2c478eb8108a",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a03.arc",
+        "previous": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7",
+        "result": "4a7b651b72df7e3623e9357db9873cf0b467780dbf16f61f740279e1ed43b3b7"
+      },
+      "m17a04": {
+        "action": "keep",
+        "length": 917924,
+        "original": "2b9a5cfe32134ed053907852dc23609c1ca6d74f8c637c72c7c601d494580093",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a04.arc",
+        "previous": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3",
+        "result": "a6210e947eda318da5ec4ce2b3c0a88fa9ab7abcf33a5f7b9777dcd3103907d3"
+      },
+      "m17a05": {
+        "action": "keep",
+        "length": 639919,
+        "original": "cb413026ae6632b51cabd50bdd2e3352c28e140378188a32561c5f95a4556859",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a05.arc",
+        "previous": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501",
+        "result": "8d6a76c122cab9a723a6a658a8518a6377345f837d0a6fbc6429c2c092c65501"
+      },
+      "m17a10": {
+        "action": "keep",
+        "length": 819115,
+        "original": "2597196de612f31cdee1739db23739733eabb62aa36ecdde87e9710efc040611",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m17a10.arc",
+        "previous": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc",
+        "result": "5fabebfdebfa6d7b990595d879a5a6a0204c8ca7fae8b4bf6f8dcdb43abd38cc"
+      },
+      "m18": {
+        "action": "replace",
+        "length": 2616438,
+        "original": "635990a58ac3df2def0aa0fb71a48bbed2184f6416acd2e21442ced60c125b43",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18.arc",
+        "previous": "dec69bcfe5ec94b89f86fea58bdd49cbe31995cfa3cde226cab58161312341f0",
+        "result": "da331111ba1001d971a596c1d7771f7bbd7af05446acd45598d186a09d46b7e0"
+      },
+      "m18a02": {
+        "action": "keep",
+        "length": 864443,
+        "original": "408f2c767d3996c10dfbc9cc5a88bd983e867f87d935ff36d164ff60461ed31c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a02.arc",
+        "previous": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e",
+        "result": "9efae4b5268411431a9cd2c1ab414f1aa05cee80235a67f1c15d3988fd0d389e"
+      },
+      "m18a03": {
+        "action": "keep",
+        "length": 822561,
+        "original": "5688b77a3f86c03305308bcc1499c75148674990c926d4e20910d80752d84344",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a03.arc",
+        "previous": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c",
+        "result": "e1d6630726cb6d8d9861e2f6d2cc720fe9f5eb95b1efc0ac5953c894a35aa89c"
+      },
+      "m18a04": {
+        "action": "keep",
+        "length": 918819,
+        "original": "8e182b09394803cd817336536123e1bcdf77ccdd3c457d04af7482ff4d98451c",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a04.arc",
+        "previous": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed",
+        "result": "91bee1b529d3be521b0df0fbaffbd9ac04d40ad0980aa9f6c0c20b4b7b6aa9ed"
+      },
+      "m18a05": {
+        "action": "keep",
+        "length": 668060,
+        "original": "82d05a51d22474f37b47d91ad6a4dc75cb406f41a737147b589bc8432f754825",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a05.arc",
+        "previous": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a",
+        "result": "67b7a1c3af395b4d3c84ac4ead726f2d08125d6b672207c7b34634e34db7344a"
+      },
+      "m18a07": {
+        "action": "keep",
+        "length": 909257,
+        "original": "ad0f26134f9c74d780102a692491561bd904af853cdb14eaeef6634dab612dd5",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a07.arc",
+        "previous": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9",
+        "result": "cfd6ee34e294f2c58858d2b6b8e82c35692ed662a1da1589beb82432dcaa5db9"
+      },
+      "m18a10": {
+        "action": "keep",
+        "length": 833772,
+        "original": "14b7d9d8b9138943837172ba8be70f9845086eb81bc3b6f0eba027244946d807",
+        "path": "load/mods/0004000000126300/romfs/loc/data/m18a10.arc",
+        "previous": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d",
+        "result": "81ad480a3c41234d13b689af6c6f306f0aebf763f8e5c55f6b5977c7884b1b9d"
+      },
+      "quest00": {
+        "action": "keep",
+        "length": 465999,
+        "original": "583fe51496b9c0d5af2542adafb2635b22b219bbf9db91a9b1af56a7981a81cd",
+        "path": "load/mods/0004000000126300/romfs/loc/data/quest00.arc",
+        "previous": "dbffa9c7acc26970b1d28ea48e1f9394fa900a9fba084b01f49e7182f74789ce",
+        "result": "dbffa9c7acc26970b1d28ea48e1f9394fa900a9fba084b01f49e7182f74789ce"
+      },
+      "quest01": {
+        "action": "keep",
+        "length": 636445,
+        "original": "d959a75d3597dd505c354cb12390247ca4a8f8bfa94e35e4865178e9de86bb52",
+        "path": "load/mods/0004000000126300/romfs/loc/data/quest01.arc",
+        "previous": "f4b1d6063a8f5f40f6c16860b25291c707d8dc2ba4b0d94bf0cfde59fd45514b",
+        "result": "f4b1d6063a8f5f40f6c16860b25291c707d8dc2ba4b0d94bf0cfde59fd45514b"
+      }
+    },
+    "packages": {
+      "Complete45": {
+        "entries": 45,
+        "path": "Azahar/USA-Complete45-Azahar.zip",
+        "sha256": "e6917df1913cf8f02d1b7f3f88af68462bdc64602d7263047d80c2e0a37c7be9",
+        "size": 42346797
+      },
+      "Delta45": {
+        "entries": 2,
+        "path": "Azahar/USA-Delta45-Azahar.zip",
+        "sha256": "9c03260a48c907cab1e0eadc0decc16a420ff4e3e83dc317d28339a1041a528b",
+        "size": 5229810
+      },
+      "Rollback": {
+        "entries": 2,
+        "path": "Azahar/USA-Rollback-Azahar.zip",
+        "sha256": "b7c09a3c9d43da7cf55cb7f33cf39a702fc63619780e6eed34140b6b695e01d4",
+        "size": 5245196
+      }
+    },
+    "program": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+    "title": "0004000000126300"
+  }
+}

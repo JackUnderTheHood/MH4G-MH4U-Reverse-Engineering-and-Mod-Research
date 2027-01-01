@@ -1,0 +1,11 @@
+--- meadow-jpn/build.py
++++ modernized-jpn/build.py
+@@ -178,7 +178,7 @@
+     elf, plugin = (out / f"MH4GMods.{ext}" for ext in ("elf", "3gx"))
+     sources = [ROOT / "source" / name for name in (
+         "main.cpp", "gp_circular_effect.cpp", "shared_gp_window.cpp", "qol.cpp", "map_info.cpp", "climate.cpp", "charge_blade_gp.cpp",
+-        "life_honing.cpp", "shared_action_setter.cpp", "gathering_timing.cpp", "gathering_input.cpp", "transmog_unified.cpp", "locale_routes.cpp", "menu.cpp", "valor_ed.cpp")]
++        "life_honing.cpp", "shared_action_setter.cpp", "gathering_timing.cpp", "gathering_input.cpp", "transmog_unified.cpp", "locale_routes.cpp", "menu.cpp")]
+     objects = [out / (source.stem + ".o") for source in sources]
+     compiler = ARM / "arm-none-eabi-g++.exe"
+     packer = SDK / "vendor/3gxtool/opt/devkitpro/tools/bin/3gxtool.exe"

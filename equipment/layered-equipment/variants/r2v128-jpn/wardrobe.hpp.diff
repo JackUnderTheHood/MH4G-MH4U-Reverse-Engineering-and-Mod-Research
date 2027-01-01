@@ -1,0 +1,283 @@
+--- a/source/wardrobe.hpp
++++ b/source/wardrobe.hpp
+@@ -6,8 +6,8 @@
+ namespace Wardrobe {
+ constexpr unsigned slots = 3;
+ constexpr unsigned maxItems = 1500;
+-constexpr Word signature = 0x3147544d;  // MTG1
+-constexpr Word format = 1;
++constexpr Word signature = 0x3247544d;  // MTG2
++constexpr Word format = 2;
+ struct Item {
+     Byte original[28];
+     std::uint16_t donor;
+@@ -17,9 +17,12 @@
+     Byte name[24];
+     Word sex;
+     Item items[maxItems];
++    // The saved inventory witness stays bit-for-bit native. Colors belong
++    // to the bound appearance, including after a swap or an upgrade.
++    Word tones[maxItems];
+     Word checksum;
+ };
+-static_assert(sizeof(Bank) == 45048, "SD appearance bank");
++static_assert(sizeof(Bank) == 51048 && __builtin_offsetof(Bank,tones)==45044, "SD appearance bank");
+ struct Profile {
+     Bank data;
+     unsigned newest;
+@@ -27,7 +30,12 @@
+     bool verified;
+     bool renamed;
+ };
+-Profile profiles[slots]{};
++// The title and inventory callbacks run synchronously. A preview only
++// borrows the last bank until it returns. Keep all three disk slots distinct,
++// including equal names, and invalidate derived indexes on every reload.
++Profile resident{};
++static Profile* observedProfile=nullptr;
++static Byte* observedCharacter=nullptr;
+ Bank scratch{};
+ // Only the UI thread touches these lookups. The index describes bank rows,
+ // never the last box contents. Invalidate it on every load and publish.
+@@ -94,24 +102,37 @@
+ 
+ static __attribute__((noinline)) Profile* Load(unsigned slot, Byte* block) {
+     if (!At<std::uint16_t>(block, 0)) return nullptr;
+-    auto& p = profiles[slot];
++    auto& p = resident;
+     indexed=nullptr;
++    observedProfile=nullptr;
++    observedCharacter=nullptr;
+     p.loaded = false;
+     p.renamed = false;
+     p.verified = false;
+     {
+         bool found = false, absent = true;
+-        for (unsigned i = 0; i < 2; ++i) {
+-            const int result = TransmogFile(slot, i, &scratch, sizeof(Bank), false);
+-            absent &= result == 0;
+-            if (result != 1 || !Valid(scratch, slot)) continue;
+-            // A lone valid bank may be recovery from an interrupted write.
+-            // Allow the next confirmation to replenish its alternate.
+-            if (found) p.verified = true;
+-            if (!found || static_cast<std::int32_t>(scratch.revision - p.data.revision) > 0) {
+-                p.data = scratch;
+-                p.newest = i;
+-                found = true;
++        for(unsigned pass=0;pass<2 && absent;++pass){
++            const bool old=pass==1;
++            for(unsigned i=0;i<2;++i){
++                const int result=TransmogFile(slot,i,&scratch,old?45048:sizeof(Bank),false);
++                absent &= result==0;
++                if(result!=1)continue;
++                if(old){
++                    if(scratch.magic!=0x3147544d || scratch.version!=1 ||
++                       scratch.slot!=slot || scratch.sex>1 || !scratch.revision)continue;
++                    Word hash=2166136261u;
++                    const auto* bytes=reinterpret_cast<const Byte*>(&scratch);
++                    for(unsigned n=0;n<45044;++n)hash=(hash^bytes[n])*fnvPrime;
++                    if(hash!=scratch.tones[0])continue;
++                    __builtin_memset(scratch.tones,0,sizeof(scratch.tones));
++                    scratch.magic=signature;scratch.version=format;scratch.checksum=Checksum(scratch);
++                }else if(!Valid(scratch,slot))continue;
++                if(found && !old)p.verified=true;
++                if(!found || static_cast<std::int32_t>(scratch.revision-p.data.revision)>0){
++                    p.data=scratch;
++                    p.newest=old?1:i;
++                    found=true;
++                }
+             }
+         }
+         // Leave unknown or damaged files intact if neither copy is valid.
+@@ -143,11 +164,11 @@
+ 
+ static inline __attribute__((always_inline)) Profile* Get(unsigned slot, Byte* block) {
+     if (slot >= slots || !block) return nullptr;
+-    auto& p = profiles[slot];
++    auto& p = resident;
+     // A title preview can select a different hunter in the same slot.
+     // Load only publishes profiles with a nonempty name. Comparing all
+     // 24 bytes also rejects an empty name without a second read on hits.
+-    if (__builtin_expect(p.loaded && SameHunter(p.data, block), true)) return &p;
++    if (__builtin_expect(p.loaded && p.data.slot==slot && SameHunter(p.data, block), true)) return &p;
+     return Load(slot, block);
+ }
+ 
+@@ -171,6 +192,29 @@
+     return 0;
+ }
+ 
++// Preserve a sex-exclusive model for the round trip if there is no
++// verified counterpart. It cannot be rendered on the incompatible sex.
++static unsigned Mapped(unsigned part,unsigned id,unsigned sex) {
++    if(!id || part>=5 || CanWear(part,id,sex))return id;
++    const unsigned other=Counterpart(part,id,sex);
++    return other?other:id;
++}
++static bool ConvertBank(Bank& data,unsigned sex) {
++    if(sex>1)return false;
++    bool changed=data.sex!=sex;
++    for(auto& it:data.items) {
++        unsigned k=it.original[0];
++        if(!it.donor || !k || k>5)continue;
++        const auto part=Column(k);
++        const unsigned model=Mapped(part,it.donor,sex);
++        if(model!=it.donor){it.donor=model;changed=true;}
++        auto& original=At<std::uint16_t>(it.original,2);
++        const unsigned baseId=Mapped(part,original,sex);
++        if(baseId!=original){original=baseId;changed=true;}
++    }
++    data.sex=sex;
++    return changed;
++}
+ // The 30-byte bank stride and the native box guarantee halfword alignment
+ // only. Compare all 28 bytes without unaligned ARM word loads.
+ static __attribute__((noinline))
+@@ -253,6 +297,7 @@
+ 
+ // A live preview is intentionally different from the saved choice. Confirmed
+ // bindings must still describe the same box record after a sort or upgrade.
++static bool IsTrial(const Appearance& binding);
+ template<bool knownArmor = false>
+ static inline __attribute__((always_inline))
+ bool CheckActive(const Appearance& binding, DetailsPass* pass, unsigned checkedSex = 0) {
+@@ -263,11 +308,12 @@
+     }
+     auto* original = pass ? CheckBase(binding.base, true, &pass->limit) : ValidateBase(binding.base);
+     if (!original) return false;
+-    if (&binding == &preview) return true;
++    if (&binding == &preview || IsTrial(binding)) return true;
+     const unsigned slot = At<Word>(character, 0x50);
+     if (slot >= slots || binding.base.slot >= maxItems) return false;
+-    const auto& p = profiles[slot];
++    const auto& p = resident;
+     if (!p.loaded) return true;
++    if (p.data.slot!=slot) return false;
+     if (pass) {
+         if (pass->profile != &p) {
+             pass->profile = &p;
+@@ -296,6 +342,7 @@
+ // Commit the alternate bank on confirmation or clear, then read it back.
+ // A failed transfer leaves the previous confirmed appearance in memory.
+ bool PublishBank(Profile* p) {
++    if (!p || p!=&resident || !p->loaded || p->data.slot>=slots || scratch.slot!=p->data.slot) return false;
+     p->verified = false;
+     if (++scratch.revision == 0) ++scratch.revision;
+     scratch.checksum = Checksum(scratch);
+@@ -506,8 +553,6 @@
+ static Byte* boundParams=nullptr;
+ static unsigned observed[6]{};
+ static Word observedIds[6]{};
+-static Profile* observedProfile=nullptr;
+-static Byte* observedCharacter=nullptr;
+ 
+ // A plan lives until the next call on the synchronous UI thread.
+ // No bank, box or character write is needed to draw the new arrangement.
+@@ -645,21 +690,24 @@
+     if (!p || !limit || limit>maxItems || !SameHunter(p->data,character+0x58) ||
+         p->data.slot!=At<Word>(character,0x50)) return false;
+     auto* box=character+0x1796;
+-    bool dirty=p->renamed;
++    const unsigned sex=character[0x58+0x18]&1;
++    bool dirty=p->renamed || p->data.sex!=sex;
+     const unsigned first=Plan(p,character+0x58,character,limit);
+     constexpr auto none=std::uint16_t(0xffff);
+     for (unsigned i=first;i<limit;++i) dirty |= destinations[i]!=none;
+     if (!dirty) return true;
+     scratch=p->data;
+     for (unsigned i=first;i<limit;++i)
+-        if (destinations[i]!=none) scratch.items[i]={};
++        if (destinations[i]!=none) {scratch.items[i]={};scratch.tones[i]=0;}
+     for (unsigned i=first;i<limit;++i) {
+         const auto dst=destinations[i];
+         if (dst==none) continue;
+         auto& it=scratch.items[dst];
+         it.donor=p->data.items[i].donor;
++        scratch.tones[dst]=p->data.tones[i];
+         __builtin_memcpy(it.original,box+dst*28,28);
+     }
++    if(scratch.sex!=sex)ConvertBank(scratch,sex);
+     MarkIdentity(scratch,character+0x58,limit);
+     return PublishBank(p);
+ }
+@@ -678,6 +726,7 @@
+     scratch.sex = sex;
+     auto& item = scratch.items[base.slot];
+     for (unsigned i = 0; i < 28; ++i) item.original[i] = donor ? record[i] : 0;
++    if(!donor || donor!=saved.donor)scratch.tones[base.slot]=0;
+     item.donor = donor;
+     MarkIdentity(scratch,base.character+0x58,Capacity(base.character));
+     return PublishBank(p);
+@@ -727,7 +776,7 @@
+ // the weapon at index zero. Return the value required by the caller.
+ template<bool weapon>
+ static inline __attribute__((always_inline))
+-unsigned FieldAppearance(Byte* record, unsigned kind, unsigned part) {
++unsigned FieldAppearance(Byte* record, unsigned kind, unsigned part, bool dedicatedBank=false) {
+     auto* local = LocalSnapshot();
+     const unsigned index = weapon ? 0 : kind;
+     if (!local || record != local + 0x32 + 28 * index) return 0;
+@@ -746,7 +795,12 @@
+         return 0;
+     const unsigned sex = local[0] & 1;
+     if (!MatchesItem(item, original, sex, kind) && !LiveEdit(item,original,sex)) return 0;
+-    if (weapon) return WeaponModel(kind, donor);
++    if (weapon) {
++        const unsigned model = WeaponModel(kind,donor);
++        // Hammer 204 keeps model 062. Its original archive names its dedicated SREQ 061.
++        if (dedicatedBank && kind==9 && donor==204 && model==62) return 61;
++        return model;
++    }
+     if (FitsArmor(part, donor, sex)) return donor;
+     return Counterpart(part, donor, sex);
+ }
+@@ -761,13 +815,22 @@
+     if (At<Byte*>(boundAvatar,avatarParameters)==boundParams) Restore(boundAvatar);
+ }
+ 
+-// The native actor copies its equipped record to the stack before resolving
+-// the two per-model sound banks. A field model and its sound must use one ID.
+-static unsigned SoundModel(Byte* record,Byte* actor) {
+-    if (!actor || actor!=*reinterpret_cast<Byte**>(0x0106c3f4)) return 0;
+-    auto* local=LocalSnapshot();
+-    if (!local || !record || record[0]!=local[0x32] || Half(record,2)!=Half(local,0x34)) return 0;
+-    return FieldAppearance<true>(local+0x32,record[0],weaponPart);
++// Sound initialization precedes HUD publication. Match the native quest
++// owner by roster index, then validate the actor, the sound loader's copy,
++// the local equipment snapshot and the active wardrobe record.
++static unsigned SoundModel(Byte* record,Byte* actor,bool dedicatedBank=false) {
++    auto* game=*reinterpret_cast<Byte**>(0x00f976b8u);
++    if (!game || !actor || !record || game[0x2b]!=1 || game[0x2f]>=4) return 0;
++    auto* params=At<Byte*>(actor,avatarParameters);
++    if (!params || params[0x33]!=game[0x2f]) return 0;
++    auto* equipped=params+0x1c0;
++    auto* local=game+0xda;
++    if (record[0]!=equipped[0] || Half(record,2)!=Half(equipped,2) ||
++        record[0]!=local[0] || Half(record,2)!=Half(local,2)) return 0;
++    // Preserve the appearance's own bank when another hammer covers item 204.
++    const unsigned selected = Enabled() ? FieldAppearance<true>(local,record[0],weaponPart,dedicatedBank) : 0;
++    if (!selected && dedicatedBank && record[0]==9 && Half(record,2)==204) return 61;
++    return selected;
+ }
+ 
+ 
+@@ -782,4 +845,19 @@
+     for (unsigned i = 6; i < 28; i += 2)
+         At<std::uint16_t>(dst, i) = i == 18 && armor ? base[19] << 8 : 0;
+ }
++// The native armor material banks use the four visible body models.
++// The voice resolver separately reads the helmet from the actual equipment.
++// Supply the same cosmetic helmet to this one lookup, including prefetch.
++static Byte* HeadSoundRecord(Byte* record) {
++    auto* game=*reinterpret_cast<Byte**>(0x00f976b8u);
++    if (!game || game[0x2b]!=1 || game[0x2f]>=4 || record[0]!=5) return record;
++    const auto* params=record-0xe0;
++    auto* local=game+0xda+28*5;
++    if (params[0x33]!=game[0x2f] || (params[0x34]&1)!=(game[0xa8]&1) ||
++        local[0]!=5 || Half(record,2)!=Half(local,2)) return record;
++    const auto donor=FieldAppearance<false>(local,5,0);
++    if (!donor) return record;
++    VisualRecord(fieldModels[0],record,donor,true);
++    return fieldModels[0];
++}
+ }  // namespace Wardrobe

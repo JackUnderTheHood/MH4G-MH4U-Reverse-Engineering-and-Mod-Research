@@ -1,0 +1,20 @@
+# Ancestral Steppe 04 ford • Terrain 0.12.4
+
+This resource handoff targets the Valor R2 lifecycle. The host project assigns its own joint version. Input is the three regional Dunes Complete45 packages pinned in verify.py. The source is the revised 0.8.3 five-room project with Area 04 lighting. No executable, hook, emulator setting, save or installed file is included here.
+
+## Integrate
+
+Use one region at a time. In Azahar/ the matching Complete45 archive contains all public RomFS paths. Delta45 and Rollback each carry just four paths and apply only against the pinned Dunes baseline or its verified ford successor. Never place these public files beside a routed Valor install. Build the private data set through the existing R2 adapter. Keep all 45 routes, the two stock web room fallbacks, the original web behavior and the Dunes 02 fix. Keep the host's terrain switch and quest latch.
+
+- Replace the regional m01.arc and m01a04.arc in the routed map set. Each remains localized, with ten stage members and seven room members changed against the previous release.
+- Rebuild BOTH regional quest00 and quest01 VFT tables from this region's new Complete45. Do not copy an entire standalone Steppe quest archive into the joint release. That would lose changes on other maps. Four members contain five revised small-monster Y values. The xyz field in mapping.json is the member-local coordinate offset, with Y four bytes later. Western offsets differ from Japanese offsets.
+- Keep em_data.arc byte-identical to Dunes Complete45. The standalone project's only five EMD differences at the ford are single float rounding steps around the same flat floor. No large monster, invader, gathering location, entrance landing position or other room was moved by this merge.
+- All other 41 public files per region remain byte-identical. Original map members outside the listed changes retain their compressed streams. A rollback of the routed version must rebuild or restore both prior VFT files along with the two prior map archives.
+
+## Evidence
+
+Run python -B verify.py with the pinned sibling directory present. Run python -B tests/ford_handoff.py --check from the editor root with local regional inputs to independently replay the binary and isolated CPU tests. Outputs are in mapping.json. The exact ARC members and before/after digests are recorded there.
+
+The former bridge, pier and permanent red abutments are absent from the playable area. The two original model payloads are retained for loader compatibility. Their placement tracks and the corresponding effect keys are outside the map. Obsolete switch partitions have no walkable footprint. A fixed 136-triangle crossing at Y = -200 supplies the bed independently of break state. The stream geometry and channel surface attributes are preserved. The change at byte 12 of Area 04 SIS follows the recalculated center height by less than 0.002 unit, with all four arrival positions unchanged.
+
+Offline checks only. Switch replay exercises the ground routine with primary, shell and camera meshes plus wall segment tests. This does not exercise game-side rendering, the complete camera system, damage or effects. Test a fresh quest with terrain enabled, run along and across the water, draw heavy attacks to the old pier and both banks, leave and re-enter, then compare against a new quest with terrain disabled. The original room remains available when disabled.

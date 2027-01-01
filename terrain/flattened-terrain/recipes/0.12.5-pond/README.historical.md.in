@@ -1,0 +1,17 @@
+# Sunken Hollow 09 • Pond crossing
+
+Terrain export revision 0.12.5 for Valor Charge Blade + Flattened Terrain v1.2.6 RegionalFix test.3. This is the terrain team's source handoff. The Valor project owns the joint package and the existing R2 adapter. This export contains no plugin or installer.
+
+## Integration
+
+- The predecessor is the region-matched Ford Complete45 from `../Valor-R2-Ford-v1.2.4`. Its inventory hash is `6754cd4125465f77011630698f40c512ae583721a159a3c0ad1a2b19bc2fcc01`. Verify it before applying a delta. The other 40 routes in each payload must match. Retain the previous original web fallbacks, Steppe ford, Dunes fixes, the host's RegionalFix test.2 changes and the terrain latch.
+- `Azahar/{REGION}-Complete45-Azahar.zip` holds the 45 public RomFS files. For the joint package, use the matching regional source to regenerate private assets through R2. Never place the public overlay beside the routed mod. A stale public copy would bypass the terrain toggle.
+- Update the regional private versions of `m02.arc`, `m02a09.arc` and `em_data.arc`. Regenerate **both** regional quest00 and quest01 VFT tables. If the host also patches the same archive, preserve its other changes by reconciling members and verified old values. The public path for em_data is always `data/`. The other four use `data/` in Japan and `loc/data/` in USA and EUR.
+- `Delta45` contains these five public paths. `Rollback` restores their exact prior bytes. A joint rollback requires matching private resources and quest tables. Do not mix revisions. The switch-off path continues to load retail resources.
+- Run `python -B verify.py` with the pinned sibling directory available. Inspect `mapping.json` for paths, archive and decoded member hashes, positions and regional checks. In `placement.records`, `xyzOffset` is relative to the uncompressed member. Change only its Y word at `xyzOffset + 4`. JPN and Western quest offsets differ.
+
+## Content and checks
+
+The water and lower approaches use the same walking height, Y = 52.90819. The model keeps a shallow visible rim. The two higher eastern shelves and the western rear lip remain. The map change is limited to four Area 09 collision members, one IPS position and three Area 09 models. The matching IPL reward stream, camera, fog, route and entrance data stay byte-identical. Each region moves 27 EMD records in 19 members, 15 quest00 entries in 13 members and 10 quest01 entries in 9 members. All 25 changed quest entries are small-monster placements. Two elevated points and all four boss entries remain unchanged.
+
+The isolated game routines covered 54 shore edges in both directions, including angled segment casts, the previous exact floating-point miss, water contacts and 12 gathering ranges. These tests do not run the hunter action state machine, render the water or prove monster behavior in a hunt. For a gameplay check, enter a fresh quest with terrain enabled, approach from 08, run in and out of the pond across both banks and at the ends, verify the rear steps, then start a new quest with terrain disabled for comparison.

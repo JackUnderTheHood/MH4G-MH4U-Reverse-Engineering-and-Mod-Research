@@ -1,0 +1,543 @@
+{
+  "profiles": {
+    "eur-Azahar": {
+      "cases": {
+        "sdk": 273,
+        "word": 1801
+      },
+      "constructors": 13,
+      "controls": {
+        "cold_size": 2,
+        "cold_title": 4,
+        "cold_word": 16,
+        "late_size": 1,
+        "late_title": 1,
+        "late_word": 1
+      },
+      "elf": "5bfd2ef4fc33b0ff22bab3144e4c8138ddbdab30c02aef62fc197fe835b1e65c",
+      "full": true,
+      "hooks": 273,
+      "memory": {
+        "atlas": [
+          "01",
+          60,
+          7,
+          272
+        ],
+        "deny": [
+          "38",
+          0,
+          0,
+          265
+        ],
+        "flush": [
+          "01",
+          64,
+          7,
+          272
+        ],
+        "free": [
+          "36",
+          0,
+          0,
+          265
+        ],
+        "gap": [
+          "01",
+          63,
+          7,
+          272
+        ],
+        "range": [
+          "01",
+          62,
+          7,
+          272
+        ],
+        "read": [
+          "01",
+          39,
+          7,
+          272
+        ],
+        "retry": [
+          "01",
+          0,
+          8,
+          273
+        ],
+        "services": [
+          "35",
+          0,
+          0,
+          265
+        ],
+        "static": [
+          "56",
+          0,
+          0,
+          265
+        ],
+        "unaligned": [
+          "01",
+          61,
+          7,
+          272
+        ]
+      },
+      "platform": "Azahar",
+      "region": "eur",
+      "registered_destructors": 119
+    },
+    "eur-Luma3DS": {
+      "cases": {
+        "sdk": 273,
+        "word": 1801
+      },
+      "constructors": 13,
+      "controls": {
+        "cold_size": 2,
+        "cold_title": 4,
+        "cold_word": 16,
+        "late_size": 1,
+        "late_title": 1,
+        "late_word": 1
+      },
+      "elf": "50cc6d75bd40835a56c3f3c23f949e6b4712c989c3602ca808e58179a7b7c377",
+      "full": true,
+      "hooks": 273,
+      "memory": {
+        "atlas": [
+          "01",
+          60,
+          7,
+          272
+        ],
+        "deny": [
+          "38",
+          0,
+          0,
+          265
+        ],
+        "flush": [
+          "01",
+          64,
+          7,
+          272
+        ],
+        "free": [
+          "36",
+          0,
+          0,
+          265
+        ],
+        "gap": [
+          "01",
+          63,
+          7,
+          272
+        ],
+        "range": [
+          "01",
+          62,
+          7,
+          272
+        ],
+        "read": [
+          "01",
+          39,
+          7,
+          272
+        ],
+        "retry": [
+          "01",
+          0,
+          8,
+          273
+        ],
+        "services": [
+          "35",
+          0,
+          0,
+          265
+        ],
+        "static": [
+          "56",
+          0,
+          0,
+          265
+        ],
+        "unaligned": [
+          "01",
+          61,
+          7,
+          272
+        ]
+      },
+      "platform": "Luma3DS",
+      "region": "eur",
+      "registered_destructors": 119
+    },
+    "jpn-Azahar": {
+      "cases": {
+        "sdk": 276,
+        "word": 1765
+      },
+      "constructors": 15,
+      "controls": {
+        "cold_size": 2,
+        "cold_title": 4,
+        "cold_word": 16,
+        "late_size": 1,
+        "late_title": 1,
+        "late_word": 1
+      },
+      "elf": "5bfd2ef4fc33b0ff22bab3144e4c8138ddbdab30c02aef62fc197fe835b1e65c",
+      "full": true,
+      "hooks": 276,
+      "memory": {
+        "atlas": [
+          "01",
+          60,
+          7,
+          275
+        ],
+        "deny": [
+          "38",
+          0,
+          0,
+          268
+        ],
+        "flush": [
+          "01",
+          64,
+          7,
+          275
+        ],
+        "free": [
+          "36",
+          0,
+          0,
+          268
+        ],
+        "gap": [
+          "01",
+          63,
+          7,
+          275
+        ],
+        "range": [
+          "01",
+          62,
+          7,
+          275
+        ],
+        "read": [
+          "01",
+          39,
+          7,
+          275
+        ],
+        "retry": [
+          "01",
+          0,
+          8,
+          276
+        ],
+        "services": [
+          "35",
+          0,
+          0,
+          268
+        ],
+        "static": [
+          "56",
+          0,
+          0,
+          268
+        ],
+        "unaligned": [
+          "01",
+          61,
+          7,
+          275
+        ]
+      },
+      "platform": "Azahar",
+      "region": "jpn",
+      "registered_destructors": 122
+    },
+    "jpn-Luma3DS": {
+      "cases": {
+        "sdk": 276,
+        "word": 1765
+      },
+      "constructors": 15,
+      "controls": {
+        "cold_size": 2,
+        "cold_title": 4,
+        "cold_word": 16,
+        "late_size": 1,
+        "late_title": 1,
+        "late_word": 1
+      },
+      "elf": "081ba28bbadda0d023ee9fdb06e8ea467cb9f40e1cb6c62a149025a9582c69c4",
+      "full": true,
+      "hooks": 276,
+      "memory": {
+        "atlas": [
+          "01",
+          60,
+          7,
+          275
+        ],
+        "deny": [
+          "38",
+          0,
+          0,
+          268
+        ],
+        "flush": [
+          "01",
+          64,
+          7,
+          275
+        ],
+        "free": [
+          "36",
+          0,
+          0,
+          268
+        ],
+        "gap": [
+          "01",
+          63,
+          7,
+          275
+        ],
+        "range": [
+          "01",
+          62,
+          7,
+          275
+        ],
+        "read": [
+          "01",
+          39,
+          7,
+          275
+        ],
+        "retry": [
+          "01",
+          0,
+          8,
+          276
+        ],
+        "services": [
+          "35",
+          0,
+          0,
+          268
+        ],
+        "static": [
+          "56",
+          0,
+          0,
+          268
+        ],
+        "unaligned": [
+          "01",
+          61,
+          7,
+          275
+        ]
+      },
+      "platform": "Luma3DS",
+      "region": "jpn",
+      "registered_destructors": 122
+    },
+    "usa-Azahar": {
+      "cases": {
+        "sdk": 273,
+        "word": 1801
+      },
+      "constructors": 13,
+      "controls": {
+        "cold_size": 2,
+        "cold_title": 4,
+        "cold_word": 16,
+        "late_size": 1,
+        "late_title": 1,
+        "late_word": 1
+      },
+      "elf": "5bfd2ef4fc33b0ff22bab3144e4c8138ddbdab30c02aef62fc197fe835b1e65c",
+      "full": true,
+      "hooks": 273,
+      "memory": {
+        "atlas": [
+          "01",
+          60,
+          7,
+          272
+        ],
+        "deny": [
+          "38",
+          0,
+          0,
+          265
+        ],
+        "flush": [
+          "01",
+          64,
+          7,
+          272
+        ],
+        "free": [
+          "36",
+          0,
+          0,
+          265
+        ],
+        "gap": [
+          "01",
+          63,
+          7,
+          272
+        ],
+        "range": [
+          "01",
+          62,
+          7,
+          272
+        ],
+        "read": [
+          "01",
+          39,
+          7,
+          272
+        ],
+        "retry": [
+          "01",
+          0,
+          8,
+          273
+        ],
+        "services": [
+          "35",
+          0,
+          0,
+          265
+        ],
+        "static": [
+          "56",
+          0,
+          0,
+          265
+        ],
+        "unaligned": [
+          "01",
+          61,
+          7,
+          272
+        ]
+      },
+      "platform": "Azahar",
+      "region": "usa",
+      "registered_destructors": 119
+    },
+    "usa-Luma3DS": {
+      "cases": {
+        "sdk": 273,
+        "word": 1801
+      },
+      "constructors": 13,
+      "controls": {
+        "cold_size": 2,
+        "cold_title": 4,
+        "cold_word": 16,
+        "late_size": 1,
+        "late_title": 1,
+        "late_word": 1
+      },
+      "elf": "2148df27f776b7245b298a9b6b00aa988f512f01d0ab2c7fd296314ec9692084",
+      "full": true,
+      "hooks": 273,
+      "memory": {
+        "atlas": [
+          "01",
+          60,
+          7,
+          272
+        ],
+        "deny": [
+          "38",
+          0,
+          0,
+          265
+        ],
+        "flush": [
+          "01",
+          64,
+          7,
+          272
+        ],
+        "free": [
+          "36",
+          0,
+          0,
+          265
+        ],
+        "gap": [
+          "01",
+          63,
+          7,
+          272
+        ],
+        "range": [
+          "01",
+          62,
+          7,
+          272
+        ],
+        "read": [
+          "01",
+          39,
+          7,
+          272
+        ],
+        "retry": [
+          "01",
+          0,
+          8,
+          273
+        ],
+        "services": [
+          "35",
+          0,
+          0,
+          265
+        ],
+        "static": [
+          "56",
+          0,
+          0,
+          265
+        ],
+        "unaligned": [
+          "01",
+          61,
+          7,
+          272
+        ]
+      },
+      "platform": "Luma3DS",
+      "region": "usa",
+      "registered_destructors": 119
+    }
+  },
+  "sha256": {
+    "release-hooks.tsv": "d8031f4f6106c0a331221a9df222a00982008b5776d50c668201891fe5063a64",
+    "startup-cases.tsv": "8b7b2e8e088de90ee4621a38077b10b06021545eb738bdbee833ef4ec949a9de",
+    "startup-effects.tsv": "e64e0b2cd66e0b5dc12a3cf6f60ef41d1010ed2bd52fd632a0241299e376a128"
+  }
+}

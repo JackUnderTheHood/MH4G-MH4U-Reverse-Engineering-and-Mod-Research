@@ -1,0 +1,11 @@
+--- a/source/feature_settings.inc
++++ b/source/feature_settings.inc
+@@ -66,7 +66,7 @@
+     unsigned pos=0;
+     auto text=[&](const char* a){while (*a && pos<sizeof(row)-1) row[pos++]=*a++;};
+     auto hex=[&](u32 x,unsigned n){while(n && pos<sizeof(row)-1) row[pos++]="0123456789ABCDEF"[(x>>(--n*4))&15u];};
+-    text("MH4GMods 1.2.7 JPN | R2 accepted, plugin running\nSTART hooks: ");
++    text("MH4GMods 1.2.8 JPN | R2 accepted, plugin running\nSTART hooks: ");
+     text(start?"ready":"unavailable");
+     text("\nAppearance hooks: ");text(appearance?"ready":"unavailable");
+     text("\nValor hooks: ");text(ValorED::Choice(false)!=~0u?"ready":"unavailable");

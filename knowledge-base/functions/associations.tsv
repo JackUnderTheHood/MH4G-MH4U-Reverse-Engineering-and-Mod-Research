@@ -1,0 +1,167 @@
+id	site	role	native_id	basis	identity_grade	limits
+mh4.fn.ai.action_accept	0x008F87D4	entry	J12-15799	sym.jpn.ai.action_accept	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.action_request	0x0093864C	entry	J12-16515	sym.jpn.ai.action_request	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.action_target_bookkeeping	0x0066DA50	entry_in_range	J12-13417	sym.jpn.ai.action_target_bookkeeping	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.area_request_command	0x0091F91C	entry	J12-16183	sym.jpn.ai.area_request_command	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.area_route_resolve	0x00930D50	entry	J12-16426	sym.jpn.ai.area_route_resolve	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.candidate_mask_author	0x008FE96C	entry	J12-15846	sym.jpn.ai.candidate_mask_author	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.candidate_primary_activate	0x0091DBD0	entry	J12-16142	sym.jpn.ai.candidate_primary_activate	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.candidate_target_commit	0x00907DC0	entry	J12-15944	sym.jpn.ai.candidate_target_commit	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.candidate_threshold_reset	0x00904718	entry	J12-15912	sym.jpn.ai.candidate_threshold_reset	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.candidate_timer_expire	0x0092BDF0	entry	J12-16363	sym.jpn.ai.candidate_timer_expire	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.common_state_zero_initialize	0x00937DA4	entry	J12-16512	sym.jpn.ai.common_state_zero_initialize	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.custom_resource_publish	0x0091A9E4	entry	J12-16112	sym.jpn.ai.custom_resource_publish	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.damage_reaction_process	0x00909930	entry	J12-15953	sym.jpn.ai.damage_reaction_process	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.damage_reaction_update	0x008F8138	entry	J12-15796	sym.jpn.ai.damage_reaction_update	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_reason0	0x0092D4AC	entry	J12-16378	sym.jpn.ai.departure_reason0	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_reason1	0x009277A4	entry	J12-16303	sym.jpn.ai.departure_reason1	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_reason2	0x0092095C	entry	J12-16207	sym.jpn.ai.departure_reason2	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_reason3_4	0x0092BA50	entry	J12-16362	sym.jpn.ai.departure_reason3_4	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_reason6	0x0091F670	entry	J12-16179	sym.jpn.ai.departure_reason6	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_reason9	0x0091CFA0	entry	J12-16126	sym.jpn.ai.departure_reason9	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_special_gate	0x00935BD4	entry	J12-16477	sym.jpn.ai.departure_special_gate	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_species_tail_dispatch	0x00743FD8	entry_in_range	J12-14541	sym.jpn.ai.departure_species_tail_dispatch	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.departure_zero_slot	0x0085247C	entry_in_range	J12-15277	sym.jpn.ai.departure_zero_slot	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.ecology_parameter_reset	0x0091C748	entry	J12-16120	sym.jpn.ai.ecology_parameter_reset	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.gravios_action_dispatch	0x007F1638	entry_in_range	J12-14988	sym.jpn.ai.gravios_action_dispatch	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.gravios_group7_dispatch	0x007EDCBC	entry_in_range	J12-14983	sym.jpn.ai.gravios_group7_dispatch	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.hp_absolute_set	0x0090455C	entry	J12-15909	sym.jpn.ai.hp_absolute_set	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.hp_delta_clamp	0x00925128	entry	J12-16251	sym.jpn.ai.hp_delta_clamp	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.lifecycle_deactivate	0x0093638C	entry	J12-16492	sym.jpn.ai.lifecycle_deactivate	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.lifecycle_stage_predicate	0x00900E48	entry	J12-15867	sym.jpn.ai.lifecycle_stage_predicate	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.lifecycle_stage_transition	0x0067682C	entry	J12-13545	sym.jpn.ai.lifecycle_stage_transition	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.monster_common_construct	0x0093F6A4	entry	J12-16538	sym.jpn.ai.monster_common_construct	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.monster_common_teardown	0x0093F830	entry	J12-16541	sym.jpn.ai.monster_common_teardown	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.najarala_departure	0x007557D8	entry	J12-14596	sym.jpn.ai.najarala_departure	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.najarala_query	0x00754DFC	entry_in_range	J12-14589	sym.jpn.ai.najarala_query	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.perception_candidate_select	0x00909154	entry	J12-15949	sym.jpn.ai.perception_candidate_select	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.queen_action_notify	0x007814B0	entry	J12-14706	sym.jpn.ai.queen_action_notify	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.queen_partner_scan	0x007757C0	entry_in_range	J12-14683	sym.jpn.ai.queen_partner_scan	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.rath_family_departure	0x006D5C3C	entry	J12-14277	sym.jpn.ai.rath_family_departure	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.rath_family_query	0x006D57E4	entry_in_range	J12-14275	sym.jpn.ai.rath_family_query	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.reaction_manager_dispatch	0x009322CC	entry_in_range	J12-16448	sym.jpn.ai.reaction_manager_dispatch	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.reaction_owner_dispatch	0x00923378	entry_in_range	J12-16241	sym.jpn.ai.reaction_owner_dispatch	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.roster_construct	0x006797C0	entry	J12-13585	sym.jpn.ai.roster_construct	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.roster_construct_initialize	0x00673F88	entry	J12-13513	sym.jpn.ai.roster_construct_initialize	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.roster_lookup	0x00679168	entry	J12-13578	sym.jpn.ai.roster_lookup	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.roster_removal_schedule	0x00676CC8	entry	J12-13546	sym.jpn.ai.roster_removal_schedule	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.roster_remove	0x0067AA68	entry	J12-13587	sym.jpn.ai.roster_remove	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.roster_reset	0x00678FF8	entry	J12-13576	sym.jpn.ai.roster_reset	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.scene_parameter_lookup	0x0067616C	entry	J12-13539	sym.jpn.ai.scene_parameter_lookup	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_alternate_schedule	0x0092DCB8	entry	J12-16382	sym.jpn.ai.script_alternate_schedule	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_entry_commit	0x00926C7C	entry	J12-16292	sym.jpn.ai.script_entry_commit	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_interpret	0x00938B38	entry	J12-16519	sym.jpn.ai.script_interpret	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_normal_schedule	0x00922C04	entry	J12-16238	sym.jpn.ai.script_normal_schedule	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_operand_length	0x0091EC94	entry	J12-16164	sym.jpn.ai.script_operand_length	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_root_get	0x008FF324	entry	J12-15847	sym.jpn.ai.script_root_get	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_root_initialize	0x0091F810	entry_in_range	J12-16182	sym.jpn.ai.script_root_initialize	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.script_target_author	0x0091668C	entry	J12-16055	sym.jpn.ai.script_target_author	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.seltas_action_notify	0x007712EC	entry	J12-14662	sym.jpn.ai.seltas_action_notify	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.seltas_partner_scan	0x007662BC	entry	J12-14642	sym.jpn.ai.seltas_partner_scan	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.seltas_partner_set	0x0076E218	entry	J12-14653	sym.jpn.ai.seltas_partner_set	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.species_parameter_get	0x00671DFC	entry	J12-13480	sym.jpn.ai.species_parameter_get	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.species_resource_publish	0x00672A60	entry	J12-13497	sym.jpn.ai.species_resource_publish	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.state_initialize	0x00905020	entry	J12-15926	sym.jpn.ai.state_initialize	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.target_descriptor_normalize	0x00918590	entry	J12-16084	sym.jpn.ai.target_descriptor_normalize	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.target_descriptor_write	0x009003F4	entry	J12-15864	sym.jpn.ai.target_descriptor_write	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.target_entity_dispatch	0x009241AC	entry	J12-16248	sym.jpn.ai.target_entity_dispatch	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.target_resolve	0x009168C8	entry	J12-16056	sym.jpn.ai.target_resolve	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.ai.target_turn_vector	0x009073B0	entry	J12-15930	sym.jpn.ai.target_turn_vector	A	Entry identity only. The role is graded separately and the complete ABI is unknown.
+mh4.fn.combat.contact_inner_vector_helper	0x001EFBF8	entry	J12-01952	sym.jpn.damage.contact_inner_vector_helper	A	Address evidence only.
+mh4.fn.combat.damage_accumulate	0x00919598	function	J12-16091	link.mh4.fn.combat.damage_accumulate	A	Historical association. Review the card for claim scope.
+mh4.fn.combat.final_damage_submit	0x00BCFBEC	block	J12-21199	link.mh4.fn.combat.final_damage_submit	B	Historical association. Review the card for claim scope.
+mh4.fn.combat.hit_contribution_producer	0x0090B7A0	entry	J12-15955	card	A	Bounded card identity. See the contract for the limit.
+mh4.fn.combat.hit_contribution_producer	0x0090B7E4	block	J12-15955	card	A	Internal ledger update. Do not call this point as an entry.
+mh4.fn.combat.hp_commit_boundary	0x00925128	entry	J12-16251	card	A	Bounded card identity. See the contract for the limit.
+mh4.fn.honing.life_v6_classifier	0x00DCDDF0	overlay		link.mh4.fn.honing.life_v6_classifier	U	Historical association. Review the card for claim scope.
+mh4.fn.honing.life_v6_cooldown_update	0x00DCE08C	overlay		link.mh4.fn.honing.life_v6_cooldown_update	U	Historical association. Review the card for claim scope.
+mh4.fn.honing.life_v6_damage_entry	0x00BD1AF0	block	J12-21199	link.mh4.fn.honing.life_v6_damage_entry	B	Historical association. Review the card for claim scope.
+mh4.fn.honing.life_v6_recovery_formula	0x00DCE0AC	overlay		link.mh4.fn.honing.life_v6_recovery_formula	U	Historical association. Review the card for claim scope.
+mh4.fn.honing.native_life_eligibility	0x00BD1AF0	block	J12-21199	link.mh4.fn.honing.native_life_eligibility	B	Historical association. Review the card for claim scope.
+mh4.fn.honing.native_probability_path	0x00BD1E50	block	J12-21199	link.mh4.fn.honing.native_probability_path	B	Historical association. Review the card for claim scope.
+mh4.fn.honing.native_recovery_apply	0x00BD1C18	block	J12-21199	link.mh4.fn.honing.native_recovery_apply	B	Historical association. Review the card for claim scope.
+mh4.fn.memory.mutable_timer_storage	0x0106CFFC	data		link.mh4.fn.memory.mutable_timer_storage	U	Historical association. Review the card for claim scope.
+mh4.fn.memory.player_base_ctor	0x00611320	function	J12-12263	link.mh4.fn.memory.player_base_ctor	A	Historical association. Review the card for claim scope.
+mh4.fn.memory.runtime_status_branch_00109910	0x00109910	entry	J12-00243	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.memory.swi37_slot_store_001091f4	0x001091F4	entry	J12-00222	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.monster.monster_hp_read		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.monster.monster_slot_lookup		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.player.body_resource_lookup		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.player.life_resource_lookup		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.player.player_root_resolver		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.player.weapon_state_lookup		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.presentation.body_resource_helper	0x00B2ECA4	function	J12-19766	link.mh4.fn.presentation.body_resource_helper	A	Historical association. Review the card for claim scope.
+mh4.fn.presentation.hud.acfef8_record_writer	0x00ACFEF8	entry	J12-18953	card	A	Bounded card identity. See the contract for the limit.
+mh4.fn.presentation.hud.active_owner_dispatch	0x00AED590	unresolved		mh4.sym.jpn.hud_active_owner_dispatch	C	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.attribute_field_update_acca9c	0x00ACCA9C	entry	J12-18902	mh4.sym.jpn.hud_attribute_field_update	B	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.descriptor_dispatch	0x00ACE504	entry	J12-18923	mh4.sym.jpn.hud_descriptor_dispatch	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.descriptor_release	0x00ACF02C	entry	J12-18934	mh4.sym.jpn.hud_descriptor_release	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.draw_cache_dispatch	0x00ACFB84	entry	J12-18950	mh4.sym.jpn.hud_draw_cache_dispatch	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.font_metric_lookup	0x00CBC594	entry	J12-23228	mh4.sym.jpn.hud_font_metric_lookup	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.font_slot_lookup	0x00ADCC30	entry	J12-19045	mh4.sym.jpn.hud_font_slot_lookup	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.glyph_consume	0x00ACEDE4	entry	J12-18933	mh4.sym.jpn.hud_glyph_consume	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.glyph_record_expand	0x00ACCE94	entry	J12-18905	mh4.sym.jpn.hud_glyph_record_expand	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.native_numeric_format_handoff	0x00B726B4	block	J12-20142	card	A	Bounded card identity. See the contract for the limit.
+mh4.fn.presentation.hud.native_numeric_format_handoff	0x00B72720	block	J12-20142	card	A	The argument has changed to a text count.
+mh4.fn.presentation.hud.numeric_update_route_primary	0x006889CC	entry	J12-13793	mh4.sym.jpn.hud_numeric_route_primary	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.numeric_update_route_secondary	0x00B79368	entry	J12-20177	mh4.sym.jpn.hud_numeric_route_secondary	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.owner_create	0x00AECBB8	entry	J12-19180	mh4.sym.jpn.hud_owner_create	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.owner_register	0x00ACE240	entry	J12-18921	mh4.sym.jpn.hud_owner_register	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.owner_teardown	0x00AED2C0	entry	J12-19183	mh4.sym.jpn.hud_owner_teardown	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.resource_owner_create	0x00AED82C	entry	J12-19190	mh4.sym.jpn.hud_resource_owner_create	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.text_context_init	0x00ACC604	entry	J12-18900	mh4.sym.jpn.hud_text_context_init	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.text_context_prepare	0x00ACC2F8	entry	J12-18899	mh4.sym.jpn.hud_text_context_prepare	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.text_node_create	0x00ACE9D0	entry	J12-18927	mh4.sym.jpn.hud_text_node_create	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.text_node_post_init	0x00ACF410	entry	J12-18944	mh4.sym.jpn.hud_text_node_post_init	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.text_pair_attach	0x00ACDF98	entry	J12-18915	mh4.sym.jpn.hud_text_pair_attach	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.text_payload_setup	0x00AC9B44	entry	J12-18859	mh4.sym.jpn.hud_text_payload_setup	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.hud.text_update_dispatch	0x00ACDD50	entry	J12-18912	mh4.sym.jpn.hud_text_update_dispatch	A	Indexed HUD address with a separate role grade.
+mh4.fn.presentation.life_custom_green	0x00DCE1A4	overlay		link.mh4.fn.presentation.life_custom_green	U	Historical association. Review the card for claim scope.
+mh4.fn.presentation.life_custom_green	0x00B0134C	hook	J12-19392	mh4.sym.jpn.update_hook	B	The mod uses this point. Hook ownership does not name the enclosing function.
+mh4.fn.presentation.life_effect_dispatch	0x00BD1C18	block	J12-21199	link.mh4.fn.presentation.life_effect_dispatch	B	Historical association. Review the card for claim scope.
+mh4.fn.render.arena.reserve_5c7c6c	0x005C7C6C	entry	J12-11669	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.arena.suballocate_bde85c	0x00BDE85C	entry	J12-21257	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.backend_boundary.bdc25c	0x00BDC25C	entry	J12-21245	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.binding.prepare_5ce31c	0x005CE31C	entry	J12-11710	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.binding_cache_update.bded0c	0x00BDED0C	entry	J12-21263	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.command_consumer.bdd248	0x00BDD248	entry	J12-21255	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.format.record_bdc050	0x00BDC050	entry	J12-21244	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.layout.common_prepare_adcc_e4	0x00ADCCE4	entry	J12-19051	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.manager_record_selector.bde8e4	0x00BDE8E4	entry	J12-21258	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.outer_state_controller.bdbf34	0x00BDBF34	entry	J12-21243	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.record.append_ace82c	0x00ACE82C	entry	J12-18924	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.record.producer_ace504	0x00ACE504	entry	J12-18923	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.record_helper.bdcfb4	0x00BDCFB4	entry	J12-21254	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.record_helper.bdf550	0x00BDF550	entry	J12-21269	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.registry.init_5cb668	0x005CB668	entry	J12-11675	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.registry.publish_5cda7c	0x005CDA7C	entry	J12-11706	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.resource_release.bfbed8	0x00BFBED8	entry	J12-21635	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.seed.5ce4d0	0x005CE4D0	entry	J12-11713	card	U	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.seed.acf458	0x00ACF458	entry	J12-18945	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.seed.ad1710	0x00AD1710	entry	J12-18968	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.seed.ad7558	0x00AD7558	entry	J12-19017	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.seed.be0784	0x00BE0784	entry	J12-21281	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.service.request_5595e0	0x005595E0	entry	J12-10270	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.render.vertex.finish_ac9904	0x00AC9904	entry	J12-18855	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.scheduler.life_timer_update	0x00AEFE68	function	J12-19237	link.mh4.fn.scheduler.life_timer_update	A	Historical association. Review the card for claim scope.
+mh4.fn.unknown.c04_pointer_index_candidate_001	0x00CBC69C	entry	J12-23230	card	B	Exact source alias. The card can describe only a fragment.
+mh4.fn.unknown.cave_literal_seed_001	0x00DCDFC0	data		link.mh4.fn.unknown.cave_literal_seed_001	B	Historical association. Review the card for claim scope.
+mh4.fn.unknown.damage_path_candidate_001	0x00CA8578	block	J12-22943	link.mh4.fn.unknown.damage_path_candidate_001	B	Historical association. Review the card for claim scope.
+mh4.fn.unknown.gl_special_action_001	0x00C9BCFC	block	J12-22871	link.mh4.fn.unknown.gl_special_action_001	B	Historical association. Review the card for claim scope.
+mh4.fn.unknown.gl_special_action_002	0x00C9BE00	block	J12-22871	link.mh4.fn.unknown.gl_special_action_002	B	Historical association. Review the card for claim scope.
+mh4.fn.unknown.motion_getter_consumer_001	0x00AF1A10	block	J12-19271	link.mh4.fn.unknown.motion_getter_consumer_001	B	Historical association. Review the card for claim scope.
+mh4.fn.unknown.resource_material_warmup_001		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.weapon.cb.double_charge_slash_gp_hook	0x00B05488	hook	J12-19414	link.mh4.fn.weapon.cb.double_charge_slash_gp_hook	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.cb.ed_ii_path	0x00CAA81C	block	J12-22964	link.mh4.fn.weapon.cb.ed_ii_path	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.cb.fast_morph_gp_hook	0x00B05538	hook	J12-19414	link.mh4.fn.weapon.cb.fast_morph_gp_hook	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.cb.fast_morph_gp_hook	0x00B56160	hook	J12-19906	mh4.sym.jpn.gp_window_dispatch	A	The mod uses this point. Hook ownership does not name the enclosing function.
+mh4.fn.weapon.cb.gp_contact_consumer	0x00CA7864	block	J12-22935	link.mh4.fn.weapon.cb.gp_contact_consumer	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.cb.phial_submit	0x00CA875C	block	J12-22945	link.mh4.fn.weapon.cb.phial_submit	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.cb.phial_submit	0x00E4D8C8	data		mh4.sym.jpn.type1c_vtable	A	Data or selector identity only.
+mh4.fn.weapon.cb.phial_submit	0x00E4CDD8	data		mh4.sym.jpn.type3_vtable	A	Data or selector identity only.
+mh4.fn.weapon.cb.saed_path	0x00C60264	block	J12-22496	link.mh4.fn.weapon.cb.saed_path	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.cb.shared_gp_cave	0x00DCDCE8	overlay		link.mh4.fn.weapon.cb.shared_gp_cave	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.gl.shell_classifier		unresolved		card	U	No independently identified native entry. Keep the research ID.
+mh4.fn.weapon.gl.shell_submit	0x0064B528	block	J12-12894	link.mh4.fn.weapon.gl.shell_submit	B	Historical association. Review the card for claim scope.
+mh4.fn.weapon.gl.shell_submit	0x00E4D158	data		mh4.sym.jpn.type11_vtable	A	Data or selector identity only.
+mh4.fn.weapon.lbg.rapid_submission		unresolved		card	U	No independently identified native entry. Keep the research ID.

@@ -1,0 +1,22 @@
+--- p7-jpn/source/native123/trace_d1.inc
++++ p7-usa/source/native123/trace_d1.inc
+@@ -20,13 +20,13 @@
+ inline void Schedule(const Pass&,u32,u32,u32,u32) {}
+ u32 Check(const Mesh& m,u32& actual) {
+     if (!m.wrapper) return 1;
+-    if ((actual=Word(0x01037bf0))!=m.pool) return 2;
+-    if ((actual=Word(0x0109cd44))!=m.heap) return 3;
+-    if ((actual=Word(0x010380e8))!=m.map) return 4;
+-    if ((actual=Word(0x010380ec))!=m.length) return 5;
+-    if ((actual=Word(0x010621b8))!=m.delta) return 6;
++    if ((actual=Word(0x010571c8))!=m.pool) return 2;
++    if ((actual=Word(0x010bdcb4))!=m.heap) return 3;
++    if ((actual=Word(0x01057758))!=m.map) return 4;
++    if ((actual=Word(0x0105775c))!=m.length) return 5;
++    if ((actual=Word(0x010818f0))!=m.delta) return 6;
+     if (!R(m.wrapper,44)) return 7;
+-    if ((actual=Word(m.wrapper))!=0xe5a6dc) return 8;
++    if ((actual=Word(m.wrapper))!=0x00e7b0a0) return 8;
+     if ((actual=Word(m.wrapper+4))!=0xffffffff) return 9;
+     if ((actual=Word(m.wrapper+8))!=1) return 10;
+     if ((actual=Word(m.wrapper+16))&0xff00) return 11;

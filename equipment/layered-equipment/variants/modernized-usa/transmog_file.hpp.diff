@@ -1,0 +1,15 @@
+--- modernized-jpn/source/transmog_file.hpp
++++ modernized-usa/source/transmog_file.hpp
+@@ -7,9 +7,9 @@
+                                                        void* bytes, unsigned size, bool write) {
+     using CTRPluginFramework::File;
+     constexpr const char* paths[] = {
+-        "/luma/plugins/000400000011D700/MH4G-transmog-1.bin",
+-        "/luma/plugins/000400000011D700/MH4G-transmog-2.bin",
+-        "/luma/plugins/000400000011D700/MH4G-transmog-3.bin",
++        "/luma/plugins/0004000000126300/MH4U-transmog-1.bin",
++        "/luma/plugins/0004000000126300/MH4U-transmog-2.bin",
++        "/luma/plugins/0004000000126300/MH4U-transmog-3.bin",
+     };
+     if (slot >= 3 || bank > 1 || !size) return -1;
+     File file;

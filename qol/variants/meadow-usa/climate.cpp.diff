@@ -1,0 +1,63 @@
+--- meadow-jpn/source/climate.cpp
++++ meadow-usa/source/climate.cpp
+@@ -13,24 +13,24 @@
+ constexpr u32 negative = 0x80000000, zero = 0x40000000;
+ constexpr u32 carry = 0x20000000, overflow = 0x10000000;
+ constexpr u32 coldBit = 0x400, heatBit = 0x200;
+-constexpr u32 sites[EdgeCount] = {0xb10be8, 0xb29544, 0xb386f8, 0xb83578,
+-    0xb19550, 0xb545b4, 0xb294b8, 0xb38684, 0xb83668};
++constexpr u32 sites[EdgeCount] = {0x00b27e00, 0x00b40770, 0x00b4f9d8, 0x00b997a4,
++    0x00b30768, 0x00b6b894, 0x00b406e4, 0x00b4f964, 0x00b99894};
+ constexpr u32 words[EdgeCount] = {0x8a000009, 0xe3110b01, 0xe3100b01, 0xe3100b01,
+     0xca000038, 0x0a000048, 0xe3110c02, 0xe3100c02, 0xe3100c02};
+ constexpr u32 NativeBranch(Edge edge, u32 flags) {
+-    return edge == ColdRate && (flags & carry) && !(flags & zero) ? 0xb10c14
+-        : edge == HeatDamage && !(flags & zero) && bool(flags & negative) == bool(flags & overflow) ? 0xb19638
+-        : edge == HeatRecovery && (flags & zero) ? 0xb546dc
++    return edge == ColdRate && (flags & carry) && !(flags & zero) ? 0x00b27e2c
++        : edge == HeatDamage && !(flags & zero) && bool(flags & negative) == bool(flags & overflow) ? 0x00b30850
++        : edge == HeatRecovery && (flags & zero) ? 0x00b6b9bc
+         : sites[edge] + 4;
+ }
+ constexpr u32 TstFlags(u32 flags, u32 test) {
+     return (flags & ~(negative | zero | carry)) | (test ? 0u : zero);
+ }
+-static_assert(NativeBranch(ColdRate, carry) == 0xb10c14, "HI taken");
+-static_assert(NativeBranch(ColdRate, carry | zero) == 0xb10bec, "HI fallthrough");
+-static_assert(NativeBranch(HeatDamage, negative | overflow) == 0xb19638, "GT taken");
+-static_assert(NativeBranch(HeatDamage, overflow) == 0xb19554, "GT fallthrough");
+-static_assert(NativeBranch(HeatRecovery, zero) == 0xb546dc, "EQ taken");
++static_assert(NativeBranch(ColdRate, carry) == 0x00b27e2c, "HI taken");
++static_assert(NativeBranch(ColdRate, carry | zero) == 0x00b27e04, "HI fallthrough");
++static_assert(NativeBranch(HeatDamage, negative | overflow) == 0x00b30850, "GT taken");
++static_assert(NativeBranch(HeatDamage, overflow) == 0x00b3076c, "GT fallthrough");
++static_assert(NativeBranch(HeatRecovery, zero) == 0x00b6b9bc, "EQ taken");
+ static_assert(TstFlags(negative | carry | overflow, 0) == (zero | overflow), "native TST");
+ std::atomic<unsigned> climateEnabled{0};
+ Hook hooks[EdgeCount];
+@@ -42,7 +42,7 @@
+     const u32 player = r[playerReg];
+     u32 root = 0, state = 0, flags = 0;
+     if (player < 0x08000000 || player >= 0x3fff0000 || (player & 3)
+-        || !Process::Read32(0x0106c3f4, root) || root != player
++        || !Process::Read32(0x0108bb8c, root) || root != player
+         || !Process::Read32(player + 0xa29c, state)
+         || state < 0x08000000 || state >= 0x3ffff000 || (state & 3))
+         return false;
+@@ -73,13 +73,13 @@
+     frame->next = sites[edge] + 4;
+     switch (edge) {
+         case ColdRate:
+-            frame->next = protect ? 0xb10c14 : NativeBranch(edge, frame->cpsr);
++            frame->next = protect ? 0x00b27e2c : NativeBranch(edge, frame->cpsr);
+             return;
+         case HeatDamage:
+-            frame->next = protect ? 0xb19638 : NativeBranch(edge, frame->cpsr);
++            frame->next = protect ? 0x00b30850 : NativeBranch(edge, frame->cpsr);
+             return;
+         case HeatRecovery:
+-            frame->next = protect ? 0xb545b8 : NativeBranch(edge, frame->cpsr);
++            frame->next = protect ? 0x00b6b898 : NativeBranch(edge, frame->cpsr);
+             return;
+         default:
+             const u32 tested = frame->r[edge == ColdIdle1 || edge == HeatIdle1 ? 1 : 0]

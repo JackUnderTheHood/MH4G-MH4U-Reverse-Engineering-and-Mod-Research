@@ -1,0 +1,203 @@
+--- meadow-usa/source/valor_presentation.inc
++++ meadow-eur/source/valor_presentation.inc
+@@ -1,8 +1,8 @@
+-constexpr u32 valorEffectSite = 0x00c07420;
+-constexpr u32 valorEffectUnregisterSite = 0x00c49d40, valorEffectUnregisterWord = 0xebfef5a3;
+-constexpr u32 valorSweepSite = 0x00391d84, valorSweepWord = 0xeb21e147;
+-constexpr u32 sheatheMorphFlashSite = 0x00cc3ba4, sheatheMorphFlashWord = 0xebfd1337;
+-constexpr u32 slideSurfaceSite = 0x00391e14, slideSurfaceWord = 0xeb21dea7;
++constexpr u32 valorEffectSite = 0x00c07470;
++constexpr u32 valorEffectUnregisterSite = 0x00c49d90, valorEffectUnregisterWord = 0xebfef5a3;
++constexpr u32 valorSweepSite = 0x00391dac, valorSweepWord = 0xeb21e151;
++constexpr u32 sheatheMorphFlashSite = 0x00cc3bf4, sheatheMorphFlashWord = 0xebfd1337;
++constexpr u32 slideSurfaceSite = 0x00391e3c, slideSurfaceWord = 0xeb21deb1;
+ constexpr u16 valorEffectIndex = 0x1d;
+ constexpr u32 swordModel = 0x5bf8, shieldModel = 0x6cf0, weaponModelVtable = 0x00e5ef90;
+ constexpr char valorActivationEffect[] = "effect\\efl\\wp\\gaxe\\valor_activation";
+@@ -34,8 +34,8 @@
+     request.index = valorEffectIndex;
+     valorEffectPath.store(path, std::memory_order_relaxed);
+     valorEffectRequest.store(u32(&request), std::memory_order_release);
+-    const u32 effect = world ? Native<0x00c085d8, u32>(particles, &request)
+-                             : Native<0x00c08888, u32>(particles, &request);
++    const u32 effect = world ? Native<0x00c08628, u32>(particles, &request)
++                             : Native<0x00c088d8, u32>(particles, &request);
+     valorEffectRequest.store(0, std::memory_order_release);
+     return effect;
+ }
+@@ -44,7 +44,7 @@
+     const u32 particles = Field(0x010572a4);
+     if (!Heap(particles)) return 0;
+     ParticleRequest request{};
+-    Native<0x00c0cf3c>(&request);
++    Native<0x00c0cf8c>(&request);
+     request.flags = 1;
+     request.variant = 1;
+     for (auto& axis : request.scale) axis = model ? 1.0f : 0.8f;
+@@ -59,7 +59,7 @@
+     const u32 particles = Field(0x010572a4);
+     if (!Heap(particles)) return 0;
+     ParticleRequest request{};
+-    Native<0x00c0ca40>(&request);
++    Native<0x00c0ca90>(&request);
+     request.flags = flags;
+     request.variant = variant;
+     request.localOffset[1] = height;
+@@ -91,17 +91,17 @@
+ void RetireSheatheCue(u32 effect, bool emissionStopped = false) {
+     // Close the native draw gate before retiring any queued generators.
+     Field(effect + 0xf0) |= 0x80000u;
+-    Native<0x00c47ddc>(effect, 0.0f);
+-    if (!emissionStopped) Native<0x00c47fbc>(effect, 0u);
+-    Native<0x00c4708c>(effect);
++    Native<0x00c47e2c>(effect, 0.0f);
++    if (!emissionStopped) Native<0x00c4800c>(effect, 0u);
++    Native<0x00c470dc>(effect);
+     for (u32 generator = Field(effect + 0x1f0); generator; generator = Field(generator + 8)) {
+         const u32 type = Field(generator);
+         // Hide buffered strips. Native retirement owns the linked particle pools.
+         if (type == 0x00e5f390 || type == 0x00e637f4) Field<u16>(generator + 0x1f2) = 0;
+     }
+-    Native<0x00627c20>(effect, 0u);
++    Native<0x00627c48>(effect, 0u);
+     // For the private cue, also leave the scheduler when the type flag makes the stop virtual only.
+-    if (!Native<0x0024e3a4, u32>(effect)) Native<0x00627bdc>(effect);
++    if (!Native<0x0024e3a4, u32>(effect)) Native<0x00627c04>(effect);
+ }
+ 
+ // XX 2AC284 adds the height to joint 2 after rotation. G 24A064 rotates the local
+@@ -159,7 +159,7 @@
+     if (owner.index >= 0x100 || Field(owner.manager + 0x1f8 + 4 * owner.index) != effect) {
+         // Native transient effects can clear slot zero while this owner is still scheduled.
+         const u32 scheduler = Field(0x010572f8);
+-        if (!Heap(scheduler) || !Native<0x00646124, u32>(scheduler, effect)) return false;
++        if (!Heap(scheduler) || !Native<0x0064614c, u32>(scheduler, effect)) return false;
+     }
+     return Field(effect) == 0x00e6d12c && Field(effect + 0x1e8) == owner.serial;
+ }
+@@ -168,16 +168,16 @@
+ // scheduling boundary. Do not carry that validation into another update.
+ void FadeOwnedSheatheCue(SheatheCueOwner& owner, float strength) {
+     if (!owner.fading) {
+-        Native<0x00c47fbc>(owner.effect, 0u);
++        Native<0x00c4800c>(owner.effect, 0u);
+         owner.fading = true;
+     }
+     // AE5F34 consumes the one-update transform request. Refresh it for each
+     // fading pose so C2CF0C's 0x4000 cannot freeze the private cue in space.
+     if (!(Field(owner.effect + 0xf0) & sheatheTransformUpdate)) {
+-        Native<0x00afdc1c>(owner.effect, 1u);
++        Native<0x00afdc6c>(owner.effect, 1u);
+         owner.ownsTransformUpdate = true;
+     }
+-    Native<0x00c47ddc>(owner.effect, strength);
++    Native<0x00c47e2c>(owner.effect, strength);
+ }
+ 
+ void FadeSheatheCue(SheatheCueOwner& owner, float strength) {
+@@ -187,7 +187,7 @@
+ 
+ void StopSheatheCue(SheatheCueOwner& owner) {
+     if (OwnsSheatheCue(owner)) {
+-        if (owner.ownsTransformUpdate) Native<0x00afdc1c>(owner.effect, 0u);
++        if (owner.ownsTransformUpdate) Native<0x00afdc6c>(owner.effect, 0u);
+         RetireSheatheCue(owner.effect, owner.fading);
+     }
+     owner = {};
+@@ -195,7 +195,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorSheatheEffectNative() {
+-    asm volatile("ldr r2, [r0, r1, lsl #2]\nldr pc, =0x00c07424\n");
++    asm volatile("ldr r2, [r0, r1, lsl #2]\nldr pc, =0x00c07474\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -205,14 +205,14 @@
+     // publication for unrelated categories or unrelated list indexes.
+     if (frame->r[0] != 0x00ef602c) {
+         // Only the local world-hit effect list can contain the saw affinity pair.
+-        if (frame->r[0] == 0x00ef5a1c && frame->r[1] == 62 && frame->lr == 0x00c0861c)
++        if (frame->r[0] == 0x00ef5a1c && frame->r[1] == 62 && frame->lr == 0x00c0866c)
+             SawAffinity(frame);
+         return;
+     }
+-    if (frame->lr == 0x00c089b0 && !frame->r[1] &&
++    if (frame->lr == 0x00c08a00 && !frame->r[1] &&
+         PhialLightOn() &&
+         InterceptAxeFlash(*reinterpret_cast<const ParticleRequest*>(frame->r[4]))) {
+-        frame->next = 0x00c07498;
++        frame->next = 0x00c074e8;
+         return;
+     }
+     if (frame->r[1] != valorEffectIndex) return;
+@@ -230,14 +230,14 @@
+     frame->lr = valorEffectUnregisterSite + 4;
+     // C2EC70 also destroys unregistered MEF effects whose index defaults to zero.
+     frame->next = Heap(manager) && slot < 0x100 && Field(manager + 0x1f8 + 4 * slot) == frame->r[4]
+-        ? 0x00c073d4 : frame->lr;
++        ? 0x00c07424 : frame->lr;
+ }
+ FRAME_REPLAY(ValorEffectUnregisterReplay, 0, ValorEffectUnregisterPolicy)
+ 
+ extern "C" __attribute__((used, noinline))
+ void ValorSheatheMorphFlashPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     frame->lr = sheatheMorphFlashSite + 4;
+-    frame->next = 0x00c08888;
++    frame->next = 0x00c088d8;
+     const u32 player = frame->r[5]; // The stock gaxe_007 emitter retains its actor here.
+     if (!IsSheatheFollowup(player)) return;
+     const u32 action = Field(Field(player + 0xe30) + 0x370) >> 16;
+@@ -298,14 +298,14 @@
+             }
+         }
+     }
+-    frame->r[0] = attackEvent ? 0u : Native<0x00c0a2a8, u32>(frame->r[0], frame->r[1], frame->r[2]);
++    frame->r[0] = attackEvent ? 0u : Native<0x00c0a2f8, u32>(frame->r[0], frame->r[1], frame->r[2]);
+ }
+ FRAME_REPLAY(ValorSheatheSweepReplay, 0, ValorSheatheSweepPolicy)
+ 
+ extern "C" __attribute__((used, noinline))
+ void ValorSlideSurfacePolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     frame->next = frame->lr = slideSurfaceSite + 4;
+-    const u32 surface = Native<0x00c098b8, u32>(frame->r[0], frame->r[1]);
++    const u32 surface = Native<0x00c09908, u32>(frame->r[0], frame->r[1]);
+     const u32 event = frame->r[8];
+     // Neither stock ground carrier has rows for surface 2. Use its neutral rows there.
+     const bool privateGround = (event >= 2114 && event <= 2117) || (event >= 2126 && event <= 2128);
+@@ -339,7 +339,7 @@
+         u32 slot = slots[i];
+         u32 group = slot < count ? Field(table + 4 * slot) : 0u;
+         if (!Heap(group) || Field(group) != key) {
+-            slot = Native<0x00b04558, u32>(layout, &key);
++            slot = Native<0x00b045a8, u32>(layout, &key);
+             slots[i] = slot;
+             if (slot >= count) continue;
+             group = Field(table + 4 * slot);
+@@ -358,7 +358,7 @@
+     static u32 roster = 0xffffffffu;
+     const u32 first = roster < count ? Field(table + 4 * roster) : 0u;
+     if (!Heap(first) || Field(first) != rosterKeys[0])
+-        roster = Native<0x00b04558, u32>(layout, &rosterKeys[0]);
++        roster = Native<0x00b045a8, u32>(layout, &rosterKeys[0]);
+     if (roster >= count) return true;
+     if (roster + 8 > count) return false;
+     for (unsigned i = 0; i < 8; ++i) {
+@@ -620,7 +620,7 @@
+     // Direct children after the two native health bones. No weapon-specific
+     // visibility or party movement is needed for these twelve sprites.
+     static constexpr LayoutName hp{0x8293d551, "ui202_tairyoku"};
+-    const u32 common = Native<0x00c0f598, u32>(manager, &hp);
++    const u32 common = Native<0x00c0f5e8, u32>(manager, &hp);
+     if (Heap(common) && Field(common) == hp.key && Field(common + 0x14) == layout + 0x104) {
+         u32 node = Field(common + 8);
+         for (unsigned i=0; i<2 && Heap(node) && Field<u8>(node+0x10)==1; ++i)
+@@ -634,7 +634,7 @@
+         if (dirty) Field<u8>(common + 0x42) |= 3;
+     }
+     static constexpr LayoutName name{0xaf07386b, "ui202_guard_axe"};
+-    const u32 group = Native<0x00c0f598, u32>(manager, &name);
++    const u32 group = Native<0x00c0f5e8, u32>(manager, &name);
+     if (!Heap(group) || Field(group) != name.key || Field(group + 0x14) != layout + 0x104) return 0;
+ 
+     const u32 state = valorHud.load(std::memory_order_acquire);

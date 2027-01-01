@@ -1,0 +1,501 @@
+--- meadow-jpn/source/q15_moving_items.inc
++++ modernized-jpn/source/q15_moving_items.inc
+@@ -19,6 +19,7 @@
+ // Both stock rigs lift the head around frame 18. The gulp stays at the frame 36 pose.
+ constexpr float bottleCheckPose = 18.0f, sipPose = 36.0f, lastSipPose = 44.0f;
+ constexpr float bottleCheckClock = 12.0f, sipClock = 30.0f;
++constexpr float fullHealthSparkClocks = 24.0f, sparkTailClocks = 18.0f;
+ constexpr u32 sparkVariant = 0x20, instantSparkVariant = 0x40;
+ constexpr u16 sparkRow = 13, instantSparkRow = 14;
+ constexpr float sparkHeight = -4.0f;
+@@ -43,19 +44,10 @@
+ struct Actor { u32 player, body, work; };
+ 
+ Actor LocalActor(u32 player) {
+-    if (!GameObject(player) || Field(localPlayer) != player)
++    if (!GameObject(player) || Field(localPlayer) != player || Field(player) != 0x00e4f8f8)
+         return {};
+     const auto body = Field(player + bodyOffset), work = Field(player + workOffset);
+-    if (!GameObject(body) || !GameObject(work)) return {};
+-    // Equipment categories 7..20. All four bowgun class paths share one constructor.
+-    static constexpr u32 hunterTypes[] = {
+-        0x00e4e7b8, 0x00e4e928, 0x00e4ea98, 0x00e4ec08, 0x00e4ed78, 0x00e4ed78, 0x00e4eee8,
+-        0x00e4f058, 0x00e4f1c8, 0x00e4f338, 0x00e4f4a8, 0x00e4f618, 0x00e4f788, 0x00e4f8f8,
+-    };
+-    const unsigned kind = unsigned(Field<u8>(body + 0x1c0)) - 7u;
+-    if (kind >= sizeof(hunterTypes) / sizeof(*hunterTypes) || Field(player) != hunterTypes[kind])
+-        return {};
+-    return {player, body, work};
++    return GameObject(body) && GameObject(work) ? Actor{player, body, work} : Actor{};
+ }
+ 
+ // Timings use normal-speed 60 Hz game clocks. The native skill rate is applied
+@@ -93,6 +85,7 @@
+ }
+ 
+ struct EffectOwner { u32 manager, object, index, serial, player; };
++struct EffectFade { EffectOwner owner, palette; u32 color; float clock; };
+ enum class Climb : u8 { None, Crossing, Resume, Falling, Landing };
+ struct Use {
+     Actor actor;
+@@ -104,21 +97,18 @@
+     bool settling, committed, stowing, gulpPlayed;
+     EffectOwner sparks;
+     float pace, resumePose, originalGaitRate, writtenGaitRate;
+-    bool ownsGaitRate, customRecovery, openingIssued;
++    bool ownsGaitRate, customRecovery;
+     Climb climb;
+     u32 climbSource;
+     EffectOwner recoveryPalette;
+     u32 recoveryColor;
+-    bool startedHurt, awaitingBar, starsDone;
+-    unsigned lastForecast;
+-    float starBorn;
++    float fullHealthSparkUntil;
+ };
+ // Actor, animation and effect ownership are confined to the native game thread.
+ Use use{};
++EffectFade sparkTail{};
+ std::atomic<bool> enabled{false};
+ std::atomic<u32> previewDose{0};
+-// The HUD only acknowledges the local green pane. It never writes an effect.
+-std::atomic<u32> pendingBarPlayer{0};
+ struct MotionMask { u32 clip[0x38 / 4], tracks[21][0x24 / 4]; };
+ MotionMask villageWalk{}, villageStand{}, climbUpper{};
+ alignas(4) u8 villageKeys[0x1400];
+@@ -376,7 +366,7 @@
+     AllowShortLedge(actor, grounded && stick && Field<u8>(actor.body + 0x370) == 0);
+     const auto next = grounded && stick ? walkOverlay : idleOverlay;
+     if (use.overlay != next) {
+-        if (next == walkOverlay && use.sparks.object && !use.timing->firstNumerator) {
++        if (next == walkOverlay && use.sparks.object) {
+             StopSparks();
+         }
+         use.overlay = next;
+@@ -427,6 +417,7 @@
+ 
+ void StopSparks() {
+     RetireEffect(use.sparks);
++    RetireEffect(sparkTail.owner);
+ }
+ 
+ void FollowRecoveryColor(const EffectOwner& owner, EffectOwner& palette, u32& color) {
+@@ -441,128 +432,53 @@
+     if (OwnsEffect(owner)) Native<0x00c2c20c>(owner.object, &color, 2u);
+ }
+ 
+-constexpr u32 openingMask = 0x180u;
+-
+-// MH4G's active generator list is singly linked. Validate once at creation,
+-// never during the per-frame movement or palette update.
+-unsigned RecoveryLayers(u32 effect, u32 variant, u16 row, u32* admitted) {
+-    if (!effect || Field(effect + 0x1c8) != variant) return 0;
+-    const unsigned count = Field<u16>(effect + 0x1e0);
+-    if (!count || count > ((variant & openingMask) ? 8u : 1u)) return 0;
+-    auto generator = Field(effect + 0x1f0);
+-    unsigned seen = 0;
+-    for (unsigned i = 0; i < count; ++i) {
+-        if (!GameObject(generator) || Field(generator + 4) != effect) return 0;
+-        const unsigned index = Field<u16>(generator + 0x12);
+-        if (index == row) {
+-            if (seen & 1u) return 0;
+-            if (row == sparkRow) {
+-                if (Field(generator) != 0x00e43578) return 0;
+-                admitted[0] = generator;
+-                seen |= 2u;
+-            } else if (Field(generator) != 0x00e43e54) return 0;
+-            const auto metadata = Field(generator + 0x2c);
+-            if (!AssetReadable(metadata, sizeof(u32)) || Field(metadata) != (variant & ~openingMask))
+-                return 0;
+-            seen |= 1;
+-        } else if (index >= 15 && index <= 21) {
+-            if ((index == 15 && row == sparkRow) || (seen & (2u << (index - 15)))) return 0;
+-            admitted[index - 15] = generator;
+-            seen |= 2u << (index - 15);
+-        } else return 0;
+-        generator = Field(generator + 8);
+-    }
+-    if (generator || !(seen & 1)) return 0;
+-    return seen == 0xff ? 7 : 1;
+-}
+-
+-// Run only for the first managed opening. All checks precede every stock write.
+-// The payload offsets identify the single private qe004_001 resource for both owners.
+-__attribute__((noinline))
+-void ReplaceRecoveryRim(const EffectOwner& palette, const EffectOwner& opening, const u32* layers) {
+-    constexpr u32 modelClass = 0x00e43904;
+-    constexpr u32 ribbonClass = 0x00e43be8;
+-    constexpr u32 spriteClass = 0x00e43e54;
+-    if (!OwnsEffect(palette) || !OwnsEffect(opening) || palette.player != opening.player
+-        || palette.object == opening.object || palette.manager != opening.manager) return;
+-    const auto stock = palette.object;
+-    if (Field(stock + 0x1c8) != 1 || Field<u16>(stock + 0x1e0) != 8) return;
+-
+-    constexpr u32 stripClass = 0x00e43578;
+-    constexpr u16 offsets[] = {0x4220,0x3420,0x3670,0x38c0,0x3b10,0x3d60,0x3fd0};
+-    constexpr u32 modes[] = {0x60,0x3b24,0x1961,0x806961};
+-    constexpr u8 meshCounts[] = {2,5,9,9};
+-    const u32 anchor = Field(layers[1] + 0x30);
+-    if (anchor < offsets[1] || anchor > 0xffff0000u) return;
+-    const auto base = anchor - offsets[1];
+-    if (!AssetReadable(base + 0xa10, 0x44f0 - 0xa10)
+-        || Field(anchor + 0x18) != 0x80001004u
+-        || Field(base + 0x3d60 + 0x38) != 0) return;
+-    for (unsigned j = 0; j < 7; ++j) {
+-        const u32 node = layers[j];  // One strip (13 or 15) followed by 16..21.
+-        const bool modelNode = j >= 1 && j <= 4;
+-        const u32 data = base + offsets[j];
+-        const u32 expectedClass = !j ? stripClass : modelNode ? modelClass : spriteClass;
+-        const u8 expectedKind = !j ? 0x37 : modelNode ? 5 : 0;
+-        if (Field(node) != expectedClass || Field(node + 4) != opening.object
+-            || Field(node + 0x30) != data || Field<u8>(node + 0x40) != 1
+-            || Field<u8>(node + 0x42) != expectedKind) return;
+-        if (!j && (!Field(node + 0x28) || Field(data + 0x18) != 0x22010u)) return;
+-        if (!modelNode) continue;
+-        if (Field(data + 0x100) != modes[j - 1]) return;
+-        const auto link = Field(node + 0x24);
+-        if (!AssetReadable(link, 0x1c)) return;
+-        const auto model = Field(link + 0x18);
+-        const unsigned count = meshCounts[j - 1];
+-        if (!AssetReadable(model, 0x7c) || Field(model + 0x78) != count
+-            || !AssetReadable(Field(model + 0x74), count * 0x40)) return;
+-    }
+-    // Only a complete stock-green opening owns the ribbon and delayed plume.
+-    // Keep the lifetime and palette of this stock instance for the native item.
+-    const bool potion = use.recoveryColor == 0xff82ff28u;
+-    const u32 mask = potion ? 0xffu : 0x0du;
+-    constexpr u16 stockOffsets[] = {0xa10,0xb90,0xdb0,0xf50,0x1120,0x12c0,0x1460,0x1600};
+-    u32 nodes[8]{};
+-    unsigned seen = 0;
+-    auto node = Field(stock + 0x1f0);
+-    for (unsigned j = 0; j < 8; ++j) {
+-        if (!GameObject(node) || Field(node + 4) != stock) return;
+-        const unsigned index = Field<u16>(node + 0x12);
+-        if (index >= 8 || (seen & (1u << index))) return;
+-        seen |= 1u << index;
+-        if (mask & (1u << index)) {
+-            const u32 cls = index == 0 ? modelClass : index == 1 ? ribbonClass : spriteClass;
+-            const u8 kind = index == 0 ? 5 : index == 1 ? 2 : 0;
+-            if (Field(node) != cls || Field(node + 0x30) != base + stockOffsets[index]
+-                || Field<u8>(node + 0x40) != 1 || Field<u8>(node + 0x42) != kind) return;
+-            nodes[index] = node;
+-        }
+-        node = Field(node + 8);
+-    }
+-    if (node || seen != 0xff) return;
+-    constexpr char name[] = "effect\\base\\qe\\qe001\\qe001_000";
+-    for (unsigned i = 0; i < sizeof(name); ++i)
+-        if (Field<u8>(base + 0xa10 + 0x50 + i) != static_cast<u8>(name[i])) return;
+-    // One byte per admitted stock generator. The separate owner keeps the
+-    // progressive strip or instant sprite and its one-shot opening.
+-    for (const auto entry : nodes)
+-        if (entry) Field<u8>(entry + 0x40) = 0;
+-}
+-
+-// Instant health items use the same complete replacement as a Potion.
+-// Keep their native settlement. Never arm progressive healing or a bar wait.
+-bool GreenOpening() {
+-    return use.recoveryColor == 0xff82ff28u || use.item == 0x1c || use.item == 0x1d;
++void ReleaseSparks() {
++    if (OwnsEffect(use.sparks)) {
++        RetireEffect(sparkTail.owner);
++        Native<0x00c2cf0c>(use.sparks.object, 0u);
++        sparkTail = {use.sparks, use.recoveryPalette, use.recoveryColor, 0.0f};
++    }
++    use.sparks = {};
++}
++
++float EffectProgress(float t) {
++    if (t <= 0.0f) return 0.0f;
++    if (t >= 1.0f) return 1.0f;
++    return t * t * (3.0f - 2.0f * t);
++}
++
++void TickRecoveryEffects(u32 player) {
++    if (!sparkTail.owner.object || !LocalActor(player).player) return;
++    const float delta = Field<float>(player + 0x14);
++    if (!(delta > 0.0f && delta <= 8.0f)) return;
++    const auto effect = sparkTail.owner.object;
++    if (!OwnsEffect(sparkTail.owner) || (Field(effect + 4) & 7u) >= 3u) {
++        sparkTail = {};
++        return;
++    }
++    sparkTail.clock += delta;
++    if (sparkTail.owner.player != player || sparkTail.clock >= sparkTailClocks) {
++        RetireEffect(sparkTail.owner);
++        return;
++    }
++    FollowRecoveryColor(sparkTail.owner, sparkTail.palette, sparkTail.color);
++    Native<0x00c2cd2c>(effect, 1.0f - EffectProgress(sparkTail.clock / sparkTailClocks));
++}
++
++bool IsRecoverySparks(u32 effect, u32 variant, u16 row) {
++    if (!effect || Field(effect + 0x1c8) != variant || Field<u16>(effect + 0x1e0) != 1) return false;
++    const auto generator = Field(effect + 0x1f0);
++    if (!GameObject(generator) || Field(generator) != 0x00e43e54 || Field(generator + 4) != effect
++        || Field<u16>(generator + 0x12) != row || Field(generator + 8)) return false;
++    const auto metadata = Field(generator + 0x2c);
++    return AssetReadable(metadata, sizeof(u32)) && Field(metadata) == variant;
+ }
+ 
+ void SpawnSparks() {
+     const auto manager = Field(0x01037c24);
+     if (!GameObject(manager)) return;
+     const bool progressive = use.timing->firstNumerator;
+-    const bool white = progressive || GreenOpening();
+-    const auto tail = white ? sparkVariant : instantSparkVariant;
+-    const auto variant = tail | (use.openingIssued ? 0u : white ? 0x100u : 0x80u);
+-    use.openingIssued = true;
++    const auto variant = progressive ? sparkVariant : instantSparkVariant;
+     alignas(4) u8 request[0x68]{};
+     Native<0x00bf29d8>(request);
+     const auto address = reinterpret_cast<u32>(request);
+@@ -578,20 +494,13 @@
+     Field<u8>(address + 0x59) = 1;
+     Field(address + 0x5c) = use.actor.player;
+     auto owner = TrackEffect(manager, Native<0x00bee820, u32>(manager, request), use.actor.player);
+-    u32 admitted[7]{};
+-    const unsigned layers = RecoveryLayers(owner.object, variant, white ? sparkRow : instantSparkRow, admitted);
+-    if (!layers) {
++    if (!IsRecoverySparks(owner.object, variant, progressive ? sparkRow : instantSparkRow)) {
+         RetireEffect(owner);
+         use.customRecovery = false;
+         return;
+     }
+-    // Leave the model-specific green gradients intact on the first Potion opening.
+-    // A resumed Potion uses the same white strip without the opening layers.
+-    if (!GreenOpening())
+-        Native<0x00c2c20c>(owner.object, &use.recoveryColor, 2u);
+-    if (layers == 7 && (variant & openingMask)) ReplaceRecoveryRim(use.recoveryPalette, owner, admitted);
++    Native<0x00c2c20c>(owner.object, &use.recoveryColor, 2u);
+     use.sparks = owner;
+-    if (progressive) use.starBorn = use.clock;
+ }
+ 
+ void Finish() {
+@@ -600,8 +509,8 @@
+         auto& rate = Field<float>(use.actor.body + 0x39c);
+         if (use.climb == Climb::None && rate == use.writtenRate) rate = use.skillRate;
+     }
+-    pendingBarPlayer.store(0, std::memory_order_release);
+-    StopSparks();
++    if (use.timing && !use.timing->firstNumerator) RetireEffect(use.sparks);
++    else ReleaseSparks();
+     previewDose.store(0, std::memory_order_release);
+     use = {};
+ }
+@@ -703,8 +612,8 @@
+     const auto actor = use.actor;
+     auto& motionRate = Field<float>(actor.body + 0x39c);
+     const float savedRate = motionRate;
+-    use.startedHurt = use.timing->firstNumerator &&
+-        Field<s16>(actor.body + 0x34c) < Field<s16>(actor.body + 0x34e);
++    const bool fullHealth = use.timing->firstNumerator
++        && Field<s16>(actor.body + 0x34c) == Field<s16>(actor.body + 0x34e);
+     use.committed = true;
+     use.settling = true;
+     Native<0x00b21364>(actor.player);
+@@ -716,7 +625,10 @@
+         use.recoveryColor = ItemSparkFallback(use.item);
+         use.customRecovery = use.recoveryColor != 0;
+     }
+-
++    if (fullHealth && use.customRecovery && !InTerrainAction()) {
++        SpawnSparks();
++        use.fullHealthSparkUntil = use.clock + fullHealthSparkClocks * use.skillRate;
++    }
+ }
+ 
+ void Recover() {
+@@ -736,32 +648,17 @@
+         ? max - Field<s16>(actor.body + 0x34c) : 0);
+     if (!missing) use.delivered = use.pending;
+     const auto left = missing && use.pending > use.delivered ? use.pending - use.delivered : 0;
+-    // The HUD needs one publication per HP transition, including the last clear.
+-    if (left != use.lastForecast) {
+-        use.lastForecast = left;
+-        previewDose.store(left ? (left << 25 | (actor.player - 0x08000000u) >> 2) : 0,
+-                          std::memory_order_release);
+-    }
+-    // Even the last actual HP write can precede the green pane update.
+-    // A full-health use has no fill to acknowledge and runs until the bottle is stowed.
+-    if (use.startedHurt && !left && !use.awaitingBar && !use.starsDone && use.customRecovery) {
+-        pendingBarPlayer.store(actor.player, std::memory_order_release);
+-        use.awaitingBar = true;
+-    }
+-    const bool closing = use.stowing || use.clock >= timing.recover || (!missing && use.clock >= timing.fullCheck);
++    previewDose.store(left ? (left << 25 | (actor.player - 0x08000000u) >> 2) : 0,
++                      std::memory_order_release);
++    FollowRecoveryColor(use.sparks, use.recoveryPalette, use.recoveryColor);
+     if (InTerrainAction()) {
+-        if (use.sparks.object) StopSparks();
+-    } else if (use.starsDone) {
+-        // Rows 16..21 finish by native clock 50. Keep a ten-clock margin.
+-        // Retire the hidden strip without waiting for a long full-check pose.
+-        if (use.sparks.object && use.clock - use.starBorn >= 60.0f * use.skillRate)
+-            StopSparks();
+-    } else if (use.customRecovery) {
+-        FollowRecoveryColor(use.sparks, use.recoveryPalette, use.recoveryColor);
+-        if (!OwnsEffect(use.sparks) || (Field(use.sparks.object + 4) & 7u) >= 3u)
+-            SpawnSparks();
+-    }
+-    if (!use.stowing && closing) {
++        StopSparks();
++    } else if (!left) {
++        if (use.clock >= use.fullHealthSparkUntil) ReleaseSparks();
++    } else if (use.customRecovery && (!OwnsEffect(use.sparks) || (Field(use.sparks.object + 4) & 7u) >= 3u)) {
++        SpawnSparks();
++    }
++    if (!use.stowing && (use.clock >= timing.recover || (!missing && use.clock >= timing.fullCheck))) {
+         use.stowing = true;
+         if (!missing && use.clock < timing.recover)
+             use.finish = use.clock + timing.end - timing.recover;
+@@ -807,10 +704,7 @@
+     }
+     if (use.committed) {
+         if (timing.firstNumerator) Recover();
+-        else if (use.customRecovery && use.clock < use.finish && GreenOpening()) {
+-            // Neither restart an expired instant burst nor recolor its white stars.
+-            if (!use.openingIssued && !InTerrainAction()) SpawnSparks();
+-        } else if (use.customRecovery && use.clock < use.finish && !InTerrainAction()) {
++        else if (use.customRecovery && use.clock < use.finish && !InTerrainAction()) {
+             if (!OwnsEffect(use.sparks)) SpawnSparks();
+             else FollowRecoveryColor(use.sparks, use.recoveryPalette, use.recoveryColor);
+         }
+@@ -887,13 +781,6 @@
+     const auto greenNode = Field(0x010647a0 + 0x290);
+     const auto layout = Field(0x010647a0 + 0x28c);
+     if (!GameObject(greenNode) || Field(greenNode) != 0xd14f2595 || !GameObject(layout)) return;
+-    // Only this HUD callback touches the clean marker. Compare identities only.
+-    // A newly bound layout or a pending green-bar acknowledgement always visits the pane.
+-    static u32 cleanNode = 0, cleanGroup = 0;
+-    const auto dose = previewDose.load(std::memory_order_acquire);
+-    const auto waiting = pendingBarPlayer.load(std::memory_order_acquire);
+-    if (!dose && !waiting && cleanNode == greenNode && cleanGroup == layout) return;
+-    cleanNode = cleanGroup = 0;
+     const auto green = Field(greenNode + 8);
+     if (!GameObject(green)) return;
+     struct Binding { u32 layout, node; } preview{};
+@@ -905,19 +792,7 @@
+     if (!GameObject(pane)) return;
+ 
+     const auto owner = LocalActor(player);
+-    // Q15HudNative has updated the green pane. Ignore the pale preview and red damage.
+-    if (owner.player && waiting == player) {
+-        const int hp = Field<s16>(owner.body + 0x34c), maximum = Field<s16>(owner.body + 0x34e);
+-        if (hp > 0 && hp <= maximum) {
+-            const float unit = maximum < 70 ? 0.7f / maximum : 0.01f;
+-            const float displayed = Field<float>(green + 0x28);
+-            const float goal = hp * unit;
+-            if (displayed >= goal - 0.0001f && displayed <= goal + 0.0001f) {
+-                u32 expected = player;
+-                pendingBarPlayer.compare_exchange_strong(expected, 0, std::memory_order_acq_rel);
+-            }
+-        }
+-    }
++    const auto dose = previewDose.load(std::memory_order_acquire);
+     float targetScale = 0.0f;
+     if (owner.player && (dose >> 25) && (dose & 0x01ffffffu) == (player - 0x08000000u) >> 2) {
+         const int hp = Field<s16>(owner.body + 0x34c), maximum = Field<s16>(owner.body + 0x34e);
+@@ -930,10 +805,6 @@
+     }
+     // The green pane covers this shared-origin fill up to the current HP.
+     auto& scale = Field<float>(pane + 0x28);
+-    if (!dose && !targetScale) {
+-        cleanNode = greenNode;
+-        cleanGroup = layout;
+-    }
+     if (scale == targetScale) return;
+     scale = targetScale;
+     const auto drawCache = Field(preview.node + 0xc);
+@@ -981,12 +852,6 @@
+     frame->next = reinterpret_cast<u32>(&Q15UseNative);
+     const u32 player = frame->r[0];
+     if (use.actor.player && !OwnsActor(use.actor.player)) Finish();
+-    // Do not adopt a drawn SnS item action or resume a drink after a draw.
+-    // Keep identity separate so a real interruption can release the old gait.
+-    if (player && use.actor.player == player && Field<u8>(use.actor.body + 0x6f9)) {
+-        Finish();
+-        return;
+-    }
+     if (use.actor.player == player && use.climb == Climb::Resume) {
+         const auto actor = use.actor;
+         const auto& timing = *use.timing;
+@@ -1008,7 +873,7 @@
+     if (Update(player)) { frame->next = frame->lr; return; }
+     if (!enabled.load(std::memory_order_acquire)) return;
+     const auto actor = LocalActor(player);
+-    if (!actor.player || Field<u8>(actor.body + 0x6f9) || Field<u8>(actor.body + 5) || Field<u8>(actor.body + 0x371)
++    if (!actor.player || Field<u8>(actor.body + 5) || Field<u8>(actor.body + 0x371)
+         || !Native<0x00ce7890, u32>(player)) return;
+     const auto item = Field<u16>(actor.work + 0x586);
+     const auto* timing = ItemTiming(item);
+@@ -1144,28 +1009,10 @@
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+-void Q15TickPlayer(u32 player) {
+-    if (!use.awaitingBar || use.actor.player != player ||
+-        pendingBarPlayer.load(std::memory_order_acquire) || !OwnsActor(player)) return;
+-    use.awaitingBar = false;
+-    use.starsDone = true;
+-    // A small deficit can be filled by the first gulp. Preserve the other opening layers.
+-    if (!OwnsEffect(use.sparks)) return;
+-    const auto effect = use.sparks.object;
+-    const auto variant = Field(effect + 0x1c8);
+-    if (variant != 0x120u && variant != sparkVariant) return;
+-    auto node = Field(effect + 0x1f0);
+-    const unsigned count = Field<u16>(effect + 0x1e0);
+-    if (count > 7) return;
+-    for (unsigned i = 0; i < count; ++i) {
+-        if (!GameObject(node) || Field(node + 4) != effect) return;
+-        if (Field<u16>(node + 0x12) == sparkRow) {
+-            if (Field(node) == 0x00e43578 && Field<u8>(node + 0x42) == 0x37 &&
+-                Field<u8>(node + 0x40) == 1) Field<u8>(node + 0x40) = 0;
+-            return;
+-        }
+-        node = Field(node + 8);
+-    }
++void Q15RecoveryClockPolicy(ReplayFrame* frame, unsigned) {
++    frame->r[0] = Field(frame->r[4] + 0x29c);
++    frame->next = 0x00b01334;
++    TickRecoveryEffects(frame->r[6]);
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -1185,9 +1032,10 @@
+ FRAME_REPLAY(Q15FallTickReplay, 0, Q15FallTickPolicy)
+ FRAME_REPLAY(Q15GulpReplay, 0, Q15GulpPolicy)
+ FRAME_REPLAY(Q15RecoveryPaletteReplay, 0, Q15RecoveryPalettePolicy)
++FRAME_REPLAY(Q15RecoveryClockReplay, 0, Q15RecoveryClockPolicy)
+ 
+ namespace {
+-Hook hooks[10];
++Hook hooks[11];
+ bool Attach() {
+     constexpr struct { u32 address, word; } guards[] = {
+         {0x00afc9fc, 0xea010f92}, {0x00afca14, 0xea010f8c},
+@@ -1198,7 +1046,7 @@
+         {0x00af55b4, 0xe3a02000}, {0x00aee2ac, 0xe2900e37}, {0x00afd910, 0xed900a31},
+         {0x00b53cec, 0xee002a10}, {0x00b13c24, 0xe92d43f0},
+         {0x00b0654c, 0xe52de004}, {0x00b25c9c, 0xe92d4070},
+-        {0x00bf29d8, 0xe59f10a0},
++        {0x00bf29d8, 0xe59f10a0}, {0x00bed3b8, 0xe7902101},
+         {0x002495e8, 0xe3510000}, {0x00611210, 0xe5901004}, {0x00611254, 0xe3510000},
+         {0x0024b2ec, 0xe92d4010}, {0x0062f6ec, 0xe92d41f0}, {0x00cbc69c, 0xe5900064},
+         {0x00c2cd2c, 0xeddf0a1b}, {0x00c2cf0c, 0xe92d4070}, {0x00c2bfdc, 0xe92d4070},
+@@ -1221,12 +1069,12 @@
+         {0x00afd90c, 0xe594029c, Q15FallTickReplay},
+         {0x003c8c80, 0xebfcf12c, Q15GulpReplay},
+         {0x00b2dcac, 0xeb03f956, Q15RecoveryPaletteReplay},
++        {0x00b01330, 0xe594029c, Q15RecoveryClockReplay},
+     };
+     static_assert(sizeof(hooks) / sizeof(hooks[0]) == sizeof(plan) / sizeof(plan[0]), "Q15 hook plan");
+     for (const auto& entry : plan)
+         if (!SharedAdapter::NativeWord(entry.address, entry.word)) return false;
+-    if (!SharedAdapter::EffectPathMatches() || !SharedAdapter::PlayerClockMatches() ||
+-        !SharedAdapter::AttachActionSetter() || !SharedAdapter::AttachPlayerClock()) return false;
++    if (!SharedAdapter::AttachActionSetter()) return false;
+     for (unsigned i = 0; i < sizeof(plan) / sizeof(plan[0]); ++i) {
+         if (!SharedAdapter::AttachReplay(hooks[i], plan[i].address, plan[i].word,
+                                          reinterpret_cast<u32>(plan[i].replay))) {

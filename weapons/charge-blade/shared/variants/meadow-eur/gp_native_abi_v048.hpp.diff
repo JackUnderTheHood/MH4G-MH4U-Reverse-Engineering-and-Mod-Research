@@ -1,0 +1,19 @@
+--- meadow-usa/source/gp_native_abi_v048.hpp
++++ meadow-eur/source/gp_native_abi_v048.hpp
+@@ -9,12 +9,12 @@
+ // Its +0x38 slot is the derived four-argument name-acquisition override;
+ // the adjacent +0x3C BFB438 body is distinct and is not an admissible live slot.
+ constexpr uint32_t StaticResourceManagerVptr=0x00e6cc3c;
+-constexpr uint32_t ResourceAcquireByName=0x00c16370;
+-constexpr uint32_t BaseResourceAcquireByName=0x00c1605c;
++constexpr uint32_t ResourceAcquireByName=0x00c163c0;
++constexpr uint32_t BaseResourceAcquireByName=0x00c160ac;
+ constexpr uint32_t EflTypeDescriptor=0x010e75f0;
+ constexpr uint32_t PrivateNameHash=0xCD956B6C, EflTypeHash=0x6D5AE854;
+-constexpr uint32_t AllocateAddress=0x00c0d18c, SetupAddress=0x00b001a0;
+-constexpr uint32_t RegisterAddress=0x00646064, ActivateAddress=0x00c47fbc, ReleaseAddress=0x00be2718;
++constexpr uint32_t AllocateAddress=0x00c0d1dc, SetupAddress=0x00b001f0;
++constexpr uint32_t RegisterAddress=0x0064608c, ActivateAddress=0x00c4800c, ReleaseAddress=0x00be2768;
+ static const char PrivateEflName[]="effect\\efl\\gp_offline\\gp_five_rows_v1";
+ 
+ using AcquireByNameFn = void *(*)(void *, void *, const char *, uint32_t);

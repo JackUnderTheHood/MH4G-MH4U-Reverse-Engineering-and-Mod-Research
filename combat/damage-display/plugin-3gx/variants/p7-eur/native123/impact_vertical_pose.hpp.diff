@@ -1,0 +1,63 @@
+--- p7-usa/source/native123/impact_vertical_pose.hpp
++++ p7-eur/source/native123/impact_vertical_pose.hpp
+@@ -58,7 +58,7 @@
+ 
+ u32 AlternateCameraPose(u32 camera, u32 &flags) {
+     using PickPose = u32 (*)(u32, u32 *);
+-    return reinterpret_cast<PickPose>(0x00c05508)(camera, &flags);
++    return reinterpret_cast<PickPose>(0x00c05558)(camera, &flags);
+ }
+ 
+ u32 PoseDifference(const float *expected, const float *observed, unsigned count,
+@@ -80,7 +80,7 @@
+ }
+ 
+ bool UseVerticalQuakeView(u32 camera, u32 record, ImpactCamera &out, VerticalPoseMatch &match) {
+-    constexpr u32 unitTable = 0x00e6d0d4, unitView = 0x00b70fe0, moveCamera = 0x00c465b8;
++    constexpr u32 unitTable = 0x00e6d0d4, unitView = 0x00b71030, moveCamera = 0x00c46608;
+     const u32 quake = CameraQuakeSlot(camera);
+     const auto *offset = reinterpret_cast<const volatile float *>(quake + 0x10);
+     const float horizontal = offset[0], vertical = offset[1];
+@@ -91,10 +91,10 @@
+         !Mapped(unit, 0xd8, MEMPERM_READ) || Word(unit) != unitTable ||
+         ((Word(record + 0x14) >> 8) & 255) == 0x0a ||
+         !(Word(camera + 0xe38) >> 24) || (Word(camera + 0xd90) & 0xff00) ||
+-        Word(0x00e6cb28 + 0x1c) != 0x00c05ce4 || Word(unitTable + 0x48) != unitView ||
+-        Word(0x00c05f30) != 0xeb0101a0 || Word(moveCamera) != 0xe92d4030 ||
+-        Word(0x00c46628) != 0xeb0000c3 || Word(0x00c46684) != 0xedc41a11 ||
+-        Word(0x00c466ac) != 0xed840a01 || Word(unitView) != 0xe2813050 ||
++        Word(0x00e6cb28 + 0x1c) != 0x00c05d34 || Word(unitTable + 0x48) != unitView ||
++        Word(0x00c05f80) != 0xeb0101a0 || Word(moveCamera) != 0xe92d4030 ||
++        Word(0x00c46678) != 0xeb0000c3 || Word(0x00c466d4) != 0xedc41a11 ||
++        Word(0x00c466fc) != 0xed840a01 || Word(unitView) != 0xe2813050 ||
+         Word(unitView + 4) != 0xe2812060 || Word(unitView + 8) != 0xe2811040 ||
+         Word(unitView + 16) != 0xed2d8b06) {
+         ++impactVerticalShakeTrace.sourceFallbacks;
+@@ -111,9 +111,9 @@
+         return false;
+     };
+     // BEBC7C uses the game profile byte to dispatch the two C2B508 callers.
+-    if (Word(0x00c05dac) != 0xe59f7200 || Word(0x00c05fb4) != cameraProfileSlot ||
+-        Word(0x00c05e58) != 0xe5d0002b || Word(0x00c05e64) != 0x0a000002 ||
+-        Word(0x00c05e68) != 0xe3500002 || Word(0x00c05e6c) != 0x1a000030)
++    if (Word(0x00c05dfc) != 0xe59f7200 || Word(0x00c06004) != cameraProfileSlot ||
++        Word(0x00c05ea8) != 0xe5d0002b || Word(0x00c05eb4) != 0x0a000002 ||
++        Word(0x00c05eb8) != 0xe3500002 || Word(0x00c05ebc) != 0x1a000030)
+         return unsupportedRoute();
+     const u32 profile = Word(cameraProfileSlot);
+     if (profile < 0x00100000 || profile > 0x38000000 - 0x2c || (profile & 3) ||
+@@ -135,10 +135,10 @@
+         }
+     } else if (match.mode == 1) {
+         alternateTarget = Word(camera + 0xe18);
+-        if (!alternateTarget || Word(0x00c05e74) != 0xe5950e18 || Word(0x00c05e80) != 0x1b0003df ||
+-            Word(0x00c06fd0) != 0xebfff94c || Word(0x00c06ff8) != 0xe3100004 ||
+-            Word(0x00c07004) != 0x0a000003 || Word(0x00c0701c) != 0xeb00fd65 ||
+-            Word(0x00c05508) != 0xe3a02000 || Word(0x00c0550c) != 0xe5812000)
++        if (!alternateTarget || Word(0x00c05ec4) != 0xe5950e18 || Word(0x00c05ed0) != 0x1b0003df ||
++            Word(0x00c07020) != 0xebfff94c || Word(0x00c07048) != 0xe3100004 ||
++            Word(0x00c07054) != 0x0a000003 || Word(0x00c0706c) != 0xeb00fd65 ||
++            Word(0x00c05558) != 0xe3a02000 || Word(0x00c0555c) != 0xe5812000)
+             return unsupportedRoute();
+         // BEB4A0 reads the camera and writes only its caller's flags word.
+         const u32 address = AlternateCameraPose(camera, alternateFlags);

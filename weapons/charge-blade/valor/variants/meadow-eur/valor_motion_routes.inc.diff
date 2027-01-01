@@ -1,0 +1,107 @@
+--- meadow-usa/source/valor_motion_routes.inc
++++ meadow-eur/source/valor_motion_routes.inc
+@@ -1,8 +1,8 @@
+-constexpr u32 motionRowSite = 0x00b241e8, motionRowWord = 0xe92d43f8;
+-constexpr u32 morphWaitSite = 0x00cc5f0c, morphWaitWord = 0xebf90c1e;
+-constexpr u32 sheatheChargeEffectSite = 0x00cc5ce0, sheatheChargeEffectWord = 0xebfd0ae8;
+-constexpr u32 thrustChargeSite = 0x00cc5a00, thrustChargeWord = 0xe92d4ff0;
+-constexpr u32 axeAdvanceSite = 0x00cc7f74, axeAdvanceWord = 0xebf91211;
++constexpr u32 motionRowSite = 0x00b24238, motionRowWord = 0xe92d43f8;
++constexpr u32 morphWaitSite = 0x00cc5f5c, morphWaitWord = 0xebf90c1e;
++constexpr u32 sheatheChargeEffectSite = 0x00cc5d30, sheatheChargeEffectWord = 0xebfd0ae8;
++constexpr u32 thrustChargeSite = 0x00cc5a50, thrustChargeWord = 0xe92d4ff0;
++constexpr u32 axeAdvanceSite = 0x00cc7fc4, axeAdvanceWord = 0xebf91211;
+ Hook motionRowHook, morphWaitHook, sheatheChargeEffectHook, thrustChargeHook, axeAdvanceHook;
+ 
+ struct MotionRoute {
+@@ -36,7 +36,7 @@
+ void StopAttackEmitters(SheatheCueOwner& cue) {
+     if (!cue.effect || !cue.fading || cue.stoppedAttackEmitters) return;
+     // Stop births while preserving the moving attachment and existing particles.
+-    Native<0x00b00114>(cue.effect);
++    Native<0x00b00164>(cue.effect);
+     cue.stoppedAttackEmitters = true;
+ }
+ 
+@@ -225,7 +225,7 @@
+     if (!charging && clock >= fadeStart)
+         FadeOwnedSheatheCue(cue, strength);
+     else
+-        Native<0x00c47ddc>(cue.effect, strength);
++        Native<0x00c47e2c>(cue.effect, strength);
+     StopAttackEmitters(cue);
+ }
+ 
+@@ -252,12 +252,12 @@
+             return;
+         }
+     }
+-    frame->next = 0x00c08888;
++    frame->next = 0x00c088d8;
+ }
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorMotionRowNative() {
+-    asm volatile("push {r3-r9, lr}\nldr pc, =0x00b241ec\n");
++    asm volatile("push {r3-r9, lr}\nldr pc, =0x00b2423c\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -274,7 +274,7 @@
+ void ValorMorphWaitPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     const u32 player = frame->r[0];
+     frame->lr = morphWaitSite + 4;
+-    frame->next = 0x00b08f8c;
++    frame->next = 0x00b08fdc;
+     if (motionRoute.route != &thirdMorph || !MatchesMotionRoute(player) ||
+         Field<u16>(player + 0x244) != thirdMorph.row.first) return;
+     if (Field<float>(player + 0x290) >= 20.0f && !Play(motionRoute.actor, thirdMorphReady)) return;
+@@ -285,7 +285,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorThrustChargeNative(u32, u32) {
+-    asm volatile("push {r4-r11, lr}\nldr pc, =0x00cc5a04\n");
++    asm volatile("push {r4-r11, lr}\nldr pc, =0x00cc5a54\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -307,7 +307,7 @@
+     const bool starting = Field<u8>(motionRoute.actor.body + 5) == 0;
+     if (!starting && Field<u16>(player + 0x244) != motionRoute.route->row.second) return;
+     if (!enabled.load(std::memory_order_acquire)) {
+-        if (!starting) Native<0x00b6afcc>(player, 0x01049368u, 0u);
++        if (!starting) Native<0x00b6b01c>(player, 0x01049368u, 0u);
+         StopSheatheCue(motionRoute.bodyCue);
+         motionRoute = {};
+         return;
+@@ -316,13 +316,13 @@
+     if (starting) {
+         ValorThrustChargeNative(player, frame->r[1]);
+         // The native initializer installs its release table after requesting the motion.
+-        Native<0x00b6afcc>(player, 0u, 0u);
++        Native<0x00b6b01c>(player, 0u, 0u);
+     } else if (afterThrust ? Field<float>(player + 0x290) >= 40.0f
+                            : Field<float>(player + 0x14) > 0.0f && Field<float>(player + 0x28c) >= 50.0f) {
+         // W14 10:6D and 10:84 each issue effect shell 6 just before the forced strike.
+         PlayChargeFlash(player);
+-        Native<0x00b1c6a0>(player, 4u, 0x22u, 0u);
+-        Native<0x00cc3070>(player);
++        Native<0x00b1c6f0>(player, 4u, 0x22u, 0u);
++        Native<0x00cc30c0>(player);
+     }
+ }
+ 
+@@ -330,11 +330,11 @@
+ void ValorAxeAdvancePolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     // This call site is exclusive to the 4:30 advancing opener. Keep the native continuation.
+     frame->lr = axeAdvanceSite + 4;
+-    frame->next = 0x00b0c7c0;
++    frame->next = 0x00b0c810;
+     if (frame->r[1] != 0x0582 || !enabled.load(std::memory_order_acquire)) return;
+     const auto actor = Blade(frame->r[0]);
+     if (actor.player && (Field(actor.body + 0x370) & 0xffffff00u) == 0x00300400u)
+-        frame->next = 0x00b0c6b0;
++        frame->next = 0x00b0c700;
+ }
+ 
+ FRAME_REPLAY(ValorAxeAdvanceReplay, 0, ValorAxeAdvancePolicy)

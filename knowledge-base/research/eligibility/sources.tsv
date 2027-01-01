@@ -1,0 +1,11 @@
+id	project	label	sha256
+GES001	stock	JPN defensive eligibility, contact defaults, event ownership and contact collection	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+GES002	stock	USA defensive eligibility, contact defaults, event ownership and contact collection	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+GES003	stock	EUR defensive eligibility, contact defaults, event ownership and contact collection	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+GES004	research	State gates, construction through the array helper, history and pair probes	e71317d7d25e9deb41b00efbdabc86afa876e5de76794371b0bdeb43c0d4d296
+GES005	research	Shared bounded entry, stack and memory controls	38c9fed482d3beeefe9429584f8de478b3bf2b8db336be90075fca7099bb2777
+GES006	research	Nine pair controls and workspace boundaries	044df464e64b784f70e9b598321ed24fe87f1c39e2827ae1c640b489add4fcf2
+GES007	research	Guard and collision findings before cross-region replay	bb0819e143ba796b1c41e9c971d89b61c81e3958ae0c619bb27ac3420b8d9263
+GES008	research	Previous live event and embedded ownership paths	ac35ba37a48a0cddbdc56ac9983f527904b170b3bc900935f7a92146c23f4a98
+GES009	research	Event base and derived initializers	e0b10b5a9fee6a2cbc4365c2fed08a19b17c59757952ca5965d4f966850bcf01
+GES010	research	Earlier actor versus body contact route	36afe37114e0a0ce9f14e574aab1ecb7a211540633a5fd4be755fe2862f15b1f

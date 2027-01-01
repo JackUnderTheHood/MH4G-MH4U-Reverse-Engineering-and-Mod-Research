@@ -1,0 +1,29 @@
+--- modernized-jpn/source/hooks.S
++++ meadow-jpn/source/hooks.S
+@@ -83,6 +83,16 @@
+     ldr pc, =0xa2fa60
+ 
+ entry SelectAppearanceHook
++    save_frame
++    mov r1, r0
++    mov r0, r4
++    bl HunterArtInput
++    cmp r0, #0
++    beq 3f
++    restore_frame
++    ldr pc, =0x009b3c0c
++3:
++    restore_frame
+     cmp r0, #1
+     bne 2f
+     save_frame
+@@ -605,7 +615,8 @@
+ .ltorg
+ .align 2
+ .LexpandedLobby:
+-    .word 1546,7405,18505,0,5081,1257,2048,700,16,16
++    @ UI406 adds two top backgrounds and nine text/transform pairs.
++    .word 1546,7414,18507,0,5090,1257,2048,700,16,16
+ 
+ @ r5 is the action queue, r6 the exact set returned by the native getter.
+ @ The original epilogue returns directly to the Item Box dispatcher.

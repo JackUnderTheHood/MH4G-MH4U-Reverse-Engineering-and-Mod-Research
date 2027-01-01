@@ -1,0 +1,235 @@
+--- modernized-jpn/source/hunter_edit.hpp
++++ modernized-usa/source/hunter_edit.hpp
+@@ -5,8 +5,8 @@
+ // write the save's "needs conversion" bit or its cached summary byte.
+ namespace HunterEdit {
+ constexpr unsigned saveSize = 0x15204;
+-constexpr unsigned selectedSlot = 0x931b8;
+-constexpr unsigned firstSummaryFlag = 0x931d0;
++constexpr unsigned selectedSlot = 0x93070;
++constexpr unsigned firstSummaryFlag = 0x93088;
+ constexpr unsigned box = 0x173e;
+ constexpr unsigned firstIndex = 0x104;
+ constexpr unsigned nameSize = 24;
+@@ -28,7 +28,7 @@
+ 
+ bool Pending(Byte* character) {
+     return request.phase == Phase::Pending && character &&
+-           MatchesHunter(character + 0x58, At<Word>(character, 0x50));
++           MatchesHunter(character + 0x5c, At<Word>(character, 0x50));
+ }
+ 
+ Byte* Item(Byte* block, unsigned index) {
+@@ -65,7 +65,7 @@
+         request = {};
+         return Status::Cancelled;
+     }
+-    auto* block = character + 0x58;
++    auto* block = character + 0x5c;
+     const auto slot = At<Word>(character, 0x50);
+     if (slot >= 3 || !At<std::uint16_t>(block, 0) || block[0x18] > 1 ||
+         (block[0xcaf3] & 0x80)) return Status::Invalid;
+@@ -92,16 +92,6 @@
+     if (auto other = Wardrobe::Counterpart(part, id, sex)) id = other;
+ }
+ 
+-void Project(Byte* block, Byte* params) {
+-    // Same hunter fields as the native stores at 0xB6279C..0xB62888.
+-    constexpr Byte fields[] = {0x34, 0x38, 0x37, 0x35, 0x36, 0x39, 0x3a};
+-    constexpr Byte colors[] = {0x48, 0x3c, 0x40, 0x44};
+-    for (unsigned i = 0; i < 7; ++i) block[0x18 + i] = params[fields[i]];
+-    for (unsigned i = 0; i < 4; ++i)
+-        for (unsigned j = 0; j < 3; ++j)
+-            block[0x1f + i * 3 + j] = params[colors[i] + j];
+-}
+-
+ void UpdateCard(Byte* card, Byte* block) {
+     // Keep the existing pose, counters, text and card-specific equipment.
+     // The card's stored loadout can differ from today's equipped items.
+@@ -122,59 +112,145 @@
+ // path, even when a request exists. Never put a fake flag in the holder.
+ extern "C" Word HunterEditSelect(Byte* holder, unsigned slot, Word nativeFlag) {
+     using namespace HunterEdit;
+-    if (request.phase == Phase::Idle) return nativeFlag;
++    OnTitle();
++    if (request.phase == Phase::Idle) return 0;
+     if (request.phase == Phase::Editing || !Wardrobe::Enabled() || nativeFlag) {
+         request = {};
+-        return nativeFlag;
+-    }
+-    if (!holder || slot >= 3 || slot != request.slot) return nativeFlag;
++        return 0;
++    }
++    if (!holder || slot >= 3 || slot != request.slot) { request = {}; return 0; }
+     auto* block = holder + 0x30 + slot * saveSize;
+     if (At<Word>(holder, selectedSlot) != slot || !MatchesHunter(block, slot) ||
+         (block[0xcaf3] & 0x80) || CheckEquipment(block) != Status::Ready) {
+         request = {};
+-        return nativeFlag;
++        return 0;
+     }
+     request.holder = holder;
+     request.phase = Phase::Editing;
+     return 1;
+ }
+ 
+-// The transfer editor tests a temporary copy for forced sales. A request
+-// uses neither sales nor inventory compaction. Suppress its sale warning.
+-extern "C" bool HunterEditPreview(Byte* editor, Word caller) {
+-    using namespace HunterEdit;
+-    if (request.phase != Phase::Editing || caller != 0x00b64f34 || !editor) return false;
+-    request.editor = editor;
+-    editor[0xae5] = 0;
+-    return true;
+-}
+-
+-// Only the native confirmation path after 0x5C658C may commit. Once the
+-// redirect has run, a disabled switch or failed check must never fall through
+-// to the transfer finalizer (which can sell items and reset play time).
+-extern "C" bool HunterEditFinish(Byte* editor, Byte* holder, Word caller) {
+-    using namespace HunterEdit;
+-    if (request.phase != Phase::Editing || caller != 0x00b6093c) return false;
++// The western load replaces the entire working block. Commit only once,
++// after the stock loader has returned success for the selected character.
++namespace HunterEdit {
++static bool Owns(Byte* holder) {
++    return holder && holder == request.holder && request.slot < 3 &&
++           At<Word>(holder, selectedSlot) == request.slot &&
++           !holder[firstSummaryFlag + 24 * request.slot];
++}
++}
++
++// The western creation flow initializes the actor descriptor before showing
++// the hunter page. Its next stage is Palico creation. Only an owned re-edit
++// may initialize from the existing slot and finish directly from the hunter.
++namespace HunterEdit {
++struct Profile {
++    Byte* editor;
++    Byte original[19];
++    Byte result[19];
++    bool ready, confirmed;
++};
++static Profile profile;
++static constexpr Byte fields[] = {0x69,0x6c,0x6f,0x6a,0x71,0x72,0x70};
++static constexpr Byte colors[] = {0x28,0x24,0x1c,0x20};
++static constexpr Byte actorFields[] = {0,1,3,4,2,6,7};
++static constexpr Byte actorColors[] = {0x14,8,0xc,0x10};
++
++static Byte* Current(Byte* editor) {
++    if (!editor || request.phase != Phase::Editing || !Wardrobe::Enabled()) return nullptr;
++    auto* holder = reinterpret_cast<Byte* (*)(Byte*)>(0x5dddd4u)(editor);
++    if (!Owns(holder)) return nullptr;
++    auto* block = holder + 0x30 + request.slot * saveSize;
++    if (!MatchesHunter(block, request.slot) || (block[0xcaf3] & 0x80)) return nullptr;
++    return block;
++}
++static void Colors(Byte* editor, Byte* block, Byte* actor) {
++    for (unsigned i = 0; i < 4; ++i) {
++        auto* rgb = block + 0x1f + 3*i;
++        Word rgba = rgb[0] | (Word(rgb[1])<<8) | (Word(rgb[2])<<16) | 0xff000000u;
++        At<Word>(editor, colors[i]) = rgba;
++        if (actor) At<Word>(actor, actorColors[i]) = rgba;
++    }
++}
++}
++extern "C" void HunterSeed(Byte* editor, Byte* actor) {
++    using namespace HunterEdit;
++    profile = {};
++    if (auto* block = Current(editor)) {
++        if (editor[4] != 0 || !actor) return;
++        profile.editor = editor;
++        for (unsigned i=0; i<19; ++i) profile.original[i] = block[0x18+i];
++        for (unsigned i=0; i<nameSize; ++i)
++            actor[0x18+i] = editor[0x4f+i] = block[i];
++        actor[0x30] = actor[0x31] = editor[0x67] = editor[0x68] = 0;
++        for (unsigned i=0; i<7; ++i)
++            actor[actorFields[i]] = editor[fields[i]] = block[0x18+i];
++        editor[0x6e] = editor[0x70];
++        Colors(editor,block,actor);
++    }
++}
++
++extern "C" void HunterRestoreColors(Byte* editor) {
++    using namespace HunterEdit;
++    if (editor && editor == profile.editor && !profile.ready) {
++        if (auto* block = Current(editor)) {
++            Colors(editor,block,nullptr);
++            profile.ready = true;
++        }
++    }
++}
++
++extern "C" unsigned HunterConfirm(Byte* editor) {
++    using namespace HunterEdit;
++    if (request.phase != Phase::Editing) return 0;
++    auto* block = Current(editor);
++    if (!block || profile.editor != editor || !profile.ready || profile.confirmed ||
++        editor[4] != 0 || editor[0x48] != 14 || editor[0x69] > 1) return 2;
++    for (unsigned i=0; i<7; ++i) profile.result[i] = editor[fields[i]];
++    for (unsigned i=0; i<4; ++i)
++        for (unsigned j=0; j<3; ++j) profile.result[7+3*i+j] = editor[colors[i]+j];
++    profile.confirmed = true;
++    // The existing state-2 success path increments this to 3, reads the
++    // current title slot again and prepares the stock completion scene.
++    editor[4] = 2;
++    return 1;
++}
++
++extern "C" bool HunterEditRoute(Byte* editor, Byte* holder) {
++    using namespace HunterEdit;
++    if (request.phase != Phase::Editing) return true;
++    if (!editor || !profile.confirmed || profile.editor != editor || !Owns(holder) ||
++        editor[4] != 3 || editor[0x9b] != request.slot) return false;
++    if (!request.editor && editor[5] == 0) {
++        request.editor = editor;
++        editor[5] = 9;
++    }
++    return editor == request.editor && editor[5] >= 9 && editor[5] <= 11;
++}
++
++extern "C" void HunterEditCommit(Byte* editor, Byte* holder) {
++    using namespace HunterEdit;
++    if (request.phase != Phase::Editing) return;
+     request.phase = Phase::Idle;
+-    if (!Wardrobe::Enabled() || !holder || holder != request.holder ||
+-        !editor || editor != request.editor || editor[0x9b] != request.slot ||
+-        At<Word>(holder, selectedSlot) != request.slot ||
+-        holder[firstSummaryFlag + 24 * request.slot] != 0) return true;
++    if (!Wardrobe::Enabled() || !Owns(holder) || !editor || editor != request.editor ||
++        editor != profile.editor || !profile.confirmed || editor[4] != 3 ||
++        editor[5] != 11 || editor[0x9b] != request.slot) return;
+     auto* character = *reinterpret_cast<Byte**>(characterOwner);
+-    auto* avatars = *reinterpret_cast<Byte**>(0x0107d51cu);
+-    auto* avatar = avatars ? At<Byte*>(avatars, 0xc) : nullptr;
+-    auto* params = avatar ? At<Byte*>(avatar, avatarParameters) : nullptr;
+-    if (!character || !params || params[0x34] > 1 ||
+-        At<Word>(character, 0x50) != request.slot) return true;
+-    auto* block = character + 0x58;
+-    if (!MatchesHunter(block, request.slot) || (block[0xcaf3] & 0x80) ||
+-        CheckEquipment(block) != Status::Ready) return true;
+-    const unsigned sex = params[0x34];
+-    Project(block, params);
++    if (!character || At<Word>(character,0x50) != request.slot) return;
++    auto* block = character + 0x5c;
++    if (!MatchesHunter(block,request.slot) || (block[0xcaf3] & 0x80) ||
++        CheckEquipment(block) != Status::Ready) return;
++    bool changed = false;
++    for (unsigned i=0; i<19; ++i) {
++        if (block[0x18+i] != profile.original[i]) return;
++        changed |= profile.original[i] != profile.result[i];
++    }
++    if (!changed) return;
++    const unsigned sex = profile.result[0];
++    for (unsigned i=0; i<19; ++i) block[0x18+i] = profile.result[i];
+     if (sex != request.sex) {
+-        for (unsigned i = 0; i < Wardrobe::maxItems; ++i) Convert(Item(block, i), sex);
+-        for (unsigned kind = 1; kind <= 5; ++kind) Convert(block + 0x40 + 28 * kind, sex);
+-    }
+-    UpdateCard(character + 0x85a5c + request.slot * 0x1200, block);
+-    return true;
+-}
++        for (unsigned i=0; i<Wardrobe::maxItems; ++i) Convert(Item(block,i),sex);
++        for (unsigned kind=1; kind<=5; ++kind) Convert(block+0x40+28*kind,sex);
++    }
++    UpdateCard(character+0x85a60+request.slot*0x1200,block);
++}

@@ -1,0 +1,22 @@
+--- meadow-jpn/MH4GMods.plgInfo
++++ qol-jpn/MH4GMods.plgInfo
+@@ -1,14 +1,14 @@
+ Author: MH4G mod project
+ Version:
+   Major: 1
+-  Minor: 3
+-  Revision: 0
++  Minor: 1
++  Revision: 13
+ Targets:
+   - 0x0011D700
+-Title: MH4G JPN - Modernized v1.3 + Valor test.119
+-Summary: JPN | Native START, Transmog, Valor, QoL, GP, Life and Damage Numbers
++Title: MH4G Mods - GP 0.0.45 + QoL 1.1.13
++Summary: Shared Adapter, Gathering QoL, General QoL, Charge Blade GP and Life Honing.
+ Description: |
+-  MH4G JPN - Modernized v1.3 + Valor test.119. Single Shared Adapter. Local Azahar test.
++  Unified plugin for MH4G JPN v1.2, including GP Circular Effect.
+ Compatibility: Any
+ MemorySize: 5MiB
+ UsePrivateMemory: false

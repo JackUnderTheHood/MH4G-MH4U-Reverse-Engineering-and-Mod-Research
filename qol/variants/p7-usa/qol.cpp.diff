@@ -1,0 +1,23 @@
+--- modernized-usa/source/qol.cpp
++++ p7-usa/source/qol.cpp
+@@ -14,10 +14,6 @@
+ #include "q14_advanced_quests.inc"
+ #include "q16_quest_intro_skip.inc"
+ #include "q15_moving_items.inc"
+-namespace QoL { namespace Q12 { bool AttachSharpenCue(); } }
+-#include "q17_sharpness_hud.inc"
+-#include "q18_directional_control.inc"
+-#include "q19_small_monster_retreat.inc"
+ 
+ namespace QoL {
+ 
+@@ -81,9 +77,6 @@
+     AppendAdvancedQuests(*qol, nativePreimages);
+     AppendQuestIntroSkip(*qol, nativePreimages);
+     MovingItems::Append(*qol, nativePreimages);
+-    SharpnessHud::Append(*qol, nativePreimages);
+-    AppendDirectionalControl(*qol, nativePreimages);
+-    Q19Retreat::AppendSmallMonsterRetreat(*qol, nativePreimages);
+     menu.Append(qol);
+ }
+ 

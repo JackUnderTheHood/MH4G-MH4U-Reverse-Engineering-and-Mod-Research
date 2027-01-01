@@ -1,0 +1,44 @@
+--- a/source/start_menu.hpp
++++ b/source/start_menu.hpp
+@@ -106,7 +106,7 @@
+     Id::Whetstone, Id::SharpeningRoll, Id::Map, Id::TrackingAndCapture, Id::Cold,
+     Id::Heat, Id::Gathering, Id::Combination, Id::Drive, Id::AdvancedQuests,
+     Id::QuestIntroSkip, Id::MovingItems, Id::SharpnessHud, Id::DirectionalControl, Id::SmallMonsterRetreat,
+-    Id::TargetCycle, Id::AllRewards
++    Id::TargetCycle, Id::AllRewards, static_cast<Id>(56)
+ };
+ constexpr unsigned perPage = 8, qolCount = sizeof(qol) / sizeof(Id);
+ constexpr unsigned qolPages = (qolCount + perPage - 1) / perPage;
+@@ -293,6 +293,10 @@
+ }
+ 
+ static const char16_t* Description(unsigned id, unsigned lang) {
++    if(id==56) {
++        static const char16_t* const hint[]={u"一時保存100・登録30",u"临时保存100，登记30"};
++        return hint[lang==2?1:0];
++    }
+     if (SessionChoice(id)) return SessionHint(id, lang);
+     if (id == EffectsFolder) return lang == 2 ? u"设置GP光圈、蓄力斩、\n带瓶挥斧和旋转特效。" : u"GP光輪、溜め斬り、ビンの\n斧振りと盾の回転を設定。";
+     if (id == DamageFolder) return lang == 2 ? u"设置上屏伤害数字的显示、\n字体大小和粗体。" : u"ダメージの表示、文字サイズと\n太さを設定します。";
+@@ -444,6 +448,12 @@
+             continue;
+         }
+         const unsigned id = Item(i);
++        if(id==56) {
++            static const char16_t* const name[]={u"ギルドクエスト数",u"公会任务数量"};
++            OptionText(painted.names[i],panel.names[i],name[lang==2?1:0],white);
++            OptionText(painted.values[i],panel.values[i],TextOf(On,lang),green);
++            continue;
++        }
+         if (SessionChoice(id)) {
+             // Both style labels use the same pending ticket. Preview the
+             // other style going off immediately, even before the pump.
+@@ -589,7 +599,7 @@
+         Sound(4);
+     } else if (keys & 0x10) {
+         const unsigned item = Item(page.row);
+-        if (item == fixedId) return true;  // Read-only, even on activation failure.
++        if (item == fixedId || item==56) return true;  // Read-only, even on activation failure.
+         const bool allowed = SessionChoice(item) ? !Read(request) && SessionValue(item) != NoChoice :
+                              item == Mod ? OpenPanel(ui) :
+                              item >= count || (!Read(request) && (Read(available) & (1u << item)));

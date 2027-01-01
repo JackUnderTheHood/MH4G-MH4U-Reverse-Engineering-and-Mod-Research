@@ -1,0 +1,10 @@
+--- a/source/transmog_unified.cpp
++++ b/source/transmog_unified.cpp
+@@ -42,6 +42,7 @@
+             SharedAdapter::AttachReplay(hook,site.address,site.original[0],
+                                         reinterpret_cast<u32>(site.target));
+     }
++    InstallCabinet();
+     __atomic_store_n(&transmogEnabled, true, __ATOMIC_RELEASE);
+     return true;
+ }

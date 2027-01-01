@@ -1,0 +1,1004 @@
+structure	example	before_use
+struct.adapter.ReplayFrame	SF019	Reconstruct the saved registers and stack for this entry and invocation before reading its snapshot.
+struct.appearance.ArmorDefinition	AF037	Resolve the box slot and its current equipment kind and ID. Recheck the item after sorting, forging or replacement.
+struct.appearance.AvatarParams	AF032	Reacquire the active character, preset and destination on menu entry and again before committing. Keep preview and saved data separate.
+struct.appearance.BookHeader	AF236	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.appearance.CharacterOwner	AF001	Reacquire the active character, preset and destination on menu entry and again before committing. Keep preview and saved data separate.
+struct.appearance.CharacterOwnerJPN	AF002	Reacquire the active character, preset and destination on menu entry and again before committing. Keep preview and saved data separate.
+struct.appearance.CharacterOwnerWestern	AF005	Reacquire the active character, preset and destination on menu entry and again before committing. Keep preview and saved data separate.
+struct.appearance.CharacterSave	AF008	Reacquire the active character, preset and destination on menu entry and again before committing. Keep preview and saved data separate.
+struct.appearance.EquipmentRecord	AF012	Resolve the box slot and its current equipment kind and ID. Recheck the item after sorting, forging or replacement.
+struct.appearance.ItemBoxState	AF167	Resolve the box slot and its current equipment kind and ID. Recheck the item after sorting, forging or replacement.
+struct.appearance.Look	AF241	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.appearance.MTG1	AF209	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.appearance.MTG2	AF217	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.appearance.NativeEditor	AF281	Recheck the interface and input buffer at each open. Drop the old reply after cancel or close.
+struct.appearance.NativeGame	AF273	Reacquire the active character, preset and destination on menu entry and again before committing. Keep preview and saved data separate.
+struct.appearance.NativeKeyboard	AF275	Recheck the interface and input buffer at each open. Drop the old reply after cancel or close.
+struct.appearance.NativePreset	AF185	Reacquire the active character, preset and destination on menu entry and again before committing. Keep preview and saved data separate.
+struct.appearance.OutfitExtra	AF244	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.appearance.SwkbdState	AF286	Recheck the interface and input buffer at each open. Drop the old reply after cancel or close.
+struct.appearance.VLS2	AF230	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.appearance.WardrobeItem	AF227	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.appearance.WeaponDefinition24	AF036	Resolve the box slot and its current equipment kind and ID. Recheck the item after sorting, forging or replacement.
+struct.appearance.WeaponDefinition40	AF035	Resolve the box slot and its current equipment kind and ID. Recheck the item after sorting, forging or replacement.
+struct.catalog.PlayerBody	mh4.field.player.current_hp	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.damage.BuilderNode	DF283	Recheck the current camera, pass and queue generation at the draw. Reacquire the builder before queuing a new frame.
+struct.damage.Carrier	DF102	Take a fresh snapshot at the stated hit or call. Match the target and invocation before joining it to a later store.
+struct.damage.ContributionFrame	DF083	Take a fresh snapshot at the stated hit or call. Match the target and invocation before joining it to a later store.
+struct.damage.CopiedArena	DF223	Check the copied generation, capacity and record boundary before reuse. Reject a reference to a recycled producer slot.
+struct.damage.CopiedRecord	DF225	Check the copied generation, capacity and record boundary before reuse. Reject a reference to a recycled producer slot.
+struct.damage.FontPage	DF176	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.damage.FontPageResource	DF178	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.damage.GlyphRecord	DF167	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.damage.HitRecord	DF064	Take a fresh snapshot at the stated hit or call. Match the target and invocation before joining it to a later store.
+struct.damage.LFDHeader	DF169	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.damage.MonsterActor	DF031	Recheck the quest, roster slot and actor identity after a spawn, transition or removal.
+struct.damage.MonsterModel	DF145	Recheck the quest, roster slot and actor identity after a spawn, transition or removal.
+struct.damage.MonsterState	DF032	Recheck the quest, roster slot and actor identity after a spawn, transition or removal.
+struct.damage.NativeCamera	DF244	Recheck the current camera, pass and queue generation at the draw. Reacquire the builder before queuing a new frame.
+struct.damage.NativeFont	DF174	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.damage.NativeTexture	DF182	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.damage.PalicoManager	DF111	Recheck the quest, roster slot and actor identity after a spawn, transition or removal.
+struct.damage.PalicoState	DF113	Recheck the quest, roster slot and actor identity after a spawn, transition or removal.
+struct.damage.Session	DF131	Recheck stage, area and independent owner after a spawn, transition or removal.
+struct.damage.Renderer	DF202	Recheck the current camera, pass and queue generation at the draw. Reacquire the builder before queuing a new frame.
+struct.damage.ResolverBodyFrame	DF081	Take a fresh snapshot at the stated hit or call. Match the target and invocation before joining it to a later store.
+struct.damage.camera-slot	DF204	Recheck the current camera, pass and queue generation at the draw. Reacquire the builder before queuing a new frame.
+struct.display.HUD	HF032	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.camera	HF068	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.camera-manager	HF062	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.camera-slot	HF063	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.context	HF011	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.desk	HF095	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.glyph-row	HF161	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.display.group	HF012	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.layout	HF008	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.pad	HF035	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.panel-state	HF021	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.renderer	HF077	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.display.texture-descriptor	HF146	Resolve the current font and texture page after a locale, resource or atlas change. Recheck the glyph index and span.
+struct.display.town	HF094	Check which screen, eye, UI state and frame own the sample. Restart the lookup on a layout or scene change.
+struct.extensions.GuildQuestJournal	EXF002	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.extensions.WardrobeItem	EXF022	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.file-types.file.ARC.directory-row	FTF602	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.ARC.header	FTF598	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.CCL.header	FTF741	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.CFL.header	FTF831	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.CTC.header	FTF743	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.EAN.header	FTF734	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.EAN.row	FTF737	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.EFL.header	FTF729	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.EMC.group	FTF634	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.EMC.header	FTF632	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.EMC.row	FTF636	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.EVT.header	FTF842	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.GFD.header	FTF800	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.GII.header	FTF801	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.GMD.header	FTF793	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.GRW.header	FTF672	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.GUI.header	FTF799	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.IPL.directory-row	FTF644	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.IPL.header	FTF637	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.IPL.section	FTF641	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.IPS.directory-row	FTF655	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.IPS.header	FTF646	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.LCM.header	FTF667	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.LMT.clip	FTF717	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.LMT.event-group	FTF726	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.LMT.event-run	FTF728	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.LMT.header	FTF714	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.LMT.track	FTF723	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MADP.header	FTF802	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MEF.header	FTF739	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MFX.header	FTF697	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MOD.draw	FTF684	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MOD.header	FTF675	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MRL.header	FTF687	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MRL.material	FTF694	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MRL.texture	FTF693	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MSS.directory-row	FTF829	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.MSS.header	FTF826	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.PGRS.header	FTF670	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.PTX.header	FTF713	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.REV.header	FTF833	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SAI.header	FTF658	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SBC-FF.BVHC-header	FTF623	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SBC-FF.header	FTF613	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SBC-FF.part	FTF620	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SCD.header	FTF660	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SCST.header	FTF835	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SDL.header	FTF663	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SDST.header	FTF838	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SES.header	FTF823	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SES.record	FTF825	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SIS.header	FTF657	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SNDB.group	FTF813	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SNDB.header	FTF810	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.SREQ.header	FTF815	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.STRQ.header	FTF818	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.TEX.cube	FTF712	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.TEX.header	FTF705	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.TEX.single-face	FTF711	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.XFS.header	FTF840	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.count-8.header	FTF674	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.emd.header	FTF625	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.emd.map-row	FTF628	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.emd.room-row	FTF629	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.etd.header	FTF631	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.lanl.header	FTF776	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.lfd.glyph	FTF761	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.lfd.header	FTF757	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.lmd.descriptor	FTF754	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.lmd.header	FTF746	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.lyt.header	FTF762	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.lyt.node	FTF773	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.skmt.group	FTF788	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.skmt.header	FTF784	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.sksg.header	FTF778	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.skst.header	FTF781	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.file.v005.header	FTF608	Reopen the same version and member. Locate the indicated row from its directory and check its span against the current decoded length.
+struct.file-types.runtime.buffer	FTF858	Recheck position, available bytes and the current backing after refill, replacement or rewind.
+struct.file-types.runtime.descriptor	FTF844	Recheck position, available bytes and the current backing after refill, replacement or rewind.
+struct.file-types.runtime.rEnemyCmd	FTF866	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.rEnemyData	FTF868	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.rEnemyDtBasePos	FTF876	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.rGUIMessage	FTF883	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.rLtProceduralTexture	FTF882	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.rLtSoundSourceADPCM	FTF870	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.rQuestData	FTF864	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.rTexture	FTF881	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.file-types.runtime.resource-base	FTF850	Reacquire the object after a failed load, reset or release. Recheck counts before following pointers that may retain old values.
+struct.guard.GP-settings-mask	GF129	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.guard.collision-manager	GF081	Check the contact, actor pair and action on this callback. Capture again on the next hit, including multi-hit moves.
+struct.guard.collision-record	GF080	Check the contact, actor pair and action on this callback. Capture again on the next hit, including multi-hit moves.
+struct.guard.context	GF023	Check the contact, actor pair and action on this callback. Capture again on the next hit, including multi-hit moves.
+struct.guard.entity-state	GF100	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.guard.motion-bank	GF151	Identify the actor, layer, clip and tick. Reacquire pointers and clock values when the clip loops, blends or changes.
+struct.guard.motion-layer	GF146	Identify the actor, layer, clip and tick. Reacquire pointers and clock values when the clip loops, blends or changes.
+struct.guard.motion-resource	GF153	Identify the actor, layer, clip and tick. Reacquire pointers and clock values when the clip loops, blends or changes.
+struct.guard.player	GF005	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.guard.stage-object	GF027	Check the contact, actor pair and action on this callback. Capture again on the next hit, including multi-hit moves.
+struct.guard.state	GF028	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.guard.type-3-object	GF069	Check the contact, actor pair and action on this callback. Capture again on the next hit, including multi-hit moves.
+struct.hunters.GaugeMarker	HSF066	Recheck the active HUD owner and current draw pass after entry, exit or a screen change.
+struct.hunters.GaugeTransform	HSF064	Recheck the active HUD owner and current draw pass after entry, exit or a screen change.
+struct.hunters.HunterGateManager	HSF051	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.hunters.HunterSession	HSF024	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.hunters.Player	HSF021	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.hunters.PlayerBody	HSF026	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.hunters.PlayerWork	HSF041	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.hunters.QuestHud	HSF057	Recheck the active HUD owner and current draw pass after entry, exit or a screen change.
+struct.layouts.EquipmentRecord	LYF015	Resolve the box slot and its current equipment kind and ID. Recheck the item after sorting, forging or replacement.
+struct.layouts.PlayerBody	LYF011	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.layouts.PlayerWork	LYF019	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.layouts.SharpnessEndpoints	LYF018	Resolve the equipped weapon and its table again after equipment or modifier changes. Read the gauge at the same action phase.
+struct.layouts.SharpnessLookup	LYF016	Resolve the equipped weapon and its table again after equipment or modifier changes. Read the gauge at the same action phase.
+struct.layouts.VFT1-edit	LYF033	Check the table version and stage. Revalidate all edit words in the current resource before applying or reversing a change.
+struct.layouts.VFT1-header	LYF031	Check the table version and stage. Revalidate all edit words in the current resource before applying or reversing a change.
+struct.layouts.VLS1	LYF021	Verify the format, owner and bank generation again after a character change or a commit. Use the stride for this version.
+struct.layouts.WeaponDefinition24	LYF012	Resolve the box slot and its current equipment kind and ID. Recheck the item after sorting, forging or replacement.
+struct.life.FrameRate	LF029	Reacquire the hunter, equipment and current session. Check timing against the active rate before comparing effects.
+struct.life.body	LF039	Reacquire the hunter, equipment and current session. Check timing against the active rate before comparing effects.
+struct.life.event	LF012	Match the active hit, source and target at this call. Discard stack and temporary addresses on return.
+struct.life.player	LF003	Reacquire the hunter, equipment and current session. Check timing against the active rate before comparing effects.
+struct.life.resolver-stack	LF066	Match the active hit, source and target at this call. Discard stack and temporary addresses on return.
+struct.life.resource	LF145	Reacquire the hunter, equipment and current session. Check timing against the active rate before comparing effects.
+struct.life.source	LF049	Match the active hit, source and target at this call. Discard stack and temporary addresses on return.
+struct.life.target-state	LF071	Match the active hit, source and target at this call. Discard stack and temporary addresses on return.
+struct.life.type1C-emitter	LF087	Match the active hit, source and target at this call. Discard stack and temporary addresses on return.
+struct.life.weapon-state	LF024	Reacquire the hunter, equipment and current session. Check timing against the active rate before comparing effects.
+struct.maps.ARC-entry	MF002	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.EMD-area-entry	MF145	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.EMD-header	MF144	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.IPS-fixed-row	MF121	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.IPS-group-location	MF124	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.IPS-resource	MF119	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.MOD-bounds	MF023	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.MOD-draw	MF013	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.MOD-header	MF009	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.MOD-vertex	MF020	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SBC-face	MF040	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SBC-header	MF029	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SBC-link	MF038	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SBC-part	MF034	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SIS-arrival	MF104	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SIS-decoded-record	MF110	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SIS-exit	MF105	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SIS-record	MF102	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.SIS-resource	MF107	Identify the map, file version and row base. Recompute indices against the new resource on reload or area change.
+struct.maps.VFT1-record	MF220	Check the table version and stage. Revalidate all edit words in the current resource before applying or reversing a change.
+struct.maps.actor-state	MF090	Resolve the active area and candidate on each query. Check membership and validity before following a previous contact.
+struct.maps.collision-manager	MF054	Resolve the active area and candidate on each query. Check membership and validity before following a previous contact.
+struct.maps.collision-record	MF048	Resolve the active area and candidate on each query. Check membership and validity before following a previous contact.
+struct.maps.gather-manager	MF133	Resolve the active area and candidate on each query. Check membership and validity before following a previous contact.
+struct.maps.gather-record	MF134	Resolve the active area and candidate on each query. Check membership and validity before following a previous contact.
+struct.maps.query-context	MF058	Resolve the active area and candidate on each query. Check membership and validity before following a previous contact.
+struct.maps.quest-manager	MF173	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.maps.quest-resource	MF231	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.maps.quest-row	MF140	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.maps.quest-v005	MF226	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.maps.route-manager	MF111	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.maps.session	MF216	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.maps.stage	MF049	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.maps.wall-context	MF092	Resolve the active area and candidate on each query. Check membership and validity before following a previous contact.
+struct.methods.AccessorInput	XF044	Reconstruct this invocation from the original fixture or call site. Treat sample addresses as local to that test.
+struct.methods.ArenaManager	XF063	Reconstruct this invocation from the original fixture or call site. Treat sample addresses as local to that test.
+struct.methods.LeafInput	XF018	Reconstruct this invocation from the original fixture or call site. Treat sample addresses as local to that test.
+struct.methods.RenderContext	XF071	Reconstruct this invocation from the original fixture or call site. Treat sample addresses as local to that test.
+struct.monsters.monster_ai_state	IF011	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.monsters.monster_manager	IF002	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.monsters.monster_owner	IF004	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.monsters.monster_resource_record	IF072	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.motion.MotionActor	MCF011	Identify the actor, layer, clip and tick. Reacquire pointers and clock values when the clip loops, blends or changes.
+struct.motion.MotionEventSource	MCF031	Identify the actor, layer, clip and tick. Reacquire pointers and clock values when the clip loops, blends or changes.
+struct.motion.motion-layer	MCF017	Identify the actor, layer, clip and tick. Reacquire pointers and clock values when the clip loops, blends or changes.
+struct.native.EquipmentPreset	NDF041	Bind the current selection and slot at menu entry. Recheck row indices on move, save or clear.
+struct.native.GuildListDescriptor	NDF047	Resolve the list owner, data pointer and count again after a guild list operation or a character change.
+struct.native.PresetMenu	NDF044	Bind the current selection and slot at menu entry. Recheck row indices on move, save or clear.
+struct.performance.alternate-parent	PF062	Resolve the current parent and child independently after a resource load or cleanup. Compare runs at the same stage.
+struct.performance.native-resource	PF065	Resolve the current parent and child independently after a resource load or cleanup. Compare runs at the same stage.
+struct.performance.texture	PF076	Resolve the current parent and child independently after a resource load or cleanup. Compare runs at the same stage.
+struct.qol.BattleHud	QF253	Recheck the active HUD owner and current draw pass after entry, exit or a screen change.
+struct.qol.Camera	QF257	Recheck the active HUD owner and current draw pass after entry, exit or a screen change.
+struct.qol.CharacterOwnerJPN	QF267	Revalidate the character, active list and count after a save or menu operation. Check plugin data against its own current version.
+struct.qol.EffectOwnerObject	QF165	Read again for this event or input frame and control mode. Reacquire the owner after a scene switch.
+struct.qol.EventDemo	QF250	Read again for this event or input frame and control mode. Reacquire the owner after a scene switch.
+struct.qol.GameControl	QF251	Read again for this event or input frame and control mode. Reacquire the owner after a scene switch.
+struct.qol.GatheringManager	QF057	Match the current quest, area, panel or node on each transition. Reacquire the selection before using a row.
+struct.qol.GatheringNode	QF058	Match the current quest, area, panel or node on each transition. Reacquire the selection before using a row.
+struct.qol.GuildQuestCounterMenu	QF370	Revalidate the character, active list and count after a save or menu operation. Check plugin data against its own current version.
+struct.qol.GuildQuestDescriptor	QF365	Revalidate the character, active list and count after a save or menu operation. Check plugin data against its own current version.
+struct.qol.GuildQuestJournal	QF375	Revalidate the character, active list and count after a save or menu operation. Check plugin data against its own current version.
+struct.qol.GuildQuestRecord	QF362	Revalidate the character, active list and count after a save or menu operation. Check plugin data against its own current version.
+struct.qol.MapBackgroundCache	QF005	Recheck the active HUD owner and current draw pass after entry, exit or a screen change.
+struct.qol.MonsterManager	QF311	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.qol.MonsterOwner	QF312	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.qol.MonsterState	QF259	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.qol.NativePad	QF252	Read again for this event or input frame and control mode. Reacquire the owner after a scene switch.
+struct.qol.Player	QF046	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.qol.PlayerBody	QF049	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.qol.PlayerWork	QF012	Follow the current local player and body again after a session, area or actor change. Check the work pointer separately.
+struct.qol.Q22-character-owner	QF358	Revalidate the character, active list and count after a save or menu operation. Check plugin data against its own current version.
+struct.qol.QoLSwitchRecord	QF031	Revalidate the character, active list and count after a save or menu operation. Check plugin data against its own current version.
+struct.qol.QuestHud	QF163	Recheck the active HUD owner and current draw pass after entry, exit or a screen change.
+struct.qol.QuestResult	QF260	Match the current quest, area, panel or node on each transition. Reacquire the selection before using a row.
+struct.qol.QuestWorld	QF065	Match the current quest, area, panel or node on each transition. Reacquire the selection before using a row.
+struct.qol.RewardCell	QF265	Match the current quest, area, panel or node on each transition. Reacquire the selection before using a row.
+struct.qol.SpawnRecord	QF338	Recheck the manager, slot, active state and actor key after spawn, area change, removal or slot reuse. Resolve the resource separately.
+struct.qol.WorldZone	QF258	Match the current quest, area, panel or node on each transition. Reacquire the selection before using a row.
+struct.quests.IntroFlagOwner	QNF066	Use the current intro or result invocation. Revalidate the owner at each transition, including early exits and skips.
+struct.quests.QuestIntroWork	QNF060	Use the current intro or result invocation. Revalidate the owner at each transition, including early exits and skips.
+struct.quests.QuestResult	QNF045	Use the current intro or result invocation. Revalidate the owner at each transition, including early exits and skips.
+struct.quests.QuestSession	QNF056	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.quests.quest-manager	QNF031	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.quests.quest-resource	QNF034	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.quests.quest-v005	QNF054	Follow the active manager and current resource on selection, departure and return. Reacquire the member if the stage or ID changes.
+struct.recovery.backend	CF010	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.bank	CF052	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.camera_slot	CF130	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.clock	CF028	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.manager	CF041	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.outer	CF051	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.q	CF009	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.renderer	CF062	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.scratch	CF023	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.shader_metadata	CF035	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.shader_record	CF118	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.recovery.text_record	CF093	Recheck parent identity, current generation and completion before recycling memory. Quarantine unresolved references across reset.
+struct.renderer.Q	TF106	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.consumer	TF088	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.default_manager	TF032	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.descriptor	TF066	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.entry	TF075	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.format_input	TF125	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.geometry_binding	TF181	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.glyph	TF145	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.glyph_input	TF141	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.glyph_record	TF147	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.hud_page	TF028	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.manager	TF045	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.native_scratch	TF173	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.packet	TF070	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.private_scratch	TF186	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.record_context	TF142	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.renderer	TF033	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.renderer.shader_resource	TF024	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.character-layout	TF009	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.unit3_object	TF118	Revalidate the binding and owning resource for each draw and after font or shader replacement.
+struct.renderer.wrapper	TF183	Identify the frame, queue and producer. Check consumer completion before recycling an entry or a scratch span.
+struct.resources.lmd-descriptor	BF029	Resolve this file version, language and member before indexing a nested row. Check the row against the decoded buffer.
+struct.resources.lmt-clip	BF041	Resolve this file version, language and member before indexing a nested row. Check the row against the decoded buffer.
+struct.resources.lmt-track	BF042	Resolve this file version, language and member before indexing a nested row. Check the row against the decoded buffer.
+struct.resources.lyt-header	BF019	Resolve this file version, language and member before indexing a nested row. Check the row against the decoded buffer.
+struct.resources.lyt-record	BF015	Resolve this file version, language and member before indexing a nested row. Check the row against the decoded buffer.
+struct.resources.lyt-sprite	BF023	Resolve this file version, language and member before indexing a nested row. Check the row against the decoded buffer.
+struct.resources.lyt-text	BF018	Resolve this file version, language and member before indexing a nested row. Check the row against the decoded buffer.
+struct.ring.actor	RF131	Join the owner and activation to a single effect generation. Recheck attachment, phase and expiry before sampling again.
+struct.ring.animation-state	RF038	Join the owner and activation to a single effect generation. Recheck attachment, phase and expiry before sampling again.
+struct.ring.compact-transform	RF090	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.draw-context	RF158	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.effect-model	RF157	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.effect-owner	RF087	Join the owner and activation to a single effect generation. Recheck attachment, phase and expiry before sampling again.
+struct.ring.effect-request	RF028	Join the owner and activation to a single effect generation. Recheck attachment, phase and expiry before sampling again.
+struct.ring.efl-header	RF051	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.generator	RF075	Join the owner and activation to a single effect generation. Recheck attachment, phase and expiry before sampling again.
+struct.ring.mh-filter	RF200	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.model-descriptor	RF055	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.particle-instance	RF096	Join the owner and activation to a single effect generation. Recheck attachment, phase and expiry before sampling again.
+struct.ring.player	RF008	Join the owner and activation to a single effect generation. Recheck attachment, phase and expiry before sampling again.
+struct.ring.proof-effect-record	RF004	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.render-context	RF159	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.render-owner	RF216	Identify the model, layer, material and pass before comparing samples. Reacquire them after a scene or resource change.
+struct.ring.sound-request-row	RF188	Recheck the request, selected bank and voice after replacement or stop. Keep the request distinct from playback.
+struct.ring.sound-voice	RF187	Recheck the request, selected bank and voice after replacement or stop. Keep the request distinct from playback.
+struct.ring.tied-sound-record	RF164	Recheck the request, selected bank and voice after replacement or stop. Keep the request distinct from playback.
+struct.valor.MHXX_HDP	VF107	Verify the source game and member revision before reading the comparison record.
+struct.valor.body	VF011	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.valor.collision	VF110	Check the contact, actor pair and action on this callback. Capture again on the next hit, including multi-hit moves.
+struct.valor.hit	VF042	Check the contact, actor pair and action on this callback. Capture again on the next hit, including multi-hit moves.
+struct.valor.player	VF006	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.valor.profile	VF041	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.valor.weapon	VF014	Check the current character and action mode again when switching loadout or action. Keep body and weapon work separate.
+struct.programs.EnemyResourceManager	EPF013	Look up the manager again when a quest loads. Check slot availability separately from retained handle capacity.
+struct.programs.EnemyResourceSlot	EPF016	Compare the key and occupied byte again after any load. Check the command handle and generation before following a program.
+struct.programs.monster_ai_state	EPF017	After slot reuse, override replacement or a new action, reacquire state, program, entry and cursor together.
+struct.programs.file.EMC.header	EPF033	Read the current decompressed member. Validate the directory and row span before following the payload or its next aligned neighbor.
+struct.programs.file.EMC.group	EPF034	Read the current decompressed member. Validate the directory and row span before following the payload or its next aligned neighbor.
+struct.programs.file.EMC.row	EPF035	Read the current decompressed member. Validate the directory and row span before following the payload or its next aligned neighbor.
+struct.selection.monster_ai_state	SEF008	Acquire the live state behind the current actor. Check the root and active cursor again after a mode change or a program call.
+struct.scores.monster_ai_state	SCF011	Regain the current actor and state after a roster change. Snapshot the cursor, two masks, two sets of scores and descriptors at the same decision.
+struct.scores.HunterBody	SCF014	Follow the current hunter +0xE30 after registry validation. Check the area and identity again.
+struct.scores.SecondaryState	SCF015	Use the secondary roster, validate the current area and refresh after slot changes.
+struct.scores.MonsterOwner	SCF020	Keep the owner and state apart. Recheck step before each update.
+struct.scores.TuneRoot	SCF022	Resolve the tune root after publication and again after override changes.
+struct.scores.file.ETD.header	SCF055	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.ETD.threshold	SCF057	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.ETD.profiles	SCF059	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.ETD.profile	SCF060	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.ETD.cutoffs	SCF063	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.ETD.rates	SCF064	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.ETD.increments	SCF065	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.EMD.header	SCF066	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.scores.file.EMD.duration	SCF067	Read this revision and check each pointer span and alignment again. The native reader replaces nonzero offsets with runtime pointers.
+struct.ecology.monster_ai_state	ECF012	Resolve the actor state through the current +0xE28. Recheck the slot, room and transition flag together after any roster change.
+struct.ecology.SceneDrawContext	ECF045	Resolve the program-specific global again on scene change. Hold other draws fixed before testing a residue.
+struct.ecology.file.EMD.header	ECF047	Use the owning member and the scene bound. Validate all spans and sentinel rows before following a reference or editing a field.
+struct.ecology.file.EMD.scene	ECF049	Use the owning member and the scene bound. Validate all spans and sentinel rows before following a reference or editing a field.
+struct.ecology.file.EMD.residence	ECF051	Use the owning member and the scene bound. Validate all spans and sentinel rows before following a reference or editing a field.
+struct.ecology.file.ETD.header	ECF057	Use the owning member and the scene bound. Validate all spans and sentinel rows before following a reference or editing a field.
+struct.ecology.file.EMD.graph	ECF058	Use the owning member and the scene bound. Validate all spans and sentinel rows before following a reference or editing a field.
+struct.ecology.file.EMD.distances	ECF059	Use the owning member and the scene bound. Validate all spans and sentinel rows before following a reference or editing a field.
+struct.vitality.monster_ai_state	VTF003	Verify the current actor and state, then separate entry value, intermediate stores, helper return and later caller decisions.
+struct.vitality.quest-manager	VTF016	Check the live manager and the quest handle first. The two Western displacements vary by field. They cannot all be shifted by four.
+struct.vitality.file.ETD.header	VTF039	Read the correct ETD revision. Check all file offsets and reload the current tuning root on actor replacement.
+struct.vitality.file.ETD.status	VTF040	Read the correct ETD revision. Check all file offsets and reload the current tuning root on actor replacement.
+struct.vitality.file.ETD.health	VTF043	Read the correct ETD revision. Check all file offsets and reload the current tuning root on actor replacement.
+struct.families.monster_manager	FCF003	Read the live roster slot again. Resolve the active actor and state separately and discard any stale table or key on replacement.
+struct.families.monster_owner	FCF005	Read the live roster slot again. Resolve the active actor and state separately and discard any stale table or key on replacement.
+struct.families.monster_ai_state	FCF007	Read the live roster slot again. Resolve the active actor and state separately and discard any stale table or key on replacement.
+struct.exits.monster_ai_state	XGF015	Reacquire the actor and record under the same manager. A reused slot, key or address alone cannot identify a continuing attempt.
+struct.exits.monster_owner	XGF029	Read the current instance from a live manager slot again before interpreting either scale output.
+struct.exits.SpawnRecord	XGF024	Reacquire the actor and record under the same manager. A reused slot, key or address alone cannot identify a continuing attempt.
+struct.exits.Q19-attempt	XGF051	Private to the linked mod. Discard at a manager reset or actor publication. No field is a game save offset.
+struct.placements.quest-manager	PXF013	Match the loaded member, group and session. A reused record or slot may point to a different instance.
+struct.placements.PlacementDescriptor	PXF017	Match the loaded member, group and session. A reused record or slot may point to a different instance.
+struct.placements.PlacementPacket	PXF026	The pointer passed to the factory belongs to the caller stack. Copy the needed fields before return.
+struct.placements.monster_ai_state	PXF022	Match the loaded member, group and session. A reused record or slot may point to a different instance.
+struct.placements.quest-v005	PXF036	Offsets in the reviewed stock members. Check every member, relative base, stride and terminator again after editing.
+struct.placements.quest-row	PXF038	Offsets in the reviewed stock members. Check every member, relative base, stride and terminator again after editing.
+struct.placements.EMD-header	PXF047	Offsets in the reviewed stock members. Check every member, relative base, stride and terminator again after editing.
+struct.placements.EMD-placement-defaults	PXF048	Offsets in the reviewed stock members. Check every member, relative base, stride and terminator again after editing.
+struct.placements.EMD-room-default	PXF049	Offsets in the reviewed stock members. Check every member, relative base, stride and terminator again after editing.
+struct.timing.WesternMainService	TKF013	Check the locale and the successful extra allocation. Japanese +0x2C4 already has another owner.
+struct.timing.MainService	TKF009	Reacquire the main pointer and verify the installed table and child after construction. Distinguish the two sides of the update call.
+struct.notes.GuideMenu	HNTF008	Verify the loaded guide, its archive lifetime, current page and regional layout before following the handle or reusing a node.
+struct.notes.GuideState	HNTF012	Verify the loaded guide, its archive lifetime, current page and regional layout before following the handle or reusing a node.
+struct.notes.GuideHandle	HNTF017	Verify the loaded guide, its archive lifetime, current page and regional layout before following the handle or reusing a node.
+struct.notes.GuideCursor	HNTF018	Verify the loaded guide, its archive lifetime, current page and regional layout before following the handle or reusing a node.
+struct.notes.LayoutManager	HNTF019	Verify the loaded guide, its archive lifetime, current page and regional layout before following the handle or reusing a node.
+struct.notes.DiagramNode	HNTF021	Verify the loaded guide, its archive lifetime, current page and regional layout before following the handle or reusing a node.
+struct.notes.GuideLabel	HNTF022	Verify the loaded guide, its archive lifetime, current page and regional layout before following the handle or reusing a node.
+struct.notes.file.lyt.node	HNTF026	Check the version, group, key and bounded name within the same decompressed member.
+struct.contacts.contact-manager	CTF017	Rebuild the shapes before matching. Counts and list heads belong to a manager instance.
+struct.contacts.collision-event	CTF021	Use a current linked collision node. A retained pointer or flag from an earlier pass can be stale.
+struct.contacts.monster_ai_state	CTF023	Reacquire the current monster state through actor +0xE28. Check activity, lifecycle, room and the body list separately.
+struct.contacts.cached-contact-shape	CTF059	Use the current bank tag before reading the payload. A clear can preserve every other byte.
+struct.contacts.monster-body-shape-row	CTF068	Start at the current monster list and check for a terminator before using either mask. Keep its row address separate from the transformed shape.
+struct.contacts.hunter-contact-state	CTF100	Resolve the hunter contact pointer at actor +0xA29C before each pass. Never reuse across slot changes.
+struct.contacts.companion-contact-state	CTF104	Resolve the companion contact pointer at actor +0x3C78 before each pass. Never reuse across slot changes.
+struct.contacts.recent-contact-IDs	CTF106	Bind the first byte to the current target cursor. Use a valid per-actor base and preserve the byte at +1.
+struct.impacts.monster_ai_state	IMF022	Follow actor +0xE28 anew, then check setup, form, selected tuning object and lifecycle.
+struct.impacts.monster-actor	IMF025	Check the active actor, family dispatch and current action.
+struct.impacts.monster-scaling-row	IMF028	Use the correct global table and the selector for the operation being measured.
+struct.impacts.file.EMD.header	IMF030	Use the unrelocated version-one EMD buffer and a bounded pointer reader.
+struct.impacts.file.ETD.header	IMF033	Start at the ETD signature. The loaded tuning pointer starts sixteen bytes later.
+struct.impacts.file.ETD.part	IMF039	Follow ETD +0x14 and select one of the eight ten-byte rows.
+struct.impacts.monster-part-counters	IMF042	Select one of eight six-byte records in a fresh actor state. Honor both halfword signs.
+struct.impacts.monster-body-shape-row	IMF037	Use a complete 44-byte body record before the terminator. Check list and index separately.
+struct.impacts.file.quest.first	IMF046	Follow the first relative pointer in a complete quest member. Check eligibility in the target program.
+struct.impacts.collision-event	IMF089	Bind the live hit event. Check the emitter selector, active flags and contact stage.
+struct.impacts.hunter-combat-base	IMF092	Use the pointer at actor +0xA29C. Do not confuse it with state reached through +0xE30.
+struct.impacts.active-zone-row	IMF096	Follow the selected pointer after checking the current actor and valid body zone.
+struct.ailments.monster_ai_state	AMF011	Check the state pointer at actor +0xE28. Recheck the current tune and status phase.
+struct.ailments.file.ETD.poison	AMF020	Read a complete bounded parameter record before interpreting the signed values.
+struct.ailments.file.ETD.blast	AMF024	Read a complete bounded parameter record before interpreting the signed values.
+struct.ailments.file.ETD.header	AMF023	Use ETD file coordinates. The live parameter base begins sixteen bytes later.
+struct.ailments.file.ETD.blast-attachment	AMF066	Read the row at blast header +16 plus twenty times the slot.
+struct.ailments.model-joint-slot	AMF070	Resolve the current remap and bank, then check the key and slot before copying a vector.
+struct.ailments.session-state	AMF071	Follow the current session global. Confirm the stage and area at the time of the request.
+struct.projectiles.session-state	PJF011	Dereference the session global again after a transition. Read the full word for equality.
+struct.projectiles.quest-manager	PJF008	Select the regional quest manager and the current quest member before reading these bytes.
+struct.projectiles.PlayerBody	PJF015	Check hunter identity first and reacquire the body at actor +0xE30.
+struct.projectiles.hunter-manager	PJF016	Check the current session mode and count. Do not use an area as the entry number.
+struct.projectiles.file.quest.member	PJF018	Use the start of the complete unrelocated member for this offset.
+struct.projectiles.file.quest.first	PJF019	Follow the member first word and check the span of that directory.
+struct.projectiles.type-22-carrier	PJF031	Check the carrier vtable and type before the subtype and current owner. Do not reuse a retired parent.
+struct.effects.motion-effect-resource	MXF006	Validate the handle against the active monster slot and its table. Release can invalidate every row.
+struct.effects.file.MEF.row	MXF012	Require a 12-byte header and a complete 72-byte span for every advertised row.
+struct.effects.loaded-motion-effect-row	MXF017	Verify the handle, reverse index and table entry before adding eight for the payload.
+struct.effects.EnemyResourceSlot	MXF027	Verify the selected species, populated marker and request type. Command and effect handles are separate.
+struct.effects.motion-effect-context	MXF028	Check a live owner before following either resource. Recheck retained slots after each dispatch pass.
+struct.owners.effect-request-packet	ORF008	Recreate the packet using the current constructor. Confirm the selected parent type and guard optional fields.
+struct.owners.composite-effect-owner	ORF060	Use the concrete table made by J12-22251 and check the serial, resource and current lifecycle before following links.
+struct.owners.effect-transform-member	ORF077	Read the transform count and base from the same initialized owner, then check the source descriptor for this member.
+struct.owners.effect-manager	ORF044	Validate a fresh manager table and owner pointer. A zero byte count alone can describe a full table.
+struct.owners.group-manager	ORF046	Use the correct manager instance, a valid group and a currently linked node. Bound the count against actual storage.
+struct.owners.group-node	ORF048	Use the correct manager instance, a valid group and a currently linked node. Bound the count against actual storage.
+struct.dependencies.effect-list-resource	EDF009	Preserve the effective resource, the correct class, the allocation prefix and the current loaded counts. Stop before cleanup.
+struct.dependencies.file.EFL.header	EDF017	Check the magic, revision, declared size and both counts before following any offsets. Other revisions need their own checks.
+struct.dependencies.file.EFL.row	EDF020	Start after the 48-byte EFL header. Bound the directory and transform table against the supplied payload before following high-24-bit offsets.
+struct.dependencies.live-EFL-dependency-row	EDF025	Preserve the effective resource, the correct class, the allocation prefix and the current loaded counts. Stop before cleanup.
+struct.generators.effect-manager	GNF003	Validate the current manager and concrete owner slot before testing a row. Keep manager flags separate from owner masks.
+struct.generators.effect-runtime-row	GNF004	Read a live row from EFL +0x70 only while the resource still owns the array. Respect the 56-byte stride.
+struct.generators.composite-effect-owner	GNF008	Use the current resource, both counts and the selected generator table. Check the nested pointers before following them.
+struct.generators.effect-transform-member	GNF022	Distinguish the aggregate construction from the indexed path. Stop at the actual member count and allocation lifetime.
+struct.generators.effect-generator	GNF027	Use the current resource, both counts and the selected generator table. Check the nested pointers before following them.
+struct.mounts.mounted-effect-owner	GCF013	Check the concrete owner and mounted route, confirm which parent is active and reacquire the resource before following links.
+struct.mounts.effect-transform	GCF019	Verify the loaded transform descriptor, test its flags and retain the member until the side allocation is released.
+struct.mounts.effect-manager	GCF023	Reacquire the effect manager. The address and contents change over time. The two sources are tested with synthetic values only.
+struct.mounts.model-generator	GCF028	Validate the type 5 table, original EFL row, successful ordinal and corresponding descriptor before applying any stride formula.
+struct.optics.rotation-actor	LQF012	Confirm the live actor type, current order, quaternion and parent state at the same update. Avoid a round trip at a pole.
+struct.optics.updating-effect-owner	LQF014	Confirm the live actor type, current order, quaternion and parent state at the same update. Avoid a round trip at a pole.
+struct.optics.effect-parent	LQF016	Confirm the live actor type, current order, quaternion and parent state at the same update. Avoid a round trip at a pole.
+struct.optics.device-command-cache	LQF046	Identify the current command owner, job ordinal, mapped extent and remaining bytes. Do not carry a previous frame cursor forward.
+struct.optics.native-command-context	LQF050	Identify the current command owner, job ordinal, mapped extent and remaining bytes. Do not carry a previous frame cursor forward.
+struct.screens.property-node	SDF010	Check which descriptor constructor wrote the node. Only use fields initialized for this kind and follow links from the current chain.
+struct.screens.display-device	SDF025	Identify the current device and the exact property callback. Record both words around application and compare them with the subsequent transfer and publication.
+struct.screens.transfer-writer-context	SDF067	Take the command cursor and key array from the same context before the producer increments the count. Check both capacities.
+struct.screens.display-surface-descriptor	SDF077	Use one bank and slot with the format from the same descriptor. A second transfer does not guarantee a distinct eye pointer.
+struct.screens.CPU-screen-publication	SDF080	Acquire the display table and check the selector and changed byte together. The slot is a CPU request, not a completion fence.
+struct.filters.stereo-work-area	FAF010	Confirm the eye, coordinate convention and matrix stage. Keep the raw configuration sample separate from the applied display word.
+struct.filters.viewport-slot	FAF017	Confirm the eye, coordinate convention and matrix stage. Keep the raw configuration sample separate from the applied display word.
+struct.filters.view-draw-context	FAF019	Capture the current target, pass bits, state depth and sort key together. Wait for this specific context to produce its own records.
+struct.filters.scene-filter-instance	FAF046	Confirm the selected observer, actual stage and preset before comparing the four output colors with the vertex bytes.
+struct.filters.shader-descriptor	FAF059	Resolve the token against the current table and check that base plus variant has a valid program pointer.
+struct.filters.scene-preset-table	FAF063	Use a constructed table and restrict the index to zero through 31. Inspect the slot after selection and before the draw.
+struct.letters.file.lfd.header	GUF005	Keep row order. Confirm the same member, update layer, locale and page names before indexing it. Check the texture window independently.
+struct.letters.file.lfd.page	GUF010	Keep row order. Confirm the same member, update layer, locale and page names before indexing it. Check the texture window independently.
+struct.letters.file.lfd.glyph	GUF011	Keep row order. Confirm the same member, update layer, locale and page names before indexing it. Check the texture window independently.
+struct.letters.text-measurement	GUF038	Start with a current retained font and a bounded text run. Recapture the inline row after a default change and recheck loaded pointers after any font replacement.
+struct.letters.loaded-font	GUF035	Start with a current retained font and a bounded text run. Recapture the inline row after a default change and recheck loaded pointers after any font replacement.
+struct.letters.font-slots	GUF034	Start with a current retained font and a bounded text run. Recapture the inline row after a default change and recheck loaded pointers after any font replacement.
+struct.letters.character-layout	GUF057	Check the font slot, style base, writable chain and number of nodes per input. Measure pen movement and emitted extents separately.
+struct.letters.character-style	GUF071	Check the font slot, style base, writable chain and number of nodes per input. Measure pen movement and emitted extents separately.
+struct.letters.character-node	GUF075	Check the font slot, style base, writable chain and number of nodes per input. Measure pen movement and emitted extents separately.
+struct.letters.character-leaf	GUF077	Check the font slot, style base, writable chain and number of nodes per input. Measure pen movement and emitted extents separately.
+struct.letters.loaded-page	GUF083	Check the font slot, style base, writable chain and number of nodes per input. Measure pen movement and emitted extents separately.
+struct.drawing.leaf-body	DPF008	Recheck the source base, output stride, ordinal, anchor and extent bit. A matching CPU record alone does not identify its destination surface.
+struct.drawing.HUD-record	DPF013	Recheck the source base, output stride, ordinal, anchor and extent bit. A matching CPU record alone does not identify its destination surface.
+struct.drawing.HUD-target	DPF017	Recheck the source base, output stride, ordinal, anchor and extent bit. A matching CPU record alone does not identify its destination surface.
+struct.drawing.draw-span	DPF029	Confirm the active packet type, device, current ordinal and both texture channels. Count emitted groups independently of attempted leaves.
+struct.drawing.HUD-node	DPF037	Confirm the active packet type, device, current ordinal and both texture channels. Count emitted groups independently of attempted leaves.
+struct.drawing.HUD-leaf	DPF038	Confirm the active packet type, device, current ordinal and both texture channels. Count emitted groups independently of attempted leaves.
+struct.drawing.HUD-caller	DPF040	Confirm the active packet type, device, current ordinal and both texture channels. Count emitted groups independently of attempted leaves.
+struct.drawing.draw-packet	DPF041	Confirm the active packet type, device, current ordinal and both texture channels. Count emitted groups independently of attempted leaves.
+struct.drawing.material-variant	DPF064	Check material, variant selection and the active value table. Zero selectors skip individual updates.
+struct.drawing.draw-context	DPF051	Check frame identity, allocation result and which dirty word changed. A cached command can outlive the values used to build it.
+struct.drawing.draw-entry	DPF078	Use the active array returned by the final sort and its used count. A packet pointer is valid only for the associated command interval.
+struct.combiner.program-record	COF007	Check both copy flags, counts and the variable slot range. Resolve the current program and override pointers before the draw. Do not infer rendered colors from a packed field.
+struct.combiner.override-descriptor	COF004	Check both copy flags, counts and the variable slot range. Resolve the current program and override pointers before the draw. Do not infer rendered colors from a packed field.
+struct.combiner.override-command	COF015	Check both copy flags, counts and the variable slot range. Resolve the current program and override pointers before the draw. Do not infer rendered colors from a packed field.
+struct.combiner.long-state-copy	COF020	Check both copy flags, counts and the variable slot range. Resolve the current program and override pointers before the draw. Do not infer rendered colors from a packed field.
+struct.combiner.short-state-copy	COF018	Check both copy flags, counts and the variable slot range. Resolve the current program and override pointers before the draw. Do not infer rendered colors from a packed field.
+struct.projections.ratio-arguments	LVF043	Resolve this base from the current manager and check the divisor before use.
+struct.projections.camera-slot	LVF009	Check the active group, slot and side during the same frame. Use the resolved camera manager instead of a similarly shaped renderer or driver.
+struct.projections.scene-camera-manager	LVF007	Check the active group, slot and side during the same frame. Use the resolved camera manager instead of a similarly shaped renderer or driver.
+struct.projections.camera-render-context	LVF014	Check the active group, slot and side during the same frame. Use the resolved camera manager instead of a similarly shaped renderer or driver.
+struct.projections.Common-output	LVF032	Check the active group, slot and side during the same frame. Use the resolved camera manager instead of a similarly shaped renderer or driver.
+struct.projections.constant-descriptor	LVF020	Check the active group, slot and side during the same frame. Use the resolved camera manager instead of a similarly shaped renderer or driver.
+struct.digits.Camera-at-display-time	DRF010	Match the upper pass, current generation and stamp. A valid projection alone cannot put a number on screen.
+struct.digits.DamageEvent	DRF020	Use the same enabled epoch. Check count and weight before indexing. Copy only live records.
+struct.digits.Display-label	DRF027	Use the same enabled epoch. Check count and weight before indexing. Copy only live records.
+struct.digits.Display-layer	DRF032	Use the same enabled epoch. Check count and weight before indexing. Copy only live records.
+struct.digits.DigitWire-frame	DRF040	Use the same enabled epoch. Check count and weight before indexing. Copy only live records.
+struct.digits.DigitWire-number	DRF046	Use the same enabled epoch. Check count and weight before indexing. Copy only live records.
+struct.digits.Digit-glyph	DRF050	The callback needs stable lists, mesh ownership and saved banks. A CPU record has no display receipt.
+struct.digits.Upper-plan	DRF055	The callback needs stable lists, mesh ownership and saved banks. A CPU record has no display receipt.
+struct.digits.Planned-command-range	DRF070	The callback needs stable lists, mesh ownership and saved banks. A CPU record has no display receipt.
+struct.digits.Command-list-record	DRF073	The callback needs stable lists, mesh ownership and saved banks. A CPU record has no display receipt.
+struct.digits.Software-display-descriptor	DRF085	These offsets describe the screen argument used by this linked callback. Recheck the framework ABI and frame ownership for another build.
+struct.keyboard.NativeGame	KIF020	Use the region-specific game member and the current editor. The destination is inline, the keyboard is a pointer.
+struct.keyboard.NativeKeyboard	KIF023	Follow the active pointer from the game or the checked singleton. Keep the status, pending code and published result separate.
+struct.keyboard.KeyboardResult	KIF039	Read only the fields filled by the current conversion. Validate the signed status before copying.
+struct.keyboard.EditorLines	KIF048	Check the current slot count, starts array and dirty limit. A zero after line zero stops the scan.
+struct.keyboard.NativeEditor	KIF050	Bind the active editor and check length, caret, composition span and both activation gates before selecting a row.
+struct.keyboard.CandidateModel	KIF054	Check the live model, selected index and available rows. A row stride does not bound the containing object.
+struct.keyboard.CandidatePanel	KIF060	Follow the current control object. A refresh flag or style copy is a CPU-side observation only.
+struct.recipes.CombinationRow	RCF024	Resolve both ingredients in the current image. Reject the neighboring group table even when the plugin guard would accept it.
+struct.recipes.IngredientGroup	RCF027	Use the count and base together. Stop after the verified groups and validate each range against the recipe table.
+struct.recipes.IngredientPair	RCF029	Validate the list index independently. Do not resolve the trailing all-ones word as a pair.
+struct.recipes.CombinationItem	RCF031	Check the item ID before taking its stride. Only the range through the largest observed ingredient was surveyed.
+struct.recipes.CombinationSave	RCF032	Reacquire the active owner after slot changes. The 21-byte span covers the observed recipe bits only.
+struct.recipes.CombinationMenu	RCF039	Distinguish a display refresh from a real attempt. A completion byte alone does not establish success.
+struct.controls.AngleSegment	CYF024	Confirm a finite octant ratio and the endpoint before reading the next value.
+struct.controls.CameraSelection	CYF025	Follow the region-specific global, then the active view. The point offsets are relative to the second pointer.
+struct.controls.BearingView	CYF028	Disturb one axis at a time and keep a coincident-point control.
+struct.controls.PlayerWork	CYF031	Follow the player pointer at +0xA29C. Separate override selection from the independent stack request to rotate.
+struct.controls.PlayerBody	CYF034	Follow the pointer at player +0xE30. Keep the two stick channels separate and use circular comparisons.
+struct.controls.EventDemo	CYF051	Treat the timing values as native units and initialize the prior request separately.
+struct.rewards.ResultSave	RWF018	Identify the active character first. Its start lies 0x58 bytes into the save owner in JPN and 0x5C bytes into it in USA and EUR.
+struct.rewards.BoxSlot	RWF022	Use four-byte strides within the current capacity. Preserve partial stacks and compare the remaining quantity.
+struct.rewards.FlagPair	RWF023	Match by key. A physical row number is not a stable cross-region identifier.
+struct.rewards.QuestResult	RWF025	Read the priority list and membership together. An earlier item ID in numeric order need not have higher priority.
+struct.rewards.QuestWorld	RWF028	Check both ends of the appraisal area, then resolve the separate priority item. Do not share this base with the character save.
+struct.rewards.LocalRosterContext	RWF029	This byte belongs to the zone owner, not the manager that holds the hunter pointers.
+struct.rewards.NativePad	RWF030	A repeated cursor input need not be a fresh START press. Read both words for row navigation.
+struct.rewards.LayerList	RWF033	Test empty, singleton and tied priorities. Check both endpoints after removal.
+struct.rewards.RewardLayer	RWF035	Use list membership and priority independently. Neither proves final blend order.
+struct.rewards.RewardGroupModel	RWF039	Follow the group node to its model. A background shape can have a float at this offset in a different model type.
+struct.rewards.RewardLabelModel	RWF040	Use a text node and a bound model. Validate both writes.
+struct.rewards.RewardChildModel	RWF041	Follow the child link at node +0x14 to its model at +8. Do not offset the parent model twice.
+struct.rewards.RewardDirtyCache	RWF042	Confirm the cache pointer is present before inspecting this byte.
+struct.rewards.monster_ai_state	RWF043	Reacquire the actor at the filtered ordinal and follow its +0xE28 pointer. Keep the definition lookup in the same roster sample.
+struct.rewards.TargetDefinition	RWF045	Resolve the active actor and definition before using the filtered ordinal. Roster order may change.
+struct.movement.PlayerWork	MVF030	Test ownership before replacing the pointer. Reinstalling the same command would also reset its state.
+struct.movement.TurnRow	MVF038	Use a 16-bit angle. The scalar helpers do not enforce the input range themselves.
+struct.movement.PlayerBody	MVF044	Read the live body from player +0xE30, then establish both the base and the orientation before testing displacement.
+struct.movement.RecursiveOwner	MVF061	Use a valid owner, a paired release and a single synthetic thread. Waiting requires separate evidence.
+struct.movement.SchedulerSearch	MVF064	Check identity of both scheduler references before taking the count as a bound for the receiver.
+struct.movement.ScheduledEffect	MVF065	Check the owner, generation and bounded membership. A pointer alone cannot establish lifetime.
+struct.sound.SoundRequestOwner	AUF030	Check the request class, raw buffer and row count together. A previous map can survive a release.
+struct.sound.SoundRequestRow	AUF035	Use the live bank reference only after loading and before release. The final word on disk is not a portable address.
+struct.sound.SoundIndexSlot	AUF050	Compare the ID with the live map length and check the ordinal against the row count.
+struct.sound.SoundBankOwner	AUF051	Require the bank class, count and arrays from one load. Release clears all six fields.
+struct.sound.SoundBankGroup	AUF057	Never treat word four on disk as a pointer. Preserve unassigned control bits.
+struct.sound.SoundSample	AUF062	File records start with a terminated name. In memory replace that name with the four-byte source reference.
+struct.sound.SoundManager	AUF073	Reacquire the sound manager. Each cursor must belong to its own ring. Publish and reserve are different operations.
+struct.sound.SoundCommand	AUF088	Observe a slot after publication and before the drain overwrites it.
+struct.sound.SoundVoice	AUF098	Distinguish the common initializer, the extended reset and the release routine. Reuse the slot only after checking all three references.
+struct.apparel.AvatarParams	APF042	Read the two masks independently. Track color defaults before and after each channel call.
+struct.apparel.ModelActor	APF037	Reacquire after replacement of the actor or body.
+struct.apparel.ArmorDefinition	APF038	Use a validated armor ID and the matching category table.
+struct.apparel.EquipmentRecord	APF040	Keep weapon and armor interpretations separate. Check each byte before any update.
+struct.apparel.AppearanceModel	APF049	Establish slot identity, material count and state. Do not use detail bits on a different model.
+struct.apparel.AttachedModelPart	APF061	Use an acyclic chain and prove the parent indices on the owning model.
+struct.apparel.AppearanceMaterial	APF065	Check the channel separately from parameter availability.
+struct.apparel.TaggedMaterialRow	APF069	Check the type and key before untagging the pointer.
+struct.apparel.MaterialOffsetPair	APF071	The offsets belong to the parameter target. Verify the lookup and two writes separately.
+struct.honing.CharacterSave	HNF018	Use the selected character after the regional owner offset. Never substitute the full equipment box.
+struct.honing.PreviewEquipment	HNF019	This is a working copy. It is not the full serialized character.
+struct.honing.EquipmentPanel	HNF020	Distinguish the panel from its handles and verify each service separately.
+struct.honing.AvatarParams	HNF023	Read the current body pointer. A nonzero pending mode triggers a copy into both embedded models.
+struct.honing.WeaponModel	HNF028	Resolve the model slot before looking at the record. A later refresh replaces this copy.
+struct.honing.EquipmentRecord	HNF031	Read the high selector bits as integers. Preserve all lower metadata on the matching preview path.
+struct.honing.RelicStatRow	HNF037	Stride is 12 bytes for this lookup. Remaining bytes and the full range of groups are outside the tested contract.
+struct.inventory.PlayerWork	IVF049	The release-related fields do not describe the full condition. Keep the caller and each bit mask.
+struct.inventory.PlayerBody	IVF059	A write observed in synthetic state does not define a running timer.
+struct.inventory.ItemGateRoster	IVF034	A small synthetic roster is sufficient. Do not assume arbitrary counts are safe.
+struct.inventory.ItemGateActor	IVF036	No species name is inferred from the roster key.
+struct.inventory.InventorySlot	IVF039	First-match queries do not imply a positive amount. Special trailing slots have different rules.
+struct.inventory.ItemPouchDefinition	IVF041	Record stride is 20 bytes. The remaining bytes need separate consumers.
+struct.inventory.PouchCharacter	IVF044	Use manager +0x58 for JPN and +0x5C for USA and EUR. Pointer derivation is distinct from reading an individual key.
+struct.inventory.WeightedItem	IVF060	The final sentinel has no paired ID. Do not include it when computing the table extent.
+struct.inventory.PouchRequest	IVF062	This is a request in mutable memory. It is not the serialized file layout. A pending request does not prove a displayed choice.
+struct.partners.SeltasWork	PTF021	Use the species-specific pointer. Check low ownership bits on a retained partner.
+struct.partners.QueenWork	PTF022	Observe the stored mode, pending handle and partner separately. A fresh search and a cached partner behave differently.
+struct.partners.MonsterOwner	PTF029	A valid owner and family are prerequisites. The partner pointer may change while the actor is live.
+struct.partners.monster_ai_state	PTF030	Check current phase, tag, mode bits, time step and property flags independently.
+struct.partners.PeerRoster	PTF045	An actor key and a roster index have different widths and uses.
+struct.partners.StoredPeer	PTF047	128 records at stride 128 were bounded by the search. Verify active state for each row.
+struct.partners.PeerQuest	PTF049	Use the pointer returned by J12-13795. Other manager fields may move independently.
+struct.lifecycle.PeerQuest	LCF039	The base of the three placement records is four bytes later on USA and EUR.
+struct.lifecycle.monster_ai_state	LCF102	The common teardown reconstructs embedded addresses. Use the embedded layout at this endpoint.
+struct.lifecycle.MonsterOwner	LCF110	Member array starts follow the owner references or precede them at a separate offset.
+struct.lifecycle.PeerRoster	LCF064	These are roster-relative fields. The setup float at the same displacement belongs to another object.
+struct.lifecycle.StoredPeer	LCF062	Use the first active row matching the complete key. Rows are 128 bytes apart.
+struct.lifecycle.RosterEventContext	LCF066	The publication call passes manager +0x350 as the event context. The payload is a separate buffer.
+struct.lifecycle.LifecycleSession	LCF072	Session slots, areas and target indices are independent. Test a different seat and area separately.
+struct.lifecycle.LifecycleNodePool	LCF085	Reconstruct both links when testing a middle node.
+struct.lifecycle.LifecycleNode	LCF087	The node tag and each member tag belong to different objects.
+struct.lifecycle.LifecycleGroupMember	LCF092	These links differ from the signed-key pool links. Check the group before removal.
+struct.lifecycle.LifecycleTaggedObject	LCF095	The mask is shared by several call sites. No universal destructor contract is implied.
+struct.lifecycle.LifecycleAuxiliary	LCF097	Use state +0xD48 and state +0x1C10. The reverse iterator walks from the second record to the first.
+struct.lifecycle.LifecycleNestedResource	LCF104	The parent and child operate on the same embedded base in this trace.
+struct.decisions.RathWork	DMF030	Follow the separate pointer at owner +0x8D88 after class selection.
+struct.decisions.NajaralaWork	DMF031	Do not transfer this offset to a different monster family.
+struct.decisions.DepartureRow	DMF034	Use the state key modulo ten. Establish presence from the flags before interpreting a zero.
+struct.decisions.quest-manager	DMF032	Use the regional row base and test bits 16 and 30 independently.
+struct.decisions.LifecycleSession	DMF036	The two actor markers replace this check when the mode byte equals two.
+struct.decisions.SettlementGate	DMF037	Follow the global restriction pointer, distinct from the system pointer.
+struct.decisions.SettlementActor	DMF038	Use the mode-two actor slot only.
+struct.decisions.monster_ai_state	DMF069	The first request survives later rejection. Separate the paired fields from their timer.
+struct.decisions.AreaRecordList	DMF052	The gap gives a physical bound for analysis. Test fixtures use at most four entries.
+struct.decisions.AreaRecord	DMF054	Observe which pointer won before interpreting an area record with a duplicate key.
+struct.decisions.SpecialContributionInput	DMF063	R1 supplies a different base from the monster state pointer.
+struct.decisions.MonsterOwner	DMF077	The direction service uses the target and self positions. This scale belongs to the owner.
+struct.routing.monster_ai_state	RTF052	Read the actual access width and test values immediately above and below each transition.
+struct.routing.ActionTuning	RTF069	Use the scale and tables from the same live child row.
+struct.routing.ActionWeightRow	RTF050	Stride four. The winning row depends on the remainder and subtraction order.
+struct.routing.ThresholdTuning	RTF062	Follow the correct tuning row. Test the end bands with different scales.
+struct.routing.MonsterActionParameters	RTF064	The active parameters can override the ordinary species definition.
+struct.sensing.monster_ai_state	SNF060	Derive both words before merging the stack bits.
+struct.sensing.SightOwnerSession	SNF030	This check is independent of the hunter or companion index.
+struct.sensing.SightWorld	SNF031	Check both members of each of five pairs. The location rows are adjacent to this scan.
+struct.sensing.SightLocation	SNF033	Read from the world table, not the monster position vector.
+struct.sensing.SightDurations	SNF037	An absent pointer chain gives 1800 before the adjustment.
+struct.sensing.SightRow	SNF040	Only a local copy has its final two tolerance arguments replaced for the strict test.
+struct.sensing.SightHunter	SNF048	This is the hunter owner, not the state at +0xE30.
+struct.sensing.SightOverride	SNF049	Recheck the owner and child separately.
+struct.sensing.SegmentParameters	SNF050	Use the pointer at context +0xD8. Two mask pairs are consumed independently.
+struct.sensing.AreaRecordList	SNF058	The record list comes from a manager slot common to area lookup. Its table members are separate.
+struct.sensing.query-context	SNF063	Check which route wrote the current context. The callback can replace a parameter.
+struct.sensing.CollisionCandidate	SNF071	A passing filter is insufficient to demonstrate any physical contact.
+struct.sensing.CollisionCandidateManager	SNF076	Check the source of the index. This path assumes a valid pointer.
+struct.birth.quest-manager	BIF034	This prefix and the full quest code have different regional displacements.
+struct.birth.SpecialActivation	BIF035	Only the first fifteen bytes are required here. The eighth part byte and the seven-bit request loop have different bounds.
+struct.birth.monster_ai_state	BIF111	Check the exact interval. Gaps between vector copies retain their old values.
+struct.birth.ActivationFlags	BIF050	The same setter is reached with the owner and each auxiliary as different bases.
+struct.birth.MonsterRoomHeader	BIF051	Use the pointer at manager +0x137C followed by its word at +4.
+struct.birth.RoomScaleRule	BIF053	The loader advances twelve bytes. Only three bytes are consumed in this predicate.
+struct.birth.LifecycleSession	BIF056	The caller still supplies a valid session even when the predicate is disabled.
+struct.birth.MonsterOwner	BIF072	The record address is relative to the outer owner. Follow each part reference before reading a joint.
+struct.birth.AttachedModelPart	BIF075	One record has both a parent index and a rule selector. They occupy different parts of a word.
+struct.birth.monster_resource_record	BIF122	The threshold reader starts at the ordinary definition.
+struct.birth.ActivationRule	BIF080	Guard the terminator and check this flag separately from the selector.
+struct.birth.SinglePartRule	BIF082	A tagged high byte distinguishes the raw word from its narrowed copy.
+struct.birth.GroupedPartRules	BIF084	The source list may have more entries than the state can hold.
+struct.birth.GroupedPartRule	BIF087	The attachment matcher follows the list. The state writer has a separate upper bound.
+struct.birth.GroupedPartSlot	BIF091	Use the active byte. The two skipped bytes are not initialized by either tested operation.
+struct.birth.MonsterActionParameters	BIF104	Resolve the current instance parameters before taking these offsets.
+struct.birth.ActivationVectorRow	BIF107	The stride and copied length differ. No meaning is assigned to the final four bytes.
+struct.birth.ActivationResponses	BIF123	Confirm the signed consumer before interpreting a stored 65535.
+struct.birth.InitialGaugeRow	BIF124	Confirm the selected bank and termination before trying another weight distribution.
+struct.birth.ModelReferenceOwner	BIF126	Recheck provider and count after any virtual call.
+struct.birth.ResourceReference	BIF130	Old count one is the branch condition. An unowned reference is not a valid release test.
+struct.signals.monster_ai_state	SGF053	The callback record can be edited after these fields are gathered.
+struct.signals.ActorEventIdentity	SGF025	The next payload member starts four bytes later. An outer header is added separately.
+struct.signals.ActorEventHeader	SGF028	Inspect the header even when the final gate rejects. The wrapper writes before checking.
+struct.signals.LongActorEvent	SGF032	Offsets start at the identity header. The external prefix and two callback ranges have separate contracts.
+struct.signals.CompactActorEvent	SGF055	The caller can select this form independently of target resolution in the longer event.
+struct.signals.monster_manager	SGF080	Check the species and record form before treating any amount as actor state.
+struct.signals.EventSelectorSource	SGF083	In mode one this gate instead compares two signed session bytes.
+struct.aftermath.monster_ai_state	AEF051	Valid lanes and in-row indices belong to the actor. Never generalize the sentinel test into a full bounds check.
+struct.aftermath.MonsterActionParameters	AEF036	Two modes reuse the first row. A null root selects constants.
+struct.aftermath.ActionDuration	AEF037	The first six bytes are read. The full row extent has not been established.
+struct.aftermath.ActionGaugeChange	AEF040	Begin at the list pointer at offset eight in the gauge tuning. The first matching pair controls the step.
+struct.aftermath.OwnerRegistration	AEF044	The first row begins at collection +0x1058. Both rows can match the same owner and kind.
+struct.aftermath.PlayerWork	AEF049	Follow the hunter work pointer at +0xA29C. The class and code use a different base.
+struct.aftermath.monster_manager	AEF054	The counter lookup and the notice occupy different parts of the manager.
+struct.aftermath.RosterCounter	AEF056	The byte after the four counters belongs to a different row.
+struct.aftermath.RosterNotice	AEF058	Byte five remains untouched. The last observed byte does not establish the full record length.
+struct.aftermath.quest-manager	AEF064	These displacements match in the three tested readers. Adjacent quest properties can have different regional displacements.
+struct.aftermath.RosterQuestEntry	AEF067	The two lookup paths share the first word and sixteen-byte step.
+struct.aftermath.QuestFlagProfile	AEF071	A profile pointer and the current quest manager are different objects. Never apply their offset changes interchangeably.
+struct.aftermath.ConditionalRequest	AEF072	The tests use a fresh local structure or a deliberately occupied queue. No later consumer is assumed.
+struct.aftermath.ConditionalRequestRule	AEF077	Check the regional upper bound. Four additional records exist in the two overseas programs.
+struct.lexicon.MessageRequest	LXF038	The slot writer checks the index. The measured counter does not enforce the same limit.
+struct.lexicon.MessageBank	LXF029	No resource suffix can be inferred from this pointer alone.
+struct.lexicon.MessageDirectory	LXF030	The two checks are independent. A readable row may name an invalid command.
+struct.lexicon.MessageIndex	LXF035	An auxiliary result of zero has more than one explanation.
+struct.lexicon.text_context	LXF037	The service multiplies this logical amount by the number of copies plus one.
+struct.lexicon.MessageCommand	LXF042	Sixteen-byte step. Alternative blocks consume four positions, including their control.
+struct.lexicon.MessageSegment	LXF044	The other descriptor words were not needed for measuring capacity.
+struct.lexicon.LayoutPane	LXF045	Validate the tree and lookup root. Cycles and malformed nodes are outside the measured inputs.
+struct.lexicon.PaneHandle	LXF049	Both words are needed. The text request reverses their order in its own view.
+struct.notebook.GuideMenu	NBF019	Check both command sources, the main branch and the secondary row separately.
+struct.notebook.TipsItem	NBF021	Use each independent starting offset. The link byte has a different purpose.
+struct.notebook.SpeciesNotesRow	NBF024	The profile is indexed by the first byte. The other fields drive presentation.
+struct.notebook.SpeciesIconView	NBF029	This view starts at the nested pointer passed by the caller. Verify service output separately.
+struct.notebook.MonsterProfile	NBF031	Offsets already include the profile displacement. Do not add the regional prefix again.
+struct.notebook.SizeThresholds	NBF034	Use the unscaled ratio in comparisons. The display product includes the base.
+struct.notebook.NotesSizeResult	NBF038	Do not use an unchanged output word as a measured size.
+struct.notebook.NotesPanels	NBF040	Check the owner, node and notification target. These field sizes describe the observed view.
+struct.notebook.NotesPaneState	NBF043	A handle points to a node. State is read from that node at offset eight.
+struct.typeset.text_context	TYF014	Follow the text descriptor at +8 for this state. The working character layout has its own address.
+struct.typeset.character-node	TYF020	Follow the next and previous links independently. The descriptor and leaf have different pool cursors.
+struct.typeset.HudPool	TYF025	An in-range pool is a precondition for callers that immediately initialize returned pointers.
+struct.typeset.MessageRequest	TYF028	Check command tag and option. A command address belongs to the active stream only.
+struct.typeset.character-layout	TYF032	This is request plus 128 on the indexed path. For direct strings a caller supplies a workspace.
+struct.typeset.HudGroupHeader	TYF033	Recheck the record array, capacity and channel before relying on the selected index.
+struct.typeset.HudGroupRecord	TYF040	Do not confuse a 64-byte group with an 80-byte text record.
+struct.typeset.CommonHudVectors	TYF045	The start is the pair of zeros addressed independently by the direct text wrapper and the glyph services.
+struct.hudpool.file.lyt.node	HPF036	Start at the selected node, before reading the tag. Resolve the file relative positions before linking.
+struct.hudpool.LayoutTextFile	HPF037	Restrict to a validated 124-byte tag 3 record. Positions refer to file bytes before relocation.
+struct.hudpool.HudPool	HPF040	Each table entry is an address into the backing. Read the live cursor and capacity separately.
+struct.hudpool.HudManager	HPF044	Use the base of the object passed to the initializer. Byte 0x104 is an interior address. Byte 0x64 here is a pool and byte 0x64 in the external resource is a pointer.
+struct.hudpool.HudStreams	HPF064	The descriptor starts at manager byte 48. The data base of each modeled handle is in the word at handle byte 16.
+struct.hudpool.character-leaf	HPF069	Identify the first 104-byte ordinary slot. Apply the index to the current output base.
+struct.hudpool.HudExtendedLeaf	HPF070	Start at the payload of a kind 4 node and retain both ordinal fields.
+struct.hudpool.HudOwner	HPF075	The 80-byte owner precedes all links. Follow its pool table to operate on its children.
+struct.hudpool.character-node	HPF086	This base is the common 36-byte link. The typed payload is a different object.
+struct.hudpool.LayoutCursors	HPF089	Use the cursor workspace and verify depth against the offsets of the two counters.
+struct.hudpool.HudRectangle	HPF094	Use the tag 4 payload after transfer. The last 16 bytes are the generated endpoints.
+struct.hudpool.text_context	HPF098	Use the payload of the kind 2 link, separately from its two-word handle and working layout.
+struct.panels.LayoutManager	PAF026	Use the global service addressed by the text and desk callers. Confirm the region before using either trailing pool.
+struct.panels.ArenaDesk	PAF043	Use the caller base plus 0x10660, then add the row offset. The owner directory is separate.
+struct.panels.HudAnimation	PAF053	Start with the checked-out controller pointer. The selected program lives in the separate loaded resource.
+struct.panels.HudAnimationLink	PAF067	Follow the controller active or parked heads into the 24-byte auxiliary pool.
+struct.panels.LanlProgram	PAF073	Find a nonzero directory entry and preserve slot order. The first program follows the entire slot table.
+struct.panels.LanlTrack	PAF081	Begin at the descriptor array. A single owner and node pair can appear in multiple tracks.
+struct.panels.LanlKey	PAF086	A key occupies sixteen bytes. The remaining values depend on channel and evaluation mode.
+struct.panels.LanlRange	PAF087	Follow the separate directory at program byte eight and require the direct count before dereferencing any interval.
+struct.timelines.HudAnimation	TMF018	Follow the slot to a valid program before sampling. Recheck the controller interval and the key endpoint independently.
+struct.timelines.HudTargetRemap	TMF021	Use the caller-supplied instruction list and include its terminal key. The remaining word was not needed in these probes.
+struct.timelines.LanlTrack	TMF024	Read both direct lookup keys and require a unique node kind before interpreting the value.
+struct.timelines.LanlKey	TMF025	Recheck the next key position and channel. Preserve a negative zero through the operation that uses it.
+struct.timelines.character-leaf	TMF028	Resolve the payload first. The ordinary leaf writer uses its address plus 16.
+struct.timelines.HudExtendedLeaf	TMF031	Check the node kind at runtime. Extended leaves share the ordinary output index range and have an additional index.
+struct.curves.MotionTrackCursor	MOF014	Check four words at the output of initialization and compare the last with the descriptor itself.
+struct.curves.ScalarCurveCursor	MOF018	The three measured words leave the adjacent fourth control word intact. Check the allocation separately.
+struct.curves.ScalarCurveDescriptor	MOF021	The scalar pointer and value pair are distinct from the transform inline block.
+struct.curves.MotionDispatchRow	MOF025	Follow the table literal in the correct dispatcher. Both classes use 12-byte rows.
+struct.curves.AttachedModelPart	MOF028	Check owner, remap value and 168-byte stride together before assigning an orientation or position.
+struct.curves.AppearanceModel	MOF031	Recheck the particular equipment owner. The matching monster offsets do not prove interchangeable lifetimes.
+struct.curves.EquipmentMotionOwner	MOF032	Check the equipment selector, its handle and the parent link before traversing the model storage.
+struct.curves.file.LMT.track	MOF035	Keep the 36-byte record separate from its stream and the optional eight-float range.
+struct.curves.LmtCurveBasis	MOF041	Follow the last descriptor word where the measured codec requires a basis.
+struct.coordinates.EffectModelDescriptor	UCF013	Select a kind five row and follow its second descriptor. Do not use a generator or particle as the base.
+struct.coordinates.model-generator	UCF018	Use a live model generator and keep both original counters when comparing sequences.
+struct.coordinates.ModelEffectParticle	UCF020	Use the active generator to obtain the actual stride before following the bank positions.
+struct.coordinates.ModelCoordinateBank	UCF030	The primary bank and later banks share the same width. They do not share the location of the enable bits.
+struct.coordinates.EffectScalarTrack	UCF035	The control word belongs to the selected effect timeline. Its bits are unrelated to the LMT evaluator code.
+struct.coordinates.EffectScalarPoint	UCF040	Start four bytes after the timeline header. The generic interval routine uses an explicit stride.
+struct.coordinates.EffectKeySelection	UCF043	Read the resolver result inside the evaluator. Relative byte sixteen survives unchanged in the tests.
+struct.coordinates.EffectCoordinateSource	UCF048	Check both axes and use the descriptor-relative address only after validating the header and row counts.
+struct.preview.ItemBoxState	CVF021	Locate the constructor clear first. The panel and camera routes depend on whether the supplied mode is zero.
+struct.preview.BoxMenuOwner	CVF026	Use the full menu pointer. The compact state is only one embedded region.
+struct.preview.BoxSelectedActor	CVF028	Recheck the selected actor. The full camera request and later rotation have distinct source pointers.
+struct.preview.EquipmentPreviewView	CVF030	Start with an active preview and compare the saved and target vectors before interpreting pending input.
+struct.preview.scene-camera-manager	CVF070	Find the current manager and distinguish the retained node from a queued update.
+struct.preview.camera	CVF051	A camera field in degrees and a perspective argument in radians belong to different levels.
+struct.preview.CameraOverlay	CVF057	Verify the selected manager, retained pointer and requested modes first.
+struct.preview.PreviewBarState	CVF072	Use the object reached through the separate input global. The preview manager does not hold this switch.
+struct.preview.OverlayNodeManager	CVF073	The optional locking path remains outside the test. Use the counter and inserted pointer to confirm registration.
+struct.eligibility.PlayerWork	GEF013	Compare the active action and pending command rows on the same player before interpreting a failed guard.
+struct.eligibility.GuardCommand	GEF018	Resolve the active list at PlayerWork plus 256. Stop on marker 255 before inspecting a new row.
+struct.eligibility.GuardEquipment	GEF023	The first byte belongs to the item at body plus 448 on this path.
+struct.eligibility.Player	GEF025	The work pointer is set to the inline base during initialization. Check it again when following gameplay.
+struct.eligibility.ContactSide	GEF027	Check the base at the nested call. The next location is outside the measured window.
+struct.eligibility.ContactTransform	GEF032	Change the fill byte on a second construction to distinguish untouched and initialized positions.
+struct.eligibility.ContactMarker	GEF036	The marked window bounds the observation and does not prove the full allocation.
+struct.eligibility.IntegratedMotion	GEF037	Compare the native output before later movement adjustments. The fourth word stays unchanged.
+struct.eligibility.contact-manager	GEF038	Do not read the two list heads as the serial. Test a wrap before using a pair of IDs to identify one contact.
+struct.eligibility.ContactSource	GEF039	Use the pointer supplied to the event builder. The effective owner can change even when the source stays fixed.
+struct.eligibility.collision-event	GEF050	The paired cue and special amount have independent conditions. Either can write the position.
+struct.eligibility.ContactReceiver	GEF055	Follow the receiver at R2. The event at R1 uses the same numeric offsets for different purposes.
+struct.eligibility.ReceiverDescription	GEF064	Resolve the description through the receiver before inspecting its flags. A submitted request says nothing about a displayed or audible result.
+struct.registry.RegisteredRange	DEF021	Test the start, the exclusive end and a zero-length interval separately.
+struct.registry.RangeTranslation	DEF023	Do not combine the registration pair with the translation word.
+struct.registry.default_manager	DEF024	Check both the active descriptor count and the contents of the eight-byte slot. A published manager alone is insufficient.
+struct.registry.RegistrationSource	DEF031	Read these from the resource in R1, then inspect the published array on the manager.
+struct.registry.RegistrationDescription	DEF033	Use the descriptor, not its table slot, to choose the kind.
+struct.registry.RegistrationPair	DEF037	Index the table at manager plus 44 in eight-byte steps.
+struct.registry.RegistrationName	DEF039	The name buffer has the same eight-byte stride as the registration slots. It uses another base.
+struct.registry.BindingBase	DEF041	Follow the registered pointer only after the constructor returns.
+struct.registry.InlineMaterial	DEF045	Read the retained input separately from derived mode words, color bytes and signed fields.
+struct.registry.KindFiveBinding	DEF055	Additional inputs can affect both masks.
+struct.registry.KindSixBinding	DEF059	Vary the low bits with the rest of the descriptor fixed.
+struct.registry.PairedBinding	DEF061	Read the floating pair with the intended precision and sign.
+struct.registry.NamedBinding	DEF065	Count the source as eight bytes per row. The attached data follows the last row and belongs to the same separate allocation.
+struct.packets.CommandDevice	PPF012	The owner in R0 and its cache in R1 are different bases.
+struct.packets.consumer	PPF052	Verify the terminal helper and both of its inputs before attributing missing records to the outer cache.
+struct.packets.RenderPacket	PPF025	Identify the supplied packet and the current consumer first. Token positions are indices inside the dependency array.
+struct.packets.RenderDescription	PPF032	Use the packet reference at offset 24. Count words and token bytes separately.
+struct.packets.VectorToken	PPF038	The pointer tag, the vector count and the word displacement belong to different tests.
+struct.packets.UnitToken	PPF041	Use this layout for the selected unit group only. The earlier vector tokens have another meaning.
+struct.packets.CommandTable	PPF049	These fields describe the retained table helper. Unit three instead uses seven strides from a separate resource.
+struct.packets.ChannelInput	PPF058	The optional subtable call is outside the tested channel cases.
+struct.packets.TerminalObject	PPF062	The second pointer comparison can suppress the body even if the header is written.
+struct.textures.TextureResource	TXF043	Know the descriptor kind and which write path is active before interpreting +0x84 and +0x88.
+struct.textures.TextureMap	TXF074	This result is the output at R0. The source descriptor is R1.
+struct.textures.TextureHeap	TXF077	Inspect each heap separately. Zero fallback, refusal and success through a second heap differ.
+struct.textures.TextureFreeNode	TXF080	The single-node tests include rejection at an aligned boundary.
+struct.textures.TextureTransfer	TXF083	Locate the configured maximum. The test value of 1024 is a fixture setting.
+struct.textures.TextureSpan	TXF089	Check the last span independently before combining split results.
+struct.textures.TextureDevice	TXF092	A name entry and an upload are different lists. Neither count identifies the displayed frame.
+struct.textures.SurfaceView	TXF097	Separate these two level views from both the 140-byte parent and the final display transfer descriptor.
+struct.textures.DisplayConfig	TXF105	The first two words are in descriptor order. Screen orientation may differ from a screenshot.
+struct.textures.DisplayBindings	TXF111	Count releases on owned slots. Do not release the three 16-entry arrays independently.
+struct.textures.GraphicsDefaults	TXF125	Test a missing named result and a missing child separately. A populated global alone gives no lifetime guarantee.
+struct.textures.file.TEX.header	TXF145	Check the directory and complete size for all faces even when selecting a lower resolution.
+struct.textures.runtime.rTexture	TXF148	Use the registered reader for the original dimensions and the installed child for the selected level.
+struct.basis.EffectFacingMatrix	BAF016	Check the point direction and handle coincident or parallel inputs explicitly.
+struct.basis.effect-transform-member	BAF020	Use the 304-byte member. Do not treat the attached owner or a file row as the member.
+struct.basis.composite-effect-owner	BAF051	The selected holder can be validated on the caller side. Keep slot admission, word assignment and final display separate.
+struct.basis.EffectViewDirectory	BAF048	This view uses the global root as its base. The member is relative to the start of the selected slot.
+struct.basis.EffectView	BAF049	Follow the selected object. The matrix method at +0x48 belongs to its method table.
+struct.basis.EffectPassParent	BAF060	The test varies three selected indices. The reason is local to the effect instance.
+struct.basis.EffectPassDirectory	BAF063	Use the selector and a 24-byte stride from this directory. The camera directory has a different stride.
+struct.keyframes.effect-transform-member	EKF022	These bits are subfields of BAF031. A valid descriptor and a populated channel are separate requirements.
+struct.keyframes.composite-effect-owner	EKF026	Check the clock selector before examining the phase fields. The flag has no such effect on the other tested selectors.
+struct.keyframes.effect-manager	EKF030	Verify the root pointer at each entry. The tests set a distinct value for each clock.
+struct.keyframes.EffectKeySelection	EKF031	The integer and floating paths keep separate result words. Check which helper actually ran.
+struct.keyframes.EffectPolynomialVectors	EKF032	The measured output spans through +0x47. Keep the unwritten four bytes between the tag and coefficients intact.
+struct.keyframes.EffectPackedColorTrack	EKF037	Resolve the key row stride independently. Even the single-word path advances by twelve bytes.
+struct.keyframes.EffectPackedColorKey	EKF041	Hold the first word constant and change the second. Check the single-source branch before comparing the weight.
+struct.keyframes.EflTransformTrackDirectory	EKF044	The nonzero distance in all observed keyed members is 112 bytes. The synthetic case separates the three distances.
+struct.keyframes.EflVectorTrack	EKF047	Bit nine is also set on the observed vector headers. This caller selects no alternate row stride from it.
+struct.keyframes.EflVectorKey	EKF051	Every measured slope is zero. Distinct synthetic slopes and factors identify the arithmetic.
+struct.particles.ModelEffectParticle	PGF064	Offsets are relative to the same model particle. The 16-byte phase initializer receives a pointer already advanced by +0xB0.
+struct.particles.model-generator	PGF028	Use the mounted type-five generator. Its two counters can start equal and then diverge. The first counter is at +0x44.
+struct.particles.ParticleSideRow	PGF041	The optional record and main record consume the same secondary counter in this test. Change their conditions independently.
+struct.particles.ParticleModelDirectory	PGF076	Read the low twelve bits of each row at offset four. Reject a null pointer with positive count before calling.
+struct.particles.EffectModelDescriptor	PGF078	Keep both words in the descriptor even on a keyed path. The timed source controls which colors actually reach the particle.
+struct.tints.model-generator	TIF054	A release appends to the other list. Use the returned old successor for continued live iteration.
+struct.tints.EffectModelDescriptor	TIF030	Use a type-five row. The independent one-bit matrix separates the descriptor options from the two owner bits.
+struct.tints.composite-effect-owner	TIF035	A setter alone cannot show that a specific particle uses the slot. Match the concrete generator mode to the owner and selection bits.
+struct.tints.EffectRgbKey	TIF047	Provide finite increasing times and a final negative-time row. This table uses 16-byte records.
+struct.tints.ModelEffectParticle	TIF061	The short path uses a synthetic parent without an attached service. Preserve both banks and the fourth lane.
+struct.tints.ParticleSideRow	TIF064	Keep the side table stride and the particle stride separate.
+struct.lighting.EnvironmentManager	LTF014	Select kind five with the native label. A missing directory has a neutral fallback.
+struct.lighting.EnvironmentDirectory	LTF015	Use the unsigned index returned by the search. All ones means no matching row.
+struct.lighting.EnvironmentEntry	LTF017	Obtain both fields through the pointer array. Do not confuse the name object and payload.
+struct.lighting.EnvironmentIdentity	LTF019	Use a bounded chain of valid descriptors for these controls.
+struct.lighting.EnvironmentType	LTF021	No type code from the synthetic fixtures is a stock identifier.
+struct.lighting.EffectCameraService	LTF023	The control varies the object pointer without assigning any view, screen or camera index.
+struct.lighting.ColorFog	LTF024	A live camera, owner point, mode, strength and gates are needed to reconstruct a captured blend amount.
+struct.lighting.composite-effect-owner	LTF032	Bit three independently controls the final RGB service. Palette and stored-word controls can change alpha before it.
+struct.lighting.model-generator	LTF039	The ordinary model initializer reads the first pair. Do not transfer an interpretation from the second pair without a consumer.
+struct.lighting.effect-manager	LTF046	The six-word span includes a hole. Inputs one and five share the same word and gain.
+struct.cadence.composite-effect-owner	BCF046	Compare wrappers, link status and the clock entry separately on the same owner.
+struct.cadence.effect-manager	BCF026	Distinguish the byte in the manager from the floating word in the other service.
+struct.cadence.EffectRateService	BCF028	The float at this offset and the local option byte belong to different objects.
+struct.cadence.EffectParentState	BCF035	Class numbers identify selector outcomes only. Do not assign actor species or render groups from the test values.
+struct.cadence.effect-transform-member	BCF043	Use the compact array with 304-byte stride. Both the active and refresh options matter for the fractional pass.
+struct.envelopes.ParticleEnvelope	ELF024	Trace a particle with a nonzero index. Read the cursor and phase after the advance and the scalar after the optional square.
+struct.envelopes.ParticleEnvelopeSource	ELF032	Start at the pointer from generator +0x34. Do not index from the main model descriptor.
+struct.envelopes.composite-effect-owner	ELF055	Compare a nonuniform parent with and without the child scale flags.
+struct.envelopes.model-generator	ELF058	Hold capacity fixed and compare a rejected first birth against occupancy and the successful counter.
+struct.envelopes.ModelEffectParticle	ELF051	Check both halves of the word at offset eight before interpreting the sequence as an index.
+struct.envelopes.effect-transform-member	ELF073	Separate this delay from the transform member time at +0x118.
+struct.envelopes.GeneratorScheduleSource	ELF067	Resolve through the shared pointer at generator +0x2C. Compare a zero step with an out-of-range nonzero step.
+struct.ordnance.Carrier	ODF030	Inspect the common reset and the specific method before interpreting the event flags.
+struct.ordnance.ShellParentRequest	ODF036	Inspect the request at the factory call. It is temporary stack storage and is distinct from the allocated carrier.
+struct.ordnance.ShellChildRequest	ODF042	Change the parent and position addresses independently and compare the unmodified and lowered copies.
+struct.ordnance.ShellParent	ODF047	Verify the common carrier type at +0xFE before using these offsets. Verify the child address before checking inheritance.
+struct.ordnance.ShellChild	ODF063	Compare the position and both options before first contact. Repeat with a used contact and ages just below and at the stop boundary.
+struct.ordnance.effect-request-packet	ODF074	The base packet and the longer attached request have a common prefix. Trace the actual submit function.
+struct.bursts.ShortCarrierRequest	BRF025	Follow the selector to the constructor while the caller stack still exists.
+struct.bursts.ShortCarrier	BRF029	Check selector 27 and this table before comparing timers.
+struct.bursts.PhialRequest	BRF032	Read during selector 28 construction. A stack address is not a persistent target.
+struct.bursts.Player	BRF037	Confirm the actor class and weapon state before setting a watch.
+struct.bursts.PlayerWork	BRF038	Use the Charge Blade view. Check the masks separately on the same owner word.
+struct.bursts.PhialCarrier	BRF045	Check the table start first. Compare the cached and remaining bytes at update entry.
+struct.bursts.PhialScheduleRow	BRF057	Validate the five-word stride and the unsigned index. Test rows are synthetic.
+struct.bursts.BurstRequest	BRF062	Read before the generic factory returns. Do not follow the temporary orientation pointer later.
+struct.bursts.BurstChild	BRF076	Follow type three through the specific subtype. Confirm the ownership and option mask at the child.
+struct.discharge.PlayerBody	DCF021	Read the active handler before using byte six as a quantity. Other actions can use it for their own state.
+struct.discharge.PlayerWork	DCF023	Compare capacity and current load on the active Charge Blade state, then inspect the action context.
+struct.discharge.ImmediateCarrier	DCF026	Check subtype before applying a rule for a specific contact source.
+struct.discharge.ArrayCarrier	DCF028	Use the table for selector 26. Do not interpret six requested elements as six loaded phials.
+struct.discharge.MotionActor	DCF032	Use an ordinary forward step as a control. Check loop state and the active layer separately.
+struct.discharge.ChargeContactSlot	DCF036	The first base is work plus 0x358. Repeat once at a stride of 152 bytes.
+struct.discharge.ContactFeedback	DCF040	Use the active work base, read both slots and check both latches before expecting a request.
+struct.discharge.DischargeAttachment	DCF044	Use the returned attachment handle only after a successful service call.
+struct.palico.collision-event	PKF012	Validate the direct owner pair before using the first argument as a motion ID.
+struct.palico.companion-contact-state	PKF014	Resolve the current work pointer from actor +0x3C78 and inspect the short and long code ranges separately.
+struct.palico.PalicoState	PKF022	Resolve this base from actor +0xE28. Compare all three service arguments with the active roster.
+struct.companions.PalicoManager	CMF022	Check both slot pointers, the current count and the status of each actor before following them.
+struct.companions.QuestCompanionList	CMF024	Bind the list for this quest. Compare both candidate owner bytes and recheck the admission mode.
+struct.companions.CompanionResult	CMF032	Use the result object for the current region and only interpret a fresh mirror after a nonempty candidate scan.
+struct.companions.CompanionRosterEntry	CMF033	The source index belongs to the list. The actor index can differ after a skipped candidate.
+struct.companions.PalicoState	CMF063	Follow actor +0xE28. Compare all three words against actor +4.
+struct.companions.PalicoActor	CMF046	Check the installed derived table and the state and work pointers separately.
+struct.companions.companion-contact-state	CMF051	Recover the work pointer on each life of the actor. Confirm its 0x3C80 placement before applying the extent.
+struct.companions.CompanionHeldRecord	CMF066	Choose the record from manager +0x2C by destination ordinal, never by the source candidate.
+struct.root_motion.MotionActor	MRF043	Read the rotation order, comparison component and flag together. The getter has separate limits near a pole.
+struct.root_motion.RootOwnerBinding	MRF028	For the root setup this helper starts at actor +0xD90. Validate the pointer before using the tag.
+struct.root_motion.motion-layer	MRF034	A valid layer must be present, bound and appropriate to this actor. Inspect the order of the first two valid inputs.
+struct.buttons.PlayerBody	KDF053	Read the physical lanes before interpreting filters applied by the stick method.
+struct.buttons.PlayerWork	KDF045	Resolve work at actor +0xA29C. The command pointer and its cached rows must belong to this update.
+struct.buttons.InputSessionOptions	KDF055	Use the current quest session. The selector is an index rather than a bit mask.
+struct.buttons.ControllerInputView	KDF056	These are offsets from a device subobject. They are not offsets from the player body.
+struct.battle_hud.BattleHud	BHF026	Compare both timers with their cooldowns at the start and end of the same frame.
+struct.battle_hud.scene-camera-manager	BHF017	Check the active camera manager and the session mode. A blocked special update can still request both layers hidden.
+struct.battle_hud.BattleRestriction	BHF021	The restriction block is separate from the fallback queried through KDF021.
+struct.battle_hud.PlayerBody	BHF024	Start through the hunter actor at +0xE30. The local lookup has another predicate.
+struct.battle_hud.PalicoState	BHF025	Use the actor state pointer and compare its owner byte with the hunter body slot.
+struct.battle_hud.PlayerWork	BHF028	Resolve the actor work pointer again before testing a timer. Test a hidden state and a boundary with a sentinel in the destination.
+struct.battle_hud.BattleGroupEntry	BHF034	Confirm count and bank before dereferencing the handle at pair +4.
+struct.battle_hud.BattleNode	BHF036	Follow the pair to its handle and then +8. Parent and child views are distinct.
+struct.battle_hud.BattleMemberHandle	BHF039	A null queue link selects a new request. It does not imply that the node is missing.
+struct.battle_hud.LinkedHudUpdate	BHF041	Check the member handle link before observing this mark.
+struct.weapon_hud.BattleHud	WSF016	Resolve the matching battle HUD singleton. Sample before and after the weapon and timer passes.
+struct.weapon_hud.scene-camera-manager	WSF019	Check all six inputs before testing the returned value.
+struct.weapon_hud.WeaponHudNode	WSF022	Verify the active bank and distinguish the parent from both child types before interpreting any node offset.
+struct.weapon_hud.PlayerBody	WSF028	Compare the 46 IDs with the type byte and supplied 64-bit mask. Inspect the first and last possible ID separately.
+struct.weapon_hud.HudItemDescriptor	WSF029	Resolve the region-specific table before reading an item type.
+struct.weapon_hud.PlayerWork	WSF038	Trace writes independently before assigning an exact gameplay unit.
+struct.weapon_hud.WeaponHudProfile	WSF039	Select the region before reading the profile byte. Use a different decoy at the other regional offset.
+struct.weapon_hud.WeaponNumberLayer	WSF040	A valid layer and set membership bit are both required. Check the active call mode before reading position.
+struct.weapon_hud.WeaponNumberHandle	WSF044	Trace through the text handle. This route includes an extra indirection before the mark.
+struct.weapon_hud.ShortHudNumber	WSF045	On this caller the buffer is stack-local and valid only until the caller returns.
+struct.weapon_hud.HudTextOptions	WSF047	Do not assume the caller zeroed the complete text descriptor.
+struct.ammo_hud.AmmoRowDescriptors	NHF019	Confirm the two handle banks before reading six consecutive descriptors. Do not use a glyph offset for a text handle.
+struct.ammo_hud.HudItemDescriptor	NHF025	Begin with an inventory ID. Confirm item type and the special handling of IDs 87 and 124.
+struct.ammo_hud.AmmoQuantityNode	NHF028	Read the text node from the amount pair. The icon uses separate corner colors.
+struct.ammo_hud.PlayerWork	NHF029	Track the selected inventory slot and mapped category separately. The quantity has an independent getter.
+struct.ammo_hud.EquippedHudItem	NHF034	Use the item record at body +0x1C0, or the copied record in the kind ten gate. The classifier outcome is controlled.
+struct.ammo_hud.HudEquipmentChoices	NHF039	Check the item table selected by the equipped tag. This is a bounded view for HUD admission only.
+struct.ammo_hud.HudCategoryMatch	NHF041	Start at the table indexed by a nonnegative item selector. The first match wins.
+struct.ammo_hud.WeaponLabelSource	NHF042	Supply both coordinates and protect the destination when its handle is missing.
+struct.ammo_hud.WeaponLabelNode	NHF044	Use the correct pair for destination and reference. They need not both be present.
+struct.item_grid.HunterGateManager	IGF023	Confirm code, phase and override locations for this region. They do not all move by the same amount.
+struct.item_grid.SharedItemGrid	IGF024	Use the same manager base in both calls, then verify the cursor offset and both masks for the current region.
+struct.item_grid.GridItemCell	IGF033	Use a nonempty item and an admitted cell. The display and transfer read widths agree but their signedness differs.
+struct.item_grid.GridString	IGF036	Check the two counts separately for text outside the basic multilingual plane.
+struct.item_grid.PlayerWork	IGF039	Use the work belonging to the selected local actor. A pending request can leave the original cell intact.
+struct.item_grid.GridHandles	IGF045	Confirm valid children and a complete list before attempting the member pass. A missing root has a separate skip path.
+struct.item_grid.GridIconView	IGF047	Use the icon subview at node +0x10, then interpret the local offsets in this view.
+struct.item_grid.GridHandleLink	IGF049	This is the handle in the UI list, separate from the actor and the node at handle +8.
+struct.wystone_init.StoneSession	WPF016	Use the actor index. Level and type arrays have different strides. Check the body and work links again after setup.
+struct.wystone_init.PlayerWork	WPF043	Check both reset and local eligibility. Treat the two 29-element timer banks and the stone slots separately.
+struct.wystone_init.PlayerBody	WPF032	Resolve the body through actor +0xE30. Slots 40 to 43 precede the two special rows.
+struct.wystone_init.ActorResetRecord	WPF037	Use body +0x7DE8 plus 792 per record for the seven tested copies.
+struct.wystone_init.ActorAttachment	WPF039	Start at body +0x5BF8. The three comparisons belong to the caller. Confirm the receiver before interpreting the cache.
+struct.wystone_init.StoneGaugeNode	WPF048	Fields are relative to the node, before the extra +0x10 for the icon call. Distinguish the two denominators.
+struct.wystone_init.StoneRequestBank	WPF052	A missing link skips the bank. A full bank does not call retain.
+struct.wystone_init.StoneRequestRow	WPF053	Read one 36-byte queue entry at a time. Insertion is independent of later playback.
+struct.actor_audio.StoneRequestBank	SQF055	Compare a threshold crossing with a subsequent idle call. Check the gain address and which byte supplies it.
+struct.actor_audio.StoneRequestRow	SQF035	Use the mode before accessing position or payload. Release writes -2 to the first token and clears the second.
+struct.actor_audio.ActorCueLinks	SQF039	Start from the actor, not the body. Compare the selected request table before interpreting a numeric ID.
+struct.actor_audio.SoundManager	SQF067	These fields start four bytes after the first of seven unity stores in the service initializer.
+struct.actor_audio.ActiveCue	SQF049	Release tests preserve byte three. Keep the token separate from the owner used by pending mode two.
+struct.actor_audio.AudioTrack	SQF062	Check activity and link separately. Reset can run without sending a command.
+struct.audio_publish.SoundManager	AQF051	Verify the service identity before reading links. Destruction clears the global slot in the synthetic guest.
+struct.audio_publish.SoundCommand	AQF023	Check kind and selector first. This is a conditional view of +0x14 through +0x27.
+struct.audio_publish.SoundWorker	AQF024	This is the control object passed as R0 to the outer loop. The audio manager is a separate global.
+struct.audio_publish.SoundVoice	AQF032	The output records and the sample gain terms have different offsets. Check the control bits before reading either block.
+struct.audio_publish.SecondSoundVoice	AQF031	Check the second pool and its own 936-byte stride. No general meaning is assigned to the byte.
+struct.cue_events.StoneRequestBank	CUF024	Use the event service passed in R0. The command ring and worker belong to a different owner.
+struct.cue_events.SoundRequestRow	CUF026	Use the loaded 92-byte request. Recover the ordinal by the row lookup before decoding attributes.
+struct.cue_events.CueComparison	CUF033	Use the event service at +0x20 plus 20 per slot. A lower score can leave an existing candidate unchanged.
+struct.cue_events.SoundManager	CUF038	Each listener advances 144 bytes. A current index is distinct from a voice index.
+struct.cue_events.CueActor	CUF040	Start from the owner in the second pending payload word. Bind the link separately from the request resource.
+struct.cue_events.CuePositionProvider	CUF043	Read the virtual result. The position guard can have used another source.
+struct.cue_events.SoundCurveSet	CUF044	On load the reader changes the offset directory in the allocated buffer. Rebuild offsets before serialization.
+struct.cue_events.file.SCST.row	CUF050	Eight bytes per row starting at file offset 16. Validate nonnegative selectors against the second count.
+struct.cue_events.file.SCST.curve	CUF054	The fixed 28-byte prefix ends immediately before the variable point lists.
+struct.cue_events.file.SCST.point	CUF059	Within the upper extent, use the first coordinate strictly greater than the tested fraction.
+struct.sharpness_hud.SharpnessHudBanks	SHF009	Seven pointers in mutable storage. Supply a valid track for every tier. An invalid tier can lead to a null dereference.
+struct.sharpness_hud.SharpnessTierSelectors	SHF010	The three selectors do not group the animation tracks. Each tier still has a separate clock.
+struct.sharpness_hud.SharpnessAuxIcons	SHF011	These indices are relative to the panel control array. Read at a stride of eight.
+struct.sharpness_hud.PlayerWork	SHF012	The field pair adjoins an independent word containing several different state bits.
+struct.sharpness_hud.BattleHud	SHF014	The separate window clear path resets the float. Check for a new activation before interpreting this byte.
+struct.tool_awards.PlayerWork	TLF018	A key in R2 at the grant differs from the item ID in R1. Preserve both when tracing a choice.
+struct.tool_awards.SelectedItemMarker	TLF010	Pass the four-byte receiver in R1. Only the first and final bytes depend directly on the selected key.
+struct.tool_awards.ItemPanelProgress	TLF014	R2 supplies a separate base. Neighbors remain unchanged in the panel replay.
+struct.tool_awards.ToolThresholds	TLF017	The divisors three, ten and fifteen are separate from this table.
+struct.tool_awards.PlayerBody	TLF020	The same address participates in a separate item completion guard. Check the actor and the route before assigning a gameplay state.
+struct.tool_awards.GatheringCueManager	TLF019	The short tail and direct stores affect the same byte. Check eventual consumption independently.
+struct.frame_dispatch.HunterSession	HGF011	This session also selects the local actor. Do not apply this region shift to unrelated fields.
+struct.frame_dispatch.QuestWorld	HGF012	The request depends on quest permission, a local veto byte and a positive timer. The shift is distinct from the session layout.
+struct.frame_dispatch.BattleHud	HGF022	Follow the actor slot in HGF001. The roster drawn by BHF005 can have a different order.
+struct.frame_dispatch.BattleHudRequests	HGF018	This view starts at the HUD base plus 0x6E0. It is separate from the timer singleton returned by HGF010.
+struct.frame_dispatch.StatusCursor	HGF026	Do not infer seconds from the number 20. Both cursors are passed separately to the update.
+struct.frame_dispatch.StatusRow	HGF028	Read eight bytes per row. Byte three is unassigned. Bound traversal to validated tables.
+struct.frame_dispatch.companion-contact-state	HGF032	Distinguish the contact state pointer from the companion body selected through +0xE28.
+struct.frame_dispatch.HudPendingCount	HGF035	Use the singleton from the leaf getter. The checked frame endpoint does not establish the input event responsible for arming it.
+struct.item_bar.ItemBarRule	IBF010	Read 18 consecutive three-byte records. The purpose of byte one is not established here.
+struct.item_bar.ItemBarTracks	IBF012	Use the same active-phase byte as the selected-row helper and keep the input mode separate.
+struct.type_catalog.runtime.descriptor	IRF009	Use the descriptor, not the returned instance. Link order changes during registration. Cross-check the packed word against the registration arguments.
+struct.type_catalog.runtime.type_table	IRF015	Follow the final table from the descriptor after the initialization entry returns. Do not use a table read at an intermediate stop.
+struct.system_instances.runtime.system_instance	SIF021	Require a returned factory and verify the final table. The earlier base table can have different methods.
+struct.system_instances.runtime.system_dispatch	SIF022	Start from the completed instance. A reference to the same method in a different table is separate evidence.
+struct.field_checks.CharacterSave	WCF051	Add the regional header once. Check active capacity before indexing either array.
+struct.field_checks.EquipmentRecord	WCF053	Check the kind and the specific setter. Preserve all other bits.
+struct.field_checks.TouchRing	WCF055	The caller supplies the header at pad +0xBC. The row address skips a four-byte prefix.
+struct.field_checks.ArenaDesk	WCF057	The input cursor is in the town desk. The output uses R1. Validate both addresses before assuming that they alias.
+struct.field_checks.GatherResources	WCF063	The two resources use different meanings for +0x7C. Recheck both headers after a room change.
+struct.field_checks.GatherOption	WCF065	These six-byte options have a separate location array. Read the group count from the selected directory.
+struct.field_checks.GatherPool	WCF069	Only a populated head starts a traversal. Follow current links and reject cycles in external tools.
+struct.field_checks.GatherNode	WCF073	A reservation can remain outside the linked list. Check the kind and current key before reading a reused slot.
+struct.field_checks.DrawRequest	WCF089	This layout is relative to the submitting object. Renderer context fields belong to a different argument.

@@ -1,0 +1,133 @@
+{
+  "inputs": [
+    [
+      "jpn",
+      0,
+      "5d99ce3842761e46ee4e62a62ce32037b10d1e6956c0400666350a6bacb43613",
+      "0fdaba24d0b92c6d07990d336e43eaa7b6f3d8ce0a8bc8575227f7120636f10e"
+    ],
+    [
+      "jpn",
+      1,
+      "ea3bf5800fe87f28287421cb0f093623e5e3430ba654caef722220b1a93a0f33",
+      "0fdaba24d0b92c6d07990d336e43eaa7b6f3d8ce0a8bc8575227f7120636f10e"
+    ],
+    [
+      "usa",
+      0,
+      "4375488db1bff9086c48640281e2a74bfe6023fe0731e3f22eeb94f29287fb4f",
+      "d65e58d134c01e90244d46c69c3b7a5601c1f63fb0347e347b3ca6e063ca80d0"
+    ],
+    [
+      "usa",
+      1,
+      "4fdaa98032e0e3e0b040bfc2ea3b26a6e6722f777ae5311cd56665f372e8a866",
+      "d65e58d134c01e90244d46c69c3b7a5601c1f63fb0347e347b3ca6e063ca80d0"
+    ],
+    [
+      "eur",
+      0,
+      "a793a1a03ae423091a6eccc38d902a7b6f3b750d95c6b905fd37ab5676ec81de",
+      "08c1b5188956499d4aabc0c8e4fa1f05bf82cf0d5ba59fd047fc131857cfabe6"
+    ],
+    [
+      "eur",
+      1,
+      "e171a6dffde7b5f19df35751b7c2c4d071303b54c27d096c166dc06cee18029c",
+      "08c1b5188956499d4aabc0c8e4fa1f05bf82cf0d5ba59fd047fc131857cfabe6"
+    ]
+  ],
+  "linked": [
+    {
+      "area_reset": true,
+      "crossing_protected": true,
+      "direct_actions": 16,
+      "double_hit_recovery": 16,
+      "elf": "90935fedd432cb562f83e6423c16dc941d1e11e0a9c00ce14e646414280471cb",
+      "eligibility": 181,
+      "platform": "az",
+      "plugin": "07b4ef2563b11de3a65fa44f9ae2a2771bb0a1dda2427b57cc108245581afe00",
+      "region": "jpn",
+      "rejection_cases": 16,
+      "scripted_recovery": 13,
+      "stock_scripts": 13,
+      "terrain_steps": 49
+    },
+    {
+      "area_reset": true,
+      "crossing_protected": true,
+      "direct_actions": 16,
+      "double_hit_recovery": 16,
+      "elf": "90935fedd432cb562f83e6423c16dc941d1e11e0a9c00ce14e646414280471cb",
+      "eligibility": 181,
+      "platform": "az",
+      "plugin": "07b4ef2563b11de3a65fa44f9ae2a2771bb0a1dda2427b57cc108245581afe00",
+      "region": "usa",
+      "rejection_cases": 16,
+      "scripted_recovery": 13,
+      "stock_scripts": 13,
+      "terrain_steps": 49
+    },
+    {
+      "area_reset": true,
+      "crossing_protected": true,
+      "direct_actions": 16,
+      "double_hit_recovery": 16,
+      "elf": "90935fedd432cb562f83e6423c16dc941d1e11e0a9c00ce14e646414280471cb",
+      "eligibility": 181,
+      "platform": "az",
+      "plugin": "07b4ef2563b11de3a65fa44f9ae2a2771bb0a1dda2427b57cc108245581afe00",
+      "region": "eur",
+      "rejection_cases": 16,
+      "scripted_recovery": 13,
+      "stock_scripts": 13,
+      "terrain_steps": 49
+    },
+    {
+      "area_reset": true,
+      "crossing_protected": true,
+      "direct_actions": 16,
+      "double_hit_recovery": 16,
+      "elf": "19b8193aca3739471d558d5ff2db4f7549662a7253559826e222402b9c412cb5",
+      "eligibility": 181,
+      "platform": "lm",
+      "plugin": "3122768c1ea37170ba3ba9ac090e647bd54953054bfb43e28b33d3874e53d251",
+      "region": "jpn",
+      "rejection_cases": 16,
+      "scripted_recovery": 13,
+      "stock_scripts": 13,
+      "terrain_steps": 49
+    },
+    {
+      "area_reset": true,
+      "crossing_protected": true,
+      "direct_actions": 16,
+      "double_hit_recovery": 16,
+      "elf": "bd17d9d3947e8ee7416338cd9153616881813c11d047d9301ca0e48c50373781",
+      "eligibility": 181,
+      "platform": "lm",
+      "plugin": "c1d04c02915c05b54059fe67389584628c393d939795f00e06696006eb221db8",
+      "region": "usa",
+      "rejection_cases": 16,
+      "scripted_recovery": 13,
+      "stock_scripts": 13,
+      "terrain_steps": 49
+    },
+    {
+      "area_reset": true,
+      "crossing_protected": true,
+      "direct_actions": 16,
+      "double_hit_recovery": 16,
+      "elf": "60370ce8a93d91d16bdc47476c8103059185ddd9ec0165129d2264d559264ccc",
+      "eligibility": 181,
+      "platform": "lm",
+      "plugin": "2a0a78745aba41f742c4bdd803ef4160c4ad92275a1da5e020466c611c8a2d77",
+      "region": "eur",
+      "rejection_cases": 16,
+      "scripted_recovery": 13,
+      "stock_scripts": 13,
+      "terrain_steps": 49
+    }
+  ],
+  "scope": "Historical offline ARM replay. No emulator or console validation in Feedback test.3."
+}

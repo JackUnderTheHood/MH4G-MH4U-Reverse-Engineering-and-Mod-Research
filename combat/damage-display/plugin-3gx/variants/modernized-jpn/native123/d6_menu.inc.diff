@@ -1,0 +1,11 @@
+--- p7-jpn/source/native123/d6_menu.inc
++++ modernized-jpn/source/native123/d6_menu.inc
+@@ -21,7 +21,7 @@
+ 
+ Gate ReadyToEnable() {
+     if (!attached) return startupGate==Gate::Ready ? Gate::Baseline : startupGate;
+-    if (!UpperCurrent()) return Gate::Upper;
++    if (softReason ? upperHook.IsEnabled() : !UpperCurrent()) return Gate::Upper;
+     if (!SharedAdapter::DamageCurrent()) return Gate::Capture;
+     if (!SharedAdapter::Native123RenderCurrent()) return Gate::Producer;
+     return Gate::Ready;

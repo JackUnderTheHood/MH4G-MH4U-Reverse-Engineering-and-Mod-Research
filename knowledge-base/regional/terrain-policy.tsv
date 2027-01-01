@@ -1,0 +1,103 @@
+region	platform	case	runs	active	changed	different_from_native_id
+jpn	Azahar	enable	305	305	305	0
+jpn	Azahar	repeat	305	305	0	0
+jpn	Azahar	restore	305	0	305	0
+jpn	Azahar	missing	305	0	0	0
+jpn	Azahar	conflict	305	305	305	0
+jpn	Azahar	swapped	1	1	0	0
+jpn	Azahar	both out	1	1	0	0
+jpn	Azahar	both in	1	0	0	0
+jpn	Azahar	other resource	1	0	0	0
+jpn	Azahar	fallback	1	1	1	0
+jpn	Azahar	not listed	1	0	0	0
+jpn	Azahar	equal	1	1	1	0
+jpn	Azahar	low half	1	1	1	0
+jpn	Azahar	header	1	0	0	0
+jpn	Azahar	map	1	0	0	0
+jpn	Azahar	mixed	1	0	0	0
+jpn	Azahar	restore conflict	1	0	1	0
+usa	Azahar	enable	305	305	305	0
+usa	Azahar	repeat	305	305	0	0
+usa	Azahar	restore	305	0	305	0
+usa	Azahar	missing	305	305	0	305
+usa	Azahar	conflict	305	0	0	305
+usa	Azahar	swapped	1	0	0	1
+usa	Azahar	both out	1	1	0	0
+usa	Azahar	both in	1	0	0	0
+usa	Azahar	other resource	1	1	1	1
+usa	Azahar	fallback	1	1	1	0
+usa	Azahar	not listed	1	1	0	1
+usa	Azahar	equal	1	1	1	0
+usa	Azahar	low half	1	1	1	0
+usa	Azahar	header	1	1	0	1
+usa	Azahar	map	1	1	0	1
+usa	Azahar	mixed	1	0	0	0
+usa	Azahar	restore conflict	1	0	0	1
+eur	Azahar	enable	305	305	305	0
+eur	Azahar	repeat	305	305	0	0
+eur	Azahar	restore	305	0	305	0
+eur	Azahar	missing	305	305	0	305
+eur	Azahar	conflict	305	0	0	305
+eur	Azahar	swapped	1	0	0	1
+eur	Azahar	both out	1	1	0	0
+eur	Azahar	both in	1	0	0	0
+eur	Azahar	other resource	1	1	1	1
+eur	Azahar	fallback	1	1	1	0
+eur	Azahar	not listed	1	1	0	1
+eur	Azahar	equal	1	1	1	0
+eur	Azahar	low half	1	1	1	0
+eur	Azahar	header	1	1	0	1
+eur	Azahar	map	1	1	0	1
+eur	Azahar	mixed	1	0	0	0
+eur	Azahar	restore conflict	1	0	0	1
+jpn	Luma3DS	enable	305	305	305	0
+jpn	Luma3DS	repeat	305	305	0	0
+jpn	Luma3DS	restore	305	0	305	0
+jpn	Luma3DS	missing	305	0	0	0
+jpn	Luma3DS	conflict	305	305	305	0
+jpn	Luma3DS	swapped	1	1	0	0
+jpn	Luma3DS	both out	1	1	0	0
+jpn	Luma3DS	both in	1	0	0	0
+jpn	Luma3DS	other resource	1	0	0	0
+jpn	Luma3DS	fallback	1	1	1	0
+jpn	Luma3DS	not listed	1	0	0	0
+jpn	Luma3DS	equal	1	1	1	0
+jpn	Luma3DS	low half	1	1	1	0
+jpn	Luma3DS	header	1	0	0	0
+jpn	Luma3DS	map	1	0	0	0
+jpn	Luma3DS	mixed	1	0	0	0
+jpn	Luma3DS	restore conflict	1	0	1	0
+usa	Luma3DS	enable	305	305	305	0
+usa	Luma3DS	repeat	305	305	0	0
+usa	Luma3DS	restore	305	0	305	0
+usa	Luma3DS	missing	305	305	0	305
+usa	Luma3DS	conflict	305	0	0	305
+usa	Luma3DS	swapped	1	0	0	1
+usa	Luma3DS	both out	1	1	0	0
+usa	Luma3DS	both in	1	0	0	0
+usa	Luma3DS	other resource	1	1	1	1
+usa	Luma3DS	fallback	1	1	1	0
+usa	Luma3DS	not listed	1	1	0	1
+usa	Luma3DS	equal	1	1	1	0
+usa	Luma3DS	low half	1	1	1	0
+usa	Luma3DS	header	1	1	0	1
+usa	Luma3DS	map	1	1	0	1
+usa	Luma3DS	mixed	1	0	0	0
+usa	Luma3DS	restore conflict	1	0	0	1
+eur	Luma3DS	enable	305	305	305	0
+eur	Luma3DS	repeat	305	305	0	0
+eur	Luma3DS	restore	305	0	305	0
+eur	Luma3DS	missing	305	305	0	305
+eur	Luma3DS	conflict	305	0	0	305
+eur	Luma3DS	swapped	1	0	0	1
+eur	Luma3DS	both out	1	1	0	0
+eur	Luma3DS	both in	1	0	0	0
+eur	Luma3DS	other resource	1	1	1	1
+eur	Luma3DS	fallback	1	1	1	0
+eur	Luma3DS	not listed	1	1	0	1
+eur	Luma3DS	equal	1	1	1	0
+eur	Luma3DS	low half	1	1	1	0
+eur	Luma3DS	header	1	1	0	1
+eur	Luma3DS	map	1	1	0	1
+eur	Luma3DS	mixed	1	0	0	0
+eur	Luma3DS	restore conflict	1	0	0	1

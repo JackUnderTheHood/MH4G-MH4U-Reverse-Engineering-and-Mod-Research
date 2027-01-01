@@ -1,0 +1,31 @@
+--- p7-usa/source/native123/legacy/hud_numeric_native_bindings.S
++++ p7-eur/source/native123/legacy/hud_numeric_native_bindings.S
+@@ -46,13 +46,13 @@
+     cmp r1,r2
+     bne denied
+     ldr r2,[r1,#0x38]
+-    ldr r3,=0x003a8e90
++    ldr r3,=0x003a8eb8
+     cmp r2,r3
+     bne denied
+     ldr r12,[r1,r7]
+     cmp r7,#0x24
+-    ldreq r2,=0x003a93f4
+-    ldrne r2,=0x003a93d4
++    ldreq r2,=0x003a941c
++    ldrne r2,=0x003a93fc
+     cmp r12,r2
+     bne denied
+     ldr r3,[r6,#0x1c]
+@@ -67,8 +67,8 @@
+ .align 2
+ hud_numeric_native_callbacks:
+     .word hud_alloc_managed_shell
+-    .word 0x0062e030
++    .word 0x0062e058
+     .word hud_alloc_simple_shell
+-    .word 0x00639770
++    .word 0x00639798
+     .word hud_alloc_simple_payload
+-    .word 0x006396f4
++    .word 0x0063971c

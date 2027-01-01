@@ -1,0 +1,11 @@
+--- meadow-usa/source/gp_native_dispatch.hpp
++++ meadow-eur/source/gp_native_dispatch.hpp
+@@ -2,7 +2,7 @@
+ #include <stdint.h>
+ 
+ namespace GpDispatch {
+-constexpr uint32_t UpdateEntry=0x00646308, UpdateEntryWord=0xE92D4070;
++constexpr uint32_t UpdateEntry=0x00646330, UpdateEntryWord=0xE92D4070;
+ constexpr uint32_t ManagerVptr=0x00e6b8ac, GroupCount=0x20, EffectGroup=0x14;
+ 
+ enum Reject : uint32_t {

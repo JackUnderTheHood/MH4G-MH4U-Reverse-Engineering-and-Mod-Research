@@ -1,0 +1,61 @@
+--- modernized-jpn/source/main.cpp
++++ qol-jpn/source/main.cpp
+@@ -5,31 +5,21 @@
+ #include "life_honing.hpp"
+ #include "qol.hpp"
+ #include "shared_adapter.hpp"
+-#include "native123_adapter.hpp"
+ #include "feature_settings.inc"
+-#include "start_menu.hpp"
+-
+-// Keep ordinary HID input. Leave ir:rst and extended input to the game.
+-extern "C" bool hidShouldUseIrrst(void) { return false; }
+-
+ 
+ namespace CTRPluginFramework {
+-extern "C" bool InstallLocaleRoutes();
+-extern "C" bool SetTransmogEnabled(bool);
+ 
+ extern "C" void __real__ZN18CTRPluginFramework11Preferences12LoadSettingsEv();
+ extern "C" void __wrap__ZN18CTRPluginFramework11Preferences12LoadSettingsEv() {
+     // Menu startup reloads the saved shortcut before polling input.
+     __real__ZN18CTRPluginFramework11Preferences12LoadSettingsEv();
+-    Preferences::MenuHotkeys = ~0u;
++    Preferences::MenuHotkeys = Key::L | Key::R | Key::Select;
+ }
+ 
+ void PatchProcess(FwkSettings& settings) {
+     settings.AllowActionReplay = false;
+     settings.AllowSearchEngine = false;
+     settings.TryLoadSDSounds = false;
+-    settings.AreN3DSButtonsAvailable = false;
+-    Native123::Patch();
+ }
+ 
+ static MenuEntry* Inactive(const char* name) {
+@@ -44,24 +34,17 @@
+ 
+     PluginMenu menu("MH4G mods", "MH4G JPN v1.2 unified 3GX.");
+     // Yield between frames; this SDK otherwise polls input without sleeping.
+-    menu.OnOpening = StartMenu::RejectOverlay;
+     menu.SynchronizeWithFrame(true);
+     const bool native = SharedAdapter::HasNativePreimages();
+     menu.Append(Inactive(native ? "Shared Adapter: baseline matches" :
+                                 "Shared Adapter: unexpected base code"));
+ 
+-    const bool localized = native && InstallLocaleRoutes();
+     if (native) InstallGpCircularEffect();
+     ChargeBladeGp::AppendMenu(menu, native);
+     LifeHoning::AppendMenu(menu, native);
+     QoL::AppendMenu(menu, native);
+-    Native123::AddTo(menu);
+     FeatureSettings::Restore();
+-    if (native) SetTransmogEnabled(true);
+-    if (localized) StartMenu::Install(menu);
+-    const int result = menu.Run();
+-    Native123::End();
+-    return result;
++    return menu.Run();
+ }
+ 
+ }  // namespace CTRPluginFramework

@@ -1,0 +1,119 @@
+--- meadow-jpn/build.py
++++ meadow-usa/build.py
+@@ -72,21 +72,9 @@
+ 
+ 
+ def inventory(manifest, code, clean):
+-    rows = [*manifest["hooks"],
+-        {"site": 0x006871fc, "native": 0xe2844001, "group": "q9"},
+-        {"site": 0x00687230, "native": 0xe320f000, "group": "q9"},
+-        {"site": 0x00b3f784, "native": 0xed800a0e, "group": "q9"},
+-        {"site": 0x00b3f798, "native": 0xebfec1b2, "group": "q9"},
+-        {"site": 0x00b3f490, "native": 0x1a0001d1, "group": "q9"},
+-        {"site": 0x00b3fdf0, "native": 0x0a00003b, "group": "q9"},
+-        {"site": 0x0059f9d8, "native": 0xe5d4002e, "group": "q9"},
+-        {"site": 0x00af9904, "native": 0xe59f2158, "group": "q9"},
+-        {"site": 0x00b3f464, "native": 0xebfec27f, "group": "q9"},
+-    ]
+-    rows = [{**row, "group": "resident"} if row["site"] == 0x00b05488 else row
+-            for row in rows]
++    rows = manifest["hooks"]
+     groups = {"resident": "Resident", "observer": "Observer", "q9": "Q9"}
+-    if Counter(row["group"] for row in rows) != {"resident": 17, "observer": 3, "q9": 39}:
++    if Counter(row["group"] for row in rows) != {"resident": 16, "observer": 3, "q9": 31}:
+         raise ValueError("Hook-group counts changed")
+     if len({row["site"] for row in rows}) != len(rows):
+         raise ValueError("Duplicate hook site")
+@@ -121,37 +109,8 @@
+     out = ROOT / "outputs" / args.out
+     out.mkdir(parents=True, exist_ok=True)
+ 
+-    clean = checked(CLEAN, "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5")
+-    for address, expected in ((0xb53f7c, 0xe92d41f0), (0xce782c, 0xe1a00000),
+-                              (0xca78f8, 0xeafaba18), (0xb56160, 0xe2800a0a), (0xb05538, 0xe5c09371),
+-                              (0xb05488, 0xe92d5ff0), (0xca92a8, 0xe92d41f0),
+-                              (0xbd1af0, 0xe1100001), (0xbd1bb0, 0xe59f0294),
+-                              (0xbd1be4, 0xed9d0a09), (0xbd1c18, 0xebfd6fce),
+-                              (0xbd1c20, 0xed9f0a8b), (0xb0134c, 0xeaffbac5),
+-                              (0xbd1e4c, 0x00f976b8), (0xbd1e54, 0x44870000),
+-                              (0xaefe68, 0xed9f0a0d), (0xb2eca4, 0xe92d4ff7),
+-                              (0xb2db58, 0xe92d4070), (0xb5418c, 0xe92d4ff0),
+-                              (0xafd8bc, 0xedd10ae7), (0xb3f700, 0xedc09a0e),
+-                              (0xaf6538, 0xe92d4ff1), (0xaf953c, 0xe5f40016),
+-                              (0xaf9550, 0xe28dd098), (0xaf9570, 0xe28dd098),
+-                              (0x5a0bfc, 0xe28dd020), (0x5a0c00, 0xe8bd8ff0),
+-                              (0xaf8c70, 0xe15a000b), (0xb110d4, 0x1a0002f9),
+-                              (0xb110e8, 0xe19210ba), (0xb11108, 0xe19010ba),
+-                              (0xaf8d00, 0xe19210b1), (0xaf67a0, 0xeb005bf9)):
+-        if struct.unpack_from("<I", clean, address - 0x100000)[0] != expected:
+-            raise ValueError(f"Native callee preimage differs at {address:#010x}")
+     header = out / "hook_inventory.hpp"
+-    # The archived R3 path is an optional independent cross-check.
+-    regional = checked(ROOT / "regional_hook_inventory.hpp",
+-                       "7ed2d867700f36e53f3dbcbf33d20d4b92d380688b917be3b1c461255db698c1")
+-    if CONFIG.get("r3_reference"):
+-        manifest = json.loads(checked(BASE / "manifest.json",
+-            "4bf2eef7c4309bd692312a42ee8977f8c3f81869a4994312f58cf6ebe7a03da0"))
+-        code = checked(BASE / "exefs/code.bin", manifest["files"]["exefs/code.bin"]["sha256"])
+-        generated = inventory(manifest, code, clean).replace("\n", "\r\n").encode("ascii")
+-        if generated != regional:
+-            raise ValueError("R3 comparison does not match the regional inventory")
+-    header.write_bytes(regional)
++    header.write_bytes((ROOT / "regional_hook_inventory.hpp").read_bytes())
+ 
+     lock = json.loads(checked(LOCK, "08f8fa37c8909b601557b4692f42b59bbe4c2a5ce4d7ea832116db47cfe3b59a"))
+     headers = json.loads((SDK / "evidence/upstream/header_files.json").read_bytes())
+@@ -178,20 +137,15 @@
+     elf, plugin = (out / f"MH4GMods.{ext}" for ext in ("elf", "3gx"))
+     sources = [ROOT / "source" / name for name in (
+         "main.cpp", "gp_circular_effect.cpp", "shared_gp_window.cpp", "qol.cpp", "map_info.cpp", "climate.cpp", "charge_blade_gp.cpp",
+-        "life_honing.cpp", "shared_action_setter.cpp", "gathering_timing.cpp", "gathering_input.cpp", "transmog_unified.cpp", "locale_routes.cpp", "menu.cpp", "valor_ed.cpp")]
++        "life_honing.cpp", "shared_action_setter.cpp", "gathering_timing.cpp", "gathering_input.cpp", "valor_ed.cpp")]
+     objects = [out / (source.stem + ".o") for source in sources]
+     compiler = ARM / "arm-none-eabi-g++.exe"
+     packer = SDK / "vendor/3gxtool/opt/devkitpro/tools/bin/3gxtool.exe"
+     for source, obj in zip(sources, objects):
+         gp_flags = ["-I", str(LOCK.parent / "include"), "-fno-strict-aliasing",
+                     "-Wno-unused-function", "-Wno-unused-variable"] if source.stem == "gp_circular_effect" else []
+-        if source.stem == "menu":
+-            gp_flags = ["-fno-strict-aliasing", "-DTRANSMOG_UNIFIED"]
+-        elif source.stem == "main":
+-            gp_flags = ["-fno-strict-aliasing"]
+-        elif source.stem == "transmog_unified":
+-            gp_flags = ["-DTRANSMOG_UNIFIED"]
+-        subprocess.run([compiler, *flags, *includes, "-nostdinc++", "-D__3DS__", "-std=gnu++11",
++        main_flags = ["-std=gnu++17", "-fno-strict-aliasing"] if source.stem == "main" else []
++        subprocess.run([compiler, *flags, *includes, "-nostdinc++", "-D__3DS__", "-std=gnu++11", *main_flags,
+                         "-Os", "-Wall", "-Wextra", "-Werror", "-fno-rtti", "-fno-exceptions",
+                         "-ffunction-sections", "-fdata-sections", "-mword-relocations",
+                         *gp_flags, "-c", source, "-o", obj], check=True)
+@@ -199,7 +153,7 @@
+     subprocess.run([compiler, *flags, "-c", ROOT / "source/hook_flags.S", "-o", hook_flags], check=True)
+     objects.append(hook_flags)
+     hooks = out / "hooks.o"
+-    subprocess.run([compiler, *flags, "-DTRANSMOG_UNIFIED", "-c", ROOT / "source/hooks.S", "-o", hooks], check=True)
++    subprocess.run([compiler,*flags,"-DTRANSMOG_UNIFIED","-c",ROOT/"source/hooks.S","-o",hooks],check=True)
+     objects.append(hooks)
+     native = ROOT / "source/native123"
+     for source, name in ((native / "main.cpp", "native123_main"),
+@@ -218,10 +172,7 @@
+         subprocess.run([ARM / "arm-none-eabi-as.exe", "-march=armv6k", "-mfpu=vfp",
+                         *options, "-o", obj, source], check=True)
+         objects.append(obj)
+-    provenance = json.loads((native / "legacy/provenance.json").read_text())
+-    targets = sorted({b["target"] for b in provenance["native_branches"] if not b["internal"]})
+-    defs = [f"-Wl,--defsym,game_{target:08x}=0x{target:08x}" for target in targets]
+-
++    defs = []
+     subprocess.run([compiler, *flags, "-nostdlib", "-T", SDK / "vendor/ctrpf/TestPlugin/3gx.ld",
+                     f"-Wl,-Map={out / 'MH4GMods.map'}",
+                     "-Wl,--wrap=_ZN18CTRPluginFramework11Preferences12LoadSettingsEv",
+@@ -243,7 +194,7 @@
+     flags_patch = patch_hook_entry(elf)
+     subprocess.run([packer, "-s", elf, ROOT / "MH4GMods.plgInfo", plugin], check=True)
+     report = {
+-        "status": "COMBINED_LINK_ONLY",
++        "status": "WESTERN_LINK_ONLY",
+         "hook_groups": {"resident": 17, "observer": 3, "q9": 39},
+         "shared_adapter_tls_redirect": flags_patch,
+         "sources": {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in (

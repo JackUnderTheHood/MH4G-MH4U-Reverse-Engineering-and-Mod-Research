@@ -1,0 +1,18 @@
+native_id	site	previous	displacement	reason
+J12-03265	0x0028DD6C	0	0x42e	symbolic displacement
+J12-03265	0x0028DD74	0	0x436	symbolic displacement
+J12-04917	0x003377A8	0	0xe31	symbolic displacement
+J12-04923	0x00337D64	0	0xe31	symbolic displacement
+J12-04939	0x00339EDC	0	0xe29	symbolic displacement
+J12-04941	0x0033A598	0	0xe29	symbolic displacement
+J12-04942	0x0033A6D8	0	0xe29	symbolic displacement
+J12-04947	0x0033B2A8	0	0xe31	symbolic displacement
+J12-05637	0x0039B6C4	0	0xe31	symbolic displacement
+J12-05639	0x0039B790	0	0xe31	symbolic displacement
+J12-09364	0x005273DC	0	0x5bc	symbolic displacement
+J12-09364	0x005273E4	0	0x5c0	symbolic displacement
+J12-15222	0x0084341C	0	0x55c	symbolic displacement
+J12-18486	0x00A84460	0	0x494	symbolic displacement
+J12-18490	0x00A846F0	0	0x494	symbolic displacement
+J12-19384	0x00AFEBB8	0	0x594	symbolic displacement
+J12-19481	0x00B0DED8	0	0x519	symbolic displacement

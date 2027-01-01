@@ -1,0 +1,30 @@
+--- modernized-eur/source/shared_action_setter.cpp
++++ qol-eur/source/shared_action_setter.cpp
+@@ -6,7 +6,6 @@
+ namespace {
+ CTRPluginFramework::Hook actionSetter;
+ std::atomic<BeforeActionReplace> gatheringObserver{nullptr};
+-std::atomic<ItemActionObserver> itemObserver{nullptr};
+ }
+ 
+ extern "C" __attribute__((naked, used)) void ActionSetterNative() {
+@@ -19,8 +18,6 @@
+     // The predecessor invalidates an old gather grant before the GP/native setter.
+     if (auto observer = gatheringObserver.load(std::memory_order_acquire))
+         observer(*frame);
+-    if (auto observer = itemObserver.load(std::memory_order_acquire))
+-        observer(*frame);
+     ChargeBladeGp::OnActionSetter(*frame);
+ }
+ 
+@@ -31,10 +28,6 @@
+                         reinterpret_cast<uint32_t>(&GpResultReplay));
+ }
+ 
+-void SetItemActionObserver(ItemActionObserver observer) {
+-    itemObserver.store(observer, std::memory_order_release);
+-}
+-
+ void SetGatheringActionObserver(BeforeActionReplace observer) {
+     gatheringObserver.store(observer, std::memory_order_release);
+ }

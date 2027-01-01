@@ -1,0 +1,15 @@
+id	project	label	sha256
+RWS001	stock	JPN reward, target and owner routines	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+RWS002	stock	USA reward, target and owner routines	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+RWS003	stock	EUR reward, target and owner routines	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+RWS004	research	Synthetic reward, target and persistence checks	4caec9536f8ad3b9dcd0c1ca19d3c0f129060e5d43d364083f2291994279887d
+RWS005	research	Result and camera replay frame checks	fec0c735f2c1589827e6872ae8ee38d294130fa024f182d5a7519102cc29ee54
+RWS006	research	Guarded native state and access checks	50a960ec9276ccf0193046f4cb4a70e2a9d1928600d788359199df1b6e9a484f
+RWS007	research	Version 1.2.8 profile hashes	0567c761df7ecfbc2b55b862f001e2cf49b0becacd14b99a006b3dc907f2aa0e
+RWS008	valor	Rebuilt 1.2.8 UNIVERSAL linked image	5bfd2ef4fc33b0ff22bab3144e4c8138ddbdab30c02aef62fc197fe835b1e65c
+RWS009	valor	Rebuilt 1.2.8 JPN linked image	081ba28bbadda0d023ee9fdb06e8ea467cb9f40e1cb6c62a149025a9582c69c4
+RWS010	valor	Rebuilt 1.2.8 USA linked image	2148df27f776b7245b298a9b6b00aa988f512f01d0ab2c7fd296314ec9692084
+RWS011	valor	Rebuilt 1.2.8 EUR linked image	50cc6d75bd40835a56c3f3c23f949e6b4712c989c3602ca808e58179a7b7c377
+RWS012	valor	Verified 1.2.8 JPN q20_q21.inc	f3b5031e1bc5742f864ce8ad373d17a6f9eb77a5e4e1eb2385d88141ed14930d
+RWS013	valor	Verified 1.2.8 USA q20_q21.inc	8243cebd48beba4274ea30ed8e0d79d025ec4d101de24dd6ac616dcfa590b772
+RWS014	valor	Verified 1.2.8 EUR q20_q21.inc	9bd0c0c7b082bafc4ec785301b47eab383bb8577e84fc5c5a5704dc886d9a1a3

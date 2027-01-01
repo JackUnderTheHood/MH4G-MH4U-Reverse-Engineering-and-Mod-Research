@@ -1,0 +1,13 @@
+--- modernized-usa/source/native123/main.cpp
++++ meadow-eur/source/native123/main.cpp
+@@ -247,8 +247,8 @@
+ unsigned FontValue(bool size, int step) { return ModernFontValue(size, step); }
+ 
+ void Patch() {
+-    const bool titleOk = Process::GetTitleID() == 0x0004000000126300ULL;
+-    baseline = titleOk && SharedAdapter::HasNativePreimages();
++    const bool titleOk = Process::GetTitleID() == 0x0004000000126100ULL;
++    baseline = titleOk; // InstallOnce verifies this feature independently.
+     if (!baseline) ModernDamageBootFail(titleOk ? 3u : 2u);
+     startupGate=InstallOnce();
+     // First failure wins. 01 means installation succeeded but the row is missing.

@@ -1,0 +1,144 @@
+--- meadow-jpn/source/valor_motion_routes.inc
++++ meadow-usa/source/valor_motion_routes.inc
+@@ -1,24 +1,24 @@
+-constexpr u32 motionRowSite = 0x00b0cfd0, motionRowWord = 0xe92d43f8;
+-constexpr u32 morphWaitSite = 0x00caae64, morphWaitWord = 0xebf91bc9;
+-constexpr u32 sheatheChargeEffectSite = 0x00caac38, sheatheChargeEffectWord = 0xebfd0ef8;
+-constexpr u32 thrustChargeSite = 0x00caa958, thrustChargeWord = 0xe92d4ff0;
+-constexpr u32 axeAdvanceSite = 0x00cacecc, axeAdvanceWord = 0xebf921bc;
++constexpr u32 motionRowSite = 0x00b241e8, motionRowWord = 0xe92d43f8;
++constexpr u32 morphWaitSite = 0x00cc5f0c, morphWaitWord = 0xebf90c1e;
++constexpr u32 sheatheChargeEffectSite = 0x00cc5ce0, sheatheChargeEffectWord = 0xebfd0ae8;
++constexpr u32 thrustChargeSite = 0x00cc5a00, thrustChargeWord = 0xe92d4ff0;
++constexpr u32 axeAdvanceSite = 0x00cc7f74, axeAdvanceWord = 0xebf91211;
+ Hook motionRowHook, morphWaitHook, sheatheChargeEffectHook, thrustChargeHook, axeAdvanceHook;
+ 
+ struct MotionRoute {
+     u32 nativeRow;
+     MotionRow row;
+ };
+-constexpr MotionRoute loadToII{0x0102b494, {0x0577, 8, 0, 0x0586, 0x80000004u, 38, 0x0102bf86, 1, 1, 0}};
+-constexpr MotionRoute thrustToCharge{0x0102b594, {0xffff, 0, 0, 0x056a, 4, 0, 0, 1, 1, 0}};
+-constexpr MotionRoute stepSwordRise{0x0102b414, {0xffff, 0, 0, 0x0567, 0x80000006u, 0, 0x0102bdb8, 1, 1, 0x05}};
+-constexpr MotionRoute stepShieldThrust{0x0102ba98, {0xffff, 0, 0, 0x0578, 0x80000006u, 0, 0x0102cd1a, 1, 1, 0x1a}};
+-constexpr MotionRoute sheatheAxeX{0x0102b434, {0xffff, 0, 0, 0x0585, 0x8000000au, 10, 0x0102bed6, 1, 1, 8}};
+-constexpr MotionRoute sheatheSwordX{0x0102b5b4, {0xffff, 0, 0, 0x05cc, 0x80000008u, 10, 0x0102c9c0, 1, 1, 13}};
+-constexpr MotionRoute sheatheSwordR{0x0102b840, {0x0592, 0x80000004u, 0, 0x0583, 0, 28, 0x01029ff8, 1, 1, 7}};
+-constexpr MotionRoute sheatheSwordA{0x0102b554, {0xffff, 0, 0, 0x056a, 10, 40, 0, 1, 1, 0}};
+-constexpr MotionRoute sheatheSwordARelease{0x0102b820, {0xffff, 0, 0, 0x05cd, 4, 0, 0x0102c3e8, 1, 1, 0}};
+-constexpr MotionRoute thirdMorph{0x0102b5d4, {0x05bd, 0x8000000au, 0, 0x056b, 0, 26, 0x0102cbe6, 1, 1, 13}};
++constexpr MotionRoute loadToII{0x0104aa6c, {0x0577, 8, 0, 0x0586, 0x80000004u, 38, 0x0104b55e, 1, 1, 0}};
++constexpr MotionRoute thrustToCharge{0x0104ab6c, {0xffff, 0, 0, 0x056a, 4, 0, 0, 1, 1, 0}};
++constexpr MotionRoute stepSwordRise{0x0104a9ec, {0xffff, 0, 0, 0x0567, 0x80000006u, 0, 0x0104b390, 1, 1, 0x05}};
++constexpr MotionRoute stepShieldThrust{0x0104b070, {0xffff, 0, 0, 0x0578, 0x80000006u, 0, 0x0104c2f2, 1, 1, 0x1a}};
++constexpr MotionRoute sheatheAxeX{0x0104aa0c, {0xffff, 0, 0, 0x0585, 0x8000000au, 10, 0x0104b4ae, 1, 1, 8}};
++constexpr MotionRoute sheatheSwordX{0x0104ab8c, {0xffff, 0, 0, 0x05cc, 0x80000008u, 10, 0x0104bf98, 1, 1, 13}};
++constexpr MotionRoute sheatheSwordR{0x0104ae18, {0x0592, 0x80000004u, 0, 0x0583, 0, 28, 0x010495d0, 1, 1, 7}};
++constexpr MotionRoute sheatheSwordA{0x0104ab2c, {0xffff, 0, 0, 0x056a, 10, 40, 0, 1, 1, 0}};
++constexpr MotionRoute sheatheSwordARelease{0x0104adf8, {0xffff, 0, 0, 0x05cd, 4, 0, 0x0104b9c0, 1, 1, 0}};
++constexpr MotionRoute thirdMorph{0x0104abac, {0x05bd, 0x8000000au, 0, 0x056b, 0, 26, 0x0104c1be, 1, 1, 13}};
+ constexpr MotionRow thirdMorphReady{0x0579, 0x8000000au, 0, 0xffff, 0, 0, 0, 0xff, 0xff, 0};
+ 
+ struct MotionRouteSession {
+@@ -36,7 +36,7 @@
+ void StopAttackEmitters(SheatheCueOwner& cue) {
+     if (!cue.effect || !cue.fading || cue.stoppedAttackEmitters) return;
+     // Stop births while preserving the moving attachment and existing particles.
+-    Native<0x00ae8f30>(cue.effect);
++    Native<0x00b00114>(cue.effect);
+     cue.stoppedAttackEmitters = true;
+ }
+ 
+@@ -62,8 +62,8 @@
+         route = &thirdMorph;
+     } else if (Field<u8>(actor.weapon) == 1) {
+         const u32 table = NativeTable(CommandTable(actor));
+-        if (action == 0x13 && table == 0x0102c808 && ValorActive(actor)) route = &loadToII;
+-        if (action == 0x38 && table == 0x0102cd1a) route = &thrustToCharge;
++        if (action == 0x13 && table == 0x0104bde0 && ValorActive(actor)) route = &loadToII;
++        if (action == 0x38 && table == 0x0104c2f2) route = &thrustToCharge;
+         if ((action == 0x47 || action == 0x43) && stepping.form == 1 && MatchesStepAction(actor) &&
+             stepping.motion && Field<u16>(actor.player + 0x244) == stepping.motion && IsCurrentStepTable(table))
+             route = action == 0x47 ? &stepSwordRise : &stepShieldThrust;
+@@ -225,7 +225,7 @@
+     if (!charging && clock >= fadeStart)
+         FadeOwnedSheatheCue(cue, strength);
+     else
+-        Native<0x00c2cd2c>(cue.effect, strength);
++        Native<0x00c47ddc>(cue.effect, strength);
+     StopAttackEmitters(cue);
+ }
+ 
+@@ -252,12 +252,12 @@
+             return;
+         }
+     }
+-    frame->next = 0x00bee820;
++    frame->next = 0x00c08888;
+ }
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorMotionRowNative() {
+-    asm volatile("push {r3-r9, lr}\nldr pc, =0x00b0cfd4\n");
++    asm volatile("push {r3-r9, lr}\nldr pc, =0x00b241ec\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -274,7 +274,7 @@
+ void ValorMorphWaitPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     const u32 player = frame->r[0];
+     frame->lr = morphWaitSite + 4;
+-    frame->next = 0x00af1d90;
++    frame->next = 0x00b08f8c;
+     if (motionRoute.route != &thirdMorph || !MatchesMotionRoute(player) ||
+         Field<u16>(player + 0x244) != thirdMorph.row.first) return;
+     if (Field<float>(player + 0x290) >= 20.0f && !Play(motionRoute.actor, thirdMorphReady)) return;
+@@ -285,7 +285,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorThrustChargeNative(u32, u32) {
+-    asm volatile("push {r4-r11, lr}\nldr pc, =0x00caa95c\n");
++    asm volatile("push {r4-r11, lr}\nldr pc, =0x00cc5a04\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -307,7 +307,7 @@
+     const bool starting = Field<u8>(motionRoute.actor.body + 5) == 0;
+     if (!starting && Field<u16>(player + 0x244) != motionRoute.route->row.second) return;
+     if (!enabled.load(std::memory_order_acquire)) {
+-        if (!starting) Native<0x00b53cec>(player, 0x01029d90u, 0u);
++        if (!starting) Native<0x00b6afcc>(player, 0x01049368u, 0u);
+         StopSheatheCue(motionRoute.bodyCue);
+         motionRoute = {};
+         return;
+@@ -316,13 +316,13 @@
+     if (starting) {
+         ValorThrustChargeNative(player, frame->r[1]);
+         // The native initializer installs its release table after requesting the motion.
+-        Native<0x00b53cec>(player, 0u, 0u);
++        Native<0x00b6afcc>(player, 0u, 0u);
+     } else if (afterThrust ? Field<float>(player + 0x290) >= 40.0f
+                            : Field<float>(player + 0x14) > 0.0f && Field<float>(player + 0x28c) >= 50.0f) {
+         // W14 10:6D and 10:84 each issue effect shell 6 just before the forced strike.
+         PlayChargeFlash(player);
+-        Native<0x00b05488>(player, 4u, 0x22u, 0u);
+-        Native<0x00ca7fc8>(player);
++        Native<0x00b1c6a0>(player, 4u, 0x22u, 0u);
++        Native<0x00cc3070>(player);
+     }
+ }
+ 
+@@ -330,11 +330,11 @@
+ void ValorAxeAdvancePolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     // This call site is exclusive to the 4:30 advancing opener. Keep the native continuation.
+     frame->lr = axeAdvanceSite + 4;
+-    frame->next = 0x00af55c4;
++    frame->next = 0x00b0c7c0;
+     if (frame->r[1] != 0x0582 || !enabled.load(std::memory_order_acquire)) return;
+     const auto actor = Blade(frame->r[0]);
+     if (actor.player && (Field(actor.body + 0x370) & 0xffffff00u) == 0x00300400u)
+-        frame->next = 0x00af54b4;
++        frame->next = 0x00b0c6b0;
+ }
+ 
+ FRAME_REPLAY(ValorAxeAdvanceReplay, 0, ValorAxeAdvancePolicy)

@@ -1,0 +1,51 @@
+--- qol-jpn/source/main.cpp
++++ p7-eur/source/main.cpp
+@@ -1,3 +1,4 @@
++#include "guest_perf_trace.hpp"
+ #include <CTRPluginFramework.hpp>
+ #include <CTRPluginFrameworkImpl/Preferences.hpp>
+ #include "charge_blade_gp.hpp"
+@@ -6,6 +7,9 @@
+ #include "qol.hpp"
+ #include "shared_adapter.hpp"
+ #include "feature_settings.inc"
++#include "native123_adapter.hpp"
++
++
+ 
+ namespace CTRPluginFramework {
+ 
+@@ -20,6 +24,7 @@
+     settings.AllowActionReplay = false;
+     settings.AllowSearchEngine = false;
+     settings.TryLoadSDSounds = false;
++    Native123::Patch();
+ }
+ 
+ static MenuEntry* Inactive(const char* name) {
+@@ -29,10 +34,10 @@
+ }
+ 
+ int main() {
+-    if (Process::GetTitleID() != 0x000400000011D700ULL)
++    if (Process::GetTitleID() != 0x0004000000126100ULL)
+         return 0;
+ 
+-    PluginMenu menu("MH4G mods", "MH4G JPN v1.2 unified 3GX.");
++    PluginMenu menu("MH4U mods", "MH4U EUR v1.1 | QoL 1.1.9 + Damage Display P7");
+     // Yield between frames; this SDK otherwise polls input without sleeping.
+     menu.SynchronizeWithFrame(true);
+     const bool native = SharedAdapter::HasNativePreimages();
+@@ -43,8 +48,11 @@
+     ChargeBladeGp::AppendMenu(menu, native);
+     LifeHoning::AppendMenu(menu, native);
+     QoL::AppendMenu(menu, native);
++    Native123::AddTo(menu);
+     FeatureSettings::Restore();
+-    return menu.Run();
++    const int status = menu.Run();
++    Native123::End();
++    return status;
+ }
+ 
+ }  // namespace CTRPluginFramework

@@ -1,0 +1,15 @@
+--- qol-jpn/source/main.cpp
++++ qol-eur/source/main.cpp
+@@ -29,10 +29,10 @@
+ }
+ 
+ int main() {
+-    if (Process::GetTitleID() != 0x000400000011D700ULL)
++    if (Process::GetTitleID() != 0x0004000000126100ULL)
+         return 0;
+ 
+-    PluginMenu menu("MH4G mods", "MH4G JPN v1.2 unified 3GX.");
++    PluginMenu menu("MH4U mods", "MH4U EUR v1.1 unified 3GX.");
+     // Yield between frames; this SDK otherwise polls input without sleeping.
+     menu.SynchronizeWithFrame(true);
+     const bool native = SharedAdapter::HasNativePreimages();

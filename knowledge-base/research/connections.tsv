@@ -1,0 +1,186 @@
+id	source	target	relation	scope
+XR-001	GF032	SF016	shared hook	GP reads the incoming action arguments at the setter. The shared adapter defines when observers and replacements can use them.
+XR-002	QF140	SF016	shared hook	Moving item use can request a roll at this setter. The callback has other owners.
+XR-003	LF020	GF032	second role	The action setter also updates part or all of the player seed. The seed update is one branch within the setter.
+XR-004	LF020	LF021	calls	Two call sites in the action setter reach the common random state update.
+XR-005	GF020	SF007	version difference	The old standalone GP western literals and the later native root differ. Only the Japanese slot agrees.
+XR-006	SF007	QF002	same root	The active hunter slot was independently checked by the adapter and the map and climate work.
+XR-007	SF007	VF137	same root	The R2 Valor local actor check uses the native hunter slot for each region.
+XR-008	SF007	LF182	shared owner	The Japanese integrated Life predicate needs the actor root even when a HUD object is also available.
+XR-009	SF008	VF138	same root	Valor and the adapter identify the battle HUD slot separately from the hunter.
+XR-010	SF008	QF003	same root	The battle HUD root is appropriate for map and prompt ownership.
+XR-011	QF027	SF007	ownership correction	The western actor fix depends on separating gameplay state from the owner of the battle map.
+XR-012	QF004	HF026	same address	The Japanese map cache and single-screen marker path both refer to 0x010655CC. Only the observed substructures are described.
+XR-013	GF037	SF017	shared hook	The common mask setter is also an adapter observation point. Its callers may have different guard policies.
+XR-014	GF034	GF036	timing dependency	Native guard timing uses a motion threshold check. Reaching a threshold is separate from contact.
+XR-015	GF036	QF181	same helper	Guard windows and sharpening effects observe the same motion predicate with different thresholds.
+XR-016	GF044	VF070	same helper	The guard check is shared. The Valor branch adds decisions about direction and continuation.
+XR-017	GF046	VF079	same helper	Both studies identify the impact calculation that precedes the guard reaction.
+XR-018	GF048	VF080	same helper	The reaction grade connects native recoil to Valor morph policy.
+XR-019	GF049	VF087	consequence	Separate the impact-dependent stamina cost in MVF001 from the decision to hand off to a native recoil reaction.
+XR-020	GF067	RF044	same entry	The native phial submission target lies inside a wider recorded range. The ring may be requested on a different path.
+XR-021	GF125	RF045	same entry	The guard and ring studies both identify W14 dispatch inside a wider function extent.
+XR-022	VF001	RF045	same entry	Valor changes selected W14 actions. The ring study uses their original dispatch paths as a control.
+XR-023	GF126	RF046	same entry	The common hold handler helps separate a held charge from the later release event.
+XR-024	GF089	DF004	same call	The geometric intersection call supplies the active record and victim to the damage resolver.
+XR-025	GF088	LF046	same helper	These studies enter the contact calculation from the entity-side geometric test.
+XR-026	GF090	DF002	same helper	Attack flags belong to the active collision record. The enclosing frame also retains the victim.
+XR-027	LF011	DF002	same helper	The recovery branch and damage attribution share a resolver. They sample different values at different points.
+XR-028	GF074	LF058	same helper	Both studies follow the indexed record selection before generic collision initialization.
+XR-029	GF075	LF057	same helper	The same constructor is used to build an active collision event.
+XR-030	GF094	LF072	same helper	The category path handles auxiliary values near +0x4B0. Keep this separate from the signed damage accumulator.
+XR-031	GF094	DF001	separate stages	The channel accumulator at 0x00919D0C and the mode-based amount at 0x00919598 are separate functions.
+XR-032	GF097	LF064	same helper	The guard study supplies the byte adjustment. Life identifies its use when resolving selected elemental channels.
+XR-033	GF095	DF012	same helper	Both studies find the positive minimum in the scaling helper. This does not imply that every event changes HP.
+XR-034	LF067	DF001	same helper	The signed r3 contribution enters the same mode-dependent helper observed by both projects.
+XR-035	LF067	map.life.damage_accumulator	regional identity	The legacy mapping records the other regional entries for this damage stage.
+XR-036	LF066	DF010	shared value	The staged signed resolver value is available before adjustment. It is distinct from the later HP difference.
+XR-037	DF007	IF176	distinct measurements	The duel study scores ledger contributions. A later HP writer can combine or revise them.
+XR-038	DF008	DF046	later consumer	A contribution updates one halfword. The reaction path sums eight slots.
+XR-039	DF046	IF115	same helper	The AI study follows the outer reaction and HP writers beyond the display study's sum.
+XR-040	GF101	IF115	same helper	Guard-related hit results enter an outer update with several HP-writing routes.
+XR-041	GF102	IF105	calls	One call to the adjustment helper receives a negative combined result and an upper bound.
+XR-042	DF039	IF105	same helper	The helper clamps raw HP. The enclosing reaction may still change the outcome.
+XR-043	DF039	LF070	same helper	A later target HP update differs from the amount used in the hunter's recovery calculation.
+XR-044	GF103	mh4.fn.combat.hp_commit_boundary	same helper	The native adjustment contract includes bounds on current HP and a protected minimum.
+XR-045	DF032	IF102	same field	Both name current HP at state +0x3E8. Neither interprets an arbitrary object at that offset as a monster.
+XR-046	IF102	LF071	same field	Life measures target HP downstream of the recovery calculation.
+XR-047	QF323	IF102	same field	A positive HP check allows departure without classifying retirement as a kill.
+XR-048	IF116	DF048	boundary correction	A second writer or a deferred update can invalidate a one-event to one-commit interpretation.
+XR-049	DF099	LF083	same class	The immediate phial class identifies a possible source. The Life rule must still inspect subtype.
+XR-050	DF100	LF082	same class	The burst class covers both impact and element subtypes.
+XR-051	DF101	LF117	same class	The final Gunlance source is type 11 in decimal, written as 0x0B in the display study.
+XR-052	LF114	LF117	different sources	The table from the earlier comparison case and the observed final source differ. See ODF002 for the selector correction.
+XR-053	LF117	map.source.type11	regional identity	The legacy table maps the final source class. The spelling type11 is decimal here.
+XR-054	DF099	map.source.type1c	regional identity	The mapped type-1C vtable is data and has no function entry of its own.
+XR-055	DF100	map.source.type3	regional identity	The mapped type-3 source is classified independently of a phial's damage amount.
+XR-056	LF080	VF031	distinct fields	Phial family and number of loaded phials are different inputs to action and recovery decisions.
+XR-057	LF154	SF063	distinct observations	The permission fault and a delayed first visible effect required different controls.
+XR-058	LF160	SF063	same observation	Both histories describe the cold-start effect difference across regions. Count the reports once.
+XR-059	LF179	LF190	offline control	Isolated arithmetic after a successful read explains the nonpositive difference. Its reachability during play remains unknown.
+XR-060	LF189	LF190	version check	Only the recovered Formula stages support the comparison with the host calculation.
+XR-061	GF140	map.presentation.timer_storage	regional identity	The combined Japanese layout keeps the mutable timer in writable storage.
+XR-062	GF142	SF014	overlap	The AED and combined GP patches compete for both a contact site and reserved overlay space.
+XR-063	GF139	SF025	boundary	A referenced data area follows the finite executable tail. Adjacent zeroes alone establish no extra capacity.
+XR-064	SF013	GF142	overlap	Life and standalone charge patches form another example of nonidentical ownership of a shared range.
+XR-065	IF088	mh4.fn.ai.action_request	legacy contract	The action request path decides whether to accept immediately or defer.
+XR-066	IF091	mh4.fn.ai.action_accept	legacy contract	Publication of the chosen group and action ID occurs after admission.
+XR-067	IF045	QF300	same helper	The descriptor author used by action selection is also a target-selection boundary in Q19.
+XR-068	IF184	QF302	same helper	Both studies follow the resolved area into current monster state.
+XR-069	IF184	MF151	same helper	The area publisher also transports a proposed position. A new area alone does not validate that position.
+XR-070	IF185	QF324	same field	The retirement marker at +0x7984 can be set on the positive-HP path.
+XR-071	IF186	QF325	same field	The finalization mode gates the native reason-one route.
+XR-072	IF187	QF303	same entry	The local completion writer lies inside a larger indexed interval.
+XR-073	IF188	QF304	same entry	The dispatcher selects a finalization path before the spawn record changes.
+XR-074	IF189	QF305	same helper	Both studies identify the update to the existing spawn record.
+XR-075	IF194	QF343	same correction	A new publication can reuse the entire actor identity and still require a fresh attempt.
+XR-076	IF195	QF346	same correction	After an interruption a retained bit cannot distinguish resumed action from continuing departure.
+XR-077	IF153	MF113	different selectors	An AI route operand and a room arrival tag are separate identifiers. Resolve both before comparing positions.
+XR-078	MF131	QF038	separate stages	The map lookup checks spatial eligibility. The gathering handler processes action intent.
+XR-079	MF218	QF348	test scope	Quest setup fixes the terrain variant for the run. The departure replay covers only the recorded script and terrain combinations.
+XR-080	MF235	VF159	version difference	The Room 08 resource revision and the wording refresh have different changed members. Compare each pair by identity.
+XR-081	MF001	BF001	shared format	Both readers address an ARC member by name and resource type.
+XR-082	MF005	BF002	shared format	The qualified version 19 field uses the low 24 bits of expanded length.
+XR-083	MF007	BF005	separate writers	Both routes check the unchanged entries after rebuilding the archive. Their alignment rules remain container-specific.
+XR-084	BF008	RF072	load order	Loading in directory order explains why the consuming effect must follow the new animation.
+XR-085	BF009	RF072	resource dependency	An effect import needs a resolved row even when both files are present in the rebuilt archive.
+XR-086	BF040	GF152	same layout	The bounded pointer lookup uses a count and a four-byte directory entry. The AED example uses hexadecimal slot 0x95.
+XR-087	BF045	VF116	resource conversion	The step conversion requires valid relocated tracks as well as a free destination slot.
+XR-088	BF060	VF040	same site	The halfword at profile +4 reaches hit +0x38. This publication is upstream of the final damage result.
+XR-089	BF046	VF120	separate stages	The MSS table indexes motion sounds. The ED III study separately records the player's response to the charged cue.
+XR-090	BF016	AF123	resource dependency	Registered layout group keys and relocated layout references are separate checks when preparing equipment menus.
+XR-091	BF021	AF147	resource dependency	The hall-specific palette registration must survive setup of the hall box context.
+XR-092	AF123	HF003	same entry	Layout relocation is needed by equipment and display work. The fixed address is internal to a wider extent.
+XR-093	AF125	HF007	same helper	Both studies locate typed text nodes by a name key.
+XR-094	AF126	QF195	same helper	Typed sprite lookup is shared by the equipment and sharpening display paths.
+XR-095	AF127	QF247	same helper	The native update helper accepts UTF-16 text for equipment and the reward screen.
+XR-096	DF156	QF247	same helper	The ammo number call and reward label share a setter. They do not share object lifetime.
+XR-097	DF156	TF006	same helper	The renderer history follows child preparation after the observed text update boundary.
+XR-098	DF172	HF163	same helper	Both histories refer to the LFD loader at the recorded Japanese entry.
+XR-099	HF109	TF008	same helper	Context setup precedes creation of positioned text records. Raster output is a separate question.
+XR-100	HF165	TF014	narrower claim	The later character test covers a row and fallback. This leaves the earlier atlas and UV questions open.
+XR-101	HF167	TF012	same helper	Text expansion can prepare per-character records before any pixels are visible.
+XR-102	HF015	TF018	same helper	The group submission path reaches the cached record dispatch. It does not prove final presentation.
+XR-103	HF082	TF100	same helper	The transfer consumer also walks outer packets. The display analysis ends before completion on the device.
+XR-104	DF179	TF036	same helper	Both histories follow the resource reference increment.
+XR-105	DF180	TF037	same helper	Decrementing a reference can lead to different final release paths.
+XR-106	DF196	TF176	same correction	EV531 exposed an omitted reload in the partial selector repair.
+XR-107	DF197	TF179	same observation	EV532 reports the repeated fixed-value case after the selector change.
+XR-108	DF201	TF180	same observation	EV542 distinguished the manually relayed value 39 from the separate synthetic 1000.
+XR-109	DF247	RF124	related control	Each project tested whether rebasing had already occurred. A second origin subtraction can invalidate projection.
+XR-110	DF277	SF051	same observation	One JPN New 3DS test supplied the visible damage report. It does not provide a second independent hardware run.
+XR-111	DF277	SF050	separate stages	The color format fixture isolates the stride error. The operator report supplies the separate visual observation.
+XR-112	RF016	QF198	same helper	The native effect constructor prepares a request for more than one weapon or item feature.
+XR-113	RF017	QF153	same helper	Both effects use the manager entry. Destination ownership and timing remain caller-specific.
+XR-114	RF017	QF199	same helper	The sharpening study reaches the same submission helper as the ring.
+XR-115	QF091	SF024	failure isolation	The Q9 study distinguishes exclusive checks from other sites. The regional adapter verifies refusal scenarios.
+XR-116	QF406	VF159	version difference	Some earlier Q22 verification binaries differ from the localized release even though both say v1.2.8.
+XR-117	QF404	VF157	release check	The guild fixture verifies its own linked artifacts. The package study checks the identities of six release archives.
+XR-118	QF400	QF403	different tests	The player reported 80 temporary quests in an earlier Japanese build. The full 100/30 case is an offline fixture.
+XR-119	QF403	QF405	remains open	Cold reload in a fixture does not demonstrate a console restart or multiplayer behavior.
+XR-120	SF011	VF156	release layout	The regional banks explain how one universal plugin and smaller per-region builds can carry the same feature family.
+XR-121	SF018	QF143	separate stages	The shared player callback drives Q15 state. Native displacement is a separate movement step.
+XR-122	SF018	VF076	separate stages	Valor and item movement share update ownership. A native step call alone does not determine input policy.
+XR-123	XF043	GF152	same helper	The structural study checks the counted table. The bank use is supported in the separate motion example.
+XR-124	XF045	GF152	unresolved identity	A motion-bank use does not establish that all renderer callers share the same root.
+XR-125	XF048	GF144	separate claims	The local motion sequence explains the indexing operation. How execution reaches its first word remains open.
+XR-126	XF050	GF005	separate claims	The logical ID is a field access. No new direct reference follows from an apparent prologue.
+XR-127	XF056	DF002	same helper	The resolver owns multiple forwarding calls and preserves context useful to the damage display.
+XR-128	XF057	LF066	same slot	The resolver stack slot carries the amount at the local gate. The frame identity matters.
+XR-129	XF058	LF067	same helper	The mode-dependent accumulator receives the fourth argument from distinct resolver calls.
+XR-130	XF059	DF001	identity correction	The local amount boundary and the accumulator entry are different locations.
+XR-131	XF061	IF105	same helper	The HP delta helper is later than the local amount decision and can be followed by another setter.
+XR-132	XF062	LF072	same helper	The mode-based damage input and this category dispatch have separate entry addresses.
+XR-133	XF035	TF102	same helper	The command consumer has a real stack return even when the short return metric is zero.
+XR-134	XF039	TF124	same helper	The caller prepares a new set of roots for the format helper after return from the command consumer.
+XR-135	XF067	TF050	same helper	The finite-width audit refines the allocation cases at the render cursor.
+XR-136	XF069	TF051	same helper	The older reserve contract needs both page rounding and the wraparound boundary.
+XR-137	XF070	TF074	related layout	Context and registry roots have different layouts. The context supplies an entry pointer through an extra read.
+XR-138	CF003	TF140	same helper	Both studies inspect the 80-byte CPU record. The recovered geometry test uses a specific angle.
+XR-139	CF015	TF087	contains	The range setup lies inside the initializer. EV360 executed the range fragment. A later control used the whole initializer.
+XR-140	CF016	CF015	revised expectation	Initializing the real cache state changed the expected cold command count.
+XR-141	CF021	HF015	same helper	A layout owner may dispatch new records or select a cached path.
+XR-142	CF022	TF062	same helper	Pending count and state determine whether this path appends a record.
+XR-143	CF024	TF063	same helper	Both histories place binding preparation before the selected output interval.
+XR-144	CF045	HF080	same helper	The display study follows the frame surfaces. The CRO study measures the dispatcher frame.
+XR-145	CF046	DF290	same site	The transfer selects the camera routine before its eight-slot iteration.
+XR-146	CF055	DF172	same helper	Population of font metadata needs a complete retained stream even when a parser accepts a header.
+XR-147	CF099	TF102	same helper	A correctly identified consumer can still be reading an unrelated record.
+XR-148	CF128	DF203	same helper	Both studies describe the same renderer entry and first slot gates.
+XR-149	CF129	DF208	same site	The first slot helper returned one. The following comparison is a later step.
+XR-150	CF132	DF211	same site	The reported 1,472-byte cursor advance equals 0x5C0, and the count change is the same observation.
+XR-151	CF133	DF215	same site	The first Common operand was present in the retained setup invocation.
+XR-152	CF134	DF219	same site	This stop identifies the entry arguments before the Common body executes.
+XR-153	CF134	TF042	same helper	The older writer contract describes potential work beyond the point reached in the later observation.
+XR-154	CF135	TF179	different tests	Visible fixed digits on the earlier private route do not prove presentation of the later animation by an external owner.
+XR-155	PF064	DF180	same helper	The performance study follows a final reference into its dispatch. The display study identifies the texture release path.
+XR-156	PF064	TF037	same helper	The modeled cleanup and the retained renderer history cover different steps of one decrement path.
+XR-157	PF089	TF035	same helper	The observed inline words describe a material constructor. They do not establish vertex ownership.
+XR-158	PF100	LF136	same helper	The Life presentation helper was timed during a cold path. A successful CPU call alone cannot identify the body color.
+XR-159	PF115	LF135	continuation	The Japanese resolver can resume after the presentation call. This does not identify a missing damage event.
+XR-160	PF117	DF006	same helper	Both identify the contribution adjustment before the native ledger store.
+XR-161	PF118	GF095	same helper	The recorded calculation applies the same scaling helper described by the native hit study.
+XR-162	PF119	DF007	same site	Both reviews sample r4 at the same adjusted contribution site. This point precedes later HP processing.
+XR-163	PF121	LF160	same observation	The performance archive and the hardware report describe a first-proc color difference. The cause remains open.
+XR-164	PF093	SF062	timing scope	Host frame measurements and nested guest work cover different durations. Compare cold runs only when the recorded stages match.
+XR-165	XF074	TB-18365c8860b6.5	data correction	The address-based identity agrees with the full recheck of packet 010. The separately recorded JSON digest differs.
+XR-166	XF073	TB-0faa65416a62.9	rejected case	The source row describes a branch assignment with an impossible conjunction of unsigned comparisons.
+XR-167	TF074	TB-4373047b9f03.8	data correction	The entry base comes from the pointer at V+0x34.
+XR-168	TF074	TB-d61fd3e645d1.22	data correction	The old expression omitted the pointer read before applying the eight-byte stride.
+XR-169	CF074	CF136	separate checks	An exclusion distance protects a range. A parent allocation also needs a current identity.
+XR-170	CF140	CF141	retested in	A same-epoch foreign record exposed a write during failed cleanup. Retesting checked both write counts and owner identity.
+XR-171	CF141	CF142	remaining gap	Snapshot checks catch the tested changes. They cannot guarantee protection against asynchronous replacement.
+XR-172	RF158	WCF041	resolved indirection	The pointer cell and the first coefficient have different owners.
+XR-173	RF159	WCF105	bias scope	An indirect render argument supplies the signed word on the wide path.
+XR-174	RF160	WCF108	alternative encoding	The same destination can receive a narrow key without that signed word.
+XR-175	WCF108	WCF109	paired store	The old low kind and mode distinguish the two sentinel paths.
+XR-176	QF469	WCF113	refresh gate	Controlled answers separate bypass and refresh.
+XR-177	QF471	WCF115	stock selector	The spare row can reach the marker despite its ordinary item key.
+XR-178	QF476	WCF117	original write	The hook replaces the first of three state byte stores.
+XR-179	DF157	WCF120	field handoff	The registered address moves with the work buffer.
+XR-180	WCF120	WSF036	independent consumer	An ordinary availability check reads the signed halfword.
+XR-181	DF163	GUF001	later evidence	A font lookup can return the inline default.
+XR-182	DF164	TF043	later evidence	Publication precedes later initialization stores.
+XR-183	QF552	AF315	shares index	A hunter equipment slot indexes its style and dyes independently of the outfit number.
+XR-184	QF545	AF316	precondition	The character journal must reconnect before the style remap.
+XR-185	QF548	QF552	protects	A logical gear move must preserve equipment references from saved sets.

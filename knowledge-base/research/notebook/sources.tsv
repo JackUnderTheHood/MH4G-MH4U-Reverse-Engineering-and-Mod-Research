@@ -1,0 +1,9 @@
+id	project	label	sha256
+NBS001	stock	JPN guide pages, monster statistics and profile readers	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+NBS002	stock	USA guide pages, monster statistics and profile readers	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+NBS003	stock	EUR guide pages, monster statistics and profile readers	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+NBS004	research	Notes startup, all page indices and synthetic size controls	7074503b62a68840f944d612a8deb47e27cb2701a8666f5dc88ab6da15484863
+NBS005	research	Shared bounded entry, stack and memory controls	38c9fed482d3beeefe9429584f8de478b3bf2b8db336be90075fca7099bb2777
+NBS006	research	Prior Hunter notes and HUD controls	ef2bae79d4385b7e54c446b61bf7623b2f80a843d545e1404b8f004b42744355
+NBS007	research	Weapon guide, shared page and directional controls	285acc7b1c9b503ef620290d44d2b0069602cbb6f51d8718a73b31b40c2bc01b
+NBS008	research	Message bank paths and replacement slots	09d9eb34b6179b5d0a63f5a8b207e7898c81a6ec571766a23f6eb225ec05e78e

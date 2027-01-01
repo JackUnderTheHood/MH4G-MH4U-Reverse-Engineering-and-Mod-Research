@@ -1,0 +1,35 @@
+finding	native_id	mode	scope	arguments	result	hook_sites	hook_names	related
+NDF001	J12-18317	A32	documented operation	r2 menu state. Slot in r5	r0 menu result	0x00A6F0A8	OutfitClearHook	AF183;AF187;AF194;Outfits-5449239af3eaa1
+NDF002	J12-18318	A32	documented operation	r2 menu state. Slot in r6	r0 menu result	0x00A6F6A0	OutfitWriteHook	AF185;AF188;AF194;Outfits-e3fcf49b36ee91
+NDF003	J12-18319	A32	documented operation	r2 menu state. Current slot in r5 and other row at state +0x09	r0 menu result	0x00A6FD6C	OutfitMoveHook	AF183;AF194;Outfits-26efc4f4fbad74
+NDF004	J12-21729	A32	documented operation	r1 save body and r2 row number	r0 row pointer or zero			AF184;AF187
+NDF005	J12-21764	A32	documented operation	r1 save body and r2 preset number	Row updated in memory			AF183;AF185
+NDF006	J12-21790	A32	documented operation	r1 save body and r2 preset number	r0 zero for 0xFFFF and one otherwise			AF183;AF185
+NDF007	J12-21791	A32	documented operation	r1 save body and low bytes of r2 and r3	Both valid rows exchanged in memory			AF183;AF184
+NDF008	J12-21838	A32	documented operation	r1 save body and r2 preset number	Preset slot and detail fields written			AF185;AF186;AF188
+NDF009	J12-24671	A32	documented operation	r0 destination and r1 source	Four bytes and two bytes stored			AF186
+NDF010	J12-24665	A32	documented operation	r0 destination	Six bytes cleared			AF186
+NDF011	J12-17436	A32	documented operation	Pigment routine entry	Native pigment update path	0x009E0AB0	OutfitInkHook	AF108;Outfits-ed3dec942fb839
+NDF012	J12-18213	A32	documented operation	r2 menu state passed on through r4	r0 forwarded from selected menu handler			AF194
+NDF013	J12-11780	A32	documented operation	r0 saved in r8. Two native list descriptors	Descriptor and list changes	0x005D46E4;0x005D4884;0x005D49E4;0x005D4334;0x005D4468;0x005D3BD8;0x005D4450	GqAvailableHook;GqDeleteHook;GqRegisterHook;GqRemoveCountHook;GqSelectAllHook;GqSelectionHook;GqTransferCountHook	Q22-0758ff7663fae0;Q22-28fa188e9ee278;Q22-53d8d59c097cfb;Q22-61698dc2f10584;Q22-84bc3e2d9c810d;Q22-a3030cf3ea7da8;Q22-d47b33b70f8bb1;QF512;QF519;QF533;QF535;QF536;QF537;QF541
+NDF014	J12-11953	A32	documented operation	Record cursor r5 and displayed position r10 on the reviewed path	Draw requests and row presentation state	0x005EF47C	GqMarkHook	Q22-d2c3ea13e388b8;QF524
+NDF015	J12-12029	A32	local block	Count value in r0 at the hook	UI formatting branch	0x005F6BE8	GqCounterHook	Q22-31e3aecd037f84;QF516
+NDF016	J12-12072	A32	documented operation	r0 saved in r8. Cursor and selection words on the two paths	Selection masks and cursor state	0x005FC284;0x005FBCE4	GqPadHook;GqTouchHook	Q22-8e3110f57c0570;Q22-c64219e26db0cf;QF525;QF540
+NDF017	J12-17191	A32	local block	r9 selected record and r4 scan cursor	ID comparison inside a wider state update	0x009B1898	GqPinnedHook	Q22-1826f6c96a335f;QF527
+NDF018	J12-17655	A32	local block	Selected character and receive state	Capacity-dependent path	0x00A051D4	GqReceiveRoomHook	Q22-d6033b6c816596;QF531
+NDF019	J12-17657	A32	documented operation	Receive context r0 and candidate buffer in r6	Duplicate or free-row path	0x00A052B0;0x00A0532C	GqReceiveCheckHook;GqReceiveHook	Q22-819d549553ee94;Q22-a63e917cc29098;QF529;QF530
+NDF020	J12-17712	A32	documented operation	Character and scratch list cursors	Temporary and registered matches	0x00A0D088;0x00A0CFC0	GqSyncSavedHook;GqSyncTempHook	Q22-4a94cc8b6463fb;Q22-f3089cfdb3bc72;QF538;QF539
+NDF021	J12-17722	A32	local block	Native registered list	Display preparation	0x00A0EA40	GqDisplayHook	Q22-9308b66e1d58dd;QF520
+NDF022	J12-17821	A32	local block	Quest menu state	Page setup branch	0x00A21FEC	GqPagesHook	Q22-235b4a96bf5525;QF526
+NDF023	J12-17880	A32	documented operation	r1 counter state and r2 page selector	Page counts and row indices	0x00A29A1C;0x00A29AA4	GqCounterOpenHook;GqCounterPageHook	Q22-31ea5e248b35e3;Q22-60ae93ffb98482;QF517;QF518
+NDF024	J12-17920	A32	documented operation	r1 occupied ordinal and r2 optional packed output	r0 record pointer or zero	0x00A31E0C	GqRegisteredHook	Q22-9f948cad3d97ff;QF534
+NDF025	J12-17953	A32	documented operation	Incoming scratch rows and character pool	Record comparison and acceptance paths	0x00A35574	GqInboxHook	Q22-3c4866521fc666;QF523
+NDF026	J12-18251	A32	local block	Menu state and registered pool	Number of available choices	0x00A6401C	GqChooseHook	Q22-83ae3a107f3fe3;QF514
+NDF027	J12-18283	A32	local block	Candidate in r5 and character reached through r8	Matches by identity	0x00A69278;0x00A6922C	GqFilterSavedHook;GqFilterTempHook	Q22-0c13a337dff112;Q22-ff2651c1c5dc66;QF521;QF522
+NDF028	J12-21018	A32	documented operation	r0 native list descriptor	Count written to descriptor +0x08	0x00BC04CC	GqRefreshHook	Q22-54da6af43f23b2;QF532
+NDF029	J12-21850	A32	documented operation	r0 owner and r1 candidate	r0 zero on rejection and one on accepted path	0x00C0526C	GqValidateHook	Q22-fb7078631921c2;QF542
+NDF030	J12-21866	A32	documented operation	r0 character	r0 one if a free slot is found, otherwise zero	0x00C05830	GqPoolRoomHook	Q22-bc90c9fbc36422;QF528
+NDF031	J12-21901	A32	documented operation	r0 character and r1 source payload	r0 allocated index or all bits set on a full pool	0x00C07364;0x00C07564	GqBeginHook;GqCompleteHook	Q22-14712f99218ec2;Q22-af4111a6c300e0;QF513;QF515
+NDF032	J12-22001	A32	documented operation	r0 character	r0 number of empty slots			QF512
+NDF033	J12-21942	A32	documented operation	r0 owner, r1 count, r2 index array, r3 list selector	Selected rows cleared and occupied rows moved forward			QF519
+NDF034	J12-21870	A32	documented operation	r0 owner, r1 count and r2 index vector	Changes both native lists			QF533

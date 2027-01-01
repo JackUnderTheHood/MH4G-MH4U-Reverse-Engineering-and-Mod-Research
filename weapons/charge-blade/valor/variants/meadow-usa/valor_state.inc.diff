@@ -1,0 +1,145 @@
+--- meadow-jpn/source/valor_state.inc
++++ meadow-usa/source/valor_state.inc
+@@ -1,10 +1,10 @@
+-constexpr u32 valorHitSite = 0x00bd1adc, valorHitWord = 0xe5d40066;
+-constexpr u32 valorAttackSite = 0x00b55e08, valorAttackWord = 0xe59f018c;
+-constexpr u32 valorInitSite = 0x00cadf30, valorInitWord = 0xe5802000;
+-constexpr u32 valorPowerGateSite = 0x00ca7e54, valorPowerGateWord = 0xe1d126fe;
+-constexpr u32 valorPowerTierSite = 0x00ca7f0c, valorPowerTierWord = 0xe1d006fe;
+-constexpr u32 shieldChargeSite = 0x00caaed4, shieldChargeWord = 0xe5940e30;
+-constexpr u32 stockW14Profiles = 0x0102ace0;
++constexpr u32 valorHitSite = 0x00bebb04, valorHitWord = 0xe5d40066;
++constexpr u32 valorAttackSite = 0x00b6d0e8, valorAttackWord = 0xe59f018c;
++constexpr u32 valorInitSite = 0x00cc8fd8, valorInitWord = 0xe5802000;
++constexpr u32 valorPowerGateSite = 0x00cc2efc, valorPowerGateWord = 0xe1d126fe;
++constexpr u32 valorPowerTierSite = 0x00cc2fb4, valorPowerTierWord = 0xe1d006fe;
++constexpr u32 shieldChargeSite = 0x00cc5f7c, shieldChargeWord = 0xe5940e30;
++constexpr u32 stockW14Profiles = 0x0104a2b8;
+ constexpr u32 drawnWeapon = 0x6f9, health = 0x34c;
+ Hook valorHitHook, valorAttackHook, valorInitHook;
+ Hook valorPowerGateHook, valorPowerTierHook, shieldChargeHook;
+@@ -122,18 +122,18 @@
+ void ClearNativeShield(const Actor& actor) {
+     if (Field<s16>(actor.body + 0x36e) || Field<float>(actor.weapon + 0x60) != 0.0f) {
+         Field<float>(actor.weapon + 0x60) = 0.0f;
+-        Native<0x00ca94f0>(actor.player, 0u);
++        Native<0x00cc4598>(actor.player, 0u);
+     }
+ }
+ 
+ #include "valor_event_sound.inc"
+ 
+ bool PlayLocalValorSound(const Actor& actor, u32 request, u32 attachment) {
+-    const u32 sound = Field(0x00fad88c);
++    const u32 sound = Field(0x00fccd6c);
+     if (!Heap(sound) || !Field(actor.player + 0xdf4)) return false;
+     // Blade already identifies the local actor. Use the native unfiltered
+     // selector when the controller's listener slot changes.
+-    Native<0x002f7f48>(sound, 0u, request, actor.player, attachment, 0xffu);
++    Native<0x002fcda0>(sound, 0u, request, actor.player, attachment, 0xffu);
+     return true;
+ }
+ 
+@@ -168,14 +168,14 @@
+         if (!surface) { h.warningRef = 0; return; }
+         if (h.warningRef && Field(surface + 0x6c) == h.warningRef) return;
+         const auto red = Field(model + 0xd84);
+-        if (!Heap(red) || Field(red) != 0x00e4c3b4 || !Heap(Field(red + 0x68)) ||
+-            !Heap(Field(red + 0x64)) || Native<0x00bcd068, u32>(red) != 1) return;
+-        const auto material = Native<0x00bcd05c, u32>(red, 0u);
++        if (!Heap(red) || Field(red) != 0x00e6c9b8 || !Heap(Field(red + 0x68)) ||
++            !Heap(Field(red + 0x64)) || Native<0x00be6f94, u32>(red) != 1) return;
++        const auto material = Native<0x00be6f88, u32>(red, 0u);
+         if (!Heap(material)) return;
+         const auto ref = Field(material + 0x6c);
+         if (!ref) return;
+         if (Field(surface + 0x6c) != ref)
+-            Native<0x00af0174>(model, 1u, 9u);
++            Native<0x00b07358>(model, 1u, 9u);
+         if (Field(surface + 0x6c) == ref) h.warningRef = ref;
+     }
+ }
+@@ -292,7 +292,7 @@
+         const auto actor = Blade(player);
+         if (actor.player) {
+             ClearNativeShield(actor);
+-            frame->next = 0x00cab140;
++            frame->next = 0x00cc61e8;
+             return;
+         }
+     }
+@@ -319,18 +319,18 @@
+ }
+ u32 WeaponArtPoints(u32 kind, u32 profile) {
+     switch (kind) {
+-    case 0: { static constexpr u8 p[] = {0,48,44,32,24,12,48,10,65,80,100,18,52,48,72,90,120,48,52,60,80,18}; return LookupArtRow(profile - 0x1013bd0u, p); }
+-    case 1: { static constexpr u8 p[] = {0,14,13,10,20,18,21,14,20,8,16,14,19,24,20,18,20,34}; return LookupArtRow(profile - 0x1014d10u, p); }
+-    case 2: { static constexpr u8 p[] = {0,15,42,20,90,20,25,20,15,76,20,10,10,40,40,60,20,42,65,70,80,20,40,36,20,15,20,90,60,15,90,10,10,40,20}; return LookupArtRow(profile - 0x1016bd8u, p); }
+-    case 3: { static constexpr u8 p[] = {0,20,27,25,22,27,20,16,50,30,25,50,50,20,14,16,50}; return LookupArtRow(profile - 0x1018b58u, p); }
+-    case 5: case 6: case 15: case 4: { static constexpr u8 p[] = {0,2,5}; return LookupArtRow(profile - 0x1019d90u, p); }
+-    case 7: { static constexpr u8 p[] = {0,26,14,14,26,18,18,24,28,16,30,12,14,34,26,30,16,12,36,8,20,18,30,18,24,10,24,24,24,42,42}; return LookupArtRow(profile - 0x101c1f0u, p); }
+-    case 8: { static constexpr u8 p[] = {0,50,23,32,19,22,22,22,22,32,25,28,80,50,13,28,55,28,36,40,30,55,50,40,32,25,28,13,28,23,23}; return LookupArtRow(profile - 0x101d9c8u, p); }
+-    case 9: { static constexpr u8 p[] = {0,21,24,16,25,28,27,28,200,64,80,38,22,40}; return LookupArtRow(profile - 0x101fad0u, p); }
+-    case 10: { static constexpr u8 p[] = {2,4,4}; return LookupArtRow(profile - 0x1021e48u, p); }
+-    case 11: { static constexpr u8 p[] = {0,8,7,10,10,13,13,7,18,12,7,7,7,18,18,16,6,8,16,6,8,29,4,4,30,7,7,7,10,9,12,4,8,4,8,12,12,18,6,10,18,6,10,8,8,20,20,16,6,8,16,6,8,18,6,10,18,6,10,8,8,10,13,12,15,15,12,23,23,10,10,7,7,16,16,7,7,7,7,10,20,7,16,10,10,6,6}; return LookupArtRow(profile - 0x1023448u, p); }
+-    case 12: { static constexpr u8 p[] = {0,33,30,10,30,15,45,30,33,27,45,40,35,35,20,35,30,20,25,36,12,22,27,27}; return LookupArtRow(profile - 0x1026138u, p); }
+-    case 13: { static constexpr u8 p[] = {0,21,25,23,12,10,21,17,21,17,13,23,27,23,15,9,17,15,27,10,17,15,21,13,11,25,21,35,25,13,15,7,7,25}; return LookupArtRow(profile - 0x1028000u, p); }
++    case 0: { static constexpr u8 p[] = {0,48,44,32,24,12,48,10,65,80,100,18,52,48,72,90,120,48,52,60,80,18}; return LookupArtRow(profile - 0x10331a8u, p); }
++    case 1: { static constexpr u8 p[] = {0,14,13,10,20,18,21,14,20,8,16,14,19,24,20,18,20,34}; return LookupArtRow(profile - 0x10342e8u, p); }
++    case 2: { static constexpr u8 p[] = {0,15,42,20,90,20,25,20,15,76,20,10,10,40,40,60,20,42,65,70,80,20,40,36,20,15,20,90,60,15,90,10,10,40,20}; return LookupArtRow(profile - 0x10361b0u, p); }
++    case 3: { static constexpr u8 p[] = {0,20,27,25,22,27,20,16,50,30,25,50,50,20,14,16,50}; return LookupArtRow(profile - 0x1038130u, p); }
++    case 5: case 6: case 15: case 4: { static constexpr u8 p[] = {0,2,5}; return LookupArtRow(profile - 0x1039368u, p); }
++    case 7: { static constexpr u8 p[] = {0,26,14,14,26,18,18,24,28,16,30,12,14,34,26,30,16,12,36,8,20,18,30,18,24,10,24,24,24,42,42}; return LookupArtRow(profile - 0x103b7c8u, p); }
++    case 8: { static constexpr u8 p[] = {0,50,23,32,19,22,22,22,22,32,25,28,80,50,13,28,55,28,36,40,30,55,50,40,32,25,28,13,28,23,23}; return LookupArtRow(profile - 0x103cfa0u, p); }
++    case 9: { static constexpr u8 p[] = {0,21,24,16,25,28,27,28,200,64,80,38,22,40}; return LookupArtRow(profile - 0x103f0a8u, p); }
++    case 10: { static constexpr u8 p[] = {2,4,4}; return LookupArtRow(profile - 0x1041420u, p); }
++    case 11: { static constexpr u8 p[] = {0,8,7,10,10,13,13,7,18,12,7,7,7,18,18,16,6,8,16,6,8,29,4,4,30,7,7,7,10,9,12,4,8,4,8,12,12,18,6,10,18,6,10,8,8,20,20,16,6,8,16,6,8,18,6,10,18,6,10,8,8,10,13,12,15,15,12,23,23,10,10,7,7,16,16,7,7,7,7,10,20,7,16,10,10,6,6}; return LookupArtRow(profile - 0x1042a20u, p); }
++    case 12: { static constexpr u8 p[] = {0,33,30,10,30,15,45,30,33,27,45,40,35,35,20,35,30,20,25,36,12,22,27,27}; return LookupArtRow(profile - 0x1045710u, p); }
++    case 13: { static constexpr u8 p[] = {0,21,25,23,12,10,21,17,21,17,13,23,27,23,15,9,17,15,27,10,17,15,21,13,11,25,21,35,25,13,15,7,7,25}; return LookupArtRow(profile - 0x10475d8u, p); }
+     default: return 0;
+     }
+ }
+@@ -348,21 +348,21 @@
+     }
+     if (Field<u8>(record + 0x10) != 2 || Field(src + 0x134) != actor.player) return 0;
+     const u32 vt = Field(src), type = Field<u8>(src + 0xfd);
+-    if (vt == 0xe4cd68u && (kind == 4 || kind == 5 || kind == 6 || kind == 15)) {
++    if (vt == 0xe6d36cu && (kind == 4 || kind == 5 || kind == 6 || kind == 15)) {
+         static constexpr u8 shot[] = {12,24,10,6,6,5,5,5,5,4,4,4,6,6,6,14,14,14,14,6,0,0,20,30,20,30,20,30,0,0,0,17,21,25,2,0,0,0,0,20,30,20,25,25,8,10};
+         return type < sizeof(shot) ? shot[type] : 0;
+     }
+     if (kind == 10) {
+-        if (vt == 0xe4d3f8u) {
++        if (vt == 0xe6d9fcu) {
+             static constexpr u8 arrow[] = {24,8,6,4,8,6,6,8,10,12,8,8,8,8,8,12,20};
+             return type < sizeof(arrow) ? arrow[type] : 0;
+         }
+-        if (vt == 0xe4d708u) {
++        if (vt == 0xe6dd0cu) {
+             static constexpr u8 arc[] = {18,3,3,3,3,3,3};
+             return type < sizeof(arc) ? arc[type] : 0;
+         }
+     }
+-    if (kind == 9 && vt == 0xe4d158u && type < 7) {
++    if (kind == 9 && vt == 0xe6d75cu && type < 7) {
+         const u32 level = Field<u8>(actor.weapon + 0x16c);
+         if (level >= 15) return 0;
+         if (type == 3) return 50;
+@@ -374,7 +374,7 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void ValorAttackPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+-    frame->r[0] = Field(0x00b55f9c);
++    frame->r[0] = Field(0x00b6d27c);
+     frame->next = valorAttackSite + 4;
+     const auto actor = ArtActor(frame->r[5]);
+     const u32 record = frame->r[4];
+@@ -480,7 +480,7 @@
+ 
+ // Capture stun at the same time as the native phial calculation. Leave
+ // HP damage, exhaust, shield timers and delayed detonation ownership alone.
+-constexpr u32 blueImpactSite = 0xc60ab8;
++constexpr u32 blueImpactSite = 0xc7bb60;
+ Hook blueImpactHook;
+ extern "C" __attribute__((used, noinline))
+ void ValorImpactKOPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {

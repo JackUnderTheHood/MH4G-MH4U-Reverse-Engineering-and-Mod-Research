@@ -1,0 +1,117 @@
+{
+  "archive-jpn": {
+    "cases": 20,
+    "color_visits": 1020,
+    "early_removal": 0,
+    "first_writes": 100,
+    "generator_steps": 1120,
+    "live_visits": 1020,
+    "owner_steps": 400,
+    "third_rgb": {
+      "253": 18
+    },
+    "zero_before_release": 20
+  },
+  "eur-Azahar": {
+    "cases": 23,
+    "color_visits": 1170,
+    "early_removal": 1,
+    "first_writes": 115,
+    "generator_steps": 1286,
+    "live_visits": 1171,
+    "owner_steps": 460,
+    "third_rgb": {
+      "187": 4,
+      "188": 5,
+      "189": 4,
+      "190": 4,
+      "191": 1
+    },
+    "zero_before_release": 23
+  },
+  "eur-Luma3DS": {
+    "cases": 23,
+    "color_visits": 1170,
+    "early_removal": 1,
+    "first_writes": 115,
+    "generator_steps": 1286,
+    "live_visits": 1171,
+    "owner_steps": 460,
+    "third_rgb": {
+      "187": 4,
+      "188": 5,
+      "189": 4,
+      "190": 4,
+      "191": 1
+    },
+    "zero_before_release": 23
+  },
+  "jpn-Azahar": {
+    "cases": 23,
+    "color_visits": 1170,
+    "early_removal": 1,
+    "first_writes": 115,
+    "generator_steps": 1286,
+    "live_visits": 1171,
+    "owner_steps": 460,
+    "third_rgb": {
+      "187": 4,
+      "188": 5,
+      "189": 4,
+      "190": 4,
+      "191": 1
+    },
+    "zero_before_release": 23
+  },
+  "jpn-Luma3DS": {
+    "cases": 23,
+    "color_visits": 1170,
+    "early_removal": 1,
+    "first_writes": 115,
+    "generator_steps": 1286,
+    "live_visits": 1171,
+    "owner_steps": 460,
+    "third_rgb": {
+      "187": 4,
+      "188": 5,
+      "189": 4,
+      "190": 4,
+      "191": 1
+    },
+    "zero_before_release": 23
+  },
+  "usa-Azahar": {
+    "cases": 23,
+    "color_visits": 1170,
+    "early_removal": 1,
+    "first_writes": 115,
+    "generator_steps": 1286,
+    "live_visits": 1171,
+    "owner_steps": 460,
+    "third_rgb": {
+      "187": 4,
+      "188": 5,
+      "189": 4,
+      "190": 4,
+      "191": 1
+    },
+    "zero_before_release": 23
+  },
+  "usa-Luma3DS": {
+    "cases": 23,
+    "color_visits": 1170,
+    "early_removal": 1,
+    "first_writes": 115,
+    "generator_steps": 1286,
+    "live_visits": 1171,
+    "owner_steps": 460,
+    "third_rgb": {
+      "187": 4,
+      "188": 5,
+      "189": 4,
+      "190": 4,
+      "191": 1
+    },
+    "zero_before_release": 23
+  }
+}

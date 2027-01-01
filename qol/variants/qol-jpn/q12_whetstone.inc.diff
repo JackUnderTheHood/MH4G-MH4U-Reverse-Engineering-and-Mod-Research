@@ -1,0 +1,131 @@
+--- modernized-jpn/source/q12_whetstone.inc
++++ qol-jpn/source/q12_whetstone.inc
+@@ -1,6 +1,5 @@
+ namespace QoL {
+ namespace Q12 {
+-namespace Gauge = SharpnessHud::Feedback;
+ using namespace CTRPluginFramework;
+ 
+ namespace {
+@@ -83,7 +82,6 @@
+         return;
+     const u32 body = Field<u32>(player + bodyOffset);
+     ForgetQuest();
+-    Gauge::CancelCue();
+     sharpening = {};
+     if (IsActorAddress(body) && IsQuestBar(body)) quest = {player, body, 0};
+ }
+@@ -149,7 +147,6 @@
+ void BeginSharpening(u32 player) {
+     const auto actor = CurrentActor(player);
+     if (!actor.player) return;
+-    Gauge::CancelCue();
+     sharpening = {};
+     const u16 item = Field<u16>(actor.work + usedItem);
+     if (item != stone && item != portable) return;
+@@ -178,30 +175,9 @@
+         reinterpret_cast<void(*)(u32)>(nativeStickHeading)(player);
+         Field<u32>(actor.body + 0x24) = Field<u32>(actor.work + 0xb0);
+     }
+-    Gauge::CancelCue();
+     sharpening = {};
+     reinterpret_cast<void(*)(u32, u32, u32, u32)>(0x00b05488)(player, 0, 6, 0);
+     return true;
+-}
+-
+-// Observe the same pure crossing test used by the next native BL. With a
+-// null output pointer the helper does not modify any motion or effect state.
+-// Read the game's own VLDR literal. Do not hardcode a cursor or a wait count.
+-constexpr u32 flashCrossing = 0x00af31fc;
+-void ObserveFlash(u32 player) {
+-    auto& cue = Gauge::fx.cue;
+-    if (!cue.body || Gauge::fx.player != player) return;
+-    if (!OwnsSharpening(player) || !SharpnessHud::enabled.load(std::memory_order_acquire) ||
+-        Gauge::readyState.load(std::memory_order_acquire) != sharpening.actor.work) {
+-        Gauge::CancelCue();
+-        return;
+-    }
+-    if (sharpening.commit == Commit::AtEnd) { Gauge::CommitCue(true); return; }
+-    if (cue.writing) Gauge::CommitCue(false);
+-    if (cue.body && !cue.flashed &&
+-        reinterpret_cast<u32(*)(u32, u32, u32, float, float)>(flashCrossing)(
+-            player, 0, 0, Field<float>(afterCommit + 0xe8), 0.0f))
+-        Gauge::FlashCue();
+ }
+ 
+ enum Edge { Init, Reset, Selection, HudQuantity, Begin, Update, Stock, Consume, After, End,
+@@ -222,10 +198,7 @@
+             f->r[2] = 23;
+             f->next = questReset + 4;
+             if (quest.player == f->r[6]) ForgetQuest();
+-            if (sharpening.actor.player == f->r[6]) {
+-                Gauge::CancelCue();
+-                sharpening = {};
+-            }
++            if (sharpening.actor.player == f->r[6]) sharpening = {};
+             break;
+         case Selection:
+             f->r[0] = f->r[5];
+@@ -262,18 +235,10 @@
+         case Stock:
+             f->r[0] = Field<u32>(f->r[5] + 0x29c);
+             f->next = stockCommit + 4;
+-            if (OwnsSharpening(player)) {
+-                if (sharpening.commit == Commit::AtEnd) {
+-                    if (Gauge::fx.cue.body) Gauge::fx.cue.writing = true;
+-                } else {
+-                    const bool deferred = sharpening.commit != Commit::Stock;
+-                    Gauge::ArmCue(player, sharpening.actor.body, sharpening.actor.work, sharpening.item,
+-                                  deferred, whetstoneEnabled.load(std::memory_order_acquire));
+-                    if (deferred) {
+-                        sharpening.commit = Commit::WaitingForEnd;
+-                        f->next = visualEffects;
+-                    }
+-                }
++            if (OwnsSharpening(player) && (sharpening.commit == Commit::WaitForFrame ||
++                                          sharpening.commit == Commit::WaitingForEnd)) {
++                sharpening.commit = Commit::WaitingForEnd;
++                f->next = visualEffects;
+             }
+             break;
+         case Consume:
+@@ -287,7 +252,6 @@
+         case After:
+             f->r[2] = 0;
+             f->next = afterCommit + 4;
+-            ObserveFlash(player);
+             if (sharpening.commit == Commit::AtEnd && OwnsSharpening(player)) {
+                 sharpening = {};
+                 f->next = endAction;
+@@ -303,10 +267,6 @@
+                         sharpening.commit = Commit::AtEnd;
+                         f->next = commitGuard;
+                     } else {
+-                        if (Gauge::fx.cue.body) {
+-                            if (!Gauge::fx.cue.flashed) Gauge::FlashCue();
+-                            Gauge::fx.cue = {};
+-                        }
+                         sharpening = {};
+                     }
+                 }
+@@ -377,20 +337,6 @@
+ }
+ }
+ 
+-// Reuse the Q12 dispatchers, including when both Q12 options started off.
+-// Check the native predicate, literal load, branch and effect submission
+-// before requesting any optional observer. Never gate other menu entries.
+-bool AttachSharpenCue() {
+-    return SharedAdapter::NativeWord(visualEffects, 0xeef00a48) &&
+-           SharedAdapter::NativeWord(afterCommit + 4, 0xed9f0a37) &&
+-           SharedAdapter::NativeWord(afterCommit + 0x10, 0xebfec84d) &&
+-           SharedAdapter::NativeWord(flashCrossing, 0xe1a03002) &&
+-           SharedAdapter::NativeWord(afterCommit + 0x1c, 0x0a000017) &&
+-           SharedAdapter::NativeWord(afterCommit + 0x28, 0xe3a01033) &&
+-           SharedAdapter::NativeWord(afterCommit + 0x7c, 0xeb02b5bb) &&
+-           Attach(Begin) && Attach(Reset) && Attach(Stock) && Attach(After) && Attach(End);
+-}
+-
+ void Append(MenuFolder& menu, bool native) {
+     auto* whetstone = new MenuEntry("Full sharpness + quest whetstone [OFF]", nullptr, ToggleWhetstone,
+         "One use restores full sharpness. Adds an unlimited quest whetstone when the pouch has no normal whetstones.");

@@ -1,0 +1,8 @@
+id	project	label	sha256
+LCS001	stock	JPN roster, placement, handover and destruction paths	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+LCS002	stock	USA roster, placement, handover and destruction paths	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+LCS003	stock	EUR roster, placement, handover and destruction paths	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+LCS004	research	Lifecycle, list and member CPU checks	ab0a1d50e31b2b9a5c2708fe85f9804974291c1fb0195bfda64642a176c7bacb
+LCS005	research	Earlier Japanese object lifetime and manager evidence	d14c000d1e8a3eb93ee1f5f1e864a3628bf9680fb6039c91fca67a67aecb1dc8
+LCS006	research	Earlier lifecycle boundaries and record identities	ff32c840402941061e91ed72474413a5e2faabc2509803483d7f78ef136016c3
+LCS007	research	Live versus stored peer lookup and attachment measurements	058708075c2c020cb66c57a05382f10513c89c798a90e35e240fbffe112278da

@@ -1,0 +1,32 @@
+{
+  "bank_offsets": [
+    0,
+    39568
+  ],
+  "cache_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "checksums": [
+    "03572CBE",
+    "E7402E39"
+  ],
+  "counts": [
+    3,
+    13
+  ],
+  "first_bytes": 39568,
+  "last_page": 1,
+  "paired_bytes": 79136,
+  "synthetic": true,
+  "truncated_second_bank": "previous bank selected",
+  "visible": 5
+}

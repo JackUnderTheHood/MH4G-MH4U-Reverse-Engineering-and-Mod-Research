@@ -1,0 +1,18 @@
+--- meadow-usa/source/shared_action_setter.cpp
++++ modernized-usa/source/shared_action_setter.cpp
+@@ -1,7 +1,5 @@
+ #include "shared_action_setter.hpp"
+ #include "shared_adapter.hpp"
+-#include "valor_ed.hpp"
+-#include "shared_player_clock.inc"
+ #include <atomic>
+ 
+ namespace SharedAdapter {
+@@ -23,7 +21,6 @@
+         observer(*frame);
+     if (auto observer = itemObserver.load(std::memory_order_acquire))
+         observer(*frame);
+-    if (ValorED::OnActionReplace(*frame)) return;
+     ChargeBladeGp::OnActionSetter(*frame);
+ }
+ 

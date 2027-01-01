@@ -1,0 +1,160 @@
+id	topic	grade	label	object_id	location	width	storage	scope	evidence_ids
+mh4.field.ai.action_group	monster-ai	A	action group	mh4.obj.monster_ai_state	+0x1CA	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.action_id	monster-ai	A	action id	mh4.obj.monster_ai_state	+0x1CB	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.action_mode	monster-ai	A	action mode	mh4.obj.monster_ai_state	+0x1D9	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.active	monster-ai	A	active	mh4.obj.monster_ai_state	+0x140	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-LIFECYCLE-CLOSURE-016;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.alternate_cursor	monster-ai	A	alternate cursor	mh4.obj.monster_ai_state	+0xBC0	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.alternate_program_entry	monster-ai	A	alternate program entry	mh4.obj.monster_ai_state	+0xBC4	2	u8 program and entry	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.area_request_word	monster-ai	A	area request word	mh4.obj.monster_ai_state	+0x200	4	four raw bytes	JPN v1.2; class scope in notes	EV-KB-MAI-ECOLOGY-007;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.candidate_index	monster-ai	A	candidate index	mh4.obj.monster_ai_state	+0x3E0	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.candidate_mask_primary	monster-ai	A	candidate mask primary	mh4.obj.monster_ai_state	+0x290	2	u16	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012;EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.candidate_mask_secondary	monster-ai	A	candidate mask secondary	mh4.obj.monster_ai_state	+0x292	2	u16	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012;EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.candidate_primary	monster-ai	A	candidate primary	mh4.obj.monster_ai_state	+0x330	16	u32[4]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012;EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.candidate_secondary	monster-ai	A	candidate secondary	mh4.obj.monster_ai_state	+0x340	8	u32[2]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012;EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.candidate_timer_control	monster-ai	U	candidate timer control	mh4.obj.monster_ai_state	+0x3D8	4	u32	JPN v1.2; class scope in notes	EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.candidate_timer_primary	monster-ai	B	candidate timer primary	mh4.obj.monster_ai_state	+0x354	16	f32[4]	JPN v1.2; class scope in notes	EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.candidate_timer_secondary	monster-ai	B	candidate timer secondary	mh4.obj.monster_ai_state	+0x364	8	f32[2]	JPN v1.2; class scope in notes	EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.candidate_timer_value	monster-ai	U	candidate timer value	mh4.obj.monster_ai_state	+0x3DC	4	f32	JPN v1.2; class scope in notes	EV-KB-MAI-TARGET-CLOSURE-017
+mh4.field.ai.constructor_key	monster-ai	A	constructor key	mh4.obj.monster_ai_state	+0x1C4	2	u16	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.current_area	monster-ai	A	current area	mh4.obj.monster_ai_state	+0x14C	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-ECOLOGY-007;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.custom_resource	monster-ai	A	custom resource	mh4.obj.monster_ai_state	+0x584	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.deferred_action	monster-ai	A	deferred action	mh4.obj.monster_ai_state	+0x1CF	3	flag and two u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.departure_destination	monster-ai	A	departure destination	mh4.obj.monster_ai_state	+0x1F4	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-ECOLOGY-007;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.departure_reason	monster-ai	A	departure reason	mh4.obj.monster_ai_state	+0x1F3	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-ECOLOGY-007;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.departure_request	monster-ai	A	departure request	mh4.obj.monster_ai_state	+0x1F1	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-ECOLOGY-007;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.departure_script_gate	monster-ai	A	departure script gate	mh4.obj.monster_ai_state	+0x1EE	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-ECOLOGY-007;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.departure_transition	monster-ai	A	departure transition	mh4.obj.monster_ai_state	+0x1F2	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-ECOLOGY-007;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.ecology_accumulator	monster-ai	A	ecology accumulator	mh4.obj.monster_ai_state	+0x378	4	f32	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.ecology_gate	monster-ai	A	ecology gate	mh4.obj.monster_ai_state	+0x34C	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.ecology_parameter_c	monster-ai	A	ecology parameter c	mh4.obj.monster_ai_state	+0x374	4	f32	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.ecology_resource_pointer	monster-ai	A	ecology resource pointer	mh4.obj.monster_resource_record	+0x3C	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.ecology_threshold_a	monster-ai	A	ecology threshold a	mh4.obj.monster_ai_state	+0x36C	4	f32	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.ecology_threshold_b	monster-ai	A	ecology threshold b	mh4.obj.monster_ai_state	+0x370	4	f32	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.hp_floor_factor	monster-ai	B	hp floor factor	mh4.obj.monster_ai_state	+0x3F8	4	f32	JPN v1.2; class scope in notes	EV-KB-MAI-HP-CLOSURE-015
+mh4.field.ai.hp_max	monster-ai	B	hp max	mh4.obj.monster_ai_state	+0x3EC	4	s32	JPN v1.2; class scope in notes	EV-KB-MAI-HP-CLOSURE-015
+mh4.field.ai.lifecycle_stage	monster-ai	A	lifecycle stage	mh4.obj.monster_ai_state	+0x143	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-LIFECYCLE-CLOSURE-016;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.normal_cursor	monster-ai	A	normal cursor	mh4.obj.monster_ai_state	+0xB08	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.normal_program_entry	monster-ai	A	normal program entry	mh4.obj.monster_ai_state	+0xB0C	2	u8 program and entry	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.program_resource_pointer	monster-ai	A	program resource pointer	mh4.obj.monster_resource_record	+0x10	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.program_table	monster-ai	A	program table	mh4.obj.monster_ai_state	+0xB04	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.queen_partner	monster-ai	A	queen partner	mh4.obj.queen_work	+0x0	4	pointer	JPN v1.2. P=read_u32(O+0x8D88). Check the queen family before reuse.	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-PARTNER-009;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.reaction_code	monster-ai	A	reaction code	mh4.obj.monster_ai_state	+0x426	2	u16	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.reaction_flags	monster-ai	A	reaction flags	mh4.obj.monster_ai_state	+0x420	4	u32	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.roster_count	monster-ai	A	roster count	mh4.obj.monster_manager	+0x98	4	u32	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.roster_index	monster-ai	A	roster index	mh4.obj.monster_ai_state	+0x1C2	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.roster_slots	monster-ai	A	roster slots	mh4.obj.monster_manager	+0x18	128	pointer[32]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.route_resource_pointer	monster-ai	A	route resource pointer	mh4.obj.monster_resource_record	+0x30	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.self_vector	monster-ai	A	self vector	mh4.obj.monster_ai_state	+0x198	12	f32[3]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.seltas_partner	monster-ai	A	seltas partner	mh4.obj.seltas_work	+0x50	4	pointer	JPN v1.2. P=read_u32(O+0x8D88). Check the seltas family before reuse.	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-PARTNER-009;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.species	monster-ai	A	species	mh4.obj.monster_ai_state	+0x1C0	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.state_pointer	monster-ai	A	state pointer	mh4.obj.monster	+0xE28	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.target_aux_a	monster-ai	A	target aux a	mh4.obj.monster_ai_state	+0x27A	2	u8[2]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.target_field2	monster-ai	A	target field2	mh4.obj.monster_ai_state	+0x27C	2	u8[2]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.target_field3	monster-ai	A	target field3	mh4.obj.monster_ai_state	+0x27E	2	u8[2]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.target_halfword	monster-ai	A	target halfword	mh4.obj.monster_ai_state	+0x288	4	u16[2]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.target_type	monster-ai	A	target type	mh4.obj.monster_ai_state	+0x278	2	u8[2]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.target_vectors	monster-ai	A	target vectors	mh4.obj.monster_ai_state	+0x218	32	two 16-byte vector records	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.target_word	monster-ai	A	target word	mh4.obj.monster_ai_state	+0x280	8	u32[2]	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.transient_hit_peer	monster-ai	B	transient hit peer	mh4.obj.monster	+0x1AC8	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-COMBAT-006;EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.turn_angle	monster-ai	A	turn angle	mh4.obj.monster_ai_state	+0x1AC	4	f32	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.variant_byte	monster-ai	A	variant byte	mh4.obj.monster_ai_state	+0x1C1	1	u8	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.ai.vtable	monster-ai	A	vtable	mh4.obj.monster	+0x0	4	pointer	JPN v1.2; class scope in notes	EV-KB-MAI-FACTORY-002;EV-KB-MAI-NATIVE-003;EV-KB-MAI-RESOURCE-012
+mh4.field.damage.final_amount	damage-resolution	B	final amount	mh4.obj.damage_submission	resolver-local [sp+0x24]	4	signed integer	JPN v1.2 block; regional logical behavior only	EV-LIFE-DYN-001;EV-SOL-P1-FINAL-001
+mh4.field.damage.identity	damage-resolution	A	identity	mh4.obj.damage_submission	owner+0xFC	4	packed snapshot	JPN/USA/EUR tested families	EV-CB-STATIC-001;EV-GL-STATIC-001;EV-LIFE-DYN-001;EV-SOL-P1-PHIAL-001
+mh4.field.damage.producer_amount_r4	damage-resolution	A	producer amount r4	mh4.obj.damage_submission	register r4 at 0x0090B7E4	4	signed integer	JPN v1.2	EV-RUNTIME-DMG-001;EV-WIN-BRIDGE-001
+mh4.field.damage.producer_part_slot_r6	damage-resolution	A	producer part slot r6	mh4.obj.damage_submission	register r6 at 0x0090B7E4	4	index_or_slot	JPN v1.2	EV-KB-DAMAGE-MACHINE-089;EV-RUNTIME-DMG-001;EV-WIN-DMG-001
+mh4.field.damage.producer_source_record_sp	damage-resolution	B	producer source record sp	mh4.obj.damage_submission	[caller SP] at 0x0090B7E4	4	pointer	JPN v1.2	EV-RUNTIME-DMG-001;EV-WIN-DMG-001
+mh4.field.damage.producer_victim_r8	damage-resolution	A	producer victim r8	mh4.obj.damage_submission	register r8 at 0x0090B7E4	4	pointer	JPN v1.2	EV-RUNTIME-DMG-001;EV-WIN-DMG-001;EV-WIN-DMG-002
+mh4.field.damage.raw48	damage-resolution	B	raw48	mh4.obj.damage_submission	event+0x48	4	packed snapshot	JPN v1.2 primarily	EV-LIFE-DYN-001;EV-SOL-P1-PHIAL-001
+mh4.field.damage.secondary_strength	damage-resolution	A	secondary strength	mh4.obj.damage_submission	event+0x48	2	signed/packed halfword	JPN v1.2	EV-SOL-P1-PHIAL-001
+mh4.field.damage.source_discriminator_66	damage-resolution	B	source discriminator 66	mh4.obj.damage_submission	source_record+0x66	1	byte	JPN v1.2	EV-RUNTIME-DMG-001;EV-WIN-DMG-001
+mh4.field.damage.source_owner	damage-resolution	A	source owner	mh4.obj.damage_submission	event+0x0C	4	pointer	JPN v1.2; regional logical mapping	EV-CB-GP-001;EV-SOL-P1-GP-001;EV-SOL-P1-PHIAL-001
+mh4.field.damage.status_classification	damage-resolution	A	status classification	mh4.obj.damage_submission	event+0x4A	2	classification halfword	JPN v1.2	EV-SOL-P1-PHIAL-001
+mh4.field.damage.subtype	damage-resolution	A	subtype	mh4.obj.damage_submission	owner+0xFD	1	byte	JPN v1.2 tested	EV-CB-GP-005;EV-LIFE-DYN-001;EV-SOL-P1-PHIAL-001
+mh4.field.damage.type	damage-resolution	A	type	mh4.obj.damage_submission	owner+0xFE	1	byte	JPN/USA/EUR family-level	EV-LIFE-DYN-001;EV-PORT-EUR-002;EV-PORT-USA-002;EV-SOL-P1-PHIAL-001
+mh4.field.hud.context_allocated_children	rendering	A	context allocated children	mh4.obj.hud_text_context	+0x70	4	word	JPN v1.2	EV-KB-HUD-FONT-001
+mh4.field.hud.context_font_slot	rendering	A	context font slot	mh4.obj.hud_text_context	+0x64	4	word	JPN v1.2	EV-KB-HUD-FONT-001
+mh4.field.hud.context_required_children	rendering	A	context required children	mh4.obj.hud_text_context	+0x74	4	word	JPN v1.2	EV-KB-HUD-FONT-001
+mh4.field.hud.lifecycle_slot_dirty	rendering	B	lifecycle slot dirty	mh4.obj.hud_lifecycle_manager	+0x64+i	1	byte	JPN v1.2	EV-KB-HUD-LIFECYCLE-001
+mh4.field.hud.lifecycle_slot_state	rendering	B	lifecycle slot state	mh4.obj.hud_lifecycle_manager	+0x00+i	1	byte	JPN v1.2	EV-KB-HUD-LIFECYCLE-001
+mh4.field.hud.owner_descriptor_head	rendering	B	owner descriptor head	mh4.obj.hud_text_owner	+0x08	4	pointer	JPN v1.2	EV-KB-HUD-RESOURCE-001;EV-KB-HUD-TEXT-001
+mh4.field.hud.owner_pool_context	rendering	B	owner pool context	mh4.obj.hud_text_owner	+0x14	4	pointer	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.owner_state_byte	rendering	C	owner state byte	mh4.obj.hud_text_owner	+0x42	1	byte	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.owner_state_flags	rendering	C	owner state flags	mh4.obj.hud_text_owner	+0x40	4	word	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.render_ref_slot_00	rendering	A	render ref slot 00	mh4.obj.hud_draw_buffer	+0x00	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001;EV-KB-HUD-RESOURCE-001
+mh4.field.hud.render_ref_slot_04	rendering	A	render ref slot 04	mh4.obj.hud_draw_buffer	+0x04	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_ref_slot_08	rendering	A	render ref slot 08	mh4.obj.hud_draw_buffer	+0x08	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_ref_slot_0c	rendering	A	render ref slot 0c	mh4.obj.hud_draw_buffer	+0x0C	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_ref_slot_10	rendering	A	render ref slot 10	mh4.obj.hud_draw_buffer	+0x10	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_ref_slot_14	rendering	A	render ref slot 14	mh4.obj.hud_draw_buffer	+0x14	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_selected_ptr	rendering	A	render selected ptr	mh4.obj.hud_draw_buffer	+0x18	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_simple_ptr_a	rendering	A	render simple ptr a	mh4.obj.hud_draw_buffer	+0x1C	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_simple_ptr_b	rendering	A	render simple ptr b	mh4.obj.hud_draw_buffer	+0x20	4	pointer	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.render_stride	rendering	C	render stride	mh4.obj.hud_draw_buffer	+0x30	4	word/stride	JPN v1.2	EV-KB-HUD-DRAW-001
+mh4.field.hud.text_color	rendering	C	text color	mh4.obj.hud_text_context	+0x38	4	word/color candidate	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.text_position_aux	rendering	C	text position aux	mh4.obj.hud_text_context	+0x20	4	word/float candidate	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.text_position_x	rendering	C	text position x	mh4.obj.hud_text_context	+0x18	4	word/float candidate	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.text_position_y	rendering	C	text position y	mh4.obj.hud_text_context	+0x1C	4	word/float candidate	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.text_scale_aux	rendering	C	text scale aux	mh4.obj.hud_text_context	+0x50	4	word/float candidate	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.text_scale_x	rendering	C	text scale x	mh4.obj.hud_text_context	+0x48	4	word/float candidate	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.hud.text_scale_y	rendering	C	text scale y	mh4.obj.hud_text_context	+0x4C	4	word/float candidate	JPN v1.2	EV-KB-HUD-TEXT-001
+mh4.field.life.native_cooldown	honing-life	A	native cooldown	mh4.obj.life_resource	implementation literal	4	float	JPN v1.2 logical; region addresses differ	EV-LIFE-STATIC-002
+mh4.field.life.v6_cooldown	honing-life	A	v6 cooldown	mh4.obj.life_resource	private state	4	float	JPN/USA/EUR release logic	EV-LIFE-DYN-002;EV-STATE-001
+mh4.field.monster.contribution_slot_4b4	monster-ai	B	contribution slot 4b4	mh4.obj.monster	monster_state+0x4B4+2*slot	2	u16 load / low16 store; signed later sum	JPN v1.2	EV-KB-DAMAGE-MACHINE-089;EV-RUNTIME-DMG-001;EV-WIN-DMG-002;EV-WIN-DMG-003
+mh4.field.monster.hp_commit_3e8	monster-ai	A	hp commit 3e8	mh4.obj.monster	monster_state+0x3E8	4	integer	JPN v1.2	EV-KB-DAMAGE-MACHINE-089;EV-KB-MAI-HP-CLOSURE-015;EV-KB-MAI-NATIVE-003;EV-WIN-DMG-003
+mh4.field.monster.hp_commit_delta	monster-ai	B	hp commit delta	mh4.obj.monster	register relation at 0x00925140	4	derived signed integer	JPN v1.2	EV-KB-DAMAGE-MACHINE-089;EV-WIN-DMG-003
+mh4.field.player.body_resource_root	native-infrastructure	C	body resource root	mh4.obj.body_presentation_resource	pointer chain	4	pointer	JPN/USA/EUR session-specific	EV-BODY-DYN-001;EV-SESSION-JPN-001
+mh4.field.player.current_hp	native-infrastructure	A	current hp	mh4.obj.player	+0xE30+0x34C	2	signed halfword	JPN v1.2 only	EV-LIFE-FIELD-001
+mh4.field.player.life_resource_root	native-infrastructure	C	life resource root	mh4.obj.life_resource	pointer chain	4	pointer	JPN/USA/EUR session-specific	EV-PORT-USA-001;EV-SESSION-JPN-001
+mh4.field.player.maximum_hp	native-infrastructure	A	maximum hp	mh4.obj.player	+0xE30+0x34E	2	signed halfword	JPN v1.2 only	EV-LIFE-FIELD-001
+mh4.field.player.update_delta	native-infrastructure	A	update delta	mh4.obj.player	+0x14	4	float	JPN v1.2	EV-LIFE-STATIC-002
+mh4.field.presentation.timer	rendering	A	timer	mh4.obj.presentation_state	private pointer target	4	float	JPN/USA/EUR corrected releases	EV-HW-EUR-001;EV-HW-USA-001;EV-LUMA-001
+mh4.field.render.arena_base_6b98	rendering	B	arena base 6b98	mh4.obj.render.resource_manager	+0x6B98	4	pointer_or_word	JPN v1.2	EV-KB-RENDER-STORAGE-ARITHMETIC-001
+mh4.field.render.arena_cursor_6b9c	rendering	B	arena cursor 6b9c	mh4.obj.render.resource_manager	+0x6B9C	4	pointer_or_word	JPN v1.2	EV-KB-RENDER-STORAGE-ARITHMETIC-001
+mh4.field.render.arena_limit_6ba0	rendering	B	arena limit 6ba0	mh4.obj.render.resource_manager	+0x6BA0	4	pointer_or_word	JPN v1.2	EV-KB-RENDER-STORAGE-ARITHMETIC-001
+mh4.field.render.binding_cache_pointer_ca0	rendering	B	binding cache pointer ca0	mh4.obj.render.renderer_context	+0xCA0	4	pointer	JPN v1.2	EV-KB-FIXED123-CA0-INPUT-003
+mh4.field.render.binding_dependency_tokens	rendering	B	binding dependency tokens	mh4.obj.render.binding_block	+0x40	52	13xu32	JPN v1.2	EV-KB-HUD-BINDING-PROTECTION-002;EV-KB-HUD-EV256-SYNC-001
+mh4.field.render.binding_flags_4c	rendering	B	binding flags 4c	mh4.obj.render.renderer_context	+0x4C	4	u32	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.binding_group_391_394	rendering	B	binding group 391 394	mh4.obj.render.binding_block	+0x00	64	opaque bytes	JPN v1.2	EV-KB-HUD-BINDING-PROTECTION-002;EV-KB-HUD-EV256-SYNC-001
+mh4.field.render.binding_selector_1e0	rendering	C	binding selector 1e0	mh4.obj.render.renderer_context	+0x1E0	4	u32	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.binding_state_copy_50	rendering	C	binding state copy 50	mh4.obj.render.renderer_context	+0x50	4	u32	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.binding_table_10	rendering	C	binding table 10	mh4.obj.render.renderer_context	+0x10	4	pointer_or_table	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.binding_variant_1bc	rendering	C	binding variant 1bc	mh4.obj.render.renderer_context	+0x1BC	4	u32	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.command_draw_pointer	rendering	A	command draw pointer	mh4.obj.render.command_queue	+0x0C	4	pointer	JPN v1.2	EV-KB-HUD-EV256-SYNC-001
+mh4.field.render.consumer_cache_pointer_cf8	rendering	B	consumer cache pointer cf8	mh4.obj.render.renderer_context	+0xCF8	4	word/pointer	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.consumer_control_word_cc8	rendering	B	consumer control word cc8	mh4.obj.render.renderer_context	+0xCC8	4	word	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.consumer_input_link_c9c	rendering	B	consumer input link c9c	mh4.obj.render.renderer_context	+0xC9C	4	pointer	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.consumer_output_base_c04	rendering	B	consumer output base c04	mh4.obj.render.renderer_context	+0xC04	4	pointer	JPN v1.2	EV-KB-RENDER-BDD248-001;EV-KB-RENDER-POST-BDD248-001
+mh4.field.render.consumer_output_cursor_c08	rendering	B	consumer output cursor c08	mh4.obj.render.renderer_context	+0xC08	4	word/pointer	JPN v1.2	EV-KB-RENDER-BDD248-001;EV-KB-RENDER-POST-BDD248-001
+mh4.field.render.consumer_slot_key_d04	rendering	C	consumer slot key d04	mh4.obj.render.renderer_context	+0xD04+selector*4	4	word	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.consumer_slot_value_d14	rendering	C	consumer slot value d14	mh4.obj.render.renderer_context	+0xD14+selector*4	4	word	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.consumer_state_pointer_cec	rendering	B	consumer state pointer cec	mh4.obj.render.renderer_context	+0xCEC	4	pointer	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.consumer_state_word_ce0	rendering	B	consumer state word ce0	mh4.obj.render.renderer_context	+0xCE0	4	word	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.consumer_state_word_cf0	rendering	B	consumer state word cf0	mh4.obj.render.renderer_context	+0xCF0	4	word	JPN v1.2	EV-KB-RENDER-BDD248-001
+mh4.field.render.entry_base_34	rendering	B	entry base 34	mh4.obj.render.renderer_context	+0x34	4	pointer	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.entry_count_38	rendering	B	entry count 38	mh4.obj.render.renderer_context	+0x38	4	u32	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.format_flags_bdc050	rendering	A	format flags bdc050	mh4.obj.render.command_queue	input+0x04	4	u32	JPN v1.2	EV-KB-FIXED123-FMT-ROOTS-022
+mh4.field.render.format_root0_bdc050	rendering	B	format root0 bdc050	mh4.obj.render.command_queue	input+0x08	4	pointer	JPN v1.2	EV-KB-FIXED123-FMT-ROOTS-022
+mh4.field.render.format_root1_bdc050	rendering	B	format root1 bdc050	mh4.obj.render.command_queue	input+0x0C	4	pointer	JPN v1.2	EV-KB-FIXED123-FMT-ROOTS-022
+mh4.field.render.format_root2_bdc050	rendering	B	format root2 bdc050	mh4.obj.render.command_queue	input+0x10	4	pointer	JPN v1.2	EV-KB-FIXED123-FMT-ROOTS-022
+mh4.field.render.outer_context_r6_be0784	rendering	B	outer context r6 be0784	mh4.obj.render.renderer_context	r9+0x6F10	4	pointer	JPN v1.2	EV-KB-FIXED123-OUTER-PACKET-MAP-021
+mh4.field.render.outer_list_base_r8_be0784	rendering	A	outer list base r8 be0784	mh4.obj.render.renderer_context	r6+0xC00	4	pointer	JPN v1.2	EV-KB-FIXED123-OUTER-PACKET-MAP-021
+mh4.field.render.outer_root_r9_be0784	rendering	A	outer root r9 be0784	mh4.obj.render.renderer_context	BE0784 entry r0 -> r9	4	pointer	JPN v1.2	EV-KB-FIXED123-OUTER-PACKET-MAP-021
+mh4.field.render.outer_saved_status_slot_0	rendering	A	outer saved status slot 0	mh4.obj.render.command_queue	SP+0x00	4	pointer	JPN v1.2	EV-KB-FIXED123-OUTER-PACKET-MAP-021
+mh4.field.render.outer_saved_status_slot_1	rendering	A	outer saved status slot 1	mh4.obj.render.command_queue	SP+0x04	4	pointer	JPN v1.2	EV-KB-FIXED123-OUTER-PACKET-MAP-021
+mh4.field.render.outer_status_global_r10	rendering	B	outer status global r10	mh4.obj.render.renderer_context	[0x00E16F88]	4	pointer_or_word	JPN v1.2	EV-KB-FIXED123-OUTER-PACKET-MAP-021
+mh4.field.render.outer_status_global_r11	rendering	B	outer status global r11	mh4.obj.render.renderer_context	[0x010380FC]	4	pointer_or_word	JPN v1.2	EV-KB-FIXED123-OUTER-PACKET-MAP-021
+mh4.field.render.producer_scratch_gate_20	rendering	B	producer scratch gate 20	mh4.obj.render.producer_scratch	+0x20	4	word	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.producer_scratch_pair_1c	rendering	B	producer scratch pair 1c	mh4.obj.render.producer_scratch	+0x1C	8	float_pair	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.q_pointer_1d0	rendering	B	q pointer 1d0	mh4.obj.render.renderer_context	+0x1D0	4	pointer_or_word	JPN v1.2	EV-KB-FIXED123-Q-SOURCE-FILL-001
+mh4.field.render.record_pointer_1d4	rendering	C	record pointer 1d4	mh4.obj.render.renderer_context	+0x1D4	4	pointer_or_word	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.record_state_180	rendering	C	record state 180	mh4.obj.render.renderer_context	+0x180	4	word	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.registry_pair_40	rendering	C	registry pair 40	mh4.obj.render.registry_state	+0x40	8	word_pair	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.registry_partition_3c	rendering	C	registry partition 3c	mh4.obj.render.registry_state	+0x3C	4	u32	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.registry_reset_44	rendering	C	registry reset 44	mh4.obj.render.registry_state	+0x44	4	u32	JPN v1.2	EV-KB-RENDER-RESERVATION-ENTRY-001
+mh4.field.render.shader_member_14	rendering	B	shader member 14	mh4.obj.render.shader_package	+0x14	4	pointer	JPN v1.2	EV-KB-HUD-EV253-SYNC-001;EV-KB-HUD-SHADER-INTERFACE-002
+mh4.field.render.shader_program_ptr	rendering	B	shader program ptr	mh4.obj.render.shader_package	+0x1C	4	pointer	JPN v1.2	EV-KB-HUD-EV256-SYNC-001;EV-KB-RENDER-BDD248-001
+mh4.field.scheduler.marker	native-infrastructure	C	marker	mh4.obj.scheduler	private state	4	word	JPN v1.2 prototype only	EV-CB-GP-006
+mh4.field.weapon.honing_selector_mirror_a	native-infrastructure	A	honing selector mirror a	mh4.obj.weapon_state	+0x1008	4	raw word	JPN v1.2	EV-LIFE-FIELD-002
+mh4.field.weapon.honing_selector_mirror_b	native-infrastructure	A	honing selector mirror b	mh4.obj.weapon_state	+0x7B14	4	raw word	JPN v1.2	EV-LIFE-FIELD-002
+mh4.field.weapon.honing_selector_mirror_c	native-infrastructure	A	honing selector mirror c	mh4.obj.weapon_state	+0x8C0C	4	raw word	JPN v1.2	EV-LIFE-FIELD-002

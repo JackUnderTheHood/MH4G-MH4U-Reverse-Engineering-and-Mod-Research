@@ -1,0 +1,20 @@
+{
+  "eng": {},
+  "fre": {
+    "editReady": "Annuler la modification",
+    "editTitle": "Modifier le chasseur",
+    "guideResults": "Y Nouvelle recherche   B Terminer"
+  },
+  "ger": {
+    "clearedTitle": "Optik entfernt",
+    "editNext": "Speichern, zum Titel und erneut laden"
+  },
+  "ita": {
+    "failedTitle": "Lista non disponibile",
+    "guideResults": "Y Cerca ancora   B Fine ricerca"
+  },
+  "spa": {
+    "guideResults": "Y Buscar de nuevo   B Terminar",
+    "searchUnavailable": "No se puede escribir"
+  }
+}

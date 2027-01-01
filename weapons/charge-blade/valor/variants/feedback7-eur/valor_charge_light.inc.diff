@@ -1,0 +1,35 @@
+--- feedback7-usa/source/valor_charge_light.inc
++++ feedback7-eur/source/valor_charge_light.inc
+@@ -1,5 +1,5 @@
+ // Only the three W14 charge calls to shell 2D are conditional. Other shells keep their original dispatch.
+-constexpr u32 nativeChargeSites[] = {0x00cc5ba0, 0x00cc5c24, 0x00cc5d4c};
++constexpr u32 nativeChargeSites[] = {0x00cc5bf0, 0x00cc5c74, 0x00cc5d9c};
+ constexpr u32 nativeChargeWords[] = {0xebfd07dd, 0xebfd07bc, 0xebfd0772};
+ Hook nativeChargeHooks[3];
+ constexpr char chargeLoopEffect[] = "effect\\efl\\wp\\gaxe\\valor_charge_loop";
+@@ -41,7 +41,7 @@
+     if (weak && same && LightStillEnabled() &&
+         charge.epoch == valorEpoch.load(std::memory_order_acquire) && OwnsSheatheCue(charge.cue) &&
+         Field(charge.cue.effect + 0x30) == charge.actor.player)
+-        Native<0x00b00114>(charge.cue.effect);
++        Native<0x00b00164>(charge.cue.effect);
+     else
+         StopSheatheCue(regularCharge.cue);
+     regularCharge = {};
+@@ -90,14 +90,14 @@
+ extern "C" __attribute__((used, noinline))
+ void ValorChargeShellPolicy(SharedAdapter::ReplayFrame* frame, unsigned which) {
+     frame->lr = nativeChargeSites[which] + 4;
+-    frame->next = 0x00c07b1c;
++    frame->next = 0x00c07b6c;
+     if (frame->r[1] == 0x2d && ActiveChargeLight(frame->r[3])) {
+         // Shell 2D normally submits bank 5 request 72 as it creates the old glow.
+         // Keep its exact actor, joint, variant and priority at the original native gate.
+         // If the replacement is unavailable the untouched shell owns both parts.
+         const u32 sound = Field(0x00fccd6c);
+         if (!Heap(sound) || !ValorEventBank(regularCharge.actor)) return;
+-        Native<0x002fcda0>(sound, 5u, 0x48u, frame->r[3], 8u, frame->r[2] & 0xffu, -2);
++        Native<0x002fce0c>(sound, 5u, 0x48u, frame->r[3], 8u, frame->r[2] & 0xffu, -2);
+         frame->r[0] = 0;
+         frame->next = frame->lr;
+     }

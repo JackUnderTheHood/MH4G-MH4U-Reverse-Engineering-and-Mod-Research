@@ -1,0 +1,16 @@
+--- modernized-jpn/source/feature_settings.inc
++++ p7-jpn/source/feature_settings.inc
+@@ -119,13 +119,6 @@
+     loaded = true;
+     preference = {format, 0, 0, 0, 0};
+     ReadLatest(settingsPath, preference, newest);
+-    // P7 stored damage at 18. Test.8 uses 18 for sharpness and reserves 21.
+-    if (preference.knownBits == ((1u << 19) - 1)) {
+-        constexpr u32 old = 1u << 18;
+-        const bool on = (preference.enabledBits & old) != 0;
+-        preference.enabledBits = (preference.enabledBits & ~old) | (on ? damage : 0);
+-        preference.knownBits = (preference.knownBits & ~old) | damage;
+-    }
+     const u32 missing = (sharedSettings | damage) & ~preference.knownBits;
+     Record legacy{};
+     unsigned legacySlot = 0;

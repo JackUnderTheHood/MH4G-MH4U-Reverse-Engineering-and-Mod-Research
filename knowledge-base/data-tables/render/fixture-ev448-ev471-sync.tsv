@@ -1,0 +1,10 @@
+source_line	ev	environment	confidence	evidence_ids	fixed123_use	review_note
+2	EV448	offline private/native-digit fixture	B/U	EV-KB-FIXED123-EV448-EV471-SYNC-072	preserve as private mechanism input	captured metrics and private shaping inputs / bounded private record preparation reuses captured numeric inputs / native glyph generation, hold, GPU, visible123
+3	EV463	user pause plus offline copies	B/U	EV-KB-FIXED123-EV448-EV471-SYNC-072	separate source snapshot	stack/source bindings and descriptor/Common/Layer snapshot / live write, native hold, GPU
+4	EV465	offline selector fixture	B	EV-KB-FIXED123-EV448-EV471-SYNC-072	reuse only guard contract	selector mismatch and budget guards / live scheduling or visible output
+5	EV467	user resource snapshot	B/U	EV-KB-FIXED123-EV448-EV471-SYNC-072	resource identity label only	font/page/texture identity sample and metadata / GPU address/format and lifetime
+6	EV468	offline seeded texture comparison	B/U	EV-KB-FIXED123-EV448-EV471-SYNC-072	CPU command mechanism only	metadata changes six CPU command writes / GPU acceptance, sampling, physical conversion
+7	EV469	offline glyph/texture join	B/U	EV-KB-FIXED123-EV448-EV471-SYNC-072	keep texture join qualified	three private glyph records join captured texture pointer in fixture / native same-instance font/page lifetime
+8	EV470	offline vertex join	B/U	EV-KB-FIXED123-EV448-EV471-SYNC-072	record geometry only	three 80-byte records and 240-byte backing agree / GPU consumption or rasterization
+9	EV471	offline record audit	A/B/U	EV-KB-FIXED123-HUD-ZERO-MULTIPLIER-073	prioritize zero-field source	products and 80-byte expected bytes match six cases / semantic size/scale and GPU visibility
+10	EV436	static plus user pause	A/B/U	EV-KB-FIXED123-EV436-BDBF90-TARGET-071	update active receiver sample	BDBF90 target sample is 0x006AA368; leaf moves +32C/+330/+334 / other receivers, semantics, submit/completion

@@ -1,0 +1,7 @@
+id	project	label	sha256
+RTS001	stock	JPN action, program, weight and gauge consumers	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+RTS002	stock	USA action, program, weight and gauge consumers	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+RTS003	stock	EUR action, program, weight and gauge consumers	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+RTS004	research	Script priority and action boundary cases	281ba5730a7e429376bed4ffed9c5078ecc71080502bd5b912e4e2f812e806bb
+RTS005	research	Shared bounded entry, stack and memory controls	38c9fed482d3beeefe9429584f8de478b3bf2b8db336be90075fca7099bb2777
+RTS006	research	Initial Japanese script cursor and action owner evidence	d14c000d1e8a3eb93ee1f5f1e864a3628bf9680fb6039c91fca67a67aecb1dc8

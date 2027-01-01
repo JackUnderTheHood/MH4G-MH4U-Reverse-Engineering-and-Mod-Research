@@ -1,0 +1,93 @@
+--- p7-usa/source/native123/renderer.inc
++++ modernized-usa/source/native123/renderer.inc
+@@ -33,30 +33,74 @@
+ }
+ bool AttachUpper() {
+     constexpr u32 site=0x00bfb238;
+-    if (upperHook.IsEnabled()) return UpperCurrent();
+-    for (auto h: SharedAdapter::inventory) if (h.site==site) return false;
++    if (upperHook.IsEnabled()) return UpperCurrent() || ModernDamageBootFail(10);
++    for (auto h: SharedAdapter::inventory) if (h.site==site) return ModernDamageBootFail(11);
+     constexpr struct {u32 address,bytes,hash;} guards[]={
+ #include "native_guards.inc"
+     };
+-    for (auto g:guards) {
+-        if (!Mapped(g.address,g.bytes,MEMPERM_READ|MEMPERM_EXECUTE)) return false;
+-        u32 hash=2166136261;
+-        auto p=reinterpret_cast<const volatile u8*>(g.address);
+-        for (unsigned i=0;i<g.bytes;++i) hash=(hash^p[i])*16777619;
+-        if (hash!=g.hash) return false;
+-    }
++    static_assert(sizeof(guards)/sizeof(guards[0]) == 14, "Update diagnostic IDs");
++    // Missing X on a readable page can only select the software renderer.
++    // Revalidate every fixed window, including any earlier RX windows, as
++    // readable title code. Never use this proof for a native transfer.
++    bool software = false;
++    constexpr u32 textBase = 0x100000u, textSize = 0xced000u;
++    for (unsigned guardId = 0; guardId < sizeof(guards)/sizeof(guards[0]);) {
++        const auto& g = guards[guardId];
++        if (!software) {
++            unsigned reason = 37;
++            if (!P7Range(g.address, g.bytes, MEMPERM_READEXECUTE, &reason)) {
++                if (reason != 39) return ModernDamageBootFail(guardId ? 20 + guardId : reason);
++                s64 base = 0, size = 0;
++                if (Process::GetTitleID() != 0x0004000000126300ull ||
++                    R_FAILED(svcGetProcessInfo(&base, CUR_PROCESS_HANDLE, 0x10005)) ||
++                    R_FAILED(svcGetProcessInfo(&size, CUR_PROCESS_HANDLE, 0x10002)))
++                    return ModernDamageBootFail(54);
++                if (base != textBase || size != textSize) return ModernDamageBootFail(55);
++                software = true;
++                guardId = 0;
++                continue;
++            }
++        } else {
++            if (!g.bytes || ((g.address | g.bytes) & 3u) || g.address < textBase ||
++                g.bytes > textSize || g.address - textBase > textSize - g.bytes)
++                return ModernDamageBootFail(55);
++            u32 cursor = g.address;
++            for (;;) {
++                MemInfo region{};
++                unsigned reason = 37;
++                if (!P7Page(cursor, region, &reason)) return ModernDamageBootFail(reason);
++                if (!(region.perm & MEMPERM_READ)) return ModernDamageBootFail(38);
++                if (region.state != MEMSTATE_CODE)
++                    return ModernDamageBootFail(region.state == MEMSTATE_STATIC ? 56 :
++                                                region.state == MEMSTATE_PRIVATE ? 57 : 58);
++                const u64 next = u64(region.base_addr) + region.size;
++                if (next >= g.address + g.bytes) break;
++                cursor = u32(next);
++            }
++        }
++        u32 hash = 2166136261;
++        auto p = reinterpret_cast<const volatile u8*>(g.address);
++        for (unsigned i = 0; i < g.bytes; ++i) hash = (hash ^ p[i]) * 16777619;
++        if (hash != g.hash) return ModernDamageBootFail(40 + guardId);
++        ++guardId;
++    }
++    if (software) return CpuAtlas(39);
+     const u32 va=reinterpret_cast<u32>(NativeDigitAtlas);
+     const u32 p=svcConvertVAToPA(NativeDigitAtlas,false);
+-    if (!p || (p&4095) || p<0x20000000 || p>0x30000000-TextureBytes) return false;
++    if (!p) return CpuAtlas(60);
++    if (p&4095) return CpuAtlas(61);
++    if (p<0x20000000 || p>0x30000000-TextureBytes) return CpuAtlas(62);
+     for (u32 i=0;i<TextureBytes;i+=4096)
+-        if (svcConvertVAToPA(NativeDigitAtlas+i,false)!=p+i) return false;
+-    if (R_FAILED(svcFlushProcessDataCache(Process::GetHandle(),va,TextureBytes))) return false;
++        if (svcConvertVAToPA(NativeDigitAtlas+i,false)!=p+i) return CpuAtlas(63);
++    if (R_FAILED(svcFlushProcessDataCache(Process::GetHandle(),va,TextureBytes))) return CpuAtlas(64);
+     atlasPhysical=p;
+-    if (!SharedAdapter::NativeWord(site+4,0xe320f000) ||
+-        !SharedAdapter::AttachReplay(upperHook,site,0xeb0615df,reinterpret_cast<u32>(unified_upper_entry))) return false;
+-    if (Process::Read32(site,upperInstalledWord) && UpperCurrent()) return true;
++    if (!SharedAdapter::NativeWord(site+4,0xe320f000)) return ModernDamageBootFail(65);
++    if (!SharedAdapter::AttachReplay(upperHook,site,0xeb0615df,reinterpret_cast<u32>(unified_upper_entry)))
++        return ModernDamageBootFail(66);
++    const bool readable = Process::Read32(site,upperInstalledWord);
++    if (readable && UpperCurrent()) return true;
+     upperHook.Disable();
+-    return false;
++    return ModernDamageBootFail(readable ? 68u : 67u);
+ }
+ namespace D1 {
+ __attribute__((noinline,noclone)) u32 Check(const Mesh&,u32&);

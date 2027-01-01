@@ -1,0 +1,46 @@
+--- modernized-usa/source/native123/renderer.inc
++++ modernized-eur/source/native123/renderer.inc
+@@ -28,11 +28,11 @@
+ bool R(u32 a,u32 n) { return a && !(a&3) && Mapped(a,n,MEMPERM_READ); }
+ bool UpperCurrent() {
+     return upperHook.IsEnabled() && (upperInstalledWord>>24)==0xea &&
+-        SharedAdapter::NativeWord(0x00bfb238,upperInstalledWord) &&
+-        SharedAdapter::NativeWord(0x00bfb23c,0xe320f000);
++        SharedAdapter::NativeWord(0x00bfb288,upperInstalledWord) &&
++        SharedAdapter::NativeWord(0x00bfb28c,0xe320f000);
+ }
+ bool AttachUpper() {
+-    constexpr u32 site=0x00bfb238;
++    constexpr u32 site=0x00bfb288;
+     if (upperHook.IsEnabled()) return UpperCurrent() || ModernDamageBootFail(10);
+     for (auto h: SharedAdapter::inventory) if (h.site==site) return ModernDamageBootFail(11);
+     constexpr struct {u32 address,bytes,hash;} guards[]={
+@@ -51,7 +51,7 @@
+             if (!P7Range(g.address, g.bytes, MEMPERM_READEXECUTE, &reason)) {
+                 if (reason != 39) return ModernDamageBootFail(guardId ? 20 + guardId : reason);
+                 s64 base = 0, size = 0;
+-                if (Process::GetTitleID() != 0x0004000000126300ull ||
++                if (Process::GetTitleID() != 0x0004000000126100ull ||
+                     R_FAILED(svcGetProcessInfo(&base, CUR_PROCESS_HANDLE, 0x10005)) ||
+                     R_FAILED(svcGetProcessInfo(&size, CUR_PROCESS_HANDLE, 0x10002)))
+                     return ModernDamageBootFail(54);
+@@ -121,7 +121,7 @@
+     const unsigned slot=Order[warmed++];
+     const u32 shell=hud_alloc_managed_shell(44,16);
+     if (!shell) return;
+-    const u32 wrapper=reinterpret_cast<u32(*)(u32,u32,u32,u32)>(0x0062e030)(shell,MeshBytes,0,0);
++    const u32 wrapper=reinterpret_cast<u32(*)(u32,u32,u32,u32)>(0x0062e058)(shell,MeshBytes,0,0);
+     if (wrapper!=shell || !R(shell,44)) return;
+     const u32 data=Word(shell+24),physical=data+delta;
+     Mesh m{shell,data,physical,pool,heap,map,len,delta};
+@@ -402,8 +402,8 @@
+         if (BuildCommands(tail,*chosen,glyphs+first,batch[j])!=a.bodyBytes) return;
+         if (trace.id) D1::Log(13,trace.id,poseStamp,j,first,batch[j],a.start,a.sealedBytes);
+         first+=batch[j];
+-        reinterpret_cast<void(*)(const u32*,u32,u32)>(0x00d808dc)(commands,a.bodyBytes,1);
+-        reinterpret_cast<void(*)()>(0x00d824e0)();
++        reinterpret_cast<void(*)(const u32*,u32,u32)>(0x00d8092c)(commands,a.bodyBytes,1);
++        reinterpret_cast<void(*)()>(0x00d82530)();
+         const u32 rec=table+28*(ordinal+j);
+         if (Word(node+32)!=ordinal+j+1 || Word(Cursor)!=a.start+a.sealedBytes ||
+             Word(rec)!=1 || Word(rec+4)!=a.start || Word(rec+8)!=a.sealedBytes || Word(rec+12) ||

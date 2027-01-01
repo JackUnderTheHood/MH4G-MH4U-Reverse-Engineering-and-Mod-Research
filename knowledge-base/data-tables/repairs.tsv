@@ -1,0 +1,39 @@
+table	line	source_columns	header_columns	method
+fixed123_bdf550_contract	3	10	11	Restore the missing empty note. Keep the measured role and align the evidence IDs to the header.
+fixed123_bdf550_contract	4	10	11	Restore the missing empty note. Keep the measured role and align the evidence IDs to the header.
+fixed123_bdf550_contract	5	10	11	Restore the missing empty note. Keep the measured role and align the evidence IDs to the header.
+fixed123_bdf550_contract	6	10	11	Restore the missing empty note. Keep the measured role and align the evidence IDs to the header.
+fixed123_bdf550_contract	7	10	11	Restore the missing empty note. Keep the measured role and align the evidence IDs to the header.
+fixed123_bdf550_contract	8	10	11	Restore the missing empty note. Keep the measured role and align the evidence IDs to the header.
+fixed123_bdf550_contract	9	9	11	Keep ambiguous action and length text together in the effect column. Mark uncertain roles U. Retain the original grade.
+fixed123_bdf550_contract	10	10	11	Keep ambiguous action and length text together in the effect column. Mark uncertain roles U. Retain the original grade.
+fixed123_bdf550_contract	11	10	11	Keep ambiguous action and length text together in the effect column. Mark uncertain roles U. Retain the original grade.
+fixed123_ev448_ev471_sync	3	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_ev448_ev471_sync	4	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_ev448_ev471_sync	5	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_ev448_ev471_sync	6	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_ev448_ev471_sync	7	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_ev448_ev471_sync	8	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_ev448_ev471_sync	9	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_ev448_ev471_sync	10	7	8	Keep the observation and its limit together in review_note. No missing input root was supplied.
+fixed123_hud_acfef8_contract	2	10	12	Keep the two unseparated notes together in condition. Mark operation, destination and first consumer U.
+fixed123_q_capture_timing_conditions	6	11	12	Keep the failure boundary. The missing description of known effects remains U.
+fixed123_q_path_fields	5	11	12	Keep the packet pointer description. The missing reader remains U.
+render_engine_function_map	14	24	25	Withhold the unresolved indirect and side effect columns where the row is short. Preserve the observed address and evidence.
+render_engine_function_map	16	24	25	Withhold the unresolved indirect and side effect columns where the row is short. Preserve the observed address and evidence.
+render_engine_function_map	23	24	25	Withhold the unresolved indirect and side effect columns where the row is short. Preserve the observed address and evidence.
+render_engine_function_map	24	24	25	Withhold the unresolved indirect and side effect columns where the row is short. Preserve the observed address and evidence.
+render_engine_function_map	25	24	25	Withhold the unresolved indirect and side effect columns where the row is short. Preserve the observed address and evidence.
+render_engine_function_map	26	24	25	Withhold the unresolved indirect and side effect columns where the row is short. Preserve the observed address and evidence.
+render_engine_function_map	27	24	25	Withhold the unresolved indirect and side effect columns where the row is short. Preserve the observed address and evidence.
+render_engine_object_map	2	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	3	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	4	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	5	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	6	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	7	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	8	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	9	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	10	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	11	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.
+render_engine_object_map	12	13	14	Withhold the ambiguous reader, writer and release columns. Retain the object role, storage limits and evidence.

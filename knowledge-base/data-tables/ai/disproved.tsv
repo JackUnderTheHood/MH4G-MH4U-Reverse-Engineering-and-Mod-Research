@@ -1,0 +1,15 @@
+source_line	disproved_id	former_hypothesis	correction	confidence	evidence_ids
+2	mh4.ai.disproved.number_of_species	124 factory selectors prove124 large/named playable species	Enumeration includes unknown/placeholder/small roles; raw00 resource key null	X	EV-KB-MAI-FACTORY-002
+3	mh4.ai.disproved.same_vtable	Same vtable or decision entry means same behavior	743FD8 branches by species; E45620 historical target divergence; resources differ	X	EV-KB-MAI-NATIVE-003
+4	mh4.ai.disproved.all_script_captured	All28 program1 entries completely captured	Entry1B reachesCFFF and needs opcode02 operands outside4KiB archive	X	EV-KB-MAI-SCRIPT-004
+5	mh4.ai.disproved.descriptor_equals_behavior	Type3/index write proves sustained opponent attacks	Earlier E45620 negative behavior and Aug29 later competing-author overwrite	X	EV-KB-MAI-TARGET-005
+6	mh4.ai.disproved.contribution_equals_hp	90B7E4 contribution is per-hit final HP loss	Ledger accumulates by actor slot;925128 clamps;AA44 can later override HP	X	EV-KB-MAI-NATIVE-003
+7	mh4.ai.disproved.hp_helper_is_event_final	925194 is necessarily the final write of the entire damage event	90AA44 may call90455C after925128 returned	X	EV-KB-MAI-NATIVE-003
+8	mh4.ai.disproved.hit_pair_is_aggro	O+1AC8 persistent aggro owner	Transient ordered outgoing hit attribution; source report scope	X	EV-KB-MAI-COMBAT-006
+9	mh4.ai.disproved.opcode3_destination	Opcode03 operand05 always means area5	Rathian5->6 request uses operand05	X	EV-KB-MAI-ECOLOGY-007
+10	mh4.ai.disproved.rollback_cancels_motion	Restoring request fields cancels already-started movement	Rathian high-flight behavior survived request rollback	X	EV-KB-MAI-ECOLOGY-007
+11	mh4.ai.disproved.reason_is_author	Current reason byte always identifies latest request author	935C18 sets request while retaining existing reason/destination	X	EV-KB-MAI-NATIVE-003
+12	mh4.ai.disproved.stage_predicate_dead	900E48 is simply is_dead	It tests140/143 and skips removal work on1; no HP read	X	EV-KB-MAI-NATIVE-003
+13	mh4.ai.disproved.manifest_list_free	Any hook absent from50 rows is unowned	90B7E4->DCDCE8 exists in accepted code outside dynamic list	X	EV-KB-MAI-R3-010
+14	mh4.ai.disproved.r3_enum_is_ai_bus	ABI header enum proves deployed monster event service	Old StageG1 proposal; current exact manifest and runtime closure do not establish AI contracts	X	EV-KB-MAI-R3-010
+15	mh4.ai.disproved.raw_clock_seconds	7168 callbacks or378 raw values are seconds	Species callbacks, update scales and pause/speed semantics differ or remain U	X	EV-KB-MAI-ECOLOGY-007

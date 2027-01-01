@@ -1,0 +1,20 @@
+--- modernized-jpn/source/feature_settings.inc
++++ modernized-eur/source/feature_settings.inc
+@@ -4,7 +4,7 @@
+ using namespace CTRPluginFramework;
+ namespace {
+ 
+-constexpr char settingsPath[] = "/luma/plugins/000400000011D700/MH4GMods-switches.bin";
++constexpr char settingsPath[] = "/luma/plugins/0004000000126100/MH4GMods-switches.bin";
+ constexpr u32 format = 0x314c4f51;
+ constexpr unsigned count = static_cast<unsigned>(Id::Count);
+ static_assert(count < 32, "The switch record stores a 32-bit mask");
+@@ -90,7 +90,7 @@
+ }
+ 
+ namespace {
+-constexpr char legacySettingsPath[] = "/luma/plugins/000400000011D700/MH4GMods-v1.1.4-switches.bin";
++constexpr char legacySettingsPath[] = "/luma/plugins/0004000000126100/MH4GMods-v1.1.4-switches.bin";
+ constexpr u32 legacyDamage = 1u << 15;
+ constexpr u32 sharedSettings = legacyDamage - 1;
+ constexpr u32 damage = 1u << static_cast<unsigned>(Id::DamageDisplay);

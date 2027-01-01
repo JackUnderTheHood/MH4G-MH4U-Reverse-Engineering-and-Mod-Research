@@ -1,0 +1,212 @@
+{
+  "eur": {
+    "constructors": {
+      "J12-04138": 58,
+      "J12-06224": 76,
+      "J12-06291": 10,
+      "J12-06310": 8950,
+      "J12-06360": 88,
+      "J12-06402": 1807,
+      "J12-06428": 2715,
+      "J12-06446": 16536,
+      "J12-06454": 113,
+      "J12-06529": 18,
+      "J12-10549": 43,
+      "J12-10570": 68,
+      "J12-10584": 41,
+      "J12-10594": 144
+    },
+    "dependencies": {
+      "rEffectAnim": 21683,
+      "rModel": 8950,
+      "rTexture": 21619
+    },
+    "first_status": {
+      "0x00000000": 30667
+    },
+    "headers": {
+      "0x00000100": 5017
+    },
+    "missing_status": {
+      "0x00000000": 98,
+      "0x00000010": 8885,
+      "0x00000018": 65,
+      "0x00010001": 1,
+      "0x00010009": 21618
+    },
+    "runtime": {
+      "0x00000000": 30620,
+      "0x00000001": 10,
+      "0x00000008": 37
+    },
+    "subclasses": {
+      "0": 7425,
+      "1": 1157,
+      "2": 21659,
+      "4": 85,
+      "6": 15,
+      "8": 326
+    },
+    "totals": {
+      "distinct_names": 2295,
+      "empty_mask": 19,
+      "first_calls": 52252,
+      "first_drops": 52252,
+      "first_max_instructions": 29344,
+      "high_flags": 178,
+      "lists": 5017,
+      "max_payload": 46208,
+      "max_rows": 81,
+      "max_transforms": 49,
+      "missing_calls": 160347,
+      "missing_drops": 0,
+      "missing_max_instructions": 32507,
+      "nested": 0,
+      "referenced_transforms": 22941,
+      "rows": 30667,
+      "shared_transform_lists": 2490,
+      "transforms": 22941,
+      "with_tail": 1439
+    }
+  },
+  "jpn": {
+    "constructors": {
+      "J12-04138": 58,
+      "J12-06224": 76,
+      "J12-06291": 2,
+      "J12-06310": 6430,
+      "J12-06360": 76,
+      "J12-06402": 955,
+      "J12-06428": 1691,
+      "J12-06446": 11644,
+      "J12-06454": 49,
+      "J12-06529": 6,
+      "J12-10549": 23,
+      "J12-10570": 68,
+      "J12-10584": 41,
+      "J12-10594": 36
+    },
+    "dependencies": {
+      "rEffectAnim": 14663,
+      "rModel": 6430,
+      "rTexture": 14647
+    },
+    "first_status": {
+      "0x00000000": 21155
+    },
+    "headers": {
+      "0x00000100": 3217
+    },
+    "missing_status": {
+      "0x00000000": 78,
+      "0x00000010": 6413,
+      "0x00000018": 17,
+      "0x00010001": 1,
+      "0x00010009": 14646
+    },
+    "runtime": {
+      "0x00000000": 21124,
+      "0x00000001": 2,
+      "0x00000008": 29
+    },
+    "subclasses": {
+      "0": 4697,
+      "1": 817,
+      "2": 15459,
+      "4": 17,
+      "6": 15,
+      "8": 150
+    },
+    "totals": {
+      "distinct_names": 2295,
+      "empty_mask": 11,
+      "first_calls": 35740,
+      "first_drops": 35740,
+      "first_max_instructions": 29344,
+      "high_flags": 146,
+      "lists": 3217,
+      "max_payload": 46208,
+      "max_rows": 81,
+      "max_transforms": 49,
+      "missing_calls": 108975,
+      "missing_drops": 0,
+      "missing_max_instructions": 32507,
+      "nested": 0,
+      "referenced_transforms": 16189,
+      "rows": 21155,
+      "shared_transform_lists": 1606,
+      "transforms": 16189,
+      "with_tail": 967
+    }
+  },
+  "usa": {
+    "constructors": {
+      "J12-04138": 58,
+      "J12-06224": 76,
+      "J12-06291": 10,
+      "J12-06310": 8950,
+      "J12-06360": 88,
+      "J12-06402": 1807,
+      "J12-06428": 2715,
+      "J12-06446": 16536,
+      "J12-06454": 113,
+      "J12-06529": 18,
+      "J12-10549": 43,
+      "J12-10570": 68,
+      "J12-10584": 41,
+      "J12-10594": 144
+    },
+    "dependencies": {
+      "rEffectAnim": 21683,
+      "rModel": 8950,
+      "rTexture": 21619
+    },
+    "first_status": {
+      "0x00000000": 30667
+    },
+    "headers": {
+      "0x00000100": 5017
+    },
+    "missing_status": {
+      "0x00000000": 98,
+      "0x00000010": 8885,
+      "0x00000018": 65,
+      "0x00010001": 1,
+      "0x00010009": 21618
+    },
+    "runtime": {
+      "0x00000000": 30620,
+      "0x00000001": 10,
+      "0x00000008": 37
+    },
+    "subclasses": {
+      "0": 7425,
+      "1": 1157,
+      "2": 21659,
+      "4": 85,
+      "6": 15,
+      "8": 326
+    },
+    "totals": {
+      "distinct_names": 2295,
+      "empty_mask": 19,
+      "first_calls": 52252,
+      "first_drops": 52252,
+      "first_max_instructions": 29344,
+      "high_flags": 178,
+      "lists": 5017,
+      "max_payload": 46208,
+      "max_rows": 81,
+      "max_transforms": 49,
+      "missing_calls": 160347,
+      "missing_drops": 0,
+      "missing_max_instructions": 32507,
+      "nested": 0,
+      "referenced_transforms": 22941,
+      "rows": 30667,
+      "shared_transform_lists": 2490,
+      "transforms": 22941,
+      "with_tail": 1439
+    }
+  }
+}

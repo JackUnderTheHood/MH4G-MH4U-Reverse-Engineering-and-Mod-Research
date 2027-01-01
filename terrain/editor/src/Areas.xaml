@@ -1,0 +1,198 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Terrain sets   •   MH4G / MH4U" Width="1480" Height="924" MinWidth="1010" MinHeight="634"
+ FontFamily="Segoe UI" FontSize="13" Background="#101820" Foreground="#E8EFF6"
+ WindowStartupLocation="CenterOwner" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" InputMethod.IsInputMethodEnabled="False">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition/><RowDefinition Height="36"/></Grid.RowDefinitions>
+  <Border Background="#1C2734" BorderBrush="#334052" BorderThickness="0,0,0,1" Padding="17,0">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="Undo" Content="Undo" ToolTip="Undo   Ctrl+Z" Margin="0,0,5,0"/>
+     <Button x:Name="Redo" Content="Redo" ToolTip="Redo   Ctrl+Y" Margin="0,0,17,0"/>
+     <Button x:Name="Open" Content="Open set…" ToolTip="Open a portable .mhset file   Ctrl+O" Margin="0,0,5,0"/>
+     <Button x:Name="Save" Content="Save set…" ToolTip="Save a portable .mhset file   Ctrl+S"/>
+     <Button x:Name="Export" Background="#84E5BE" Foreground="#142632" FontWeight="SemiBold" Margin="14,0,0,0" MinWidth="185" ToolTip="Write the selected rooms and shared archives to a new folder   Ctrl+E"/>
+    </StackPanel>
+    <TextBlock Text="TERRAIN SETS" FontWeight="SemiBold" FontSize="18"/>
+    <TextBlock x:Name="Title" Margin="24,0,10,0" Foreground="#ACC1D2" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="1" x:Name="Work">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="224"/><ColumnDefinition/><ColumnDefinition Width="268"/></Grid.ColumnDefinitions>
+   <Border Background="#151F2B" BorderThickness="0,0,1,0" BorderBrush="#304154">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="13,13,10,8">
+     <StackPanel>
+      <DockPanel Margin="2,0,0,6">
+       <TextBlock Text="ROOMS" Style="{DynamicResource Section}"/>
+       <TextBlock x:Name="Count" HorizontalAlignment="Right" Foreground="#82E2C1" FontWeight="SemiBold"/>
+      </DockPanel>
+      <UniformGrid Columns="2">
+       <Button x:Name="All" Content="All 32" Padding="3" Margin="2"/>
+       <Button x:Name="Clear" Content="Clear" Padding="3" Margin="2"/>
+       <Button x:Name="Dunes" Content="Dunes only" Padding="3" Margin="2" ToolTip="Day 02, 03, 04, 05, 10 and night 02, 03, 04, 05, 07, 10"/>
+       <Button x:Name="Hollows" Content="Hollows only" Padding="3" Margin="2"/>
+       <Button x:Name="Mount" Content="Mount only" Padding="3" Margin="2" ToolTip="Heaven's Mount 03 and 05"/>
+       <Button x:Name="Seaway" Content="Seaway only" Padding="3" Margin="2" ToolTip="Frozen Seaway 03 and 09"/>
+      </UniformGrid>
+      <TextBlock Text="Preview  •  Tick to export" Foreground="#9BABBC" FontSize="11" Margin="2,7,0,0"/>
+      <StackPanel x:Name="List"/>
+      <Border Background="#1C2A39" CornerRadius="4" Padding="10,8" Margin="2,14,0,0">
+       <TextBlock Text="Day 07 is the reference for night 07. Its original terrain and positions stay in place." FontSize="12" TextWrapping="Wrap" Foreground="#AFC7DB"/>
+      </Border>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+   <Grid Grid.Column="1">
+    <Grid.RowDefinitions><RowDefinition Height="47"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Background="#192330" LastChildFill="False">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,8,9,8">
+      <Button x:Name="Frame" Content="Field" Padding="9,3" ToolTip="Frame this area   F"/>
+      <Button x:Name="Top" Content="Top" Margin="5,0,0,0" Padding="9,3" ToolTip="Overhead   T"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" Margin="10,8,0,8">
+      <ToggleButton x:Name="Original" Content="Original" ToolTip="Toggle the unedited map   B" Padding="9,3" Margin="0,0,4,0"/>
+      <ToggleButton x:Name="Split" Content="Compare" ToolTip="Drag the divider to compare   V" Padding="9,3" Margin="0,0,4,0"/>
+      <ToggleButton x:Name="Slope" Content="Slope" ToolTip="Show gradients on the primary sheet   G" Padding="9,3" Margin="0,0,4,0"/>
+      <ToggleButton x:Name="Wire" Content="Wire" ToolTip="Show triangle edges" Padding="9,3"/>
+     </StackPanel>
+    </DockPanel>
+    <Grid x:Name="Host" Background="#101820" Grid.Row="1" ClipToBounds="True" Focusable="True" FocusVisualStyle="{x:Null}">
+     <Image x:Name="Edited" Stretch="Fill" IsHitTestVisible="False"/>
+     <Image x:Name="Stock" Stretch="Fill" IsHitTestVisible="False" Visibility="Collapsed"/>
+     <Canvas x:Name="Overlay" IsHitTestVisible="False"/>
+     <Border x:Name="Divider" Background="Transparent" Cursor="SizeWE" HorizontalAlignment="Left" Width="16" Visibility="Collapsed">
+      <Grid>
+       <Border Background="#CCFFFFFF" Width="2"/>
+       <Border Background="#D4E2EAF1" Height="47" CornerRadius="7"><TextBlock HorizontalAlignment="Center" Foreground="#20323C" Text="⋮" FontSize="20"/></Border>
+      </Grid>
+     </Border>
+     <Border Margin="13" Background="#E3111B25" CornerRadius="5" Padding="11,7" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+      <TextBlock x:Name="RoomName" FontSize="14" FontWeight="SemiBold"/>
+     </Border>
+     <Border Margin="13" Background="#DE111B25" CornerRadius="4" Padding="10,6" VerticalAlignment="Bottom" HorizontalAlignment="Left" IsHitTestVisible="False">
+      <TextBlock x:Name="Readout" Foreground="#DBF6EB" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+     </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="#192330" Padding="11,8">
+     <StackPanel>
+      <WrapPanel>
+       <Button x:Name="Pin" Content="Reference" Margin="0,0,4,3" Padding="8,3" ToolTip="Focus the survey point   P"/>
+       <Button x:Name="Gate" Content="Gate" Margin="0,0,4,3" Padding="8,3" ToolTip="Cycle entrances and exits   R   •   Shift reverses"/>
+       <Button x:Name="Item" Content="Gather" Margin="0,0,4,3" Padding="8,3" ToolTip="Cycle gathering positions   I"/>
+       <Button x:Name="Ledge" Content="Ledge" Margin="0,0,4,3" Padding="8,3" ToolTip="Inspect new and retained steps   N"/>
+       <Button x:Name="Pair" Content="Day / Night" Margin="0,0,4,3" Padding="8,3" ToolTip="Inspect the other version at the same camera position   Dunes only"/>
+      </WrapPanel>
+      <WrapPanel Margin="0,2,0,0">
+       <CheckBox x:Name="Mesh" Content="Ground" Foreground="#97EED7" Margin="0,0,14,0"/>
+       <CheckBox x:Name="Walls" Content="Walls" Foreground="#FFAD76" Margin="0,0,14,0"/>
+       <CheckBox x:Name="Shell" Content="Shells" Foreground="#C5B1FF" Margin="0,0,14,0"/>
+       <CheckBox x:Name="Camera" Content="Camera" Foreground="#FFA4C9" Margin="0,0,14,0"/>
+       <CheckBox x:Name="Model" Content="Model" IsChecked="True"/>
+      </WrapPanel>
+      <TextBlock FontSize="11" Foreground="#A9BDCE" TextWrapping="Wrap" Text="Left drag to orbit   •   Right to look   •   Middle to pan   •   Wheel to zoom   •   WASD + Q/E to fly" Margin="0,3,0,0"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+   <Border Grid.Column="2" Background="#151F2B" BorderThickness="1,0,0,0" BorderBrush="#304154">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="14,13,12,10">
+     <StackPanel>
+      <DockPanel>
+       <Button x:Name="Reset" DockPanel.Dock="Right" Content="Reset" Padding="7,2" ToolTip="Restore the default settings for this layout"/>
+       <TextBlock Text="TERRAIN" Style="{DynamicResource Section}"/>
+      </DockPanel>
+      <TextBlock x:Name="Notes" TextWrapping="Wrap" LineHeight="18" Foreground="#D2E3F2" Margin="0,6,0,7"/>
+       <Border x:Name="MountStats" BorderThickness="1" CornerRadius="4" Background="#1B303C" BorderBrush="#355369" Padding="9" Margin="0,2,0,9">
+        <StackPanel>
+         <TextBlock x:Name="Footprint" Foreground="#8AEAC6" FontWeight="SemiBold" FontSize="12" TextWrapping="Wrap"/>
+         <Grid Margin="0,7,0,7" Height="4" Background="#6C9DBD">
+          <ProgressBar x:Name="Share" Value="50" Minimum="0" Maximum="100" Foreground="#95D8C6" Background="#699CBF" BorderThickness="0"/>
+         </Grid>
+         <UniformGrid Columns="3">
+          <Button x:Name="Low" Content="Lower" Padding="3,3" Margin="0,0,3,0" ToolTip="Inspect the lower floor   1"/>
+          <Button x:Name="High" Content="Upper" Padding="3,3" Margin="0,0,3,0" ToolTip="Inspect the high shelf   2"/>
+          <Button x:Name="Wall" Content="Vines" Padding="3,3" ToolTip="Inspect the full ridge   3"/>
+         </UniformGrid>
+         <Button x:Name="Pass" Content="Pass to 08     4" Margin="0,5,0,0" Padding="4,3"
+           ToolTip="Frame the stone passage. Press V to compare the original route."/>
+        </StackPanel>
+       </Border>
+       <CheckBox x:Name="Include" Content="Include in export"/>
+      <CheckBox x:Name="Link" Content="Link day and night settings" IsChecked="True" ToolTip="The next adjustment also updates the other version of this room. Export ticks are independent."/>
+      <StackPanel x:Name="Adjust">
+       <DockPanel Margin="0,8,0,0">
+        <TextBlock Text="Floor offset"/><TextBlock x:Name="TrimValue" Foreground="#8AEAC6" HorizontalAlignment="Right"/>
+       </DockPanel>
+       <Slider x:Name="Trim" Minimum="-100" Maximum="100" TickFrequency="25" IsSnapToTickEnabled="True" SmallChange="25" LargeChange="25" ToolTip="Offset the surveyed level in game units. Ctrl + wheel over the view."/>
+      </StackPanel>
+      <CheckBox x:Name="Step" Content="One low jump ledge" ToolTip="Insert the 100-unit curved ledge in both collision pairs and the model."/>
+      <CheckBox x:Name="Still" Content="Stop sand drift" ToolTip="Keep the animated scene. Disable the directional or radial push in this room."/>
+       <Border Background="#1B303C" CornerRadius="4" Padding="9,7" Margin="0,7,0,3">
+        <StackPanel>
+         <DockPanel>
+          <TextBlock Text="AUTO" DockPanel.Dock="Right" Foreground="#8AEAC6" FontSize="11" FontWeight="SemiBold"/>
+          <TextBlock Text="Monster transfers" FontWeight="SemiBold" Foreground="#E8F4FF"/>
+         </DockPanel>
+         <TextBlock x:Name="FlightY" TextWrapping="Wrap" Foreground="#C4DCEB" FontSize="12" LineHeight="17" Margin="0,3,0,0"/>
+        </StackPanel>
+       </Border>
+      <TextBlock x:Name="QuestRocks" Visibility="Collapsed" Foreground="#EED4AD" Margin="0,6,0,0" TextWrapping="Wrap" FontSize="12"/>
+      <TextBlock ToolTip="Changed RGB vertices on the main mesh, matched overlay blends and changed RGB vertices in static scenery. Counts exclude added jump geometry." x:Name="Stats" FontSize="12" TextWrapping="Wrap" Foreground="#A6BBD0" Margin="0,5,0,0"/>
+      <Separator/>
+      <CheckBox x:Name="Auto" Content="Adapt terrain shading"/>
+      <CheckBox x:Name="LightCompare" Content="Compare lighting    L" ToolTip="Same edited terrain on both sides. Drag the divider to compare original colours with adapted shading."/>
+      <StackPanel x:Name="PowerRow">
+       <DockPanel Margin="0,5,0,0">
+        <TextBlock Text="Strength"/><TextBlock x:Name="PowerValue" Foreground="#8AEAC6" HorizontalAlignment="Right"/>
+       </DockPanel>
+       <Slider x:Name="Power" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" LargeChange="4"/>
+      </StackPanel>
+      <StackPanel x:Name="ExposureRow">
+       <DockPanel Margin="0,5,0,0">
+        <TextBlock Text="Exposure"/><TextBlock x:Name="ExposureValue" Foreground="#8AEAC6" HorizontalAlignment="Right"/>
+       </DockPanel>
+       <Slider x:Name="Exposure" Minimum="-32" Maximum="32" TickFrequency="1" IsSnapToTickEnabled="True" LargeChange="4"/>
+      </StackPanel>
+      <StackPanel x:Name="ShadeRow">
+       <DockPanel Margin="0,5,0,0">
+        <TextBlock Text="Shadow recovery"/><TextBlock x:Name="ShadeValue" Foreground="#8AEAC6" HorizontalAlignment="Right"/>
+       </DockPanel>
+       <Slider x:Name="Shade" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" LargeChange="4"/>
+      </StackPanel>
+      <StackPanel x:Name="DetailRow" ToolTip="Vary the light across the ground. No changes to height, collision or textures.">
+       <DockPanel Margin="0,5,0,0">
+        <TextBlock Text="Natural variation"/><TextBlock x:Name="DetailValue" Foreground="#8AEAC6" HorizontalAlignment="Right"/>
+       </DockPanel>
+       <Slider x:Name="Detail" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" LargeChange="4"/>
+      </StackPanel>
+      <StackPanel x:Name="LiftRow">
+       <DockPanel Margin="0,5,0,0">
+        <TextBlock Text="Cavern brightness"/><TextBlock x:Name="LiftValue" Foreground="#8AEAC6" HorizontalAlignment="Right"/>
+       </DockPanel>
+       <Slider x:Name="Lift" Minimum="0" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" LargeChange="4"/>
+      </StackPanel>
+      <Separator/>
+      <TextBlock Text="EXISTING OVERLAY" Style="{DynamicResource Section}" Margin="0,0,0,6"/>
+      <CheckBox x:Name="Companion" Content="Keep Steppe positions" ToolTip="Use only with the five-room 0.8.1 or 0.8.2 Actors + Seltas build. No Steppe maps are written. The 0.8.3 ford needs its own quest heights."/>
+      <CheckBox x:Name="Ice" Content="Keep Seaway 0.9.0 positions" ToolTip="Available when neither Seaway room is being rebuilt."/>
+      <UniformGrid Columns="2" Margin="0,6,0,6">
+       <Button x:Name="Match" Content="Check folder…" Padding="4,4" FontSize="12" Margin="0,0,3,0" ToolTip="Identify an overlay and check the title folder for code patches. Read only."/>
+       <Button x:Name="Snapshot" Content="Back up…" Padding="4,4" FontSize="12" Margin="3,0,0,0" ToolTip="Copy RomFS overlaps and record missing paths. Code patches are separate."/>
+      </UniformGrid>
+      <TextBlock x:Name="Overlap" TextWrapping="Wrap" Foreground="#D6BB8F" FontSize="12"/>
+      <Separator/>
+      <TextBlock Text="EXPORT SETTINGS" Style="{DynamicResource Section}" Margin="0,0,0,6"/>
+      <CheckBox x:Name="Regions" Content="All three regions"/>
+      <CheckBox x:Name="Luma" Content="Luma3DS folder layout"/>
+      <TextBlock Text="Staging only. Flight changes use a separate optional ZIP. Never overwrite code.ips." TextWrapping="Wrap" Foreground="#A6BBD0" FontSize="12"/>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+  <Border Grid.Row="2" Background="#111923" BorderBrush="#334052" BorderThickness="0,1,0,0" Padding="15,0">
+   <DockPanel>
+    <TextBlock x:Name="Base" Foreground="#8AEAC6" Margin="12,0,0,0" DockPanel.Dock="Right"/>
+    <TextBlock x:Name="Status" Foreground="#D2E3F2" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>

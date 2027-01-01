@@ -1,0 +1,38 @@
+--- p7-jpn/source/native123/independent_camera.inc
++++ p7-usa/source/native123/independent_camera.inc
+@@ -24,7 +24,7 @@
+ struct CameraInputs { u32 camera, index, record, table, transitionBits; bool quakeMapped; };
+ __attribute__((noinline,noclone)) ImpactView CopyCamera(u32 sp,u32 renderer,ImpactCamera& out,
+         CameraInputs& data,ImpactTrace& result) {
+-    constexpr u32 cameraSlot = 0x01037c1c, transitionOffset = 0xd9c;
++    constexpr u32 cameraSlot = 0x0105729c, transitionOffset = 0xd9c;
+     const u32 camera = Word(sp + 0x2c), index = Word(sp + 0x28);
+     const u32 record = Word(sp + 0x1c);
+     if (camera < 0x08000000 || camera > 0x38000000 - transitionOffset - sizeof(float) || (camera & 3) ||
+@@ -40,7 +40,7 @@
+         return ImpactView::Mapping;
+ 
+     const u32 table = Word(camera);
+-    if ((table != 0x00e4b17c && table != 0x00e4c524) || Word(table + 0x28) != 0x00ad7558)
++    if ((table != 0x00e6b6d0 && table != 0x00e6cb28) || Word(table + 0x28) != 0x00aee5d4)
+         return ImpactView::Frame;
+     if (!(Word(record + 0x10) & 255) || (Word(record + 0x10) & 0xff0000) ||
+         (Word(record + 0x14) & 0xff0000) ||
+@@ -77,7 +77,7 @@
+     return ImpactView::Ready;
+ }
+ ImpactView ReadImpactCamera(u32 sp, u32 renderer, ImpactCamera &out) {
+-    constexpr u32 cameraSlot = 0x01037c1c, transitionOffset = 0xd9c;
++    constexpr u32 cameraSlot = 0x0105729c, transitionOffset = 0xd9c;
+     CameraInputs data;
+     const auto status=CopyCamera(sp,renderer,out,data,impactTrace);
+     if (status!=ImpactView::Ready) return status;
+@@ -85,7 +85,7 @@
+     const u32 table=data.table, transitionBits=data.transitionBits;
+     const bool quakeMapped=data.quakeMapped;
+     VerticalPoseMatch match{};
+-    const bool vertical = quakeMapped && table == 0x00e4c524 && UseVerticalQuakeView(camera, record, out, match);
++    const bool vertical = quakeMapped && table == 0x00e6cb28 && UseVerticalQuakeView(camera, record, out, match);
+     if (vertical || UseUnshakenImpactView(record, index, out)) {
+         if (Word(cameraSlot) != camera || Word(renderer + 0x6af0) != lastBatchStamp ||
+             Word(camera + transitionOffset) != transitionBits || Word(sp + 0x1c) != record ||

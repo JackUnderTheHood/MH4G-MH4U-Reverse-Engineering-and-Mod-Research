@@ -1,0 +1,5 @@
+id	project	label	sha256
+IVS001	stock	JPN item predicates, bag updates and settlement dispatch	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+IVS002	stock	USA item predicates, bag updates and settlement dispatch	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+IVS003	stock	EUR item predicates, bag updates and settlement dispatch	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+IVS004	research	Synthetic slot, quantity, timer, phase and selection checks	ed56c8d85734b1ec3becc5f25f4f006f2f7dd707956c4398d77503633fa31d2e

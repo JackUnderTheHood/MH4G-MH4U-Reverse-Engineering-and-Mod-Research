@@ -1,0 +1,117 @@
+--- meadow-jpn/source/feature_settings.inc
++++ modernized-jpn/source/feature_settings.inc
+@@ -1,95 +1,4 @@
+ #include "feature_settings.hpp"
+-
+-
+-#include "valor_ed.hpp"
+-// File I/O stays on the menu thread. Game callbacks publish only bounded status.
+-namespace Startup126 {
+-using namespace CTRPluginFramework;
+-static u32 blocked, firstBad;
+-static bool route, start, appearance, active;
+-static u32 result, last=~0u;
+-extern "C" void LocaleStatus126(unsigned lang,unsigned detail,unsigned tries,unsigned sheets) {
+-    const u32 value = lang | (detail<<8) | (tries<<16) | (sheets<<24);
+-    if (__atomic_load_n(&result,__ATOMIC_RELAXED)!=value)
+-        __atomic_store_n(&result,value,__ATOMIC_RELEASE);
+-}
+-static unsigned hint;
+-extern "C" unsigned LocaleHint126() { return hint; }
+-static void Prepare() {
+-    // R2 has already verified the full title, text extent and sixteen witnesses.
+-    // Only disable consumers of the failed resident instruction.
+-    for (const auto& hook: SharedAdapter::inventory) {
+-        if (hook.group!=SharedAdapter::Group::Resident ||
+-            SharedAdapter::NativeWord(hook.site,hook.native)) continue;
+-        if (!firstBad) firstBad=hook.site;
+-        switch(hook.site) {
+-        case 0xb0134c: blocked|=0x8u; break;
+-        case 0xb05488: blocked|=0x20402u; break;
+-        case 0xb10be8: blocked|=0x100u; break;
+-        case 0xb19550: blocked|=0x200u; break;
+-        case 0xb294b8: blocked|=0x200u; break;
+-        case 0xb29544: blocked|=0x100u; break;
+-        case 0xb38684: blocked|=0x200u; break;
+-        case 0xb386f8: blocked|=0x100u; break;
+-        case 0xb4109c: blocked|=0x10u; break;
+-        case 0xb545b4: blocked|=0x200u; break;
+-        case 0xb70774: blocked|=0x20u; break;
+-        case 0xb802bc: blocked|=0x40u; break;
+-        case 0xb83578: blocked|=0x100u; break;
+-        case 0xb83668: blocked|=0x200u; break;
+-        case 0xb851a0: blocked|=0x40u; break;
+-        case 0xb8d36c: blocked|=0x20u; break;
+-        case 0xbd1af0: blocked|=0x8u; break;
+-        }
+-    }
+-    File option;
+-    if (File::Open(option,"/luma/plugins/000400000011D700/MH4GMods-language.txt",File::READ)==File::SUCCESS) {
+-        char first[2]={};
+-        if (option.Read(first,2)==File::SUCCESS && option.Tell()==2) {
+-            if (first[0]=='Z' && first[1]=='H') hint=2;
+-            if (first[0]=='J' && first[1]=='A') hint=1;
+-        }
+-        option.Close();
+-    }
+-}
+-static void Flush() {
+-    if (!active) return;
+-    const u32 value=__atomic_load_n(&result,__ATOMIC_ACQUIRE);
+-    if (value==last) return;
+-    last=value;
+-    const char* const reason[]={"WAIT_RESOURCE","OK","CORE_READ","FONT_LAYOUT","LOBBY_ARC",
+-        "QUEST_ARC","REENTRANT","LANGUAGE_PENDING","ROUTE_CHECK","START_CHECK","FONT_LIMIT"};
+-    const char* const langs[]={"pending","JA","ZH"};
+-    const unsigned lang=value&255u, trouble=(value>>8)&255u;
+-    char row[384];
+-    for (auto& x:row) x=' ';
+-    unsigned pos=0;
+-    auto text=[&](const char* a){while (*a && pos<sizeof(row)-1) row[pos++]=*a++;};
+-    auto hex=[&](u32 x,unsigned n){while(n && pos<sizeof(row)-1) row[pos++]="0123456789ABCDEF"[(x>>(--n*4))&15u];};
+-    text("MH4GMods 1.2.7 JPN | R2 accepted, plugin running\nSTART hooks: ");
+-    text(start?"ready":"unavailable");
+-    text("\nAppearance hooks: ");text(appearance?"ready":"unavailable");
+-    text("\nValor hooks: ");text(ValorED::Choice(false)!=~0u?"ready":"unavailable");
+-    text("\nLocale: ");text(lang<sizeof(langs)/sizeof(langs[0])?langs[lang]:"unknown");
+-    text("\nStatus: ");text(!route?"ROUTE_CHECK":!start?"START_CHECK":trouble<sizeof(reason)/sizeof(reason[0])?reason[trouble]:"UNKNOWN");
+-    text("\nHint: ");text(hint==2?"ZH":hint==1?"JA":"AUTO");
+-    text("\nRetries (hex): ");hex(value>>16,2);
+-    text("\nFont sheets (hex): ");hex(value>>24,2);
+-    text("\nFirst resident mismatch: ");hex(firstBad,8);
+-    text("\nUnavailable switch mask: ");hex(blocked,8);
+-    text("\nVersion checks stay enabled. Use matching files.\n");
+-    row[sizeof(row)-1]='\n';
+-    File file;
+-    if (File::Open(file,"/luma/plugins/000400000011D700/MH4GMods-startup.txt",File::RWC|File::SYNC)==File::SUCCESS) {
+-        if (file.Seek(0,File::SET)==File::SUCCESS) file.Write(row,sizeof(row));
+-        file.Close();
+-    }
+-}
+-static void Report(bool routes,bool installed,bool box) {
+-    route=routes;start=installed;appearance=box;active=true;
+-    Flush();
+-}
+-}
+ 
+ namespace FeatureSettings {
+ using namespace CTRPluginFramework;
+@@ -157,7 +66,6 @@
+ }
+ 
+ void Track(Id id, MenuEntry* entry, bool available) {
+-    if (Startup126::blocked & (1u << static_cast<unsigned>(id))) available=false;
+     entry->CanBeSelected(available);
+     if (available)
+         entries[static_cast<unsigned>(id)] = entry;
+@@ -231,10 +139,6 @@
+         preference.knownBits |= migrate;
+         preference.enabledBits |= enabled & migrate;
+     }
+-    // Older 24-bit records predate the paired Q20/Q21 settings. A genuine
+-    // Q20 off choice always carries both known bits and must be respected.
+-    if ((preference.knownBits & 0x3fffffffu) == 0x00ffffffu)
+-        preference.knownBits &= ~(1u << static_cast<unsigned>(Id::TargetCycle));
+     preference.enabledBits |= known & ~preference.knownBits;
+     preference.knownBits |= known;
+     // Keep an explicit OFF from either old switch when upgrading to the combined switch.

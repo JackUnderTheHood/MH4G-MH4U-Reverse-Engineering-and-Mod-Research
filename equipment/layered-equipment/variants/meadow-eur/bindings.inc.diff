@@ -1,0 +1,17 @@
+--- modernized-eur/source/bindings.inc
++++ meadow-eur/source/bindings.inc
+@@ -33,6 +33,14 @@
+ extern "C" void HallPaletteHook();
+ extern "C" void RegisterHallHook();
+ constexpr NativeCheck nativeChecks[] = {
++    {0x009ca5bc, 0xe5d90000},
++    {0x009ca5c0, 0xe3500006},
++    {0x009ca5c4, 0x1afffea3},
++    {0x009ca5d4, 0xe8bd4ff0},
++    {0x00587ebc, 0xed9f0a55},
++    {0x00587ec0, 0xe3510008},
++    {0x00587ec8, 0x379ff101},
++    {0x00587ed4, 0x00587ef0},
+     {0x00c1005c, 0xe59f7108},
+     {0x00c10060, 0xe1c863ba},
+     {0x00c10de0, 0xe1d843ba},

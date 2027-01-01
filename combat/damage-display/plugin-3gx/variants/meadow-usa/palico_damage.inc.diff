@@ -1,0 +1,11 @@
+--- p7-usa/source/palico_damage.inc
++++ meadow-usa/source/palico_damage.inc
+@@ -44,7 +44,7 @@
+     uint8_t questMode = 0;
+     if (!Process::Read32(0x00fb6b7c, quest) || !WordObject(quest, 0x5a) ||
+         !Process::Read8(quest + 0x5a, questMode) || questMode == 1 ||
+-        !Process::Read32(0x0108260c, local) || !WordObject(local, 0) ||
++        !Process::Read32(0x0108bb8c, local) || !WordObject(local, 0) ||
+         !Process::Read32(0x00fb83e8, manager) || !WordObject(manager, 0xaa4) ||
+         !Process::Read32(manager + 0xa98 + 4 * hunterSlot, hunter) || hunter != local) return 0;
+     return state;

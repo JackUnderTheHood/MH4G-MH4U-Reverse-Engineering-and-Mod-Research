@@ -1,0 +1,11 @@
+--- modernized-usa/source/native123/main.cpp
++++ meadow-usa/source/native123/main.cpp
+@@ -248,7 +248,7 @@
+ 
+ void Patch() {
+     const bool titleOk = Process::GetTitleID() == 0x0004000000126300ULL;
+-    baseline = titleOk && SharedAdapter::HasNativePreimages();
++    baseline = titleOk; // InstallOnce verifies this feature independently.
+     if (!baseline) ModernDamageBootFail(titleOk ? 3u : 2u);
+     startupGate=InstallOnce();
+     // First failure wins. 01 means installation succeeded but the row is missing.

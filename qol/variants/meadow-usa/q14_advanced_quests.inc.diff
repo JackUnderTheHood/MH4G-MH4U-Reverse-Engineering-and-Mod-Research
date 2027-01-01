@@ -1,0 +1,20 @@
+--- meadow-jpn/source/q14_advanced_quests.inc
++++ meadow-usa/source/q14_advanced_quests.inc
+@@ -6,7 +6,7 @@
+ namespace QoL {
+ using namespace CTRPluginFramework;
+ namespace {
+-constexpr u32 rotationCheck = 0x00a02578;
++constexpr u32 rotationCheck = 0x00a1931c;
+ constexpr u16 hubAdvancedQuests[] = {
+ #include "q14_advanced_ids.inc"
+ };
+@@ -34,7 +34,7 @@
+ void ToggleAdvancedQuests(MenuEntry* entry) {
+     const bool enable = !advancedQuestsEnabled.load(std::memory_order_acquire);
+     if (enable && (!SharedAdapter::NativeWord(rotationCheck + 4, 0x0a000033)
+-        || !SharedAdapter::NativeWord(0x00a026a0, 0x00eb93bc)
++        || !SharedAdapter::NativeWord(0x00a19444, 0x00ed9008)
+         || !SharedAdapter::AttachReplay(advancedQuestHook, rotationCheck, 0xe3570000,
+                                         reinterpret_cast<u32>(&Q14RotationCheck)))) {
+         entry->Name() = "Advanced quests always listed [OFF] (hook refused)";

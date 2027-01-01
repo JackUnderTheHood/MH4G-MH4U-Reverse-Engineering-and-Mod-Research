@@ -1,0 +1,6 @@
+id	project	label	sha256
+HNS001	stock	JPN selector, preview, stat and event routines	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+HNS002	stock	USA selector, preview, stat and event routines	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+HNS003	stock	EUR selector, preview, stat and event routines	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+HNS004	research	Synthetic stat and preview checks with complete halfword sweep	2985ff12b37b12a4817bb76635c75343033182db39fd2a0e78b9c75f3cba5121
+HNS005	research	Slot and equipment callees and guarded state	c11b440d229b1ad086da3275ded5c9a4eeb02c7c722bdfaa0b17f60c6563669e

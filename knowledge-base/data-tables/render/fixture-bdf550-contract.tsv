@@ -1,0 +1,11 @@
+source_line	contract_id	entry_or_pc	input_or_expression	read_or_write	width_or_length	effect	condition	coverage	confidence	evidence_ids	notes
+2	entry	0x00BDF550	r3=T; r1=L; r2=0; r0=saved input	read	input registers	BDF550 entry contract	after unit3 prepares args	bounded static/fixture	A/B	EV-KB-HUD-EV384-ARCHIVE-001;EV-KB-HUD-EV385-ARCHIVE-001;EV-KB-HUD-EV386-ARCHIVE-001	No independent status/semantic type claim
+3	header	0x00BDF570	T+0x00	read	word	reads table header	always on entered helper	bounded static	A	EV-KB-HUD-EV385-ARCHIVE-001;EV-KB-RENDER-POST-BDD248-001	
+4	header_tail	0x00BDF584,0x00BDF590,0x00BDF598	T+0x04,T+0x08,T+0x0C	read	three words	reads initial header fields	always on entered helper	bounded static	A	EV-KB-HUD-EV385-ARCHIVE-001;EV-KB-RENDER-POST-BDD248-001	
+5	cursor	0x00BDF55C..0x00BDF56C	L+0xC08	read/write	word	advances output cursor by initial 8 words	helper entry	bounded static	A	EV-KB-RENDER-POST-BDD248-001	
+6	prewords	0x00BDF5A0..0x00BDF730	T+0x34+i*0x200	read	7 words	per-segment control/preceding values	i=0..6	bounded static	A/B	EV-KB-HUD-EV385-ARCHIVE-001;EV-KB-FIXED123-UNIT3-SOURCE-TIMING-009	
+7	data_copies	0x00BDF5F0..0x00BDF730	T+0x38+i*0x200	read	0x1FC bytes x 7	copies seven source segments	entered helper; args valid	offline/static	B	EV-KB-HUD-EV385-ARCHIVE-001;EV-KB-HUD-EV386-ARCHIVE-001	
+8	source_end	derived	T+0xE34	read	boundary	exclusive end of seven source blocks	i=0..6	derived from offsets/length	B	EV-KB-HUD-EV385-ARCHIVE-001;EV-KB-HUD-EV386-ARCHIVE-001	
+9	append_budget	derived	output cursor 862 -> 1790	U	U	additional 928 words	U	U	B	EV-KB-HUD-EV385-ARCHIVE-001;EV-KB-HUD-EV386-ARCHIVE-001	
+10	output_span	derived	rebased_output+[862*4,1790*4)	U	U	write / 3712 bytes maximum appended span; holes remain	U	U	B	EV-KB-HUD-EV386-ARCHIVE-001	Not a proof of final consumer or GPU completion
+11	return	0x00BDF730 -> 0x0010EDE4 -> 0x00BDDD10	CPU control flow	U	U	return path / restored-LR continuation / helper returns / offline/static	U	U	B	EV-KB-HUD-EV386-ARCHIVE-001;EV-KB-RENDER-POST-BDD248-001	Do not call this GPU completion

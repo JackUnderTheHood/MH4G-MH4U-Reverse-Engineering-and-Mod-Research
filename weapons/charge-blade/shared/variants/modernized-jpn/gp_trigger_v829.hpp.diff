@@ -1,0 +1,33 @@
+--- meadow-jpn/source/gp_trigger_v829.hpp
++++ modernized-jpn/source/gp_trigger_v829.hpp
+@@ -17,7 +17,6 @@
+     uint32_t flags;
+     uint32_t windowSequence;
+     bool readable;
+-    bool valorStep = false;
+ 
+     Sample()
+         : expectedPlayer(0), player(0), animation(0), packedTag(0),
+@@ -54,18 +53,17 @@
+         if (!seeded_ || sample.player != player_ || sample.animation != animation_) {
+             ClearPending();
+             Seed(sample);
+-            if (!sample.valorStep) return Decision::Seeded;
++            return Decision::Seeded;
+         }
+ 
+         const bool charge = GpCircularEffectPolicy::FamilyFor(sample.packedTag) ==
+                             GpCircularEffectPolicy::Charge;
+-        const bool open = sample.valorStep || sample.flags == GpCircularEffectPolicy::OpeningFlags;
+-        const bool gpOpen = open && (sample.valorStep ? (settings & GpCircularEffectPolicy::Enabled) != 0
+-                                                       : GpCircularEffectPolicy::Allows(sample.packedTag, settings));
++        const bool open = sample.flags == GpCircularEffectPolicy::OpeningFlags;
++        const bool gpOpen = open && GpCircularEffectPolicy::Allows(sample.packedTag, settings);
+         const bool newWindow = open && sample.windowSequence && sample.windowSequence != seenWindow_;
+         if (newWindow) seenWindow_ = sample.windowSequence;
+         // Successive real openings can share a high mask at both sampled updates.
+-        const bool newEvent = gpOpen && (newWindow || (!sample.valorStep && !charge && !previousMaskOpen_));
++        const bool newEvent = gpOpen && (newWindow || (!charge && !previousMaskOpen_));
+         const bool pendingSameEvent = pending_ && gpOpen &&
+             pendingPlayer_ == sample.player && pendingAnimation_ == sample.animation &&
+             pendingTag_ == sample.packedTag && pendingSequence_ == sample.windowSequence;

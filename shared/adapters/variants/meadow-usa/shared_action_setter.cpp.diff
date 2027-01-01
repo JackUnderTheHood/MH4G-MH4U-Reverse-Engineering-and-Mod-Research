@@ -1,0 +1,20 @@
+--- meadow-jpn/source/shared_action_setter.cpp
++++ meadow-usa/source/shared_action_setter.cpp
+@@ -12,7 +12,7 @@
+ }
+ 
+ extern "C" __attribute__((naked, used)) void ActionSetterNative() {
+-    asm volatile("push {r4-r12, lr}\nldr pc, =0x00b0548c\n");
++    asm volatile("push {r4-r12, lr}\nldr pc, =0x00b1c6a4\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -30,7 +30,7 @@
+ FRAME_REPLAY(GpResultReplay, 0, ActionSetterPolicy)
+ 
+ bool AttachActionSetter() {
+-    return AttachReplay(actionSetter, 0x00b05488, 0xe92d5ff0,
++    return AttachReplay(actionSetter, 0x00b1c6a0, 0xe92d5ff0,
+                         reinterpret_cast<uint32_t>(&GpResultReplay));
+ }
+ 

@@ -1,0 +1,49 @@
+--- a/source/start.inc
++++ b/source/start.inc
+@@ -37,7 +37,7 @@
+     Id::Heat, Id::Gathering, Id::Combination, Id::Drive,
+     Id::AdvancedQuests, Id::QuestIntroSkip, Id::MovingItems, Id::SharpnessHud,
+     Id::DirectionalControl, Id::SmallMonsterRetreat,
+-    Id::TargetCycle, Id::AllRewards
++    Id::TargetCycle, Id::AllRewards, static_cast<Id>(56)
+ };
+ constexpr unsigned perPage = 8, qolCount = sizeof(qol) / sizeof(Id);
+ constexpr unsigned qolPages = (qolCount + perPage - 1) / perPage;
+@@ -255,6 +255,10 @@
+ }
+ 
+ static const char16_t* Description(unsigned id, unsigned lang) {
++    if(id==56) {
++        static const char16_t* const hint[]={u"Pool 100 / Registered 30",u"Réserve 100 / Inscrites 30",u"Reserva 100 / Registro 30",u"Vorrat 100 / Anmeldung 30",u"Riserva 100 / Registro 30"};
++        return hint[lang>=1 && lang<=5?lang-1:0];
++    }
+     if (SessionChoice(id)) return SessionHint(id, lang);
+     if (id == EffectsFolder) return ValorText::effectsHelp(lang);
+     if (id == DamageFolder) return ValorText::dmgHelp(lang);
+@@ -504,6 +508,12 @@
+             continue;
+         }
+         const unsigned id = Item(i);
++        if(id==56) {
++            static const char16_t* const name[]={u"Guild Quest Slots",u"Quêtes de guilde",u"Misiones gremio",u"Gildenquests",u"Missioni Gilda"};
++            OptionText(painted.names[i],panel.names[i],name[lang>=1 && lang<=5?lang-1:0],white);
++            OptionText(painted.values[i],panel.values[i],TextOf(On,lang),green);
++            continue;
++        }
+         if (SessionChoice(id)) {
+             // Both style labels use the same pending ticket. Preview the
+             // other style going off immediately, even before the pump.
+@@ -651,7 +661,7 @@
+         Sound(4);
+     } else if (keys & 0x10) {
+         const unsigned item = Item(page.row);
+-        if (item == fixedId) return true;  // Read-only, even on activation failure.
++        if (item == fixedId || item==56) return true;  // Read-only, even on activation failure.
+         const bool allowed = SessionChoice(item) ? !Read(request) && SessionValue(item) != NoChoice :
+                              item == Mod ? OpenPanel(ui) :
+                              item >= count || (!Read(request) && (Read(available) & (1u << item)));
+@@ -688,3 +698,4 @@
+ }
+ } // namespace StartMenu
+ } // namespace CTRPluginFramework
++

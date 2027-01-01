@@ -1,0 +1,11 @@
+--- meadow-usa/source/valor_text.inc
++++ feedback7-usa/source/valor_text.inc
+@@ -161,7 +161,7 @@
+ }
+ 
+ static const char16_t* chargeHelp(unsigned lang) {
+-    static const char16_t* const t[] = {u"Adds a red charge glow\noutside Valor Style.", u"Lueur de charge rouge\nhors du style Vaillance.", u"La carga brilla en rojo\nsin el estilo Valor.", u"Rotes Leuchten beim Aufladen\nohne Mut-Stil.", u"Luce rossa in carica\nsenza lo stile Valore."};
++    static const char16_t* const t[] = {u"Toggle MHXX charge glow.\nKeeps original sounds.", u"Lueur de charge MHXX.\nSons d'origine conserv\xe9s.", u"Brillo de carga de MHXX.\nSonido original.", u"MHXX-Leuchteffekt beim Laden.\nOriginalton bleibt erhalten.", u"Bagliore di carica MHXX.\nAudio originale invariato."};
+     return t[lang && lang<=5 ? lang-1 : 0];
+ }
+ 

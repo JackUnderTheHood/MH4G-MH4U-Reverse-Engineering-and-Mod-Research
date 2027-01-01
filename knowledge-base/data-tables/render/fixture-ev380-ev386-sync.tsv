@@ -1,0 +1,8 @@
+source_line	ev_id	stage	execution_environment	exact_result	what_is_proven	what_is_not_proven	evidence_id	status
+2	EV380	payload_capture	user-paused managed observation	AD1918 hit; coherent D/token/index/payload snapshot	consistent callback-local payload bundle	fresh Q/final dispatch/lifetime/visible123	EV-KB-HUD-EV380-ARCHIVE-001	archived
+3	EV381	payload_copy	offline ARM fixture	BDD344 to BDD348 copy and byte comparison pass	bounded copy and post-copy prefix path	native source ownership/full dispatch/GPU/visible123	EV-KB-HUD-EV381-ARCHIVE-001	archived
+4	EV382	pre_unit	offline ARM fixture	11 raw copies reach BDDBE4	actual pre-unit control flow and stop boundary	unit body/natural scheduling/lifetime	EV-KB-HUD-EV382-ARCHIVE-001	archived
+5	EV383	unit01	offline ARM fixture	unit0 then unit1; cursor 828 to 858	unit0/unit1 local reads and formulas	unit3/full return/cache reuse/GPU/visible123	EV-KB-HUD-EV383-ARCHIVE-001	archived
+6	EV384	unit3_boundary	offline ARM fixture	token19 state reaches BDDD0C boundary	unit3 deferred state and BDF550 argument shape	BDF550 copies/T correctness/native source	EV-KB-HUD-EV384-ARCHIVE-001	archived
+7	EV385	q10_bdf550_static	offline fixture plus static listing	Q+10 writer and 928-word capacity requirement	Q+10 fixture provenance and arithmetic	BDF550 execution/T initialized/GPU	EV-KB-HUD-EV385-ARCHIVE-001	archived
+8	EV386	deferred_copy	offline ARM fixture with output rebase	seven 508B copies; cursor 862 to 1790; source all zero	copy/capacity/return mechanics on zero input	valid source/native lifetime/GPU/visible123 not proven	EV-KB-HUD-EV386-ARCHIVE-001	archived

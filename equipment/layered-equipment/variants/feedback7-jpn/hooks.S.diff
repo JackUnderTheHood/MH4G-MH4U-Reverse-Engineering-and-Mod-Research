@@ -1,0 +1,58 @@
+--- meadow-jpn/source/hooks.S
++++ feedback7-jpn/source/hooks.S
+@@ -202,6 +202,7 @@
+     @ pending/active buffers instead of the local quest snapshot.
+     mov r5, lr, lsr #16
+     cmp r5, #0x2d
++    cmpne r5, #0x30          @ exact audio callers checked in C++
+     cmpne r5, #0x64
+     beq .Lcheck\@
+ .endif
+@@ -232,6 +233,7 @@
+     save_frame
+     mov r0, r1
+     mov r1, lr
++    mov r2, r6
+     bl TransmogWeaponModel
+     cmp r0, #0
+     beq 1f
+@@ -629,3 +631,39 @@
+     add sp, sp, #0x374
+     pop {r4-r11, pc}
+ .ltorg
++
++.ltorg
++.text
++entry HunterNameButtonHook
++    cmp r0, #1
++    ldrne pc, =0x00b621a8
++    save_frame
++    mov r0, r4
++    bl HunterAllowName
++    cmp r0, #0
++    beq 1f
++    restore_frame
++    cmp r0, #0
++    ldr pc, =0x00b621a8
++1:
++    restore_frame
++    cmp r0, #1
++    ldr pc, =0x00b621a8
++
++entry HunterNameTouchHook
++    cmp r0, #1
++    ldrne pc, =0x00b6227c
++    save_frame
++    mov r0, r4
++    bl HunterAllowName
++    cmp r0, #0
++    beq 1f
++    restore_frame
++    cmp r0, #0
++    ldr pc, =0x00b6227c
++1:
++    restore_frame
++    cmp r0, #1
++    ldr pc, =0x00b6227c
++
++.ltorg

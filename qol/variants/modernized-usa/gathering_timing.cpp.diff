@@ -1,0 +1,11 @@
+--- meadow-usa/source/gathering_timing.cpp
++++ modernized-usa/source/gathering_timing.cpp
+@@ -36,7 +36,7 @@
+ bool PlayerAction(u32 player, u32& action) {
+     u32 root = 0;
+     return GuestAddress(player)
+-        && Process::Read32(0x0108bb8c, root) && root == player
++        && Process::Read32(0x0108260c, root) && root == player
+         && Process::Read32(player + 0x11a8, action);
+ }
+ 

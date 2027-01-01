@@ -1,0 +1,49 @@
+region	class_name	phase	offset	pc	begin	width	value
+jpn	sGameControl	empty	12045	0x002AEB68	12045	1	0
+jpn	sGameControl	empty	12209	0x002AECCC	12208	4	4294967295
+jpn	sGameControl	occupied	12045	0x002AEB68	12045	1	0
+jpn	sGameControl	occupied	12209	0x002AECCC	12208	4	4294967295
+jpn	sQuest	empty	44364	0x006A6734	44364	4	0
+jpn	sQuest	empty	44368	0x006A6744	44368	4	0
+jpn	sQuest	empty	56681	0x006A6CDC	56681	1	0
+jpn	sQuest	empty	58737				
+jpn	sQuest	occupied	44364				
+jpn	sQuest	occupied	44368				
+jpn	sQuest	occupied	56681				
+jpn	sQuest	occupied	58737				
+jpn	sUserData	empty	828132	0x003003CC	828132	4	0
+jpn	sUserData	empty	828136	0x003003CC	828136	4	0
+jpn	sUserData	occupied	828132	0x003003CC	828132	4	0
+jpn	sUserData	occupied	828136	0x003003CC	828136	4	0
+usa	sGameControl	empty	12045	0x002FF080	12044	4	0
+usa	sGameControl	empty	12209	0x002B62C8	12209	1	0
+usa	sGameControl	occupied	12045	0x002FF080	12044	4	0
+usa	sGameControl	occupied	12209	0x002B62C8	12209	1	0
+usa	sQuest	empty	44364	0x006BD038	44364	2	0
+usa	sQuest	empty	44368	0x006BCFEC	44368	4	0
+usa	sQuest	empty	56681				
+usa	sQuest	empty	58737	0x006BD50C	58737	1	0
+usa	sQuest	occupied	44364				
+usa	sQuest	occupied	44368				
+usa	sQuest	occupied	56681				
+usa	sQuest	occupied	58737				
+usa	sUserData	empty	828132	0x002FF07C	828132	4	0
+usa	sUserData	empty	828136	0x002FF07C	828136	4	0
+usa	sUserData	occupied	828132	0x002FF07C	828132	4	0
+usa	sUserData	occupied	828136	0x002FF07C	828136	4	0
+eur	sGameControl	empty	12045	0x002FF09C	12044	4	0
+eur	sGameControl	empty	12209	0x002B62E8	12209	1	0
+eur	sGameControl	occupied	12045	0x002FF09C	12044	4	0
+eur	sGameControl	occupied	12209	0x002B62E8	12209	1	0
+eur	sQuest	empty	44364	0x006BD06C	44364	2	0
+eur	sQuest	empty	44368	0x006BD020	44368	4	0
+eur	sQuest	empty	56681				
+eur	sQuest	empty	58737	0x006BD540	58737	1	0
+eur	sQuest	occupied	44364				
+eur	sQuest	occupied	44368				
+eur	sQuest	occupied	56681				
+eur	sQuest	occupied	58737				
+eur	sUserData	empty	828132	0x002FF098	828132	4	0
+eur	sUserData	empty	828136	0x002FF098	828136	4	0
+eur	sUserData	occupied	828132	0x002FF098	828132	4	0
+eur	sUserData	occupied	828136	0x002FF098	828136	4	0

@@ -1,0 +1,5 @@
+id	project	label	sha256
+KIS001	stock	JPN keyboard, candidate controls and editing code	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+KIS002	stock	USA keyboard, candidate controls and editing code	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+KIS003	stock	EUR keyboard, candidate controls and editing code	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+KIS004	research	Input, expiry, copy and candidate experiments	2bc473621cee8a863642f69235dbd75e4969be3ee46661d91b13a68561b71cec

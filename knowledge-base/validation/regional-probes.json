@@ -1,0 +1,77 @@
+{
+  "eur": {
+    "cases": {
+      "action flags": 9,
+      "ammunition categories": 43,
+      "appraisal stage": 8,
+      "camera restore with transition stub": 3,
+      "collision manager with allocation stub": 2,
+      "copy": 6,
+      "duration by slot": 16,
+      "duration byte": 14,
+      "equipment first use with stubs": 4,
+      "glyph search": 38,
+      "guard intervals with service stubs": 36,
+      "guild identity with preparation stub": 36,
+      "guild null input": 1,
+      "receive free count": 5,
+      "registered offset control": 2,
+      "release routing with stubs": 2,
+      "retain": 6,
+      "temporary offset control": 2,
+      "toggle": 6,
+      "vertex close with service stubs": 8
+    },
+    "runs": 247
+  },
+  "jpn": {
+    "cases": {
+      "action flags": 9,
+      "ammunition categories": 43,
+      "appraisal stage": 8,
+      "camera restore with transition stub": 3,
+      "collision manager with allocation stub": 2,
+      "copy": 6,
+      "duration by slot": 16,
+      "duration byte": 14,
+      "equipment first use with stubs": 4,
+      "glyph search": 38,
+      "guard intervals with service stubs": 36,
+      "guild identity with preparation stub": 36,
+      "guild null input": 1,
+      "receive free count": 5,
+      "registered offset control": 2,
+      "release routing with stubs": 2,
+      "retain": 6,
+      "temporary offset control": 2,
+      "toggle": 6,
+      "vertex close with service stubs": 8
+    },
+    "runs": 247
+  },
+  "usa": {
+    "cases": {
+      "action flags": 9,
+      "ammunition categories": 43,
+      "appraisal stage": 8,
+      "camera restore with transition stub": 3,
+      "collision manager with allocation stub": 2,
+      "copy": 6,
+      "duration by slot": 16,
+      "duration byte": 14,
+      "equipment first use with stubs": 4,
+      "glyph search": 38,
+      "guard intervals with service stubs": 36,
+      "guild identity with preparation stub": 36,
+      "guild null input": 1,
+      "receive free count": 5,
+      "registered offset control": 2,
+      "release routing with stubs": 2,
+      "retain": 6,
+      "temporary offset control": 2,
+      "toggle": 6,
+      "vertex close with service stubs": 8
+    },
+    "runs": 247
+  }
+}

@@ -1,0 +1,278 @@
+id	component	owner	phase	unit	profiles	jpn	usa	eur	basis
+R2-a40e4519a43165	layered-equipment	AppearanceGuardHook	menu	hooks.o	meadow;feedback7	0x00A2FC60	0x00A46938	0x00A46970	catalog/hooks.json
+R2-2204c05c602da4	layered-equipment	AppearanceHelpHook	menu	hooks.o	meadow;feedback7	0x00A7B180	0x00A92290	0x00A922E4	catalog/hooks.json
+R2-eab28ac80ede7f	layered-equipment	AvatarModelHook	menu	hooks.o	meadow;feedback7	0x00AF39CC	0x00B0ABC8	0x00B0AC18	catalog/hooks.json
+R2-55c6e2b92a0518	layered-equipment	BindAppearanceHook	menu	hooks.o	meadow;feedback7	0x00A2F8EC	0x00A465C4	0x00A465FC	catalog/hooks.json
+R2-a7a7de10f309bb	layered-equipment	CatalogInputHook	menu	hooks.o	meadow;feedback7	0x00A08A28	0x00A1F71C	0x00A1F754	catalog/hooks.json
+R2-0a4ff8c2f62a62	qol	ClimateColdIdle1	menu	climate.o	meadow;feedback7	0x00B29544	0x00B40770	0x00B407C0	catalog/hooks.json
+R2-a9f365ec6c0612	qol	ClimateColdIdle2	menu	climate.o	meadow;feedback7	0x00B386F8	0x00B4F9D8	0x00B4FA28	catalog/hooks.json
+R2-3473a600ba199e	qol	ClimateColdRate	menu	climate.o	meadow;feedback7	0x00B10BE8	0x00B27E00	0x00B27E50	catalog/hooks.json
+R2-f00214d6bf6e1c	qol	ClimateColdUi	menu	climate.o	meadow;feedback7	0x00B83578	0x00B997A4	0x00B997F4	catalog/hooks.json
+R2-cfb525720dff19	qol	ClimateHeatDamage	menu	climate.o	meadow;feedback7	0x00B19550	0x00B30768	0x00B307B8	catalog/hooks.json
+R2-01dd7650ad9009	qol	ClimateHeatIdle1	menu	climate.o	meadow;feedback7	0x00B294B8	0x00B406E4	0x00B40734	catalog/hooks.json
+R2-93db017ec6b7ec	qol	ClimateHeatIdle2	menu	climate.o	meadow;feedback7	0x00B38684	0x00B4F964	0x00B4F9B4	catalog/hooks.json
+R2-7f2fd8776dafa2	qol	ClimateHeatRecovery	menu	climate.o	meadow;feedback7	0x00B545B4	0x00B6B894	0x00B6B8E4	catalog/hooks.json
+R2-9f835a2bb1794a	qol	ClimateHeatUi	menu	climate.o	meadow;feedback7	0x00B83668	0x00B99894	0x00B998E4	catalog/hooks.json
+R2-8df1f7ea135adb	layered-equipment	CountAppearanceHook	menu	hooks.o	meadow;feedback7	0x00A2FA58	0x00A46730	0x00A46768	catalog/hooks.json
+R2-e5d4b56ee437e0	layered-equipment	EquipmentBoxIconHook	menu	hooks.o	meadow;feedback7	0x005734A4	0x005872AC	0x005872D4	catalog/hooks.json
+R2-71286498724a80	layered-equipment	EquipmentBoxNameHook	menu	hooks.o	meadow;feedback7	0x005737FC	0x00587604	0x0058762C	catalog/hooks.json
+R2-43c6c4d8f424f0	layered-equipment	EquipmentClockHook	menu	hooks.o	meadow;feedback7	0x005D0C14	0x005E7B34	0x005E7B5C	catalog/hooks.json
+R2-7ab7fe1c0bf4df	layered-equipment	EquipmentDetailsHook	menu	hooks.o	meadow;feedback7	0x005D0EF8	0x005E7E18	0x005E7E40	catalog/hooks.json
+R2-249e698f6207d6	layered-equipment	EquipmentHeaderHook	menu	hooks.o	meadow;feedback7	0x00274984	0x00277B98	0x00277B98	catalog/hooks.json
+R2-905cbaaaf22cba	layered-equipment	EquipmentInputHook	menu	hooks.o	meadow;feedback7	0x00A08A9C	0x00A1F790	0x00A1F7C8	catalog/hooks.json
+R2-fc7e4145e09894	layered-equipment	EquipmentStatusHook	menu	hooks.o	meadow;feedback7	0x00580480	0x00594130	0x00594158	catalog/hooks.json
+R2-ce91aafaa6634d	layered-equipment	FieldArmorHook	menu	hooks.o	meadow;feedback7	0x002EF458	0x002F4238	0x002F4258	catalog/hooks.json
+R2-6cdc10b98abf8b	qol	GatheringAwardNode	menu	gathering_input.o	meadow;feedback7	0x0059F9D8	0x005B968C	0x005B96B4	catalog/hooks.json
+R2-e6eab0ddb39b94	qol	GatheringAwardResult	menu	gathering_input.o	meadow;feedback7	0x00AF9904	0x00B10B00	0x00B10B50	catalog/hooks.json
+R2-36f3e32c3d3a90	qol	GatheringCannonDelay	menu	gathering_timing.o	meadow;feedback7	0x00B3F784	0x00B56A64	0x00B56AB4	catalog/hooks.json
+R2-e12e31f2937d53	qol	GatheringCatchStart	menu	gathering_input.o	meadow;feedback7	0x00B3F650	0x00B56930	0x00B56980	catalog/hooks.json
+R2-bd2a2284c991a7	qol	GatheringCycleEnd	menu	gathering_input.o	meadow;feedback7	0x00B3FE2C	0x00B5710C	0x00B5715C	catalog/hooks.json
+R2-5cb69546632649	qol	GatheringCycleInterrupted	menu	gathering_input.o	meadow;feedback7	0x00B3FE04	0x00B570E4	0x00B57134	catalog/hooks.json
+R2-dc435af0587017	qol	GatheringCycleStart	menu	gathering_input.o	meadow;feedback7	0x00B3F3D8	0x00B566B8	0x00B56708	catalog/hooks.json
+R2-fb5c7652511ebe	qol	GatheringDelayReplay	menu	gathering_timing.o	meadow;feedback7	0x00B3F700	0x00B569E0	0x00B56A30	catalog/hooks.json
+R2-5d42df9ff83e04	qol	GatheringFirstPhaseTick	menu	gathering_timing.o	meadow;feedback7	0x00B3F798	0x00B56A78	0x00B56AC8	catalog/hooks.json
+R2-83ec3b47e4d5b9	qol	GatheringInputAfterClear	menu	gathering_input.o	meadow;feedback7	0x00B05D3C	0x00B1CF54	0x00B1CFA4	catalog/hooks.json
+R2-b31663a23d5b7a	qol	GatheringInputBegin	menu	gathering_input.o	meadow;feedback7	0x00B05B88	0x00B1CDA0	0x00B1CDF0	catalog/hooks.json
+R2-12a81dc53e5f4e	qol	GatheringInputClear	menu	gathering_input.o	meadow;feedback7	0x00B05C58	0x00B1CE70	0x00B1CEC0	catalog/hooks.json
+R2-7c73773d52341a	qol	GatheringInputEarly	menu	gathering_input.o	meadow;feedback7	0x00B05C2C	0x00B1CE44	0x00B1CE94	catalog/hooks.json
+R2-1d07777dfbeb01	qol	GatheringInputNormal	menu	gathering_input.o	meadow;feedback7	0x00B061E0	0x00B1D3F8	0x00B1D448	catalog/hooks.json
+R2-e39f62c2720234	qol	GatheringInputSample	menu	gathering_input.o	meadow;feedback7	0x00B05FE8	0x00B1D200	0x00B1D250	catalog/hooks.json
+R2-36a56aad664a9a	qol	GatheringInputSkip	menu	gathering_input.o	meadow;feedback7	0x00B05BB8	0x00B1CDD0	0x00B1CE20	catalog/hooks.json
+R2-bbdae054a6d6a8	qol	GatheringManagerDetach	menu	gathering_input.o	meadow;feedback7	0x00CDC164	0x00CF967C	0x00CF96CC	catalog/hooks.json
+R2-75af4cd024ffaa	qol	GatheringManagerReplace	menu	gathering_input.o	meadow;feedback7	0x005A1324	0x005BAFD8	0x005BB000	catalog/hooks.json
+R2-02d17a69ca6506	qol	GatheringManagerReset	menu	gathering_input.o	meadow;feedback7	0x005A12D8	0x005BAF8C	0x005BAFB4	catalog/hooks.json
+R2-e7981c7d899d8b	qol	GatheringMineStart	menu	gathering_input.o	meadow;feedback7	0x00B3F610	0x00B568F0	0x00B56940	catalog/hooks.json
+R2-e18c3909f8b840	qol	GatheringPoolRemove	menu	gathering_input.o	meadow;feedback7	0x005A01E0	0x005B9E94	0x005B9EBC	catalog/hooks.json
+R2-b3dca368796304	qol	GatheringPoolReset	menu	gathering_input.o	meadow;feedback7	0x0059739C	0x005AB404	0x005AB42C	catalog/hooks.json
+R2-521026b0ddd601	qol	GatheringPrompt	menu	gathering_input.o	meadow;feedback7	0x00B742D8	0x00B8A4AC	0x00B8A4FC	catalog/hooks.json
+R2-cd0c475bcd0762	qol	GatheringRateReplay	menu	gathering_timing.o	meadow;feedback7	0x00AFD8BC	0x00B14AB8	0x00B14B08	catalog/hooks.json
+R2-34822080758149	qol	GatheringRepeat	menu	gathering_input.o	meadow;feedback7	0x00AF67A0	0x00B0D99C	0x00B0D9EC	catalog/hooks.json
+R2-cd7278897eb736	qol	GatheringRewardEnd	menu	gathering_timing.o	meadow;feedback7	0x00B3FDF0	0x00B570D0	0x00B57120	catalog/hooks.json
+R2-adcc8e3099aa45	qol	GatheringRewardGate	menu	gathering_timing.o	meadow;feedback7	0x00B3F490	0x00B56770	0x00B567C0	catalog/hooks.json
+R2-b1fabcb85e7e60	qol	GatheringRewardTick	menu	gathering_timing.o	meadow;feedback7	0x00B3F464	0x00B56744	0x00B56794	catalog/hooks.json
+R2-c37db88ed9035c	qol	GatheringRuleEntry	menu	gathering_input.o	meadow;feedback7	0x00AF6538	0x00B0D734	0x00B0D784	catalog/hooks.json
+R2-81ef5f60cf95bc	qol	GatheringRuleFalse	menu	gathering_input.o	meadow;feedback7	0x00AF9550	0x00B1074C	0x00B1079C	catalog/hooks.json
+R2-bab1a739fcfaa2	qol	GatheringRuleNext	menu	gathering_input.o	meadow;feedback7	0x00AF953C	0x00B10738	0x00B10788	catalog/hooks.json
+R2-31805f70abdda5	qol	GatheringRuleTrue	menu	gathering_input.o	meadow;feedback7	0x00AF9570	0x00B1076C	0x00B107BC	catalog/hooks.json
+R2-0f9a37a8936fec	qol	GatheringStashFallbackItem	menu	gathering_input.o	meadow;feedback7	0x00687230	0x0069DEB8	0x0069DEEC	catalog/hooks.json
+R2-382e5761478714	qol	GatheringStashReturnedItem	menu	gathering_input.o	meadow;feedback7	0x006871FC	0x0069DE84	0x0069DEB8	catalog/hooks.json
+R2-fbb415a577ffef	qol	GatheringToolBranch	menu	gathering_input.o	meadow;feedback7	0x00B110D4	0x00B282EC	0x00B2833C	catalog/hooks.json
+R2-ef8c354947bc01	qol	GatheringToolCompare	menu	gathering_input.o	meadow;feedback7	0x00AF8C70	0x00B0FE6C	0x00B0FEBC	catalog/hooks.json
+R2-3b80a0d6b4aec9	qol	GatheringToolConsume	menu	gathering_input.o	meadow;feedback7	0x00AF97EC	0x00B109E8	0x00B10A38	catalog/hooks.json
+R2-446b8644c1b7f2	qol	GatheringToolLoadFinal	menu	gathering_input.o	meadow;feedback7	0x00AF8D00	0x00B0FEFC	0x00B0FF4C	catalog/hooks.json
+R2-ace3a3732ca7ba	qol	GatheringToolLoadInventory	menu	gathering_input.o	meadow;feedback7	0x00B110E8	0x00B28300	0x00B28350	catalog/hooks.json
+R2-2ad4f5765d6496	qol	GatheringToolLoadOther	menu	gathering_input.o	meadow;feedback7	0x00B11108	0x00B28320	0x00B28370	catalog/hooks.json
+R2-7e19afad1db4a0	qol	GatheringToolQuery	menu	gathering_input.o	meadow;feedback7	0x005A0BFC	0x005BA8B0	0x005BA8D8	catalog/hooks.json
+R2-b710dcab292ddb	cb-gp-shared	GpContactReplay	menu	charge_blade_gp.o	meadow;feedback7	0x00B05538	0x00B1C750	0x00B1C7A0	catalog/hooks.json
+R2-63bc085ec5877b	cb-gp-shared	GpNativeWindowReplay	menu	charge_blade_gp.o	meadow;feedback7	0x00CA78F8	0x00CC29A0	0x00CC29F0	catalog/hooks.json
+R2-cb08e41b79afa2	shared-adapter	GpResultReplay	menu	shared_action_setter.o	meadow;feedback7	0x00B05488	0x00B1C6A0	0x00B1C6F0	catalog/hooks.json
+R2-d3b08f2436f744	shared-adapter	GpWindowReplay	menu	shared_gp_window.o	meadow;feedback7	0x00B56160	0x00B6D440	0x00B6D490	catalog/hooks.json
+R2-3203b8fd08e200	layered-equipment	HallBoxLayoutHook	menu	hooks.o	meadow;feedback7	0x005745E4	0x005883EC	0x00588414	catalog/hooks.json
+R2-c53602bbed4cc2	layered-equipment	HallPaletteHook	menu	hooks.o	meadow;feedback7	0x00583910	0x00597698	0x005976C0	catalog/hooks.json
+R2-c945b51b8fce92	layered-equipment	HunterColorsHook	menu	hooks.o	meadow;feedback7		0x00B7B2EC	0x00B7B33C	catalog/hooks.json
+R2-8e55667e964d2c	layered-equipment	HunterConfirmHook	menu	hooks.o	meadow;feedback7		0x00B7B5C8	0x00B7B618	catalog/hooks.json
+R2-1f1283ba7d6048	layered-equipment	HunterEditCommitHook	menu	hooks.o	meadow;feedback7		0x00B77F78	0x00B77FC8	catalog/hooks.json
+R2-aaf0628580d718	layered-equipment	HunterEditFinishHook	menu	hooks.o	meadow;feedback7	0x00B62774			catalog/hooks.json
+R2-3690ecb26500ed	layered-equipment	HunterEditPreviewHook	menu	hooks.o	meadow;feedback7	0x00B641D8			catalog/hooks.json
+R2-a1abccfff1df87	layered-equipment	HunterEditRouteHook	menu	hooks.o	meadow;feedback7		0x00B77904	0x00B77954	catalog/hooks.json
+R2-91bdd7acb09492	layered-equipment	HunterEditSelectHook	menu	hooks.o	meadow;feedback7	0x00BC7648	0x00BE0A4C	0x00BE0A9C	catalog/hooks.json
+R2-2cc0d05b21be1f	layered-equipment	HunterNameButtonHook	menu	hooks.o	feedback7	0x00B621A4			catalog/hooks.json
+R2-b0cc449f053f4d	layered-equipment	HunterNameTouchHook	menu	hooks.o	feedback7	0x00B62278			catalog/hooks.json
+R2-88fcd75e94586e	layered-equipment	HunterSeedHook	menu	hooks.o	meadow;feedback7		0x00B7845C	0x00B784AC	catalog/hooks.json
+R2-f8d36260d1a768	honing-life	LifeAdmissionReplay	menu	life_honing.o	meadow;feedback7	0x00BD1AF0	0x00BEBB18	0x00BEBB68	catalog/hooks.json
+R2-c0623af7b79dbf	honing-life	LifeApplyReplay	menu	life_honing.o	meadow;feedback7	0x00BD1C18	0x00BEBC40	0x00BEBC90	catalog/hooks.json
+R2-312d1108e37bfb	honing-life	LifeCooldownReplay	menu	life_honing.o	meadow;feedback7	0x00BD1C20	0x00BEBC48	0x00BEBC98	catalog/hooks.json
+R2-d536300f13138a	honing-life	LifeFormulaReplay	menu	life_honing.o	meadow;feedback7	0x00BD1BE4	0x00BEBC0C	0x00BEBC5C	catalog/hooks.json
+R2-2db61da3458781	honing-life	LifeRngReplay	menu	life_honing.o	meadow;feedback7	0x00BD1BB0	0x00BEBBD8	0x00BEBC28	catalog/hooks.json
+R2-9178fc5c2a7202	honing-life	LifeUpdateReplay	menu	life_honing.o	meadow;feedback7	0x00B0134C	0x00B18564	0x00B185B4	catalog/hooks.json
+R2-9f0ecba9add0e7	layered-equipment	LobbyCapacityHook	menu	hooks.o	meadow;feedback7	0x00BF5F88	0x00C10530	0x00C10580	catalog/hooks.json
+R2-d614d7807e600d	layered-equipment	LocalAvatarHook	menu	hooks.o	meadow;feedback7	0x00AF2760	0x00B0995C	0x00B099AC	catalog/hooks.json
+R2-9442c69f606282	layered-equipment	LocaleLobbyPath	menu	hooks.o	meadow;feedback7	0x00BAD1A4			catalog/hooks.json
+R2-2fe9d1736216b9	layered-equipment	LocaleLobbyReturnPath	menu	hooks.o	meadow;feedback7	0x00BADA30			catalog/hooks.json
+R2-56e0f396d531ef	layered-equipment	LocaleQuestPath	menu	hooks.o	meadow;feedback7	0x00BA9EB4			catalog/hooks.json
+R2-bb69cb19aa88f3	qol	MapCacheReplay	menu	map_info.o	meadow;feedback7	0x0058F6DC	0x005A3464	0x005A348C	catalog/hooks.json
+R2-146e425ffe9caf	qol	MapCaptureReplay	menu	map_info.o	meadow;feedback7	0x00B851A0	0x00B9B3CC	0x00B9B41C	catalog/hooks.json
+R2-a4ecc864821df9	qol	MapDrawReplay	menu	map_info.o	meadow;feedback7	0x00B70774	0x00B86948	0x00B86998	catalog/hooks.json
+R2-ac3ae2f855c6ee	qol	MapTrackingReplay	menu	map_info.o	meadow;feedback7	0x00B802BC	0x00B964E8	0x00B96538	catalog/hooks.json
+R2-e00bc34ac6a1ed	qol	MapUvReplay	menu	map_info.o	meadow;feedback7	0x00B8D36C	0x00BA3598	0x00BA35E8	catalog/hooks.json
+R2-b35bc08bb0faa1	layered-equipment	PigmentDefaultHook	menu	hooks.o	meadow;feedback7	0x002F3948	0x002F8700	0x002F8720	catalog/hooks.json
+R2-8c9f528c888aae	layered-equipment	PigmentModelHook	menu	hooks.o	meadow;feedback7	0x002EE230	0x002F300C	0x002F302C	catalog/hooks.json
+R2-6f0171920a2386	layered-equipment	PigmentSwatchHook	menu	hooks.o	meadow;feedback7	0x002EC994	0x002F1778	0x002F1798	catalog/hooks.json
+R2-42c47b0a52c0bb	layered-equipment	PresetRestoreHook	menu	hooks.o	meadow;feedback7	0x00C030B8	0x00C1DE70	0x00C1DEC0	catalog/hooks.json
+R2-f20db3298a0942	layered-equipment	PresetRowsHook	menu	hooks.o	meadow;feedback7	0x00A67640	0x00A7E558	0x00A7E5AC	catalog/hooks.json
+R2-d526ac59b02b43	qol	Q10DisplayReturn	menu	qol.o	meadow;feedback7	0x0057FBD4	0x00593884	0x005938AC	catalog/hooks.json
+R2-85e44cb19d5763	qol	Q10RateReturn	menu	qol.o	meadow;feedback7	0x0062AF94	0x006419CC	0x006419F4	catalog/hooks.json
+R2-65d46c391987e3	qol	Q11DriveActivation	menu	qol.o	meadow;feedback7	0x00B259A0	0x00B3CBCC	0x00B3CC1C	catalog/hooks.json
+R2-52dc324f702097	qol	Q11DriveExpiry	menu	qol.o	meadow;feedback7	0x00B012A8	0x00B184C0	0x00B18510	catalog/hooks.json
+R2-f3b2d067425534	qol	Q11DriveHud	menu	qol.o	meadow;feedback7	0x00B2DD3C	0x00B4501C	0x00B4506C	catalog/hooks.json
+R2-802b8bccfae54c	qol	Q12AfterCommit	menu	qol.o	meadow;feedback7	0x00B410B0	0x00B58390	0x00B583E0	catalog/hooks.json
+R2-6c40736e5cab1a	qol	Q12BarInfinity	menu	qol.o	meadow;feedback7	0x00B788C0	0x00B8EA94	0x00B8EAE4	catalog/hooks.json
+R2-f29cc929102549	qol	Q12BarUpdate	menu	qol.o	meadow;feedback7	0x00AE2068	0x00AF924C	0x00AF929C	catalog/hooks.json
+R2-27561c48c3aefa	qol	Q12Consume	menu	qol.o	meadow;feedback7	0x00B41074	0x00B58354	0x00B583A4	catalog/hooks.json
+R2-34a6c9b61e77c2	qol	Q12HudInfinity	menu	qol.o	meadow;feedback7	0x00B73BF8	0x00B89DCC	0x00B89E1C	catalog/hooks.json
+R2-d3a4c3111090e5	qol	Q12MotionEnd	menu	qol.o	meadow;feedback7	0x00B41140	0x00B58420	0x00B58470	catalog/hooks.json
+R2-89ccb64f98c40d	qol	Q12QuestInit	menu	qol.o	meadow;feedback7	0x00AE2788	0x00AF996C	0x00AF99BC	catalog/hooks.json
+R2-f2a9a0da016ca1	qol	Q12QuestReset	menu	qol.o	meadow;feedback7	0x00B529D0	0x00B69CB0	0x00B69D00	catalog/hooks.json
+R2-241b550df87b65	qol	Q12RollInput	menu	qol.o	meadow;feedback7	0x00B40DEC	0x00B580CC	0x00B5811C	catalog/hooks.json
+R2-d98503aa30aaa4	qol	Q12SharpenBegin	menu	qol.o	meadow;feedback7	0x00B40E08	0x00B580E8	0x00B58138	catalog/hooks.json
+R2-6bedac11f9be9d	qol	Q12StockCommit	menu	qol.o	meadow;feedback7	0x00B41060	0x00B58340	0x00B58390	catalog/hooks.json
+R2-ee44b6b7375a3e	qol	Q14RotationCheck	menu	qol.o	meadow;feedback7	0x00A02578	0x00A1931C	0x00A19354	catalog/hooks.json
+R2-aad6f74f6202bc	qol	Q15AfterItemReplay	menu	qol.o	meadow;feedback7	0x00B30F28	0x00B48208	0x00B48258	catalog/hooks.json
+R2-ab3b0eb756b98d	qol	Q15BindReplay	menu	qol.o	meadow;feedback7	0x009447E8	0x0095B100	0x0095B138	catalog/hooks.json
+R2-82dfdef6ed0963	qol	Q15FallTickReplay	menu	qol.o	meadow;feedback7	0x00AFD90C	0x00B14B0C	0x00B14B5C	catalog/hooks.json
+R2-5f2b71d14d3cf9	qol	Q15FinishGestureReplay	menu	qol.o	meadow;feedback7	0x00AF54B8	0x00B0C6B4	0x00B0C704	catalog/hooks.json
+R2-7cd3ee50efdb05	qol	Q15GulpReplay	menu	qol.o	meadow;feedback7	0x003C8C80	0x003D9F74	0x003D9F9C	catalog/hooks.json
+R2-e4ae3dca57420f	qol	Q15HealReplay	menu	qol.o	meadow;feedback7	0x00B0D3C4	0x00B245DC	0x00B2462C	catalog/hooks.json
+R2-6ecf14ffa210eb	qol	Q15HudReplay	menu	qol.o	meadow;feedback7	0x00B6944C	0x00B7F620	0x00B7F670	catalog/hooks.json
+R2-750b799cdfcde4	qol	Q15RecoveryPaletteReplay	menu	qol.o	meadow;feedback7	0x00B2DCAC	0x00B44F8C	0x00B44FDC	catalog/hooks.json
+R2-24c94905f3e6cf	qol	Q15UseReplay	menu	qol.o	meadow;feedback7	0x00B4084C	0x00B57B2C	0x00B57B7C	catalog/hooks.json
+R2-3301403a329197	qol	Q15VaultReplay	menu	qol.o	meadow;feedback7	0x00B38EE8	0x00B501C8	0x00B50218	catalog/hooks.json
+R2-af778aca6612ba	qol	Q16QuestIntroSkipCheck	menu	qol.o	meadow;feedback7	0x0019E024	0x0019EC8C	0x0019EC8C	catalog/hooks.json
+R2-b19d166873993a	qol	Q17DownReplay	menu	qol.o	meadow;feedback7	0x00B5410C	0x00B6B3EC	0x00B6B43C	catalog/hooks.json
+R2-ed59d9592f3ce1	qol	Q17FullReplay	menu	qol.o	meadow;feedback7	0x00B54170	0x00B6B450	0x00B6B4A0	catalog/hooks.json
+R2-82434c08a3cc38	qol	Q17HudReplay	menu	qol.o	meadow;feedback7	0x00B6C658	0x00B8282C	0x00B8287C	catalog/hooks.json
+R2-882b701ae7c4a9	qol	Q17UpReplay	menu	qol.o	meadow;feedback7	0x00B54148	0x00B6B428	0x00B6B478	catalog/hooks.json
+R2-b056760e8051bb	qol	Q18CancelDirectionReplay	menu	qol.o	meadow;feedback7	0x00B0DE40	0x00B25058	0x00B250A8	catalog/hooks.json
+R2-5d8180c47bca9b	qol	Q19HermitaurBuriedReplay	menu	qol.o	meadow;feedback7	0x008E8310	0x008FEAB0	0x008FEAE8	catalog/hooks.json
+R2-233afef6937791	qol	Q19LocalExitEndReplay	menu	qol.o	meadow;feedback7	0x0085EB7C	0x0087536C	0x008753A4	catalog/hooks.json
+R2-a2f5f663be77db	qol	Q19OwnerReplay	menu	qol.o	meadow;feedback7	0x00936A14	0x0094D32C	0x0094D364	catalog/hooks.json
+R2-bb190a596d3659	qol	Q19RetireRecordReplay	menu	qol.o	meadow;feedback7	0x0091EC48	0x009354D8	0x00935510	catalog/hooks.json
+R2-fe5320d76c7f57	qol	Q19RosterResetReplay	menu	qol.o	meadow;feedback7	0x00678FF8	0x0068FA2C	0x0068FA60	catalog/hooks.json
+R2-e4f4e8210b07ca	qol	Q19SpawnEntryReplay	menu	qol.o	meadow;feedback7	0x00677060	0x0068DA84	0x0068DAB8	catalog/hooks.json
+R2-989119156031ac	qol	Q19SpawnPublishReplay	menu	qol.o	meadow;feedback7	0x00679AB0	0x006904E4	0x00690518	catalog/hooks.json
+R2-4788510631bf19	qol	Q19SpawnTickReplay	menu	qol.o	meadow;feedback7	0x00678B20	0x0068F554	0x0068F588	catalog/hooks.json
+R2-8eb1969319407b	qol	Q20PanelReplay	menu	qol.o	meadow;feedback7	0x00B7E5F4	0x00B94820	0x00B94870	catalog/hooks.json
+R2-9f056252f5dafc	qol	Q20TargetReplay	menu	qol.o	meadow;feedback7	0x00B771AC	0x00B8D380	0x00B8D3D0	catalog/hooks.json
+R2-bdc6497006e240	qol	Q21AcceptReplay	menu	qol.o	meadow;feedback7	0x00AB654C	0x00ACD660	0x00ACD6B4	catalog/hooks.json
+R2-a464e622628ced	qol	Q21MoveReplay	menu	qol.o	meadow;feedback7	0x00AB6500	0x00ACD614	0x00ACD668	catalog/hooks.json
+R2-f54ac686f18691	qol	Q21PaintReplay	menu	qol.o	meadow;feedback7	0x00A97B98	0x00AAECB0	0x00AAED04	catalog/hooks.json
+R2-dff39006b506c3	qol	Q21ResetReplay	menu	qol.o	meadow;feedback7	0x002E8288	0x002ED068	0x002ED088	catalog/hooks.json
+R2-9943a500071257	qol	Q21RowsReplay	menu	qol.o	meadow;feedback7	0x00A969AC	0x00AADAC4	0x00AADB18	catalog/hooks.json
+R2-748da55e93dcf3	qol	Q21StageReplay	menu	qol.o	meadow;feedback7	0x00AB6430	0x00ACD544	0x00ACD598	catalog/hooks.json
+R2-ad79f5fcf4c58d	layered-equipment	RegisterHallHook	menu	hooks.o	meadow;feedback7	0x00BF6430	0x00C10D88	0x00C10DD8	catalog/hooks.json
+R2-bc023ef3b0d058	layered-equipment	ReleaseAppearanceHook	menu	hooks.o	meadow;feedback7	0x00A3EBFC	0x00A559D8	0x00A55A10	catalog/hooks.json
+R2-72e30c2054dfaa	layered-equipment	ReleaseEquipmentHook	menu	hooks.o	meadow;feedback7	0x00573DC4	0x00587BCC	0x00587BF4	catalog/hooks.json
+R2-98ddaa81936795	layered-equipment	SelectAppearanceHook	menu	hooks.o	meadow;feedback7	0x009B36DC	0x009CA054	0x009CA08C	catalog/hooks.json
+R2-122a9c9ac40f3f	damage-display	SharedBlastCommitReplay	patch	damage_adapter.o	meadow;feedback7	0x00901180	0x00917920	0x00917958	catalog/hooks.json
+R2-29d108d78e376e	damage-display	SharedDamageContactReplay	patch	damage_adapter.o	meadow;feedback7	0x00BCFD98	0x00BE9DC0	0x00BE9E10	catalog/hooks.json
+R2-d282f95b61889a	damage-display	SharedDamageReplay	patch	damage_adapter.o	meadow;feedback7	0x0090B7E4	0x00921F80	0x00921FB8	catalog/hooks.json
+R2-b0fe158b936801	shared-adapter	SharedPlayerClockReplay	menu	shared_action_setter.o	meadow;feedback7	0x00B01330	0x00B18548	0x00B18598	catalog/hooks.json
+R2-7695c492d7000f	damage-display	SharedPoisonCommitReplay	patch	damage_adapter.o	meadow;feedback7	0x0090A224	0x009209C0	0x009209F8	catalog/hooks.json
+R2-64ef161c5af7a6	damage-display	SharedPoisonContinueReplay	patch	damage_adapter.o	meadow;feedback7	0x0090A3C4	0x00920B60	0x00920B98	catalog/hooks.json
+R2-fdeb95f89e83be	damage-display	SharedPoisonDeathReplay	patch	damage_adapter.o	meadow;feedback7	0x0090A3B0	0x00920B4C	0x00920B84	catalog/hooks.json
+R2-2e835ebe459eba	layered-equipment	SlotPreviewHook	menu	hooks.o	meadow;feedback7	0x00BC699C	0x00BDFDA0	0x00BDFDF0	catalog/hooks.json
+R2-f8d3c3d941aeaa	layered-equipment	StartModCountHook	menu	hooks.o	meadow;feedback7	0x005F1010	0x00608010	0x00608038	catalog/hooks.json
+R2-99ba0f1a747771	layered-equipment	StartModInputHook	menu	hooks.o	meadow;feedback7	0x005DFDA4	0x005F6CEC	0x005F6D14	catalog/hooks.json
+R2-ae4933f1c07497	layered-equipment	StartModOpenHook	menu	hooks.o	meadow;feedback7	0x005D0ADC	0x005E79FC	0x005E7A24	catalog/hooks.json
+R2-07d4c03592a08e	layered-equipment	StartModReleaseHook	menu	hooks.o	meadow;feedback7	0x0057A7DC	0x0058E48C	0x0058E4B4	catalog/hooks.json
+R2-26d45633b7c156	cb-gp-shared	Tag1BeforeWrapper	menu	gp_circular_effect.o	meadow;feedback7	0x00BE099C	0x00BFAA04	0x00BFAA54	catalog/hooks.json
+R2-35a5e555659670	cb-valor	ValorAerialMorphReplay	menu	valor_ed.o	meadow;feedback7	0x00CABED8	0x00CC6F80	0x00CC6FD0	catalog/hooks.json
+R2-b5a213274eab52	cb-valor	ValorAirLaunchReplay	menu	valor_ed.o	meadow;feedback7	0x00B4E488	0x00B65768	0x00B657B8	catalog/hooks.json
+R2-186f2eecd1476b	cb-valor	ValorArtPadReplay	menu	valor_ed.o	meadow;feedback7	0x00B05D80	0x00B1CF98	0x00B1CFE8	catalog/hooks.json
+R2-d74cd87dff2591	cb-valor	ValorArtTouchReplay	menu	valor_ed.o	meadow;feedback7	0x00B72D28	0x00B88EFC	0x00B88F4C	catalog/hooks.json
+R2-d16b7cf1f38404	cb-valor	ValorAttackReplay	menu	valor_ed.o	meadow;feedback7	0x00B55E08	0x00B6D0E8	0x00B6D138	catalog/hooks.json
+R2-5efd45b830d240	cb-valor	ValorAxeAdvanceReplay	menu	valor_ed.o	meadow;feedback7	0x00CACECC	0x00CC7F74	0x00CC7FC4	catalog/hooks.json
+R2-c8aff780983641	cb-valor	ValorChargeShell0Replay	menu	valor_ed.o	meadow;feedback7	0x00CAAAF8	0x00CC5BA0	0x00CC5BF0	catalog/hooks.json
+R2-92f9cfac24a01d	cb-valor	ValorChargeShell1Replay	menu	valor_ed.o	meadow;feedback7	0x00CAAB7C	0x00CC5C24	0x00CC5C74	catalog/hooks.json
+R2-1a90d34fbf8967	cb-valor	ValorChargeShell2Replay	menu	valor_ed.o	meadow;feedback7	0x00CAACA4	0x00CC5D4C	0x00CC5D9C	catalog/hooks.json
+R2-67c09201a766b9	cb-valor	ValorCommandReplay	menu	valor_ed.o	meadow;feedback7	0x00AFD720	0x00B1491C	0x00B1496C	catalog/hooks.json
+R2-73da3fa114c1bd	cb-valor	ValorContactDropReplay	menu	valor_ed.o	meadow;feedback7	0x00B0A9F4	0x00B21C0C	0x00B21C5C	catalog/hooks.json
+R2-02ce4831d7c017	cb-valor	ValorContactProtectReplay	menu	valor_ed.o	meadow;feedback7	0x00B52BB8	0x00B69E98	0x00B69EE8	catalog/hooks.json
+R2-f780c0c50804ab	cb-valor	ValorDescriptorReplay	menu	valor_ed.o	meadow;feedback7	0x00CAA4BC	0x00CC5564	0x00CC55B4	catalog/hooks.json
+R2-2ea22894678fe5	cb-valor	ValorEffectUnregisterReplay	menu	valor_ed.o	meadow;feedback7	0x00C2EC90	0x00C49D40	0x00C49D90	catalog/hooks.json
+R2-f72df1336cd074	cb-valor	ValorFastMorphReplay	menu	valor_ed.o	meadow;feedback7	0x00CAC540	0x00CC75E8	0x00CC7638	catalog/hooks.json
+R2-68c07ff07d52c1	cb-valor	ValorGuardReplay	menu	valor_ed.o	meadow;feedback7	0x00CA84A0	0x00CC3548	0x00CC3598	catalog/hooks.json
+R2-a9fead9dccabcb	cb-valor	ValorGuardSharpnessReplay	menu	valor_ed.o	meadow;feedback7	0x00B01DA0	0x00B18FB8	0x00B19008	catalog/hooks.json
+R2-002c8173bffca5	cb-valor	ValorGuardStrengthReplay	menu	valor_ed.o	meadow;feedback7	0x00B280E0	0x00B3F30C	0x00B3F35C	catalog/hooks.json
+R2-2a333f631740bb	cb-valor	ValorHighOutputRowsReplay	menu	valor_ed.o	meadow;feedback7	0x00CAC5B0	0x00CC7658	0x00CC76A8	catalog/hooks.json
+R2-3a3a0cf3e9ca66	cb-valor	ValorHighOutputTier0Replay	menu	valor_ed.o	meadow;feedback7	0x00CAC628	0x00CC76D0	0x00CC7720	catalog/hooks.json
+R2-49e7c6fd97c6fb	cb-valor	ValorHighOutputTier1Replay	menu	valor_ed.o	meadow;feedback7	0x00CAC6A8	0x00CC7750	0x00CC77A0	catalog/hooks.json
+R2-88c952454ba0fe	cb-valor	ValorHighOutputTier2Replay	menu	valor_ed.o	meadow;feedback7	0x00CAC708	0x00CC77B0	0x00CC7800	catalog/hooks.json
+R2-f49f30178b740f	cb-valor	ValorHighOutputTier3Replay	menu	valor_ed.o	meadow;feedback7	0x00CAC840	0x00CC78E8	0x00CC7938	catalog/hooks.json
+R2-3e3776a6fd0ffb	cb-valor	ValorHighOutputTier4Replay	menu	valor_ed.o	meadow;feedback7	0x00CAC8A8	0x00CC7950	0x00CC79A0	catalog/hooks.json
+R2-0c825d7e9bee36	cb-valor	ValorHighOutputTier5Replay	menu	valor_ed.o	meadow;feedback7	0x00CAC9F4	0x00CC7A9C	0x00CC7AEC	catalog/hooks.json
+R2-bc5b07379ba541	cb-valor	ValorHighOutputTier6Replay	menu	valor_ed.o	meadow;feedback7	0x00CACAC8	0x00CC7B70	0x00CC7BC0	catalog/hooks.json
+R2-a6a44e7e242e55	cb-valor	ValorHitReplay	menu	valor_ed.o	meadow;feedback7	0x00BD1ADC	0x00BEBB04	0x00BEBB54	catalog/hooks.json
+R2-4164811006c6ca	cb-valor	ValorHudReplay	menu	valor_ed.o	meadow;feedback7	0x00B6C820	0x00B829F4	0x00B82A44	catalog/hooks.json
+R2-0eedc1702bd762	cb-valor	ValorImpactAirSetupReplay	menu	valor_ed.o	meadow;feedback7	0x00B32454	0x00B49734	0x00B49784	catalog/hooks.json
+R2-ce6f0afe4582dd	cb-valor	ValorImpactAirUpdateReplay	menu	valor_ed.o	meadow;feedback7	0x00B32528	0x00B49808	0x00B49858	catalog/hooks.json
+R2-e00bbe9534df41	cb-valor	ValorImpactKOReplay	menu	valor_ed.o	meadow;feedback7	0x00C60AB8	0x00C7BB60	0x00C7BBB0	catalog/hooks.json
+R2-6bcc9923544845	cb-valor	ValorInitReplay	menu	valor_ed.o	meadow;feedback7	0x00CADF30	0x00CC8FD8	0x00CC9028	catalog/hooks.json
+R2-57db3a472b16e2	cb-valor	ValorLandingReplay	menu	valor_ed.o	meadow;feedback7	0x00CAC07C	0x00CC7124	0x00CC7174	catalog/hooks.json
+R2-b65d0111317536	cb-valor	ValorMorphWaitReplay	menu	valor_ed.o	meadow;feedback7	0x00CAAE64	0x00CC5F0C	0x00CC5F5C	catalog/hooks.json
+R2-bf3996861db9b3	cb-valor	ValorMotionRowReplay	menu	valor_ed.o	meadow;feedback7	0x00B0CFD0	0x00B241E8	0x00B24238	catalog/hooks.json
+R2-6358dc4b9511e9	cb-valor	ValorMountReplay	menu	valor_ed.o	meadow;feedback7	0x00347900	0x00350598	0x003505BC	catalog/hooks.json
+R2-4648cdccb3e825	cb-valor	ValorPhialFx0Replay	menu	valor_ed.o	meadow;feedback7	0x00C607C0	0x00C7B868	0x00C7B8B8	catalog/hooks.json
+R2-90bfe269db2ac3	cb-valor	ValorPhialFx1Replay	menu	valor_ed.o	meadow;feedback7	0x00C61180	0x00C7C228	0x00C7C278	catalog/hooks.json
+R2-05c622c9900500	cb-valor	ValorPhialFx2Replay	menu	valor_ed.o	meadow;feedback7	0x00C605CC	0x00C7B674	0x00C7B6C4	catalog/hooks.json
+R2-ec01cb94e777dd	cb-valor	ValorPhialFx3Replay	menu	valor_ed.o	meadow;feedback7	0x00C3A754	0x00C55804	0x00C55854	catalog/hooks.json
+R2-3f34aafee73ff7	cb-valor	ValorPowerGateReplay	menu	valor_ed.o	meadow;feedback7	0x00CA7E54	0x00CC2EFC	0x00CC2F4C	catalog/hooks.json
+R2-9d3348df50b9c3	cb-valor	ValorPowerTierReplay	menu	valor_ed.o	meadow;feedback7	0x00CA7F0C	0x00CC2FB4	0x00CC3004	catalog/hooks.json
+R2-cd0543f5d9fcc1	cb-valor	ValorRosterOriginReplay	menu	valor_ed.o	meadow;feedback7	0x00ACF4FC	0x00AE6648	0x00AE669C	catalog/hooks.json
+R2-d1e21ac75baf79	cb-valor	ValorSheatheChargeEffectReplay	menu	valor_ed.o	meadow;feedback7	0x00CAAC38	0x00CC5CE0	0x00CC5D30	catalog/hooks.json
+R2-c21d1ad8526db7	cb-valor	ValorSheatheEffectReplay	menu	valor_ed.o	meadow;feedback7	0x00BED3B8	0x00C07420	0x00C07470	catalog/hooks.json
+R2-e5b548f8562dab	cb-valor	ValorSheatheIncomingReplay	menu	valor_ed.o	meadow;feedback7	0x00B01458	0x00B18670	0x00B186C0	catalog/hooks.json
+R2-73cf580625dd44	cb-valor	ValorSheatheMorphFlashReplay	menu	valor_ed.o	meadow;feedback7	0x00CA8AFC	0x00CC3BA4	0x00CC3BF4	catalog/hooks.json
+R2-e617f1933fa3eb	cb-valor	ValorSheathePartReplay	menu	valor_ed.o	meadow;feedback7	0x00345F58	0x0034EBF0	0x0034EC14	catalog/hooks.json
+R2-e1c9112b33ea75	cb-valor	ValorSheatheSweepReplay	menu	valor_ed.o	meadow;feedback7	0x003870D8	0x00391D84	0x00391DAC	catalog/hooks.json
+R2-4cbc078986b2a1	cb-valor	ValorSheatheWalkReplay	menu	valor_ed.o	meadow;feedback7	0x00AEE2B8	0x00B0549C	0x00B054EC	catalog/hooks.json
+R2-e8cb81cb33b8a4	cb-valor	ValorShieldChargeReplay	menu	valor_ed.o	meadow;feedback7	0x00CAAED4	0x00CC5F7C	0x00CC5FCC	catalog/hooks.json
+R2-4299426623b363	cb-valor	ValorSlideSoundReplay	menu	valor_ed.o	meadow;feedback7	0x00392A44	0x0039D6F0	0x0039D718	catalog/hooks.json
+R2-5c9fc64345413a	cb-valor	ValorSlideSurfaceReplay	menu	valor_ed.o	meadow;feedback7	0x00387168	0x00391E14	0x00391E3C	catalog/hooks.json
+R2-9add31b3bb1f49	cb-valor	ValorStepAttackReplay	menu	valor_ed.o	meadow;feedback7	0x00CAB43C	0x00CC64E4	0x00CC6534	catalog/hooks.json
+R2-4f9323a48b6ad7	cb-valor	ValorStepSoundConditionReplay	menu	valor_ed.o	meadow;feedback7	0x003C8FCC	0x003DA2C0	0x003DA2E8	catalog/hooks.json
+R2-13d93687377793	cb-valor	ValorStepUpdateReplay	menu	valor_ed.o	meadow;feedback7	0x00AFB584	0x00B12780	0x00B127D0	catalog/hooks.json
+R2-b11358718531a1	cb-valor	ValorThrustChargeReplay	menu	valor_ed.o	meadow;feedback7	0x00CAA958	0x00CC5A00	0x00CC5A50	catalog/hooks.json
+R2-22c55f580b98ad	cb-valor	ValorUpdateReplay	menu	valor_ed.o	meadow;feedback7	0x00CAA490	0x00CC5538	0x00CC5588	catalog/hooks.json
+R2-3bfbc8e30e7897	flattened-terrain	VftEnemyReplay	menu	main.o	meadow;feedback7	0x00BAB358	0x00BC3108	0x00BC3158	catalog/hooks.json
+R2-563b77cb30122b	flattened-terrain	VftRoomReplay	menu	main.o	meadow;feedback7	0x00BAB88C	0x00BC36CC	0x00BC371C	catalog/hooks.json
+R2-6645d2fe5820c5	flattened-terrain	VftStageReplay	menu	main.o	meadow;feedback7	0x00BAA020	0x00BC17F8	0x00BC1848	catalog/hooks.json
+R2-9837378918c999	layered-equipment	WeaponModelHook	menu	hooks.o	meadow;feedback7	0x002EC1D4	0x002F0FB4	0x002F0FD4	catalog/hooks.json
+R2-ed4e53e7a8ff09	qol	WhetstoneBefore	menu	qol.o	meadow;feedback7	0x00B4109C	0x00B5837C	0x00B583CC	catalog/hooks.json
+R2-d4c721f8151dfd	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L13BFinalizeHookEv	menu	gp_circular_effect.o	meadow;feedback7	0x00D63A80	0x00D824E0	0x00D82530	catalog/hooks.json
+R2-9c91b05270fd4e	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L13ModelDrawHookEPvS1_m	menu	gp_circular_effect.o	meadow;feedback7	0x003FAB84	0x0040D014	0x0040D03C	catalog/hooks.json
+R2-e062bbf03bccc3	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L13ScopeOpenHookEPv	menu	gp_circular_effect.o	meadow;feedback7	0x005CE31C	0x005E5238	0x005E5260	catalog/hooks.json
+R2-e44a4317d0ae92	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L14ScopeCloseHookEPv	menu	gp_circular_effect.o	meadow;feedback7	0x005CE2FC	0x005E5218	0x005E5240	catalog/hooks.json
+R2-57aaad1b053f03	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L15PublicationHookEPv	menu	gp_circular_effect.o	meadow;feedback7	0x00BDB9E4	0x00BF5A4C	0x00BF5A9C	catalog/hooks.json
+R2-f69e300cbf447b	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L16RenderSubmitHookEPvS1_mS1_S1_mS1_S1_S1_mf	menu	gp_circular_effect.o	meadow;feedback7	0x006108B0	0x0062727C	0x006272A4	catalog/hooks.json
+R2-6284fc3d708b66	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L17ManagerUpdateHookEPv	menu	gp_circular_effect.o	meadow;feedback7	0x0062F8D0	0x00646308	0x00646330	catalog/hooks.json
+R2-35a2d0f6c16937	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L20WriterObserverV817R1EPv	menu	gp_circular_effect.o	meadow;feedback7	0x003AD888	0x003BA200	0x003BA228	catalog/hooks.json
+R2-cab8eee4cd3a3d	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L22ComposerObserverV817R1EPvS1_mS1_S1_S1_m	menu	gp_circular_effect.o	meadow;feedback7	0x003B3F74	0x003C08EC	0x003C0914	catalog/hooks.json
+R2-74598237cdd217	cb-gp-shared	_ZN18CTRPluginFramework12_GLOBAL__N_1L26PrivateEflEarlyPreloadHookEPvmmm	menu	gp_circular_effect.o	meadow;feedback7	0x0023A85C	0x0023D6AC	0x0023D6AC	catalog/hooks.json
+R2-01f170d628f188	damage-display	native123_entry	patch	entry.o	meadow;feedback7	0x00AED60C	0x00B047F0	0x00B04840	catalog/hooks.json
+R2-4183af8ceeddf1	damage-display	unified_upper_entry	patch	upper_pass.o	meadow;feedback7	0x00BE11D0	0x00BFB238	0x00BFB288	catalog/hooks.json
+Q22-d47b33b70f8bb1	qol	GqAvailableHook	menu	Q22	1.2.8 study	0x005D46E4	0x005EB618	0x005EB640	study-builds.tsv
+Q22-14712f99218ec2	qol	GqBeginHook	menu	Q22	1.2.8 study	0x00C07364	0x00C22034	0x00C22084	study-builds.tsv
+Q22-83ae3a107f3fe3	qol	GqChooseHook	menu	Q22	1.2.8 study	0x00A6401C	0x00A7AEEC	0x00A7AF40	study-builds.tsv
+Q22-af4111a6c300e0	qol	GqCompleteHook	menu	Q22	1.2.8 study	0x00C07564	0x00C22234	0x00C22284	study-builds.tsv
+Q22-31e3aecd037f84	qol	GqCounterHook	menu	Q22	1.2.8 study	0x005F6BE8	0x0060DA44	0x0060DA6C	study-builds.tsv
+Q22-60ae93ffb98482	qol	GqCounterOpenHook	menu	Q22	1.2.8 study	0x00A29A1C	0x00A406A8	0x00A406E0	study-builds.tsv
+Q22-31ea5e248b35e3	qol	GqCounterPageHook	menu	Q22	1.2.8 study	0x00A29AA4	0x00A40730	0x00A40768	study-builds.tsv
+Q22-61698dc2f10584	qol	GqDeleteHook	menu	Q22	1.2.8 study	0x005D4884	0x005EB7B8	0x005EB7E0	study-builds.tsv
+Q22-9308b66e1d58dd	qol	GqDisplayHook	menu	Q22	1.2.8 study	0x00A0EA40	0x00A25714	0x00A2574C	study-builds.tsv
+Q22-0c13a337dff112	qol	GqFilterSavedHook	menu	Q22	1.2.8 study	0x00A69278	0x00A80198	0x00A801EC	study-builds.tsv
+Q22-ff2651c1c5dc66	qol	GqFilterTempHook	menu	Q22	1.2.8 study	0x00A6922C	0x00A8014C	0x00A801A0	study-builds.tsv
+Q22-3c4866521fc666	qol	GqInboxHook	menu	Q22	1.2.8 study	0x00A35574	0x00A4C248	0x00A4C280	study-builds.tsv
+Q22-d2c3ea13e388b8	qol	GqMarkHook	menu	Q22	1.2.8 study	0x005EF47C	0x0060647C	0x006064A4	study-builds.tsv
+Q22-c64219e26db0cf	qol	GqPadHook	menu	Q22	1.2.8 study	0x005FC284	0x00613090	0x006130B8	study-builds.tsv
+Q22-235b4a96bf5525	qol	GqPagesHook	menu	Q22	1.2.8 study	0x00A21FEC	0x00A38C78	0x00A38CB0	study-builds.tsv
+Q22-1826f6c96a335f	qol	GqPinnedHook	menu	Q22	1.2.8 study	0x009B1898	0x009C8210	0x009C8248	study-builds.tsv
+Q22-bc90c9fbc36422	qol	GqPoolRoomHook	menu	Q22	1.2.8 study	0x00C05830	0x00C20664	0x00C206B4	study-builds.tsv
+Q22-819d549553ee94	qol	GqReceiveCheckHook	menu	Q22	1.2.8 study	0x00A052B0	0x00A1C04C	0x00A1C084	study-builds.tsv
+Q22-a63e917cc29098	qol	GqReceiveHook	menu	Q22	1.2.8 study	0x00A0532C	0x00A1C0C8	0x00A1C100	study-builds.tsv
+Q22-d6033b6c816596	qol	GqReceiveRoomHook	menu	Q22	1.2.8 study	0x00A051D4	0x00A1BF70	0x00A1BFA8	study-builds.tsv
+Q22-54da6af43f23b2	qol	GqRefreshHook	menu	Q22	1.2.8 study	0x00BC04CC	0x00BD967C	0x00BD96CC	study-builds.tsv
+Q22-0758ff7663fae0	qol	GqRegisterHook	menu	Q22	1.2.8 study	0x005D49E4	0x005EB918	0x005EB940	study-builds.tsv
+Q22-9f948cad3d97ff	qol	GqRegisteredHook	menu	Q22	1.2.8 study	0x00A31E0C	0x00A48AE4	0x00A48B1C	study-builds.tsv
+Q22-84bc3e2d9c810d	qol	GqRemoveCountHook	menu	Q22	1.2.8 study	0x005D4334	0x005EB268	0x005EB290	study-builds.tsv
+Q22-a3030cf3ea7da8	qol	GqSelectAllHook	menu	Q22	1.2.8 study	0x005D4468	0x005EB39C	0x005EB3C4	study-builds.tsv
+Q22-28fa188e9ee278	qol	GqSelectionHook	menu	Q22	1.2.8 study	0x005D3BD8	0x005EAB0C	0x005EAB34	study-builds.tsv
+Q22-4a94cc8b6463fb	qol	GqSyncSavedHook	menu	Q22	1.2.8 study	0x00A0D088	0x00A23D5C	0x00A23D94	study-builds.tsv
+Q22-f3089cfdb3bc72	qol	GqSyncTempHook	menu	Q22	1.2.8 study	0x00A0CFC0	0x00A23C94	0x00A23CCC	study-builds.tsv
+Q22-8e3110f57c0570	qol	GqTouchHook	menu	Q22	1.2.8 study	0x005FBCE4	0x00612AF0	0x00612B18	study-builds.tsv
+Q22-53d8d59c097cfb	qol	GqTransferCountHook	menu	Q22	1.2.8 study	0x005D4450	0x005EB384	0x005EB3AC	study-builds.tsv
+Q22-fb7078631921c2	qol	GqValidateHook	menu	Q22	1.2.8 study	0x00C0526C	0x00C2009C	0x00C200EC	study-builds.tsv
+Outfits-5449239af3eaa1	layered-equipment	OutfitClearHook	menu	Outfits	1.2.8 study	0x00A6F0A8	0x00A85FB8	0x00A8600C	study-builds.tsv
+Outfits-ed3dec942fb839	layered-equipment	OutfitInkHook	menu	Outfits	1.2.8 study	0x009E0AB0	0x009F7728	0x009F7760	study-builds.tsv
+Outfits-26efc4f4fbad74	layered-equipment	OutfitMoveHook	menu	Outfits	1.2.8 study	0x00A6FD6C	0x00A86C7C	0x00A86CD0	study-builds.tsv
+Outfits-e3fcf49b36ee91	layered-equipment	OutfitWriteHook	menu	Outfits	1.2.8 study	0x00A6F6A0	0x00A865B0	0x00A86604	study-builds.tsv

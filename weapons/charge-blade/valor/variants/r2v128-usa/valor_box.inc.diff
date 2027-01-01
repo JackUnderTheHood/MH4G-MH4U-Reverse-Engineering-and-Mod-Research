@@ -1,0 +1,812 @@
+--- a/source/valor_box.inc
++++ b/source/valor_box.inc
+@@ -1,7 +1,75 @@
+ // Bind only inside the paired, localized Item Box. Native category IDs
+ // remain 0..6, including the original Equipment Sets and Appearance.
+-namespace {
++const char16_t* ExtraText(unsigned key) {
++    static const char16_t* const strings[][5]={
++        {u"Layered Equipment",u"Équipement spécial",u"Equipo superpuesto",u"Dekorausrüstung",u"Stile equipaggiamento"},
++        {u"",u"",u"",u"",u""},
++        {u"Apply Layered Outfit",u"Porter la tenue spéciale",u"Aplicar set superpuesto",u"Dekorset anlegen",u"Applica set stile"},
++        {u"Save Layered Outfit",u"Enregistrer la tenue spéciale",u"Guardar set superpuesto",u"Dekorset speichern",u"Salva set stile"},
++        {u"Delete Layered Outfit",u"Supprimer la tenue spéciale",u"Borrar set superpuesto",u"Dekorset löschen",u"Elimina set stile"},
++        {u"Empty",u"Vide",u"Vacío",u"Leer",u"Vuoto"},
++        {u"Set",u"Tenue",u"Conjunto",u"Set",u"Set"},
++        {u"",u"",u"",u"",u""},
++        {u"",u"",u"",u"",u""},
++        {u"Failed",u"Échec",u"Error",u"Fehler",u"Errore"},
++        {u"Confirm",u"Confirmer",u"Aceptar",u"Bestätigen",u"Conferma"},
++        {u"Back",u"Retour",u"Volver",u"Zurück",u"Indietro"},
++        {u"Overwrite?",u"Remplacer ?",u"¿Sustituir?",u"Ersetzen?",u"Sostituire?"},
++        {u"Delete?",u"Supprimer ?",u"¿Borrar?",u"Löschen?",u"Eliminare?"},
++        {u"",u"",u"",u"",u""},
++        {u"Applied",u"Appliquée",u"Aplicado",u"Angelegt",u"Indossato"},
++        {u"Saved",u"Enregistrée",u"Guardado",u"Gespeichert",u"Salvato"},
++        {u"Deleted",u"Supprimée",u"Borrado",u"Gelöscht",u"Eliminato"},
++        {u"",u"",u"",u"",u""},
++        {u"Left/right",u"Gauche/droite",u"Izq./der.",u"Links/rechts",u"Sinistra/destra"},
++        {u"Apply to equipped gear",u"Appliquer à l'équipement",u"Aplicar al equipo actual",u"Auf Ausrüstung anwenden",u"Applica al set attuale"},
++        {u"Choose parts and save",u"Choisir et enregistrer",u"Elegir piezas y guardar",u"Teile wählen und speichern",u"Scegli le parti e salva"},
++        {u"Delete saved outfit only",u"Effacer la tenue sauvegardée",u"Borrar solo el set guardado",u"Nur gespeichertes Set löschen",u"Elimina solo il set salvato"},
++        {},
++        {},
++        {u"",u"",u"",u"",u""},
++        {u"Manage layered equipment",u"Gérer l'équipement spécial",u"Gestionar equipo superpuesto",u"Dekorausrüstung verwalten",u"Gestisci stili e set"},
++        {u"",u"",u"",u"",u""},
++        {u"Other weapon types stay",u"Autres types inchangés",u"Se omiten otras armas",u"Andere Waffen bleiben",u"Altri tipi invariati"},
++        {u"Weapon",u"Arme",u"Arma",u"Waffe",u"Arma"},
++        {u"Head",u"Tête",u"Cabeza",u"Kopf",u"Testa"},
++        {u"Chest",u"Torse",u"Pecho",u"Brust",u"Corpo"},
++        {u"Arms",u"Bras",u"Brazos",u"Arme",u"Braccia"},
++        {u"Waist",u"Taille",u"Cintura",u"Hüfte",u"Vita"},
++        {u"Legs",u"Jambes",u"Piernas",u"Beine",u"Gambe"},
++        {u"Original",u"Origine",u"Original",u"Original",u"Originale"},
++        {u"Save outfit?",u"Enregistrer la tenue ?",u"¿Guardar el set?",u"Dekorset speichern?",u"Salvare il set?"},
++        {u"A Pick   X Reset",u"A Choisir   X Effacer",u"A Elegir   X Quitar",u"A Wählen   X Zurücksetzen",u"A Scegli   X Rimuovi"},
++        {u"Set",u"Set",u"Set",u"Set",u"Set"},
++        {u"Apply",u"Porter",u"Usar",u"Anlegen",u"Applica"},
++        {u"Save",u"Sauver",u"Guardar",u"Speichern",u"Salva"},
++        {u"Delete",u"Suppr.",u"Borrar",u"Löschen",u"Elimina"},
++        {u"Check equipped weapon",u"Vérifiez votre arme",u"Comprueba el arma",u"Waffe prüfen",u"Verifica la tua arma"},
++        {u"Choose a look",u"Choisir un aspect",u"Elegir aspecto",u"Aussehen wählen",u"Scegli aspetto"},
++        {u"A Try on  X Clear",u"A Essayer  X Ôter",u"A Probar  X Quitar",u"A Test  X Löschen",u"A Prova  X Rimuovi"},
++        {u"Y Search  B Back",u"Y Chercher B Retour",u"Y Buscar  B Volver",u"Y Suchen  B Zurück",u"Y Cerca  B Indietro"},
++        {u"A Edit part, then save",u"A Modifier puis enregistrer",u"A Editar y guardar",u"A Ändern und speichern",u"A Modifica e salva"},
++        {u"Layered Armor",u"Armure spéciale",u"Armadura superpuesta",u"Dekorrüstung",u"Stile armatura"},
++        {u"Layered Weapon",u"Arme spéciale",u"Arma superpuesta",u"Dekorwaffe",u"Stile arma"},
++        {u"Layered Armor Pigment",u"Teinte de l'armure spéciale",u"Tinte de armadura superpuesta",u"Dekorrüstung färben",u"Colore stile armatura"},
++        {u"Edit Hunter",u"Modifier perso.",u"Editar cazador",u"Jäger ändern",u"Cambia aspetto"},
++        {u"Choose layered armor",u"Choisir une armure spéciale",u"Elegir armadura superpuesta",u"Dekorrüstung wählen",u"Scegli lo stile armatura"},
++        {u"Choose a layered weapon",u"Choisir une arme spéciale",u"Elegir un arma superpuesta",u"Dekorwaffe wählen",u"Scegli lo stile arma"},
++        {u"Dye only layered armor",u"Teindre l'armure spéciale",u"Teñir solo la superpuesta",u"Nur Dekorrüstung färben",u"Tingi solo lo stile armatura"},
++        {u"Edit on next load",u"Modifier au chargement",u"Editar al volver a cargar",u"Beim Laden bearbeiten",u"Modifica al caricamento"},
++        {u"Cancel Edit",u"Annuler modif.",u"Cancelar edición",u"Abbrechen",u"Annulla mod."},
++        {u"Edit next load. A cancels",u"Au chargement. A annule",u"Al cargar. A para cancelar",u"Beim Laden. A bricht ab",u"Al caricamento. A annulla"},
++        {u"Equip layered armor first",u"Équipez une armure spéciale",u"Equipa armadura superpuesta",u"Erst Dekorrüstung anlegen",u"Indossa uno stile armatura"},
++        {u"Remove sex-exclusive gear",u"Retirer l'armure exclusive",u"Retira la armadura exclusiva",u"Spezialrüstung ablegen",u"Togli l'armatura esclusiva"},
++        {u"Edit cancelled",u"Modification annulée",u"Edición cancelada",u"Änderung abgebrochen",u"Modifica annullata"}
++    };
++    return strings[key][language>=1 && language<=5?language-1:0];
++}
+ struct HunterArtBox {
++    Node additions[1], tiles[2];
++    Byte mode,op,pg,phase,at,feedback;
++    bool available,grid; Byte layoutRows,col; float fonts[8],widths[8];
++
+     Byte* owner;
+     Node label, original, back[2], border[3], stock[5], lines[8];
+     float top, originalY, transformY;
+@@ -15,7 +83,7 @@
+ 
+ void MoveAppearanceText(const HunterArtBox& box, bool down) {
+     auto* data = At<Byte*>(box.original.entry, 8);
+-    const float offset = down ? -18.f : 0.f;
++    const float offset = down ? -36.f : 0.f;
+     At<float>(data, 0x1c) = box.originalY + offset;
+     At<float>(At<Byte*>(data, 0), 4) = box.transformY + offset;
+     Refresh(box.original, At<Byte*>(box.original.entry, 0x14));
+@@ -36,9 +104,11 @@
+ void ArtCursorOrigin() {
+     auto* menu = artBox.owner;
+     At<float>(menu + appearanceLayout, 0xec) = artBox.top -
+-        ((menu[6] == appearanceCategory && !artBox.hover) ? 18.f : 0.f);
+-}
+-
++        (menu[6]==appearanceCategory ? 18.f*(artBox.mode?artBox.mode-1:0) : 0.f);
++}
++
++void BoxArtLabels(bool);
++static void ResumeLook(Byte*);
+ void BindHunterArts(Byte* menu) {
+     if (menu[0xa] != 7 || menu[6] > 6 || ValorED::ArtLayout() > 2) return;
+     auto* layout = menu + appearanceLayout;
+@@ -82,25 +152,38 @@
+         if (!IsText(b.lines[i])) return;
+     }
+     // All resources resolved before the first change.
++    b.mode=3;
++    b.additions[0]=Find(findText,group,0xc58d141f);
++    for(auto n:b.additions)if(!IsText(n))return;
++    constexpr Word hashes[]={0x9d453028,0xea4200be};
++    for(unsigned i=0;i<2;++i){
++        b.tiles[i]=Find(findSprite,back,hashes[i]);
++        if(!b.tiles[i] || !At<Byte*>(b.tiles[i].entry,8))return;
++    }
+     artBox = b;
++    for(auto n:b.tiles) SetSpriteVisible(n,true);
++    DrawText(b.additions[0],ExtraText(0));
++    unsigned limit=0;
++    Cabinet::prepare(Cabinet::owner(),limit);
+     ArtCursorOrigin();
+     for (auto edge : b.border) {
+-        At<float>(At<Byte*>(edge.entry,8),0x24) = 167.f;
++        At<float>(At<Byte*>(edge.entry,8),0x24) = 185.f;
+         Refresh(edge,edge.entry);
+     }
+     for (auto n : b.back) SetSpriteVisible(n,true);
+     MoveAppearanceText(b,true);
+     DrawText(b.label, ValorText::arts(language));
+-}
+-
++    BoxArtLabels(false);
++    ResumeLook(menu);
++}
++
++static void LookGeometry(unsigned,bool);
+ void BoxArtLabels(bool arts) {
+-    // Keep all original glyph buffers, text lengths and labels intact.
+-    SetTextVisible(appearance.label,!arts);
+-    SetTextVisible(appearance.weaponLabel,!arts);
+-    SetTextVisible(appearance.editorLabel,!arts);
+-    for (auto n : artBox.stock) SetTextVisible(n,!arts);
+-    for (auto n : artBox.lines) SetTextVisible(n,arts);
+-    At<float>(artBox.owner + appearanceLayout,0xfc) = appearance.cursorOrigin + (arts ? 0.f : 54.f);
++    bool upper=arts && artBox.mode<2;
++    LookGeometry(upper?7:5,upper);
++    for(auto n:artBox.stock)SetTextVisible(n,!arts);
++    for(auto n:artBox.lines)SetTextVisible(n,arts);
++    At<float>(artBox.owner+appearanceLayout,0xfc)=appearance.cursorOrigin+(upper?54.f:0.f);
+ }
+ 
+ void ReleaseHunterArts(Byte* layout) {
+@@ -113,6 +196,8 @@
+     }
+     At<float>(layout,0xec) = artBox.top;
+     MoveAppearanceText(artBox,false);
++    for(auto n:artBox.tiles) SetSpriteVisible(n,false);
++    for(auto n:artBox.additions) SetTextVisible(n,false);
+     SetTextVisible(artBox.label,false);
+     for (auto n : artBox.back) SetSpriteVisible(n,false);
+     for (auto edge : artBox.border) {
+@@ -153,6 +238,7 @@
+     if (*value && length < 32) out[length++]=u' ';
+     while (*value && length < 32) out[length++]=*value++;
+     At<Word>(data,0x38)=tint;
++    if(artBox.mode<2)At<float>(data,8)=Typography::Size(out,10.0f,110.0f);
+     WriteText(n,out,length);
+     SetTextVisible(n,length!=0);
+ }
+@@ -170,7 +256,577 @@
+     }
+ }
+ 
++// ui406 uses the original five text rows for grooming. Only the private
++// pane borrows the three additional row pairs. No stock index translation.
++static void LookGeometry(unsigned rows,bool upper){
++    auto& b=artBox;
++    if(b.layoutRows==rows && b.grid==upper)return;
++    auto* group=At<Byte*>(b.owner+appearanceLayout,artSubpage);
++    constexpr Word keys[]={0x1c82f192,0x6b85c104,0xf28c90be,0x858ba028,
++        0x1bef358b,0x6ce8051d,0xf5e154a7,0x82e66431,0x125979a0,0x655e4936};
++    for(unsigned i=0;i<10;++i){
++        auto n=Find(findSprite,group,keys[i]);
++        if(n && At<Byte*>(n.entry,8))SetSpriteVisible(n,(upper?3u:0u)+i/2<rows);
++    }
++    for(unsigned i=0;i<6;++i)SetSpriteVisible(appearance.backgrounds[i],upper && i/2<rows);
++    for(auto edge:appearance.frame){
++        auto* d=At<Byte*>(edge.entry,8);
++        if(b.grid!=upper)At<float>(d,0x14)+=upper?54.f:-54.f;
++        At<float>(d,0x24)=6.f+18.f*rows;
++        Refresh(edge,edge.entry);
++    }
++    b.layoutRows=rows;b.grid=upper;
++}
++void QueueArtCursor(Byte*);
++namespace Fitting {
++struct Return {
++    Byte *menu,*character;
++    Byte row;
++};
++static Return previous{};
++static void comeBack(Byte* m,unsigned row){
++    previous={m,Cabinet::owner(),Byte(row)};
++}
++struct Screen {
++    Byte *menu,*lobby,*character;
++    Byte *game,*keyboard;
++    Word revision;
++    Byte op,phase,index,note;
++    bool pending,redraw,camera;
++    alignas(4) Byte lines[7][28];
++};
++static Screen page;
++static constexpr unsigned local=0x13c4;
++
++
++
++// Mirror the equipment-set keyboard. Its output is normalized by the exact
++// regional routine and can only address a private 14-unit title.
++extern "C" unsigned outfitKeyboardReady;
++static const char16_t* setName(unsigned ix){
++    if(ix>=40)return u"";
++    auto* n=Cabinet::cache.extra[ix].name;
++    for(unsigned i=0;i<=12;++i){
++        if(!n[i])return n;
++        if(n[i]<0x20 || (n[i]>=0xd800 && n[i]<0xe000))break;
++    }
++    return u"";
++}
++static bool keyboardOwned(){
++    return page.game && page.keyboard &&
++        *reinterpret_cast<Byte**>(0xfb6b7c)==page.game &&
++        *reinterpret_cast<Byte**>(0x104deb4)==page.keyboard &&
++        At<Byte*>(page.game,0x2fbc)==page.keyboard &&
++        At<Byte*>(page.keyboard,0x14)==page.game+0x3004;
++}
++static void endName(){
++    if(keyboardOwned())reinterpret_cast<void(*)(Byte*)>(0x2b5dd8)(page.game);
++    page.game=page.keyboard=nullptr;
++}
++static bool startName(unsigned ix){
++    if(!outfitKeyboardReady || ix>=40 || page.phase || page.game)return false;
++    auto* g=*reinterpret_cast<Byte**>(0xfb6b7c);
++    auto* k=*reinterpret_cast<Byte**>(0x104deb4);
++    if(!g || !k || At<Byte*>(g,0x2fbc)!=k || g[0x2fbc+4] || At<Word>(k,0x520)!=4)return false;
++    if(!reinterpret_cast<int(*)(Byte*,Word,Word,Word)>(0x2b5768)(g,1,10,1))return false;
++    if(At<Byte*>(k,0x14)!=g+0x3004)return false;
++    page.game=g;page.keyboard=k;
++    page.index=ix;page.revision=Cabinet::cache.h.revision;
++    if(reinterpret_cast<int(*)(Byte*,Word,const char16_t*)>(0x2b59bc)(g,0,setName(ix)))return true;
++    endName();
++    return false;
++}
++static void pollName(){
++    const bool owned=keyboardOwned();
++    const int result=owned?reinterpret_cast<int(*)(Byte*)>(0x2b58c8)(page.game):-2;
++    if(!result)return;
++    char16_t output[14]{};
++    const char16_t* in=nullptr;
++    if(result==1){
++        in=reinterpret_cast<const char16_t*(*)(Byte*)>(0x2afc2c)(page.game);
++        if(in)reinterpret_cast<void(*)(Byte*,char16_t*,const char16_t*,Word,Word)>(0x2b5f28)(page.game,output,in,12,10);
++    }
++    endName();
++    page.note=0;page.pending=true;
++    if(!owned || (result==1 && !in)){page.note=9;return;}
++    if(result!=1)return;
++    if(!Cabinet::active || !Cabinet::nameMatches(&Cabinet::cache.h,page.character) ||
++       page.index>=40 || page.revision!=Cabinet::cache.h.revision){page.note=9;return;}
++    auto* old=Cabinet::cache.extra[page.index].name;
++    if(Wardrobe::Equal(reinterpret_cast<const Byte*>(old),reinterpret_cast<const Byte*>(output),sizeof(output)))return;
++    __builtin_memcpy(old,output,sizeof(output));
++    if(!Cabinet::persist(page.character))page.note=9;
++}
++
++static void click(unsigned k){
++    auto a=*reinterpret_cast<Byte**>(0xfccd6c);
++    if(a)reinterpret_cast<void(*)(Byte*,Word)>(0x312928)(a,k);
++}
++static void ready(Byte* m){
++    m[6]=appearanceCategory;m[7]=0;m[9]=0;m[11]=5;
++}
++// Never let a native equipment-set handler perform a write for this page.
++// Its own function remains intact for every ordinary equipment set.
++static bool loadPage(Byte* lobby,Byte* m,unsigned op,bool resume){
++    if(!fittingReady || !lobby || !m || op>2 || (resume && !valid()))return false;
++    unsigned limit=0;
++    auto* c=Cabinet::owner();
++    if(!Cabinet::prepare(c,limit))return false;
++    if(!resume)edit={};
++    Open(closeNativePage,lobby,m);
++    if(m[activePage])return false;
++    ready(m);m[1]=0;
++    reinterpret_cast<void(*)(Byte*,Byte*,Word,Word)>(0xa55d40)(lobby,m,1,1);
++    if(m[activePage]!=0x12){
++        if(m[activePage])Open(closeNativePage,lobby,m);
++        m[0]=1;comeBack(m,op+2);Open(openAppearanceMenu,lobby,m);
++        return false;
++    }
++    m[0]=14;
++    auto* s=m+local;
++    page={};
++    page.menu=m;page.lobby=lobby;page.character=c;page.op=op;
++    // The native initializer zeroes all 72 bytes at each open. Use the last
++    // byte of the unused reorder cursor only during this private registration.
++    s[0x47]=0xb9;
++    At<Word>(s,0x40)=0;
++    s[3]=s[4]=0;
++    if(resume){page.index=edit.index;page.phase=1;s[3]=edit.row;edit.returning=false;}
++    page.redraw=page.pending=true;
++    Open(0xa993dc,lobby,m);
++    return true;
++}
++
++struct DonorTint { Byte* sprite; Word colors[4]; };
++static DonorTint painted[6];
++static void projectionIcons(Byte* ui,bool draw){
++    if(!ui[0x458])return;
++    struct IconRows {
++        Byte* entries[7];
++        Word count;
++    } icons{};
++    static_assert(sizeof(IconRows) == 0x20, "Unexpected native icon row layout");
++    const auto iconList = At<Node>(ui, 0x328);
++    if (iconList) {
++        auto* first = At<Byte*>(iconList.entry, 0x20);
++        if (first)
++            reinterpret_cast<void (*)(IconRows*, Byte*)>(0xde3e80u)(&icons, first);
++    }
++
++    if(icons.count!=7)return;
++    for(unsigned row=0;row<6;++row){
++        const Node icon{iconList.group,icons.entries[row]};
++        auto& ink=painted[row];
++        auto* data=icon?At<Byte*>(icon.entry,8):nullptr;
++        if(data){
++            auto* tint=reinterpret_cast<Word*>(data+0x40);
++            if(ink.sprite==data && tint[0]==0xffff0000u && tint[1]==0xffff0000u &&
++               tint[2]==0xff00ffffu && tint[3]==0xff00ffffu){
++                __builtin_memcpy(tint,ink.colors,16);
++                Refresh(icon,icon.entry);
++            }
++            if(draw && At<std::uint16_t>(page.lines[row],2)){
++                ink.sprite=data;
++                __builtin_memcpy(ink.colors,tint,16);
++                PaintIcon(icon);
++                continue;
++            }
++        }
++        ink.sprite=nullptr;
++    }
++}
++static void decisionFocus(Byte* lobby,unsigned selected){
++    // The native choice widget owns button identities and the bit-6 highlight.
++    for(unsigned i=0;i<2;++i){
++        Word id=reinterpret_cast<Word(*)(Byte*,Word,Word)>(0xa7b6f8)(lobby,i,0);
++        reinterpret_cast<void(*)(Word,Word,Word,Word)>(0x2a3ad8)(id,i,0x40,i==selected);
++    }
++}
++
++static void fillPanel(Byte* lobby,Byte* m,unsigned index){
++    const bool editing=page.phase==1 || (page.phase==2 && page.op==1 && valid() && index==edit.index);
++    Cabinet::Look look=editing?edit.look:Cabinet::cache.looks[index];
++    auto& styles=editing?edit.extra:Cabinet::cache.extra[index];
++    auto* c=page.character;
++    const unsigned kind=Cabinet::currentKind(c,Capacity(c));
++    bool known=editing?edit.registered:Cabinet::project(look,styles,kind);
++    const unsigned sex=c[Cabinet::base+0x18]&1;
++    __builtin_memset(page.lines,0,sizeof(page.lines));
++    for(unsigned i=0;i<7;++i){
++        auto* line=page.lines[i];
++        const auto part=i?i-1:5;
++        *line=i==6?6:i?partTypes[part]:kind?kind:7;
++        if(i==6 || look.used!=1 || (!i && !known))continue;
++        const auto d=look.donor[part];
++        if(!d || !Wardrobe::Allowed(*line,d,sex))continue;
++        At<std::uint16_t>(line,2)=d;
++        if(i)Fitting::tint(line,styles.tone[part]);
++    }
++    auto* top=reinterpret_cast<Byte*>(0x1088694);
++    using Toggle=void(*)(Byte*,Word);
++    reinterpret_cast<void(*)(Byte*,Word,Word)>(0x5955f0)(top,1,1);
++    reinterpret_cast<Toggle>(0x5955e0)(top,0);
++    reinterpret_cast<Toggle>(0x5955e8)(top,0);
++    projectionIcons(top,false);
++    reinterpret_cast<void(*)(Byte*,Byte*)>(0x593f98)(top,page.lines[0]);
++    projectionIcons(top,true);
++    reinterpret_cast<Toggle>(0x5946b4)(top,1);
++    reinterpret_cast<void(*)(Byte*,const char16_t*,Word)>(0x5945d0)(top,setName(index),index);
++    reinterpret_cast<Toggle>(0x594860)(top,0);
++    if(look.used==1)showTrial(lobby,m,look,styles,known);
++    else clearTrial(lobby,m);
++}
++static void paintGrid(Byte* lobby,Byte* m){
++    auto* s=m+local;
++    const bool editor=page.phase==1;
++    const unsigned at=s[3],pg=s[4];
++    const unsigned ix=editor?page.index:pg*8+at;
++    if(pg>=5 || at>=8 || ix>=40)return;
++    fillPanel(lobby,m,ix);
++    auto* bottom=reinterpret_cast<Byte*>(0x10921e4);
++    reinterpret_cast<void(*)(Byte*,Word,Word)>(0x59c290)(bottom,1,1);
++    unsigned mask=0;
++    for(unsigned i=0;i<8;++i){
++        unsigned id=pg*8+i;
++        auto* title=editor?ExtraText(i<6?29+i:i==6?40:11):setName(id);
++        if(editor || Cabinet::cache.looks[id].used==1)mask|=1u<<i;
++        reinterpret_cast<void(*)(Byte*,Word,const char16_t*,Word)>(0x59cbfc)(bottom,i,title,id);
++    }
++    reinterpret_cast<void(*)(Byte*,Word,Word,Word,Word,Word,Word,Word,Word,Word)>
++        (0x59bda4)(bottom,1,pg,page.phase==2?~0u:at%2,page.phase==2?~0u:at/2,~0u,~0u,~0u,0,mask);
++    auto* h=m+0x1d54;
++    reinterpret_cast<void(*)(Byte*,Word,Word,Word)>(0x589e04)(h,1,0x16,0x49);
++    reinterpret_cast<void(*)(Byte*,Word,Word)>(0xa519ec)(lobby,page.phase==2?4:2,page.phase==2?5:4);
++    if(page.phase==2)decisionFocus(lobby,At<Word>(s,0xc));
++    reinterpret_cast<void(*)(Byte*,Word)>(0x589ef0)(h,1);
++    reinterpret_cast<void(*)(Byte*,Word)>(0x589f44)(h,0x16);
++    unsigned tip=20+page.op;
++    if(editor)tip=at<6?37:at==6?21:11;
++    else if(page.op!=1 && !Cabinet::cache.looks[ix].used)tip=5;
++    else if(!page.op && !At<std::uint16_t>(page.lines[0],2)){
++        const auto kind=page.lines[0][0];
++        if(!(Cabinet::cache.extra[ix].mask&(1u<<(kind-7))))tip=28;
++    }
++    if(page.phase==2)tip=page.op==1?(Cabinet::cache.looks[ix].used?12:36):13;
++    ArtHelpLine(m,ExtraText(page.note?page.note:tip));
++    page.redraw=false;
++}
++static unsigned leave(Byte* lobby,Byte* m){
++    endName();
++    projectionIcons(reinterpret_cast<Byte*>(0x1088694),false);
++    clearTrial(lobby,m);
++    ready(m);
++    comeBack(m,2+page.op);
++    m[local+0x47]=0;
++    edit={};page={};return 2;
++}
++static void navigate(Byte* s,unsigned index,unsigned phase){
++    page.phase=phase;
++    At<Word>(s,0xc)=0;
++    s[3]=index%8;s[4]=index/8;s[5]=phase==1?1:5;
++    page.redraw=true;
++}
++static void execute(Byte* lobby,Byte* m,unsigned ix){
++    auto* a=At<Byte*>(m,0x10);
++    clearTrial(lobby,m,page.op!=0);
++    const bool ok=page.op==1?LookSave(ix):Cabinet::OutfitAction(page.op,ix,a);
++    if(page.op==0)refresh(lobby,a,0x3f);
++    page.note=ok?15+page.op:9;
++    edit={};navigate(m+local,ix,0);
++    click(ok?1:2);
++}
++
++extern "C" __attribute__((noinline)) unsigned OutfitPageInput(Byte* lobby,Byte* m){
++    if(!m || m!=page.menu || m[0]!=14 || m[activePage]!=0x12)return ~0u;
++    auto* s=m+local;
++    At<Word>(s,0x40)=0;
++    if(!lobby || lobby!=page.lobby || page.character!=Cabinet::owner() ||
++        !Cabinet::active || !fittingReady || page.op>2 || s[3]>=8 || s[4]>=5 ||
++        s[1]!=1 || s[2]!=1 || s[0x47]!=0xb9 ||
++        (page.phase==1 && (!valid() || wornKind()!=edit.look.kind)))return leave(lobby,m);
++    if(page.game){
++        pollName();
++        return Cabinet::active?0:leave(lobby,m);
++    }
++    reinterpret_cast<void(*)(Byte*)>(0xa1e61c)(lobby);
++    if(reinterpret_cast<Word(*)(Byte*,Byte*,Word)>(0xa8bb48)(lobby,m,1) || m[3]==1){
++        page.camera=true;At<Word>(s,0x40)=0;return 0;
++    }
++    if(page.pending || page.camera){
++        page.pending=page.camera=false;
++        paintGrid(lobby,m);return 0;
++    }
++    const auto key=reinterpret_cast<bool(*)(Byte*,Word)>(0x9ac36c);
++    bool back=key(lobby,0x20);
++    bool accept=key(lobby,0x10);
++    if(page.phase==2 && !back){
++        // Keep native touch and arrow navigation. Only the pressed edge may
++        // accept. A held while entering the prompt must not overwrite a set.
++        auto& selection=At<Word>(s,0xc);
++        const unsigned pad=reinterpret_cast<Word(*)(Byte*)>(0xaa642c)(lobby);
++        auto result=reinterpret_cast<Word(*)(Byte*,Word*,Word,Word)>(0xa66e0c)(
++            lobby,&selection,accept?0x10:(pad&3u),0xffff);
++        back=result==2;
++        accept=result==1;
++    }
++    const bool clear=key(lobby,0x4000);
++    const unsigned old=8*s[4]+s[3];
++    const bool editor=page.phase==1;
++    if(!page.phase && !back && !accept && key(lobby,0x80)){
++        if(startName(old)){click(6);return 0;}
++        page.note=9;paintGrid(lobby,m);return 0;
++    }
++    if(page.phase!=2 && !back){
++        auto* bottom=reinterpret_cast<Byte*>(0x10921e4);
++        using One=unsigned(*)(Byte*);
++        reinterpret_cast<One>(0x59cd2c)(bottom);
++        reinterpret_cast<One>(0x59c68c)(bottom);
++        Word k=reinterpret_cast<One>(0xcf7f80)(bottom);
++        Word pg=reinterpret_cast<One>(0xcf7f74)(bottom);
++        if(k&0x4200 && (k&255)<8){s[3]=k&255;accept|=(k&0x200)!=0;}
++        else if(!editor && (pg&0x200) && (pg&255)<5){s[4]=pg&255;s[3]=0;}
++        else if(!accept && !clear){
++            auto dir=reinterpret_cast<One>(0x9b37f8)(lobby);
++            auto pad=reinterpret_cast<One>(0xaa642c)(lobby);
++            if(editor)pad&=~0x300u;
++            reinterpret_cast<Word(*)(Byte*,Byte*,Word,Word)>(0xa6b9d8)(lobby,s,dir,pad);
++            if(editor)s[4]=0;
++        }
++    }
++    At<Word>(s,0x40)=0;
++    if(s[3]>=8 || s[4]>=(editor?1:5))return leave(lobby,m);
++    const unsigned ix=s[3]+8*s[4];
++    if(ix!=old){page.note=0;page.redraw=true;}
++    if(back || (editor && accept && ix==7)){
++        click(2);
++        if(!page.phase)return leave(lobby,m);
++        if(page.phase==2 && page.op==1)navigate(s,6,1);
++        else {edit={};navigate(s,page.index,0);}
++        page.note=0;
++    }else if(page.phase==2){
++        if(accept)execute(lobby,m,page.index);
++    }else if(editor){
++        if(ix<6){
++            edit.row=ix;
++            if(clear){
++                page.note=LookPick(ix?ix-1:5,0)?0:9;
++                page.redraw=true;
++            }else if(accept){
++                click(1);
++                // Keep the rest of the drafted outfit visible in the picker.
++                ready(m);s[0x47]=0;
++                projectionIcons(reinterpret_cast<Byte*>(0x1088694),false);
++                if(launchPart(lobby,m)){page={};return 0;}
++                if(m[activePage]!=0x12){clearTrial(lobby,m);page={};return 0;}
++                s[0x47]=0xb9;page.note=42;page.redraw=true;
++            }
++        }else if(accept){
++            click(1);navigate(s,page.index,2);page.note=0;
++        }
++    }else if(accept){
++        page.index=ix;page.note=0;page.redraw=true;
++        if(page.op!=1 && Cabinet::cache.looks[ix].used!=1){click(2);page.note=5;}
++        else if(page.op==1){
++            if(!begin(m,ix,true)){click(2);page.note=9;}
++            else{click(1);navigate(s,0,1);}
++        }else if(page.op==2){click(1);navigate(s,ix,2);}
++        else execute(lobby,m,ix);
++    }
++    if(!Cabinet::active)return leave(lobby,m);
++    if(page.redraw)paintGrid(lobby,m);
++    return 0;
++}
++}
++
++namespace Fitting {
++static bool inkValid(){
++    auto& d=colors;
++    if(!d.menu || !d.lobby || d.character!=Cabinet::owner() || !d.character ||
++       !d.avatar || At<Byte*>(d.menu,0x10)!=d.avatar ||
++       !d.params || At<Byte*>(d.avatar,avatarParameters)!=d.params)return false;
++    auto slot=At<Word>(d.character,0x50);
++    if(slot>=3)return false;
++    auto& p=Wardrobe::resident;
++    if(!p.loaded || p.data.slot!=slot || p.data.revision!=d.revision)return false;
++    for(unsigned i=0;i<5;++i)if(d.mask&(1u<<i)){
++        auto& b=applied[i];
++        if(b.base.slot!=d.slot[i] || b.donor!=d.donor[i] || b.avatar!=d.avatar ||
++           b.params!=d.params || !Wardrobe::Active(b))return false;
++    }
++    return true;
++}
++static bool launchInk(Byte* lobby,Byte* m){
++    auto* c=Cabinet::owner();
++    if(!paintReady || !lobby || !m || !c || colors.menu || preview.donor)return false;
++    auto* a=At<Byte*>(m,0x10);
++    if(!a || a!=Wardrobe::boundAvatar)return false;
++    auto* p=Wardrobe::Current(c);
++    if(!p)return false;
++    Ink d{};
++    d.menu=m;d.lobby=lobby;d.character=c;d.avatar=a;
++    d.params=At<Byte*>(a,avatarParameters);d.revision=p->data.revision;
++    for(unsigned i=0;i<5;++i){
++        auto& b=applied[i];
++        if(!b.donor || b.avatar!=a || b.params!=d.params || b.base.part!=i ||
++           b.base.slot>=Wardrobe::maxItems || !Wardrobe::Active(b))continue;
++        d.mask|=1u<<i;
++        d.slot[i]=b.base.slot;d.donor[i]=b.donor;
++        d.tone[i]=Cabinet::colorAt(*p,d.slot[i]);
++    }
++    if(!d.mask)return false;
++    Open(closeNativePage,lobby,m);
++    if(m[activePage])return false;
++    colors=d;
++    ready(m);comeBack(m,5);
++    m[1]=0;
++    Open(0xa8dc28,lobby,m);
++    Open(0xa981cc,lobby,m);
++    if(m[activePage]!=0x19){
++        colors={};m[0]=1;
++        if(m[activePage])Open(closeNativePage,lobby,m);
++        Open(openAppearanceMenu,lobby,m);return false;
++    }
++    m[0]=19;
++    Open(0xa993dc,lobby,m);
++    return true;
++}
++static void endInk(Byte* m){
++    auto& d=colors;
++    if(!d.menu)return;
++    if(d.menu==m && d.dirty && inkValid()){
++        auto* p=Wardrobe::Current(d.character);
++        if(p && p->data.revision==d.revision){
++            auto& scratch=Wardrobe::scratch;
++            scratch=p->data;
++            for(unsigned k=0;k<5;++k)if(d.dirty&(1u<<k))scratch.tones[d.slot[k]]=d.tone[k];
++            if(!Wardrobe::PublishBank(p)){
++                auto old=d;colors={};
++                refresh(old.lobby,old.avatar,old.dirty);artBox.feedback=9;
++            }
++        }
++    }
++    colors={};
++}
++extern "C" __attribute__((noinline)) bool OutfitPaint(Byte* lobby,Byte* s,Byte* panel,Word mode,const Word* color){
++    auto& d=colors;
++    if(!d.menu || s!=d.menu+0x141c)return false;
++    // A lost binding cannot fall through to the real wardrobe writer.
++    if(!paintReady || d.menu[activePage]!=0x19 || d.menu[0]!=19 ||
++       d.lobby!=lobby || !panel || !color || mode>3 || !inkValid() ||
++       At<Byte*>(s,0x30)!=d.avatar || !(s[4]==255 || s[4]<5))return true;
++    auto rgba=*color;
++    At<Word>(s,0x20)=rgba;
++    unsigned mask=0;
++    for(unsigned i=0;i<5;++i){
++        if(!(d.mask&(1u<<i)) || (s[4]!=255 && s[4]!=i))continue;
++        unsigned value=mode?((rgba&248)<<8)|((rgba>>5)&0x7e0)|((rgba>>19)&31):
++             standard(reinterpret_cast<const Byte*>(armorTables[i]+40*d.donor[i]));
++        s[6+i]=mode;
++        At<Word>(s,0xc+4*i)=mode?rgba:0xff000000u|((value>>8)&248)|((value<<5)&0xfc00)|((value&31)<<19);
++        const Word tone=((mode?mode:4u)<<16)|value;
++        if(tone==d.tone[i])continue;
++        d.tone[i]=tone;
++        mask|=1u<<i;
++    }
++    d.dirty|=mask;
++    // Never call the game's inventory or active-gear copier. The native
++    // palette and renderer read the projection on the swatch path.
++    reinterpret_cast<void(*)(Byte*,Byte*,Byte*)>(0xa92990)(lobby,s,panel);
++    if(mask)refresh(lobby,d.avatar,mask);
++    return true;
++}
++}
++
++static bool OutfitRow(unsigned row){
++    if(row<2 || row==6)return true;
++    return row==5?bool(paintReady):bool(artBox.available && fittingReady);
++}
++static void PaintExtra() {
++    auto& b=artBox;
++    auto* m=b.owner;
++    if(m[7]>=7)return;
++    constexpr unsigned captions[]={47,48,2,3,4,49,50},hints[]={51,52,20,21,22,53,54};
++    bool pending=HunterEdit::Pending(*reinterpret_cast<Byte**>(characterOwner));
++    LookGeometry(7,true);
++    for(unsigned i=0;i<7;++i)
++        BoxArtLine(i,ExtraText(i==6 && pending?55:captions[i]),u"",OutfitRow(i)?0xffffffffu:0xffb6a993u);
++    BoxArtLine(7,u"");
++    if(b.feedback==9 && m[7]<2){ArtHelpLine(m,Western::CatalogError(language));return;}
++    ArtHelpLine(m,ExtraText(b.feedback?b.feedback:m[7]==6 && pending?56:hints[m[7]]));
++}
++static void OpenExtra(unsigned row=0) {
++    auto& b=artBox;
++    auto* m=b.owner;
++    b.phase=b.feedback=0;
++    b.at=row<7?row:0;
++    unsigned n=0;
++    b.available=Cabinet::prepare(Cabinet::owner(),n)!=nullptr;
++    m[9]=1;m[11]=7;m[7]=b.at;
++    PaintExtra();
++}
++static void ResumeLook(Byte* m){
++    using namespace Fitting;
++    Return back=previous;previous={};
++    endInk(m);
++    if(page.menu){endName();trial={};page={};}
++    const bool reenter=edit.returning && edit.menu==m && valid();
++    if(!reenter && trial.menu){
++        auto* lb=m==trial.menu?trial.lobby:nullptr;
++        clearTrial(lb,m,lb!=nullptr);
++    }
++    if(!reenter && (back.menu!=m || !back.character || back.character!=Cabinet::owner() || back.row>=7)){
++        edit={};return;
++    }
++    if(!reenter)edit={};
++    auto& b=artBox;
++    b.mode=0;b.page=b.hover=true;b.previous=m[6]=appearanceCategory;
++    BoxArtLabels(true);
++    OpenExtra(reenter?3:back.row);
++    ArtCursorOrigin();
++    QueueArtCursor(m);
++}
++static bool HandleExtra(Byte* m,unsigned result,Byte* lobby) {
++    auto& b=artBox;
++    using namespace Fitting;
++    if(edit.returning && edit.menu==m){
++        if(!loadPage(lobby,m,1,true)){edit={};if(b.owner==m)b.feedback=9;}
++        return true;
++    }
++    if(!m[9]){
++        b.page=false;m[11]=5;m[7]=0;
++        BoxArtLabels(false);edit={};
++        return true;
++    }
++    const unsigned row=m[7];
++    if(row>=7)return true;
++    if(b.at!=row){b.at=row;b.feedback=0;}
++    if(result!=1)return true;
++    b.feedback=0;
++    if(!lobby || !OutfitRow(row))b.feedback=9;
++    else if(row<2){
++        comeBack(m,row);
++        if(launchCatalog(lobby,m,row==1))return true;
++        previous={};
++        if(artBox.owner!=m)return true;
++        b.feedback=9;
++    }else if(row<=4){
++        if(loadPage(lobby,m,row-2,false))return true;
++        if(artBox.owner!=m)return true;
++        b.feedback=9;
++    }else if(row==5){
++        if(launchInk(lobby,m))return true;
++        if(artBox.owner!=m)return true;
++        b.feedback=57;
++    }else{
++        using Status=HunterEdit::Status;
++        auto status=HunterEdit::Toggle(*reinterpret_cast<Byte**>(characterOwner));
++        b.feedback=status==Status::Ready?56:status==Status::Blocked?58:status==Status::Cancelled?59:9;
++    }
++    QueueArtCursor(m);PaintExtra();return true;
++}
++
+ void PaintBoxArts() {
++    if(artBox.mode<2){PaintExtra();return;}
+     const unsigned style = ValorED::ArtLayout();
+     if (style > 2) return;
+     auto* menu = artBox.owner;
+@@ -231,10 +887,9 @@
+     return menu && artBox.owner==menu && artBox.page && artBox.hover &&
+            menu[6]==appearanceCategory && menu[9]==1 && menu[activePage]==appearanceState;
+ }
+-} // namespace
+ 
+ // Keep the native seven-category command table.
+-extern "C" bool HunterArtInput(Byte* menu, unsigned result) {
++extern "C" bool HunterArtInput(Byte* menu, unsigned result,Byte* lobby) {
+     if (!menu || artBox.owner!=menu || appearance.menu!=menu || menu[activePage]!=appearanceState ||
+         menu[0]!=appearanceState || menu[10]!=7 || menu[6]>6 || menu[9]>1) return false;
+     if (!__atomic_load_n(&transmogEnabled,__ATOMIC_ACQUIRE) || ValorED::ArtLayout()>2) {
+@@ -243,6 +898,7 @@
+         return consume;
+     }
+     auto* queue=menu+artQueue;
++    if (artBox.page && artBox.mode<2)return HandleExtra(menu,result,lobby);
+     if (artBox.page) {
+         if (!menu[9]) {
+             if (artBox.picker) {
+@@ -252,7 +908,7 @@
+             }
+             artBox.page=false;
+             BoxArtLabels(false);
+-            menu[11]=8;
++            menu[11]=5;
+             menu[7]=0;
+         } else if (result==1) {
+             const auto row=menu[7];
+@@ -278,6 +934,7 @@
+         if (!artBox.hover || menu[6]!=6) return false;
+         // Preserve the native 1,2,3 open sequence and its sound.
+         artBox.page=true;
++        if(artBox.mode<2){BoxArtLabels(true);OpenExtra();return true;}
+         artBox.blade=BoxHasChargeBlade();
+         BoxArtLabels(true);
+         SetArtPage(menu,false,0);
+@@ -286,10 +943,12 @@
+     if (result==2) return false;
+     const unsigned before=artBox.previous;
+     if (menu[6]!=before) {
+-        if (before==6 && ((menu[6]==0 && artBox.hover) || (menu[6]==5 && !artBox.hover))) {
+-            artBox.hover=!artBox.hover;
+-            menu[6]=6;
+-        } else artBox.hover=menu[6]==6 && before==5;
++        if(before==6 && menu[6]==0 && artBox.mode<3) {
++            artBox.mode=artBox.mode?3:2;menu[6]=6;
++        } else if(before==6 && menu[6]==5 && artBox.mode) {
++            artBox.mode=artBox.mode==3?2:0;menu[6]=6;
++        } else artBox.mode=menu[6]==6 && before==5?0:3;
++        artBox.hover=menu[6]==6 && artBox.mode<3;
+         artBox.previous=menu[6];
+         ArtCursorOrigin();
+     }
+@@ -299,7 +958,9 @@
+         // Keep the native open or close animation and replace only help.
+         At<Word>(queue,0x28)=count-1;
+         reinterpret_cast<void(*)(Byte*,Word,Word)>(0x00587e94u)(menu+appearanceLayout,1,6);
+-        ArtHelpLine(menu,ValorText::setup(language));
++        if(artBox.mode<2) ArtHelpLine(menu,ExtraText(26));
++        else ArtHelpLine(menu,ValorText::setup(language));
+     }
+     return true;
+ }
++

@@ -1,0 +1,117 @@
+{
+  "ctrpf": "0.8.0",
+  "ctrpf_source_commit": "a502818c7586179d320caf8e897238d3491b5a29",
+  "runtime_sdk": "devkitARM r66-1 GCC15.1.0, libctru2.5.0-2",
+  "compiler_used": "Arm GNU15.3.1 Windows (noncanonical build)",
+  "packer": "3gxtool1.3-1 Windows",
+  "archives": [
+    {
+      "path": "vendor/ctrpf-source.tar.gz",
+      "sha256": "0d1bb6000e623520c6ab24873f4128afe28934530982a6e2226ebba6ed5b42e5",
+      "bytes": 528697
+    },
+    {
+      "path": "vendor/blank-template.zip",
+      "sha256": "7499dea42b5e561c766be8792ed2a704ae949f63bee663b84955e6c49f6931ca",
+      "bytes": 24265
+    },
+    {
+      "path": "vendor/libctrpf-0.8.0.tar.bz2",
+      "sha256": "96baadeea0f2c41a6eb1673dad634da27bde305d4c13ca90d449f0e56fcc63e0",
+      "bytes": 8325585
+    },
+    {
+      "path": "vendor/libctru-v2.3.1.tar.gz",
+      "sha256": "80dff991408301ed9d86bce3c7fecf3e4f82517d45d68e09961fb01d69d25e47",
+      "bytes": 328599
+    },
+    {
+      "path": "vendor/3gxtool-1.3-1-x86_64.pkg.tar.zst",
+      "sha256": "90b3c709e0ebe97bf3b7e7396514c9d2fc9821b2a7695409e0b9fb77f3ce2e84",
+      "bytes": 462812
+    },
+    {
+      "path": "vendor/devkit-libraries-layer.tar.gz",
+      "sha256": "d7813621acaeca2269e65587ca437889994d684b084286720e9f77ea38da561d",
+      "bytes": 212422624
+    }
+  ],
+  "build_inputs": [
+    {
+      "path": "vendor/ctrpf-sdk/lib/libctrpf.a",
+      "bytes": 1864362,
+      "sha256": "30fa5229629729e0f699fb19c4205313fe22560ece8b54b7dc474f53c12b8260"
+    },
+    {
+      "path": "vendor/ctrpf/TestPlugin/3gx.ld",
+      "bytes": 4313,
+      "sha256": "9fe6384de2d41b04cf484210a04be18d63a4c0b1bc34a227e8ca4012aff2b1c5"
+    },
+    {
+      "path": "vendor/ctrpf/LICENSE.txt",
+      "bytes": 1233,
+      "sha256": "0979856970773de8c1429acddc0968297fd91426f4980b170a45ec6a37c123d0"
+    },
+    {
+      "path": "vendor/3gxtool/opt/devkitpro/tools/bin/3gxtool.exe",
+      "bytes": 1840640,
+      "sha256": "1c6949ad3536397e071b657507366a6015f4f88f104f5195bbd207355095d8c8"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/libctru/lib/libctru.a",
+      "bytes": 3395522,
+      "sha256": "eb8178a9cd77276d7e1417964cbcab66703dbb7aedfd5e4297a9d8c023bacb40"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/arm-none-eabi/lib/armv6k/fpu/libstdc++.a",
+      "bytes": 6202916,
+      "sha256": "e1277ffa683ec9cb2a034dd66113a14116f13f73660c8150f91551943c28dbf7"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/arm-none-eabi/lib/armv6k/fpu/libsupc++.a",
+      "bytes": 343192,
+      "sha256": "b4221b8677b69141c851677ef900862e59f5dab489cb36f93f2b620d2186c574"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/arm-none-eabi/lib/armv6k/fpu/libm.a",
+      "bytes": 438568,
+      "sha256": "82c8f8107200462ab006fd34890faf8a7c0b2ab34f4c40f778faa63140c55fbc"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/arm-none-eabi/lib/armv6k/fpu/libc.a",
+      "bytes": 1064408,
+      "sha256": "629127a175c14a442676edd66b0d467dcb55d6ee3b9e388f94366ac2329c9de7"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/arm-none-eabi/lib/armv6k/fpu/libsysbase.a",
+      "bytes": 100380,
+      "sha256": "9ec669bab58354502dd8018000732f515e7e614eb3350d3e1f86ddf725b308ba"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.1.0/armv6k/fpu/libgcc.a",
+      "bytes": 1343978,
+      "sha256": "6d69d3013a9ed9e2a3b5551aaa54781c669fbc619d99d719022a9f72180a4bd7"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.1.0/armv6k/fpu/crtbegin.o",
+      "bytes": 2344,
+      "sha256": "31e3a292fe5e600709fd984a44906c057e477499be587d79dd451f261cecb9fd"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.1.0/armv6k/fpu/crtend.o",
+      "bytes": 976,
+      "sha256": "2a882b230bb9bbf6a15d660fea83c07707d6f63a2a62f947a020de5db4c273e4"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.1.0/armv6k/fpu/crti.o",
+      "bytes": 768,
+      "sha256": "76d41f9b593900012c9aba516c7a0667d44c38791b9f238061d0704099415bc3"
+    },
+    {
+      "path": "vendor/devkit-libs/opt/devkitpro/devkitARM/lib/gcc/arm-none-eabi/15.1.0/armv6k/fpu/crtn.o",
+      "bytes": 724,
+      "sha256": "b1c7ad535f864269478a90b556c08c3cb4ed4ccce44485e04ef3ab9bbe9b4a06"
+    }
+  ],
+  "header_tree_sha256": "c05463bc2c985740cb17a5b65726e8cc294f1c983adf80c6fbaacfe8f4e5a8eb"
+}

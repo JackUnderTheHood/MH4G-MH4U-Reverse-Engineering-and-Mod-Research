@@ -1,0 +1,7 @@
+id	project	label	sha256
+HSS001	stock	JPN program for isolated hunter tests	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+HSS002	stock	USA program for isolated hunter tests	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+HSS003	stock	EUR program for isolated hunter tests	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+HSS004	research	Hunter entry recovery and synthetic CPU probes	7159de5fb76f9d36de4b0c5cdeba4f16468d3667ba8be26415a25f7480c596f6
+HSS005	research	Offline ARM runner and memory boundaries	a11b3aac0c90b23685052f1ff5aa186b230305787256a1e1d4d32d66679028ad
+HSS006	research	Hunter entry and launch ledger	1ca0b240a76ca33b5cc8fdea0cde27146e8e93a6a31326ef942abf733cff1736

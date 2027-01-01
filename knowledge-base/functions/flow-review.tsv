@@ -1,0 +1,435 @@
+xref	source	site	recorded_target	relation	previous	finding	mode	target	alternative	entry	alternative_entry	origin	rule
+1		0x00100000	0x00100024	link	match	call	A32	0x00100024		J12-00001			prefix
+2		0x00100004	0x0010474C	link	match	call	A32	0x0010474C		J12-00105			prefix
+3		0x00100008	0x0010A100	link	match	call	A32	0x0010A100		J12-00259			prefix
+4		0x0010000C	0x001047C0	link	match	call	A32	0x001047C0		J12-00107			prefix
+5		0x00100010	0x001013B8	exchange	match	call	A32	0x001013B8		J12-00058			prefix
+6		0x00100014	0x00104718	link	match	call	A32	0x00104718		J12-00104			prefix
+7		0x00100018	0x001047A0	link	match	call	A32	0x001047A0		J12-00106			prefix
+8		0x0010001C	0x001046D0	link	match	call	A32	0x001046D0		J12-00103			prefix
+9		0x00100020	0x001046C8	jump	jump	jump	A32	0x001046C8					exit
+1167	J12-00082	0x00102C62	0x00213708	branch_if	unknown	unsupported							misaligned
+1172	J12-00082	0x00102C8A	0x0028CC90	link_if	unknown	unsupported							misaligned
+1236	J12-00087	0x001030BA	0x001E94C0	link_if	unknown	unsupported							misaligned
+1256	J12-00091	0x0010342E	0x00203434	exchange	unknown	unsupported							misaligned
+1291	J12-00097	0x00103BD2	0x00767BE8	link_if	unknown	unsupported							misaligned
+1349	J12-00100	0x00103F44	0x006C074C	exchange	different target	call	T32	0x00304574					thumb
+1350	J12-00100	0x00103F56	0x00800760	exchange	unknown	call	T32	0x00304590					thumb
+1354	J12-00100	0x00103F98	0x002007A0	exchange	different target	call	T32	0x003045A2		J12-04572			thumb
+1357	J12-00100	0x00103FB6	0x001407C0	exchange	unknown	call	T32	0x003045BA					thumb
+1365	J12-00100	0x0010415E	0x0037C1CC	link_if	unknown	unsupported							misaligned
+1367	J12-00100	0x0010418E	0x0036A1B4	branch_if	unknown	unsupported							misaligned
+1369	J12-00100	0x001041AA	0x0026A1CC	branch_if	unknown	unsupported							misaligned
+1372	J12-00100	0x0010424A	0x00D80A50	exchange	unknown	call	T32	0x003046B0					thumb
+4243	J12-00421	0x0010EC5A	0x00333584	link_if	unknown	unsupported							misaligned
+4597	J12-00504	0x00112032	0x00612038	link_if	unknown	unsupported							misaligned
+4875	J12-00524	0x00113A6A	0x004956A6	link_if	unknown	unsupported							misaligned
+4916	J12-00527	0x00113DFA	0x001D6E22	link_if	unknown	unsupported							misaligned
+5036	J12-00538	0x0011685E	0x0059CCE6	link_if	unknown	unsupported							misaligned
+5197	J12-00546	0x00118632	0x0061863A	link_if	unknown	unsupported							misaligned
+5478	J12-00566	0x0011A06A	0x0049BCA6	link_if	unknown	unsupported							misaligned
+5519	J12-00568	0x0011A3FA	0x001DD420	link_if	unknown	unsupported							misaligned
+5613	J12-00579	0x0011CE5E	0x005A32E4	link_if	unknown	unsupported							misaligned
+5733	J12-00588	0x0011EC32	0x0061EC38	link_if	unknown	unsupported							misaligned
+6012	J12-00608	0x0012066A	0x004A22A6	link_if	unknown	unsupported							misaligned
+6053	J12-00610	0x001209FA	0x001E3A20	link_if	unknown	unsupported							misaligned
+6169	J12-00621	0x0012345E	0x005A98E6	link_if	unknown	unsupported							misaligned
+7933	J12-00683	0x0012E7AC	0x001185FE	exchange	unknown	register call	A32	0x00118600				0x0012E814;0x0011EBBC	table
+7938	J12-00683	0x0012E7DC	0x0011EBFE	exchange	unknown	register call	A32	0x0011EC00				0x0012E818;0x001251BC	table
+7942	J12-00683	0x0012E808	0x00111FFE	exchange	unknown	register call	A32	0x00112000				0x0012E81C;0x001185BC	table
+45133	J12-02202	0x00219D50	0x001483C2	link	different target	call	A32	0x001483C4					suffix
+62586	J12-02963	0x00264728	0x001005BE	exchange	different target	call	A32	0x001005C0					suffix
+62588	J12-02963	0x0026476C	0x001005BE	exchange	different target	call	A32	0x001005C0					suffix
+62592	J12-02963	0x002647C0	0x001005BE	exchange	different target	call	A32	0x001005C0					suffix
+94665	J12-04200	0x002EB15E	0x003A3FE4	link_if	unknown	unsupported							misaligned
+100086	J12-04495	0x00300256	0x0034A25C	branch_if	unknown	unsupported							misaligned
+100089	J12-04495	0x003002C2	0x0041864E	branch_if	unknown	unsupported							misaligned
+100334	J12-04523	0x003013DE	0x0031F810	link_if	unknown	unsupported							misaligned
+100581	J12-04539	0x00302416	0x003C0410	link	unknown	call	T32	0x002FFA1C		J12-04483			thumb
+100639	J12-04542	0x0030267E	0x0010277C	exchange	unknown	register call	T16	0x0010277C		J12-00080		0x0030268C	optional
+100993	J12-04558	0x00303ACE	0x00B7FAD8	exchange	unknown	call	T32	0x00304114		J12-04564			thumb
+101001	J12-04558	0x00303BD2	0x003C1CD2	branch_if	unknown	unsupported							misaligned
+101003	J12-04558	0x00303C5E	0x0087FC66	exchange	unknown	call	T32	0x0030408C		J12-04563			thumb
+101071	J12-04565	0x0030419E	0x009041A4	exchange	unknown	unsupported							misaligned
+101073	J12-04565	0x003042CA	0x003002D0	exchange	unknown	call	T32	0x003048CC		J12-04575			thumb
+101075	J12-04565	0x0030432E	0x00444334	link_if	unknown	unsupported							misaligned
+101103	J12-04572	0x0030460E	0x00181E0C	exchange	unknown	call	T32	0x00102C04					thumb
+107867	J12-04853	0x003295FA	0x003E2480	link_if	unknown	unsupported							misaligned
+138199	J12-06007	0x003C9EDC	0x003508FA	link	different target	call	A32	0x003508FC					suffix
+138780	J12-06025	0x003CD30C	0x002BBFB2	link	different target	call	A32	0x002BBFB4					suffix
+154850	J12-06490	0x0045086A	0xFEF8C0F6	branch_if	unknown	unsupported							misaligned
+154852	J12-06490	0x00450872	0x00BCC1FC	branch_if	unknown	unsupported							misaligned
+154861	J12-06490	0x00450896	0x0070C09C	branch_if	unknown	unsupported							misaligned
+154873	J12-06490	0x004508C6	0x0084BF40	branch_if	unknown	unsupported							misaligned
+154875	J12-06490	0x004508CE	0x00C0BF48	branch_if	unknown	unsupported							misaligned
+154892	J12-06490	0x00450912	0x006CC240	branch_if	unknown	unsupported							misaligned
+154893	J12-06490	0x00450916	0x00A4C244	branch_if	unknown	unsupported							misaligned
+154894	J12-06490	0x0045091A	0x0094BF96	branch_if	unknown	unsupported							misaligned
+154896	J12-06490	0x00450922	0x00C4BF9C	branch_if	unknown	unsupported							misaligned
+155120	J12-06492	0x00453FF2	0x0088CA2C	link_if	unknown	unsupported							misaligned
+157649	J12-06674	0x0046579A	0x00597A24	link_if	unknown	unsupported							misaligned
+157662	J12-06675	0x00465884	0x004655DA	link	different target	call	A32	0x004655DC					suffix
+216736	J12-10339	0x0055B818	0x0055A9FC	exchange	unknown	register call	A32	0x0055AA6C	0x0055A9FC		J12-10320	0x0055B860;0x0055B864	choice
+233302	J12-11504	0x005A979C	0x005A98EE	branch_if	different target	conditional	A32	0x005A98F0					suffix
+263733	J12-12325	0x0061865A	0x0061156E	link_if	unknown	unsupported							misaligned
+263747	J12-12325	0x006186B6	0x006115CA	link_if	unknown	unsupported							misaligned
+263760	J12-12325	0x0061870E	0x0061161A	link_if	unknown	unsupported							misaligned
+263767	J12-12325	0x00618736	0x00693FC8	link_if	unknown	unsupported							misaligned
+267571	J12-12540	0x0062D8CE	0x007662E6	link_if	unknown	unsupported							misaligned
+303586	J12-14263	0x006CF35A	0xFFFCF646	branch_if	unknown	unsupported							misaligned
+303589	J12-14263	0x006CF40E	0x00136AF0	link_if	unknown	unsupported							misaligned
+340420	J12-14643	0x007662E6	0x0085F968	link_if	unknown	unsupported							misaligned
+342990	J12-14663	0x00771C62	0x0106C11E	link_if	unknown	unsupported							misaligned
+367211	J12-14924	0x007D522E	0x00195234	branch_if	unknown	unsupported							misaligned
+402568	J12-15362	0x00866C38	0x0086678A	link	different target	call	A32	0x0086678C					suffix
+402582	J12-15362	0x00866CE4	0x0086678A	link	different target	call	A32	0x0086678C					suffix
+404709	J12-15399	0x0086FBCA	0xFEAA9246	branch_if	unknown	unsupported							misaligned
+547348	J12-18932	0x00ACEDC0	0x00ACF2D4	exchange	unknown	register call	A32	0x00ACF2D4		J12-18940		0x00ACEDE0	fixed
+547350	J12-18932	0x00ACEDD0	0x00ACF2D4	exchange	unknown	register call	A32	0x00ACF2D4		J12-18940		0x00ACEDE0	fixed
+549534	J12-19069	0x00ADE264	0x0062D8BE	link	different target	call	A32	0x0062D8C0					suffix
+594019	J12-20497	0x00B99180	0x00B9915E	branch_if	different target	conditional	A32	0x00B99160					suffix
+595199	J12-20603	0x00B9F8D0	0x00B9877E	link	different target	call	A32	0x00B98780					suffix
+595200	J12-20603	0x00B9F8DC	0x00B99152	link	different target	call	A32	0x00B99154					suffix
+603815	J12-21171	0x00BCB28C	0x00BCAD1A	link	different target	call	A32	0x00BCAD1C					suffix
+688016	J12-24984	0x00D21B24	0x0010359E	exchange	different target	call	A32	0x001035A0					suffix
+688021	J12-24984	0x00D21B4C	0x0010359E	exchange	different target	call	A32	0x001035A0					suffix
+695887	J12-25135	0x00D31D64	0x0010359E	exchange	different target	call	A32	0x001035A0					suffix
+698625	J12-25212	0x00D39A68	0x0010359E	exchange	different target	call	A32	0x001035A0					suffix
+703724	J12-25283	0x00D45AE0	0x00D6D854	exchange	unknown	register call	A32	0x00D6D854		J12-25557		0x00D45C3C	slot
+703727	J12-25283	0x00D45B4C	0x00D6D854	exchange	unknown	register call	A32	0x00D6D854		J12-25557		0x00D45C3C	slot
+703728	J12-25283	0x00D45B64	0x00D6D854	exchange	unknown	register call	A32	0x00D6D854		J12-25557		0x00D45C3C	slot
+703729	J12-25283	0x00D45B7C	0x00D6D854	exchange	unknown	register call	A32	0x00D6D854		J12-25557		0x00D45C3C	slot
+703731	J12-25283	0x00D45BA4	0x00D6D854	exchange	unknown	register call	A32	0x00D6D854		J12-25557		0x00D45C3C	slot
+705501	J12-25327	0x00D4F8D0	0x00D6D854	exchange	unknown	register call	A32	0x00D6D854		J12-25557		0x00D4F98C	slot
+705505	J12-25327	0x00D4F91C	0x00D6D85C	exchange	unknown	register call	A32	0x00D6D85C		J12-25558		0x00D4F990	slot
+710125	J12-25520	0x00D66D24	0x00D69938	exchange	unknown	register call	A32	0x00D69938		J12-25528		0x00D66E90	slot
+710128	J12-25520	0x00D66D94	0x00D69938	exchange	unknown	register call	A32	0x00D69938		J12-25528		0x00D66E90	slot
+710129	J12-25520	0x00D66DAC	0x00D69938	exchange	unknown	register call	A32	0x00D69938		J12-25528		0x00D66E90	slot
+710130	J12-25520	0x00D66DC4	0x00D69938	exchange	unknown	register call	A32	0x00D69938		J12-25528		0x00D66E90	slot
+710132	J12-25520	0x00D66DF8	0x00D69938	exchange	unknown	register call	A32	0x00D69938		J12-25528		0x00D66E90	slot
+710425	J12-25524	0x00D68A60	0x00D69938	exchange	unknown	register call	A32	0x00D69938		J12-25528		0x00D68B1C	slot
+710434	J12-25524	0x00D68ADC	0x00D69940	exchange	unknown	register call	A32	0x00D69940		J12-25529		0x00D68B20	slot
+710437	J12-25524	0x00D68B0C	0x00D69940	exchange	unknown	register call	A32	0x00D69940		J12-25529		0x00D68B20	slot
+724838	J12-26232	0x00DCEDD0	0x0038EDD8	exchange	match	outside code							segment
+724844	J12-26232	0x00DCF4AE	0x014CF4B6	branch_if	unknown	outside code							segment
+724850	J12-26232	0x00DD01E4	0x02A44A60	branch_if	match	outside code							segment
+724854	J12-26232	0x00DD031E	0x00167720	link_if	unknown	outside code							segment
+724855	J12-26232	0x00DD032E	0x00DEBD62	link_if	unknown	outside code							segment
+724859	J12-26232	0x00DD0638	0x00715C04	link_if	match	outside code							segment
+724865	J12-26232	0x00DD06C6	0xFF12178A	branch_if	unknown	outside code							segment
+724867	J12-26232	0x00DD06FA	0x012B2916	branch_if	unknown	outside code							segment
+724873	J12-26232	0x00DD0792	0x00495B4C	link_if	unknown	outside code							segment
+724874	J12-26232	0x00DD07CE	0x002A0D0C	link_if	unknown	outside code							segment
+724875	J12-26232	0x00DD0860	0x0014023C	link_if	match	outside code							segment
+724894	J12-26232	0x00DD1C0E	0x00C1669C	link_if	unknown	outside code							segment
+724948	J12-26232	0x00DD5060	0x006E104C	link_if	match	outside code							segment
+724950	J12-26232	0x00DD5126	0x0241512E	branch_if	unknown	outside code							segment
+724952	J12-26232	0x00DD51DC	0x00DCD6FC	link_if	match	outside code							segment
+724956	J12-26232	0x00DD5686	0x0095568C	link_if	unknown	outside code							segment
+724958	J12-26232	0x00DD572C	0x007C83D4	link_if	match	outside code							segment
+724965	J12-26232	0x00DD5B12	0x007D5B18	link_if	unknown	outside code							segment
+724969	J12-26232	0x00DD5C80	0x00CA78EC	link_if	match	outside code							segment
+724970	J12-26232	0x00DD5D78	0x003B2C64	link_if	match	outside code							segment
+724971	J12-26232	0x00DD5E0C	0x01CD456C	branch_if	match	outside code							segment
+724976	J12-26232	0x00DD5EB8	0x01CD4618	branch_if	match	outside code							segment
+724981	J12-26232	0x00DD5F80	0x00C2EA58	branch_if	match	outside code							segment
+724986	J12-26232	0x00DD6000	0x01B0D1FC	branch_if	match	outside code							segment
+725006	J12-26232	0x00DD7F48	0x0092E274	link_if	match	outside code							segment
+725037	J12-26232	0x00DD8CD4	0x00DE38D4	link_if	match	outside code							segment
+725045	J12-26234	0x00DD93A0	0x00DD8FA8	link_if	match	outside code							segment
+725058	J12-26234	0x00DD96D6	0x00DD92DE	link_if	unknown	outside code							segment
+725127	J12-26234	0x00DDAC8C	0x00994108	link_if	match	outside code							segment
+725128	J12-26234	0x00DDAC94	0x006459D4	link_if	match	outside code							segment
+725129	J12-26234	0x00DDACC4	0xFFECBD88	branch_if	match	outside code							segment
+725131	J12-26234	0x00DDAE26	0x00BAB4EC	branch_if	unknown	outside code							segment
+725138	J12-26234	0x00DDB004	0x028E6B50	branch_if	match	outside code							segment
+725141	J12-26234	0x00DDB0C2	0x0035B0CC	link_if	unknown	outside code							segment
+725145	J12-26234	0x00DDB2C4	0xFF642C38	branch_if	match	outside code							segment
+725148	J12-26234	0x00DDB364	0x00AFA418	branch_if	match	outside code							segment
+725150	J12-26234	0x00DDB474	0x00B964D8	link_if	match	outside code							segment
+725154	J12-26234	0x00DDB57C	0x009318A8	link_if	match	outside code							segment
+725157	J12-26234	0x00DDB69A	0x0011B6A4	link_if	unknown	outside code							segment
+725161	J12-26234	0x00DDB7FC	0x005B03B0	link_if	match	outside code							segment
+725162	J12-26234	0x00DDB874	0x004F9E18	link_if	match	outside code							segment
+725163	J12-26234	0x00DDB8B0	0xFEF49860	branch_if	match	outside code							segment
+725166	J12-26234	0x00DDB9EE	0x0239B9FA	branch_if	unknown	outside code							segment
+725167	J12-26234	0x00DDBA70	0x00941BF8	branch_if	match	outside code							segment
+725168	J12-26234	0x00DDBAD8	0x005925E4	link_if	match	outside code							segment
+725169	J12-26234	0x00DDBB60	0xFF6E63BC	branch_if	match	outside code							segment
+725170	J12-26234	0x00DDBB80	0x00B3C218	link	match	outside code							segment
+725180	J12-26234	0x00DDBF86	0x002EC64C	link_if	unknown	outside code							segment
+725185	J12-26234	0x00DDC016	0x00C5C020	link_if	unknown	outside code							segment
+725186	J12-26234	0x00DDC0A0	0x0014D584	link_if	match	outside code							segment
+725190	J12-26234	0x00DDC164	0x00842914	link	match	outside code							segment
+725200	J12-26234	0x00DDC7A0	0x00795E34	branch_if	match	outside code							segment
+725202	J12-26234	0x00DDC878	0xFEFC86F4	branch_if	match	outside code							segment
+725203	J12-26234	0x00DDC8B2	0x00B5C8BC	link_if	unknown	outside code							segment
+725207	J12-26234	0x00DDC98A	0x001DC994	link_if	unknown	outside code							segment
+725216	J12-26234	0x00DDCC76	0x0169CC82	branch_if	unknown	outside code							segment
+725223	J12-26234	0x00DDD130	0x00D20B64	link_if	match	outside code							segment
+725225	J12-26234	0x00DDD1C8	0x00BD4548	link_if	match	outside code							segment
+725227	J12-26234	0x00DDD29E	0x0145D2AA	branch_if	unknown	outside code							segment
+725229	J12-26234	0x00DDD308	0xFFCF8510	branch_if	match	outside code							segment
+725230	J12-26234	0x00DDD34E	0xFFCDD35A	branch_if	unknown	outside code							segment
+725233	J12-26234	0x00DDD378	0x00AC412C	link_if	match	outside code							segment
+725238	J12-26234	0x00DDD510	0xFF1DF96C	branch_if	match	outside code							segment
+725243	J12-26234	0x00DDD73C	0x0084CADC	link	match	outside code							segment
+725245	J12-26234	0x00DDD7EC	0x00BE0F60	link_if	match	outside code							segment
+725246	J12-26234	0x00DDD80C	0x00BE7034	exchange	match	outside code							segment
+725248	J12-26234	0x00DDD8E4	0x00590410	link_if	match	outside code							segment
+725251	J12-26234	0x00DDD980	0x0016AB78	link_if	match	outside code							segment
+725256	J12-26234	0x00DDDB82	0x0091DB8C	link_if	unknown	outside code							segment
+725260	J12-26234	0x00DDDC1A	0x001DDC24	link_if	unknown	outside code							segment
+725263	J12-26234	0x00DDDC72	0x00CDDC7C	link_if	unknown	outside code							segment
+725268	J12-26234	0x00DDDDE4	0x00D43020	exchange	different target	outside code							segment
+725273	J12-26234	0x00DDDEE2	0x0081DEEC	link_if	unknown	outside code							segment
+725282	J12-26234	0x00DDE0DA	0xFEF5E0E6	branch_if	unknown	outside code							segment
+725283	J12-26234	0x00DDE10A	0x0041E114	link_if	unknown	outside code							segment
+725286	J12-26234	0x00DDE1FE	0x00C1E208	exchange	unknown	outside code							segment
+725293	J12-26234	0x00DDE5E0	0x00D16A00	link_if	match	outside code							segment
+725294	J12-26234	0x00DDE774	0x0216CBFC	branch_if	match	outside code							segment
+725295	J12-26234	0x00DDE814	0x00C5A230	link_if	match	outside code							segment
+725309	J12-26234	0x00DDEE4C	0x00838D4C	link_if	match	outside code							segment
+725313	J12-26234	0x00DDEF8C	0x00B922B4	link_if	match	outside code							segment
+725315	J12-26234	0x00DDEFF4	0x004841F8	link_if	match	outside code							segment
+725326	J12-26234	0x00DDF69A	0x005AFD60	link_if	unknown	outside code							segment
+725327	J12-26234	0x00DDF708	0xFF483C08	branch_if	match	outside code							segment
+725329	J12-26234	0x00DDF728	0x007DEC9C	link_if	match	outside code							segment
+725333	J12-26234	0x00DDF820	0x003BE20C	link_if	match	outside code							segment
+725335	J12-26234	0x00DDF9A0	0x00617C1C	link_if	match	outside code							segment
+725337	J12-26234	0x00DDFA0A	0x00C1FA14	branch_if	unknown	outside code							segment
+725341	J12-26234	0x00DDFADA	0x0025FAE4	branch_if	unknown	outside code							segment
+725349	J12-26234	0x00DDFCF0	0x00F694F4	branch_if	match	outside code							segment
+725350	J12-26234	0x00DDFDD0	0x00510D80	link_if	match	outside code							segment
+725353	J12-26234	0x00DDFF68	0x02CF3C30	branch_if	match	outside code							segment
+725356	J12-26234	0x00DE0156	0x006E0160	link_if	unknown	outside code							segment
+725359	J12-26234	0x00DE02A0	0xFFF08D30	branch_if	match	outside code							segment
+725361	J12-26234	0x00DE0388	0xFF4FA0E8	branch_if	match	outside code							segment
+725370	J12-26234	0x00DE067A	0x01060686	branch_if	unknown	outside code							segment
+725386	J12-26234	0x00DE0A06	0xFF760A12	branch_if	unknown	outside code							segment
+725387	J12-26234	0x00DE0A0E	0xFF720A1A	branch_if	unknown	outside code							segment
+725393	J12-26234	0x00DE0B80	0x00D85018	link_if	match	outside code							segment
+725399	J12-26234	0x00DE0D50	0xFFB0F878	branch_if	match	outside code							segment
+725405	J12-26234	0x00DE0E98	0x006C64E4	link_if	match	outside code							segment
+725410	J12-26234	0x00DE112E	0x00561138	link_if	unknown	outside code							segment
+725413	J12-26234	0x00DE1166	0x00CA1174	exchange	unknown	outside code							segment
+725415	J12-26234	0x00DE1186	0x003A1190	branch_if	unknown	outside code							segment
+725418	J12-26234	0x00DE1344	0x00205920	link_if	match	outside code							segment
+725423	J12-26234	0x00DE14B8	0x00A12498	link	match	outside code							segment
+725431	J12-26234	0x00DE1748	0x002F07DC	link_if	match	outside code							segment
+725432	J12-26234	0x00DE1780	0x00C2240C	link_if	match	outside code							segment
+725434	J12-26234	0x00DE18B8	0xFF489498	branch_if	match	outside code							segment
+725435	J12-26234	0x00DE18F8	0x007147AC	link_if	match	outside code							segment
+725438	J12-26234	0x00DE1978	0xFF168F48	branch_if	match	outside code							segment
+725446	J12-26234	0x00DE1B3A	0x00AE1B48	exchange	unknown	outside code							segment
+725458	J12-26234	0x00DE1F1C	0x0054E5B0	link_if	match	outside code							segment
+725464	J12-26234	0x00DE21FE	0x00122208	link_if	unknown	outside code							segment
+725468	J12-26234	0x00DE23B0	0xFF00D6E8	branch_if	match	outside code							segment
+725471	J12-26234	0x00DE23F6	0x001E2400	link_if	unknown	outside code							segment
+725472	J12-26234	0x00DE2480	0x00662B1C	exchange	match	outside code							segment
+725477	J12-26234	0x00DE253C	0x0053ED1C	exchange	different target	outside code							segment
+725478	J12-26234	0x00DE25BC	0x0034C2A4	branch_if	match	outside code							segment
+725480	J12-26234	0x00DE2682	0x00362690	exchange	unknown	outside code							segment
+725481	J12-26234	0x00DE26E4	0x007B5C0C	link_if	match	outside code							segment
+725485	J12-26234	0x00DE287C	0x0074BDB8	link_if	match	outside code							segment
+725486	J12-26234	0x00DE28E4	0x00509E2C	link_if	match	outside code							segment
+725492	J12-26234	0x00DE2C48	0x00501A64	branch_if	match	outside code							segment
+725498	J12-26234	0x00DE2D78	0x00C57A2C	link_if	match	outside code							segment
+725500	J12-26234	0x00DE2E60	0x00BF0C9C	link_if	match	outside code							segment
+725504	J12-26234	0x00DE2F88	0x0023BDB4	branch_if	match	outside code							segment
+725505	J12-26234	0x00DE2FD6	0x001E2FE0	link_if	unknown	outside code							segment
+725506	J12-26234	0x00DE3028	0xFEF9BFFC	branch_if	match	outside code							segment
+725507	J12-26234	0x00DE30A2	0x002A30AC	link_if	unknown	outside code							segment
+725508	J12-26234	0x00DE30AA	0x005230B4	link_if	unknown	outside code							segment
+725514	J12-26234	0x00DE333C	0x0103BEC4	branch_if	match	outside code							segment
+725515	J12-26234	0x00DE336C	0x00CDD63C	branch_if	match	outside code							segment
+725517	J12-26234	0x00DE33CC	0x00CC7BA0	exchange	match	outside code							segment
+725521	J12-26234	0x00DE34FC	0x005158DC	link_if	match	outside code							segment
+725522	J12-26234	0x00DE3522	0xFEF2352E	branch_if	unknown	outside code							segment
+725525	J12-26234	0x00DE3670	0x00EC7920	branch_if	match	outside code							segment
+725527	J12-26234	0x00DE36E6	0x003E36F0	link_if	unknown	outside code							segment
+725539	J12-26235	0x00DE3B7E	0x027A3B8A	branch_if	unknown	outside code							segment
+725540	J12-26235	0x00DE3B8E	0x006A3B98	branch_if	unknown	outside code							segment
+725542	J12-26235	0x00DE3CC8	0x00BE39A4	branch_if	match	outside code							segment
+725544	J12-26235	0x00DE3DBA	0x00D23DC4	link_if	unknown	outside code							segment
+725545	J12-26235	0x00DE3DF4	0x02CE0C50	branch_if	match	outside code							segment
+725549	J12-26235	0x00DE3E62	0x00D23E6C	link_if	unknown	outside code							segment
+725554	J12-26235	0x00DE3F1C	0xFF2688A8	branch_if	match	outside code							segment
+725556	J12-26235	0x00DE3F8C	0x003D1514	branch_if	match	outside code							segment
+725558	J12-26235	0x00DE40D2	0xFF7A40DE	branch_if	unknown	outside code							segment
+725563	J12-26235	0x00DE4386	0x00BA4390	link_if	unknown	outside code							segment
+725576	J12-26235	0x00DE48B6	0x007E48C0	link_if	unknown	outside code							segment
+725577	J12-26235	0x00DE48D6	0xFEF648E2	branch_if	unknown	outside code							segment
+725579	J12-26235	0x00DE49E4	0x0098E2A4	link_if	match	outside code							segment
+725584	J12-26235	0x00DE4B6C	0x00D4EF0C	exchange	different target	outside code							segment
+725593	J12-26235	0x00DE4CD2	0x00B64CDC	link_if	unknown	outside code							segment
+725596	J12-26235	0x00DE4D68	0x003FAC40	link_if	match	outside code							segment
+725599	J12-26235	0x00DE4FE4	0x00B6F05C	link_if	match	outside code							segment
+725603	J12-26235	0x00DE51FC	0x00252580	link_if	match	outside code							segment
+725610	J12-26235	0x00DE5318	0x00B374F8	link_if	match	outside code							segment
+725618	J12-26235	0x00DE5720	0x0036B088	link_if	match	outside code							segment
+725625	J12-26235	0x00DE5958	0x003C4344	link_if	match	outside code							segment
+725628	J12-26235	0x00DE5AE2	0x01925AEE	branch_if	unknown	outside code							segment
+725639	J12-26235	0x00DE5E54	0x00172F7C	link_if	match	outside code							segment
+725640	J12-26235	0x00DE5EC4	0x0054E598	link_if	match	outside code							segment
+725653	J12-26235	0x00DE6372	0x005B7F84	link_if	unknown	outside code							segment
+725658	J12-26235	0x00DE6442	0x0057339C	link_if	unknown	outside code							segment
+725661	J12-26235	0x00DE64A2	0x008BEA9C	link_if	unknown	outside code							segment
+725663	J12-26235	0x00DE64EC	0x002A867C	link_if	match	outside code							segment
+725666	J12-26235	0x00DE651A	0xFF46651E	branch_if	unknown	outside code							segment
+725667	J12-26235	0x00DE651E	0xFF444686	branch_if	unknown	outside code							segment
+725668	J12-26235	0x00DE6522	0xFF44468A	branch_if	unknown	outside code							segment
+725669	J12-26235	0x00DE6526	0xFF44468E	branch_if	unknown	outside code							segment
+725679	J12-26235	0x00DE66FC	0xFF32ECF4	branch_if	match	outside code							segment
+725681	J12-26235	0x00DE6738	0x01478C3C	branch_if	match	outside code							segment
+725682	J12-26235	0x00DE6798	0x00CAB624	link	match	outside code							segment
+725684	J12-26235	0x00DE681E	0x007D03FC	link_if	unknown	outside code							segment
+725688	J12-26235	0x00DE68A8	0x0050D4E0	link_if	match	outside code							segment
+725692	J12-26235	0x00DE6948	0x0076B5EC	link_if	match	outside code							segment
+725694	J12-26235	0x00DE6A10	0x00AAF640	branch_if	match	outside code							segment
+725729	J12-26235	0x00DE8EDA	0x00DF6682	link_if	unknown	outside code							segment
+725730	J12-26235	0x00DE8EE4	0x00DF668C	link_if	match	outside code							segment
+725744	J12-26235	0x00DE91C8	0x00DF6970	link_if	match	outside code							segment
+725749	J12-26235	0x00DE927C	0x00DF6A24	link_if	match	outside code							segment
+725787	J12-26236	0x00DEFDB0	0x009DC9AC	exchange	different target	outside code							segment
+725793	J12-26236	0x00DF0DFE	0x003C1B10	link_if	unknown	outside code							segment
+725794	J12-26236	0x00DF0E0E	0x003C1B90	link_if	unknown	outside code							segment
+725798	J12-26236	0x00DF0E52	0x01322352	branch_if	unknown	outside code							segment
+725867	J12-26236	0x00DF3252	0x00DF325A	link_if	unknown	outside code							segment
+725868	J12-26237	0x00DF3342	0x00DF334A	branch_if	unknown	outside code							segment
+725869	J12-26237	0x00DF3352	0x00DF335A	link_if	unknown	outside code							segment
+725871	J12-26238	0x00DF3452	0x00DF345A	link_if	unknown	outside code							segment
+725872	J12-26239	0x00DF3542	0x00DF354A	branch_if	unknown	outside code							segment
+725873	J12-26239	0x00DF3552	0x00DF355A	link_if	unknown	outside code							segment
+725877	J12-26240	0x00DF3D32	0xFEE33D3A	branch_if	unknown	outside code							segment
+725878	J12-26240	0x00DF3F52	0xFEE33F5A	branch_if	unknown	outside code							segment
+725884	J12-26240	0x00DF44A2	0xFEE744AA	branch_if	unknown	outside code							segment
+725885	J12-26240	0x00DF5156	0x00176044	branch_if	unknown	outside code							segment
+725886	J12-26240	0x00DF5166	0x00176058	link_if	unknown	outside code							segment
+725894	J12-26240	0x00DF52F6	0x001F6364	branch_if	unknown	outside code							segment
+725895	J12-26240	0x00DF5306	0x001F6378	link_if	unknown	outside code							segment
+725899	J12-26240	0x00DF5506	0x001F65F4	branch_if	unknown	outside code							segment
+725900	J12-26240	0x00DF5516	0x001F6608	link_if	unknown	outside code							segment
+725904	J12-26240	0x00DF5616	0x00236748	link_if	unknown	outside code							segment
+725906	J12-26240	0x00DF5812	0xFEEF581A	branch_if	unknown	outside code							segment
+725919	J12-26240	0x00DF5EB4	0x00B624DC	link_if	match	outside code							segment
+725922	J12-26240	0x00DF6142	0xFEFF614A	branch_if	unknown	outside code							segment
+725923	J12-26240	0x00DF61E6	0x00709C40	branch_if	unknown	outside code							segment
+725924	J12-26240	0x00DF61F6	0x00709C90	branch_if	unknown	outside code							segment
+725933	J12-26242	0x00DF67A6	0x0074E384	link_if	unknown	outside code							segment
+725937	J12-26244	0x00DF6B26	0x0070A6E4	link_if	unknown	outside code							segment
+725940	J12-26244	0x00DF6BB6	0x0074D6C0	link_if	unknown	outside code							segment
+725941	J12-26244	0x00DF6BF6	0x00790618	branch_if	unknown	outside code							segment
+725944	J12-26244	0x00DF6D02	0xFF036D0A	branch_if	unknown	outside code							segment
+725947	J12-26244	0x00DF6DF6	0x008189F4	link_if	unknown	outside code							segment
+725950	J12-26244	0x00DF7116	0x00818C80	link_if	unknown	outside code							segment
+725951	J12-26244	0x00DF7146	0x00818C84	link_if	unknown	outside code							segment
+725953	J12-26244	0x00DF7176	0x0074CB98	branch_if	unknown	outside code							segment
+725954	J12-26244	0x00DF7196	0x0074ECE8	link_if	unknown	outside code							segment
+725955	J12-26244	0x00DF71A6	0x0078FD30	link_if	unknown	outside code							segment
+725959	J12-26244	0x00DF7486	0x007D5F98	link_if	unknown	outside code							segment
+725960	J12-26244	0x00DF74C2	0xFF0774CA	branch_if	unknown	outside code							segment
+725961	J12-26244	0x00DF7584	0x002A0FB4	link_if	match	outside code							segment
+725968	J12-26244	0x00DF7C14	0x0118C648	branch_if	match	outside code							segment
+725979	J12-26245	0x00DF8556	0x007D50B8	link_if	unknown	outside code							segment
+725981	J12-26245	0x00DF8586	0x00819124	link_if	unknown	outside code							segment
+725982	J12-26245	0x00DF8596	0x0081C058	branch_if	unknown	outside code							segment
+725984	J12-26245	0x00DF8634	0x002F5C68	link_if	match	outside code							segment
+725988	J12-26245	0x00DF8786	0x0074D354	link_if	unknown	outside code							segment
+725989	J12-26245	0x00DF87D6	0x0081C310	link_if	unknown	outside code							segment
+725998	J12-26245	0x00DF8DB4	0x012E53EC	branch_if	match	outside code							segment
+725999	J12-26245	0x00DF8E96	0x0081BA84	link_if	unknown	outside code							segment
+726011	J12-26245	0x00DF9684	0x0041A0C0	branch_if	match	outside code							segment
+726013	J12-26245	0x00DF97B6	0x00861304	link_if	unknown	outside code							segment
+726014	J12-26245	0x00DF9802	0xFF13980A	branch_if	unknown	outside code							segment
+726015	J12-26245	0x00DF9824	0xFF820A60	branch_if	match	outside code							segment
+726021	J12-26245	0x00DF9E46	0x00792A24	link_if	unknown	outside code							segment
+726022	J12-26245	0x00DF9EC4	0x0038C504	link_if	match	outside code							segment
+726025	J12-26245	0x00DF9FE6	0x007D99F4	branch_if	unknown	outside code							segment
+726026	J12-26245	0x00DF9FF6	0x0081BA50	branch_if	unknown	outside code							segment
+726027	J12-26245	0x00DFA076	0x0070DBD0	link_if	unknown	outside code							segment
+726029	J12-26245	0x00DFA086	0x0070DBDC	link_if	unknown	outside code							segment
+726033	J12-26245	0x00DFA0F6	0x0074FC68	link_if	unknown	outside code							segment
+726043	J12-26245	0x00DFA3C2	0xFF17A3CA	branch_if	unknown	outside code							segment
+726046	J12-26245	0x00DFA5B6	0x007510E0	link_if	unknown	outside code							segment
+726047	J12-26245	0x00DFA5C2	0xFF17A5CA	branch_if	unknown	outside code							segment
+726048	J12-26245	0x00DFA644	0x0062B084	link_if	match	outside code							segment
+726049	J12-26245	0x00DFA766	0x0081E294	link_if	unknown	outside code							segment
+726053	J12-26245	0x00DFA974	0x00DF7FB4	link_if	match	outside code							segment
+726057	J12-26245	0x00DFAB66	0x00860684	link_if	unknown	outside code							segment
+726058	J12-26245	0x00DFAB86	0x0070E68C	link_if	unknown	outside code							segment
+726070	J12-26245	0x00DFAFD6	0x0074FB50	link_if	unknown	outside code							segment
+726072	J12-26245	0x00DFB0D6	0x00752AEC	branch_if	unknown	outside code							segment
+726073	J12-26245	0x00DFB0E6	0x00752B14	branch_if	unknown	outside code							segment
+726074	J12-26245	0x00DFB0F6	0x00752C7C	link_if	unknown	outside code							segment
+726075	J12-26245	0x00DFB182	0xFF1BB18A	branch_if	unknown	outside code							segment
+726085	J12-26245	0x00DFB3F6	0x00860E6C	branch_if	unknown	outside code							segment
+726094	J12-26245	0x00DFB826	0x0081F2D8	branch_if	unknown	outside code							segment
+726096	J12-26245	0x00DFB876	0x0070F364	branch_if	unknown	outside code							segment
+726097	J12-26245	0x00DFB886	0x0070F390	link_if	unknown	outside code							segment
+726100	J12-26245	0x00DFB956	0x0081E498	link_if	unknown	outside code							segment
+726101	J12-26245	0x00DFB986	0x00751558	link_if	unknown	outside code							segment
+726103	J12-26245	0x00DFBA96	0x008614D8	branch_if	unknown	outside code							segment
+726104	J12-26245	0x00DFBAB4	0xFFF200FC	branch_if	match	outside code							segment
+726105	J12-26245	0x00DFBB16	0x00861688	link_if	unknown	outside code							segment
+726106	J12-26245	0x00DFBB42	0xFF1FBB4A	branch_if	unknown	outside code							segment
+726107	J12-26245	0x00DFBB76	0x0086167C	link_if	unknown	outside code							segment
+726108	J12-26245	0x00DFBBB4	0x00C241FC	link_if	match	outside code							segment
+726112	J12-26245	0x00DFBD16	0x007D9888	link_if	unknown	outside code							segment
+726116	J12-26245	0x00DFBE16	0x00861908	branch_if	unknown	outside code							segment
+726120	J12-26245	0x00DFBFF6	0x0070FB60	link_if	unknown	outside code							segment
+726124	J12-26245	0x00DFC336	0x00795F34	link_if	unknown	outside code							segment
+726125	J12-26245	0x00DFC346	0x00795F40	link_if	unknown	outside code							segment
+726126	J12-26245	0x00DFC366	0x007D8ED0	link_if	unknown	outside code							segment
+726128	J12-26245	0x00DFC5E6	0x00710010	branch_if	unknown	outside code							segment
+726130	J12-26245	0x00DFC606	0x007DA1EC	link_if	unknown	outside code							segment
+726134	J12-26245	0x00DFC902	0xFF23C90A	branch_if	unknown	outside code							segment
+726136	J12-26245	0x00DFCA14	0x0182F860	branch_if	match	outside code							segment
+726137	J12-26245	0x00DFCA44	0x00DB0490	link_if	match	outside code							segment
+726138	J12-26245	0x00DFCAC6	0x007966C8	link_if	unknown	outside code							segment
+726139	J12-26245	0x00DFCB16	0x0081D66C	link_if	unknown	outside code							segment
+726140	J12-26245	0x00DFCB66	0x00862594	branch_if	unknown	outside code							segment
+726141	J12-26245	0x00DFCB76	0x008646E8	link_if	unknown	outside code							segment
+726142	J12-26245	0x00DFCB96	0x00710728	link_if	unknown	outside code							segment
+726145	J12-26245	0x00DFCD16	0x0081E8FC	link_if	unknown	outside code							segment
+726149	J12-26245	0x00DFCE66	0x00795980	link_if	unknown	outside code							segment
+726150	J12-26245	0x00DFCEE6	0x007DBAA8	link_if	unknown	outside code							segment
+726151	J12-26245	0x00DFCF36	0x0081EA68	link_if	unknown	outside code							segment
+726153	J12-26245	0x00DFCF66	0x00752AF8	link_if	unknown	outside code							segment
+726154	J12-26245	0x00DFCFA6	0x00796A04	branch_if	unknown	outside code							segment
+726157	J12-26245	0x00DFCFE6	0x0081FB0A	link_if	unknown	outside code							segment
+726161	J12-26245	0x00DFD166	0x00753CF0	link_if	unknown	outside code							segment
+726162	J12-26245	0x00DFD196	0x00710D64	link_if	unknown	outside code							segment
+726166	J12-26245	0x00DFD246	0x00861E18	link_if	unknown	outside code							segment
+726167	J12-26245	0x00DFD296	0x0081DE38	link_if	unknown	outside code							segment
+726168	J12-26245	0x00DFD336	0x00754D40	branch_if	unknown	outside code							segment
+726169	J12-26245	0x00DFD3A6	0x00796E34	branch_if	unknown	outside code							segment
+726172	J12-26245	0x00DFD456	0x0081FFCC	link_if	unknown	outside code							segment
+726178	J12-26245	0x00DFDE82	0xFF2BDE8A	branch_if	unknown	outside code							segment
+726180	J12-26245	0x00DFDF94	0x01A28DE8	branch_if	match	outside code							segment
+726181	J12-26245	0x00DFE046	0x007DCBE0	link_if	unknown	outside code							segment
+726182	J12-26245	0x00DFE124	0x0072F378	link_if	match	outside code							segment
+726183	J12-26245	0x00DFE134	0x002AF788	link_if	match	outside code							segment
+726188	J12-26245	0x00DFE2A6	0x00797DC8	link_if	unknown	outside code							segment
+726190	J12-26245	0x00DFE3D6	0x00863F68	link_if	unknown	outside code							segment
+726191	J12-26245	0x00DFE4E6	0x007120D8	link_if	unknown	outside code							segment
+726195	J12-26245	0x00DFE806	0x007DC318	link_if	unknown	outside code							segment
+726197	J12-26245	0x00DFE8C6	0x007DB4C0	link_if	unknown	outside code							segment
+726199	J12-26245	0x00DFE996	0x007974D0	link_if	unknown	outside code							segment
+726200	J12-26245	0x00DFEA26	0x007985A0	link_if	unknown	outside code							segment
+726201	J12-26245	0x00DFEA42	0xFF2FEA4A	branch_if	unknown	outside code							segment
+726203	J12-26245	0x00DFEA86	0x00866524	branch_if	unknown	outside code							segment
+726205	J12-26245	0x00DFEB96	0x00865744	link_if	unknown	outside code							segment
+726207	J12-26245	0x00DFEE42	0xFF2FEE4A	branch_if	unknown	outside code							segment
+726208	J12-26245	0x00DFEE76	0x00756898	branch_if	unknown	outside code							segment
+726209	J12-26245	0x00DFEEE4	0x0033813C	link_if	match	outside code							segment
+726212	J12-26245	0x00DFF034	0x0043D68C	link_if	match	outside code							segment
+726213	J12-26245	0x00DFF0C6	0x00865C80	link_if	unknown	outside code							segment
+726218	J12-26245	0x00DFF2C6	0x00863E94	link_if	unknown	outside code							segment
+726219	J12-26245	0x00DFF2E6	0x00820EA0	link_if	unknown	outside code							segment
+726221	J12-26245	0x00DFF3F4	0x0011D650	link_if	match	outside code							segment
+726223	J12-26245	0x00DFF426	0x00756E9C	branch_if	unknown	outside code							segment
+726228	J12-26245	0x00DFFA36	0x008645E4	link_if	unknown	outside code							segment
+726230	J12-26245	0x00DFFAF6	0x007995B4	branch_if	unknown	outside code							segment
+726235	J12-26245	0x00DFFDF6	0x007998CC	branch_if	unknown	outside code							segment
+726237	J12-26245	0x00DFFF86	0x00754A98	link_if	unknown	outside code							segment

@@ -1,0 +1,1255 @@
+method	class_name	group_size	jpn	usa	eur	support	dc_table	dc_line	dc_mode	dc_eur_line
+factory	sAppSaveData	1	0x002A84A8	0x002AF678	0x002AF678	interval only	absent			16
+factory	nYuv::RgbBuffer	1	0x00598D90	0x005AFA6C	0x005AFA94	interval only	absent			60
+factory	nYuv::YuvBuffer	1	0x00598FA0	0x005AFC7C	0x005AFCA4	interval only	absent			60
+factory	sCec::InformationThread	1	0x0059CB20	0x005B50C0	0x005B50E8	interval only	absent			60
+factory	sCec	1	0x0059CCCC	0x005B526C	0x005B5294	interval only	absent			60
+factory	sLtHID::CameraThread	1	0x0067C738	0x0069316C	0x006931A0	interval only	absent			61
+factory	sLtHID::YuvEncodeThread	1	0x0067CF1C	0x00693950	0x00693984	interval only	absent			61
+factory	nApplet::HomeButton	1	0x00ABCE14	0x00AD3F60	0x00AD3FB4	interval only	absent			73
+factory	nApplet::Sleep	1	0x00ABD970	0x00AD4ABC	0x00AD4B10	interval only	absent			73
+factory	nApplet::ECommerce	1	0x00AC3914	0x00ADAA60	0x00ADAAB4	interval only	absent			73
+factory	sDaemon	1	0x00ADB184	0x00AF2200	0x00AF2250	interval only	absent			74
+factory	sSaveData::ExtBannerFile	1	0x00BFD878	0x00C1849C	0x00C184EC	interval only	absent			75
+factory	sSaveData	1	0x00BFFB44	0x00C1A720	0x00C1A770	interval only	absent			75
+factory	MtGeometry	1	0x00CAF2F4	0x00CCA39C	0x00CCA3EC	interval only	absent			79
+factory	nCollision::cAllocaterIntermediate	1	0x00CB4370	0x00CCF568	0x00CCF5B8	interval only	absent			79
+factory	rCnsTinyIK	1	0x00CB4720	0x00CCF918	0x00CCF968	main and interval	main	27792	arm	79
+factory	rCollision	1	0x00CB4780	0x00CCF978	0x00CCF9C8	main and interval	main	27793	arm	79
+factory	rEmSetData	1	0x00CB4840	0x00CCFA38	0x00CCFA88	main and interval	main	27794	arm	79
+factory	rEnemyData	1	0x00CB48BC	0x00CCFAB4	0x00CCFB04	main and interval	main	27795	arm	79
+factory	rGeometry2::cGeometry	1	0x00CB4A90	0x00CCFC88	0x00CCFCD8	main and interval	main	27802	arm	79
+factory	rGrassWind	1	0x00CB4BE8	0x00CCFDE0	0x00CCFE30	main and interval	main	27804	arm	79
+factory	rGrassWind::cParamSet	1	0x00CB4C9C	0x00CCFE94	0x00CCFEE4	main and interval	main	27805	arm	79
+factory	sBlackList	1	0x00CB4EF0	0x00CD00E8	0x00CD0138	main and interval	main	27810	arm	79
+factory	uGrassWind	1	0x00CBAAF8	0x00CD5CF0	0x00CD5D40	interval only	absent			79
+factory	MtAllocator	1	0x00CBB1F0	0x00CD63E8	0x00CD6438	interval only	absent			79
+factory	aDLContents	1	0x00CBB870	0x00CD6A68	0x00CD6AB8	interval only	absent			79
+factory	rConstraint	1	0x00CBBFD8	0x00CD7394	0x00CD73E4	interval only	absent			79
+factory	rDynamicSbc	1	0x00CBC0FC	0x00CD74B8	0x00CD7508	main and interval	main	27955	arm	79
+factory	rECPackData	1	0x00CBC1B4	0x00CD7570	0x00CD75C0	main and interval	main	27956	arm	79
+factory	rEffectAnim	1	0x00CBC230	0x00CD75EC	0x00CD763C	main and interval	main	27957	arm	79
+factory	rEnemyAtari	1	0x00CBC474	0x00CD7830	0x00CD7880	main and interval	main	27962	arm	79
+factory	rItemPopSet	1	0x00CBC4F0	0x00CD79DC	0x00CD7A2C	main and interval	main	27966	arm	79
+factory	sNetControl	1	0x00CBC740	0x00CD7C2C	0x00CD7C7C	main and interval	main	27971	arm	79
+factory	uBaseEffect	1	0x00CBCEA0	0x00CD838C	0x00CD83DC	interval only	absent			79
+factory	uConstraint	1	0x00CBD20C	0x00CD86F8	0x00CD8748	interval only	absent			79
+factory	MtGeomConvex	1	0x00CBDE44	0x00CD9330	0x00CD9380	interval only	absent			79
+factory	rEnemyDtBase	1	0x00CBE5BC	0x00CDA648	0x00CDA698	main and interval	main	28021	arm	79
+factory	rEnemyDtTune	1	0x00CBE66C	0x00CDA6F8	0x00CDA748	main and interval	main	28022	arm	79
+factory	rItemPopList	1	0x00CBE6EC	0x00CDA7FC	0x00CDA84C	main and interval	main	28024	arm	79
+factory	rLayoutAnime	1	0x00CBE780	0x00CDA890	0x00CDA8E0	main and interval	main	28025	arm	79
+factory	rMovieOnDisk	1	0x00CBECD0	0x00CDADE0	0x00CDAE30	main and interval	main	28032	arm	79
+factory	uEmCnsMatrix	1	0x00CBF198	0x00CDB22C	0x00CDB27C	interval only	absent			79
+factory	uGrassEffect	1	0x00CBF1A8	0x00CDB23C	0x00CDB28C	interval only	absent			79
+factory	uMultiFilter	1	0x00CBF6E0	0x00CDB774	0x00CDB7C4	interval only	absent			79
+factory	MtDtiSelecter	1	0x00CBF9A0	0x00CDBA34	0x00CDBA84	main and interval	main	28057	arm	79
+factory	rCollisionObj::cPartsData	1	0x00CC0C68	0x00CDCCFC	0x00CDCD4C	main and interval	main	28083	arm	79
+factory	rQuestInfoTbl	1	0x00CC0D8C	0x00CDCE20	0x00CDCE70	main and interval	main	28085	arm	79
+factory	rStageInfoSet::SICylinder	1	0x00CC0E08	0x00CDCE9C	0x00CDCEEC	main and interval	main	28086	arm	79
+factory	rStageInfoSet::SISphere	1	0x00CC0F68	0x00CDCFFC	0x00CDD04C	main and interval	main	28089	arm	79
+factory	MtCtrAllocator	1	0x00CC21E4	0x00CDE458	0x00CDE4A8	interval only	absent			79
+factory	rEventActorTbl	1	0x00CC3390	0x00CDF8F8	0x00CDF948	main and interval	main	28155	arm	79
+factory	rGrass2Setting	1	0x00CC3420	0x00CDF988	0x00CDF9D8	main and interval	main	28156	arm	79
+factory	rLtSoundSource	1	0x00CC3824	0x00CDFD8C	0x00CDFDDC	interval only	absent			79
+factory	rSoundSequence	1	0x00CC3BF0	0x00CE0158	0x00CE01A8	main and interval	main	28171	arm	79
+factory	rSwkbdSubGroup	1	0x00CC3DD8	0x00CE0340	0x00CE0390	main and interval	main	28175	arm	79
+factory	sLtGpuParticle	1	0x00CC3E54	0x00CE03BC	0x00CE040C	main and interval	main	28176	arm	79
+factory	uGeometry2Base	1	0x00CC41CC	0x00CE0734	0x00CE0784	interval only	absent			79
+factory	MtCollisionUtil::MtArrayElement	1	0x00CC543C	0x00CE19A4	0x00CE19F4	interval only	absent			79
+factory	rEnemyDtBaseBui	1	0x00CC615C	0x00CE2808	0x00CE2858	main and interval	main	28236	arm	79
+factory	rEnemyDtBaseEtc	1	0x00CC61F8	0x00CE28A4	0x00CE28F4	main and interval	main	28237	arm	79
+factory	rEnemyDtBaseMap	1	0x00CC6258	0x00CE2904	0x00CE2954	main and interval	main	28238	arm	79
+factory	rEnemyDtBasePos	1	0x00CC62EC	0x00CE2998	0x00CE29E8	main and interval	main	28239	arm	79
+factory	rMHSoundEmitter	1	0x00CC65F0	0x00CE2C9C	0x00CE2CEC	main and interval	main	28244	arm	79
+factory	rMhMotionEffect::cMhMotionEffectData	1	0x00CC6668	0x00CE2D14	0x00CE2D64	main and interval	main	28245	arm	79
+factory	uCnsJointOffset	1	0x00CC676C	0x00CE2E18	0x00CE2E68	main and interval	main	28247	arm	79
+factory	uSwkbdSceneBase	1	0x00CC6A80	0x00CE312C	0x00CE317C	interval only	absent			79
+factory	cParticleManager	1	0x00CC6FA8	0x00CE3654	0x00CE36A4	interval only	absent			79
+factory	rLayoutAnimeList	1	0x00CC72E8	0x00CE3994	0x00CE39E4	main and interval	main	28265	arm	79
+factory	rMHSoundSequence	1	0x00CC7364	0x00CE3A10	0x00CE3A60	main and interval	main	28266	arm	79
+factory	rSoundSequenceSe::SequenceSe	1	0x00CC73E4	0x00CE3A90	0x00CE3AE0	main and interval	main	28267	arm	79
+factory	rStageCameraData	1	0x00CC7584	0x00CE3C30	0x00CE3C80	main and interval	main	28270	arm	79
+factory	uCrossFadeFilter	1	0x00CC75FC	0x00CE3CA8	0x00CE3CF8	main and interval	main	28271	arm	79
+factory	uScrollCollision	1	0x00CC7A2C	0x00CE40D8	0x00CE4128	interval only	absent			79
+factory	rSoundAttributeSe::cSoundAttributeSeData	1	0x00CC8B24	0x00CE5334	0x00CE5384	main and interval	main	28308	arm	79
+factory	rSoundSimpleCurve	1	0x00CC8C44	0x00CE5454	0x00CE54A4	main and interval	main	28310	arm	79
+factory	rSoundSimpleCurve::Element	1	0x00CC8D70	0x00CE5580	0x00CE55D0	main and interval	main	28311	arm	79
+factory	uSwkbdDialogScene	1	0x00CC90B0	0x00CE58C0	0x00CE5910	interval only	absent			79
+factory	cParticleGenerator	1	0x00CC9DE4	0x00CE66E0	0x00CE6730	interval only	absent			79
+factory	uGeometry2Collider::cContactInfo	1	0x00CCA064	0x00CE6960	0x00CE69B0	main and interval	main	28335	arm	79
+factory	uSwkbdKeySceneBase	1	0x00CCA52C	0x00CE6E28	0x00CE6E78	interval only	absent			79
+factory	rRenderTargetTexture	1	0x00CCE398	0x00CEB08C	0x00CEB0DC	main and interval	main	28381	arm	79
+factory	uLytMessageScheduler	1	0x00CCE5E8	0x00CEB2DC	0x00CEB32C	main and interval	main	28384	arm	79
+factory	uOtomoSkill_jumpstand	1	0x00CCEFE4	0x00CEBD4C	0x00CEBD9C	main and interval	main	28405	arm	79
+factory	uImagePlaneFilterRange::cCylinderFixY	1	0x00CCF2A8	0x00CEC010	0x00CEC060	main and interval	main	28410	arm	79
+factory	nCec::MessageBox	1	0x00CDB264	0x00CF82EC	0x00CF833C	interval only	absent			79
+factory	nCec::Message	1	0x00CDB294	0x00CF831C	0x00CF836C	interval only	absent			79
+factory	nCec::Allocator	1	0x00CDB2D0	0x00CF8358	0x00CF83A8	interval only	absent			79
+factory	nCec::MessageID	1	0x00CDB308	0x00CF8390	0x00CF83E0	interval only	absent			79
+factory	nHID::CameraParam	1	0x00CDB518	0x00CF8700	0x00CF8750	interval only	absent			79
+factory	nHID::SingleCameraParam	1	0x00CDB540	0x00CF8728	0x00CF8778	interval only	absent			79
+factory	nHID::StereoCameraParam	1	0x00CDB598	0x00CF8780	0x00CF87D0	interval only	absent			79
+factory	nHID::CameraCalibrationData	1	0x00CDB610	0x00CF87F8	0x00CF8848	interval only	absent			79
+factory	nYuv::EncodeParam	1	0x00CDB6AC	0x00CF8894	0x00CF88E4	interval only	absent			79
+factory	uFog	1	0x00CDC1C8	0x00CF96E0	0x00CF9730	interval only	absent			79
+factory	cArea	1	0x00CDC5A4	0x00CF9C7C	0x00CF9CCC	interval only	absent			79
+factory	cUnit	1	0x00CDC7A4	0x00CF9E7C	0x00CF9ECC	interval only	absent			79
+factory	nDraw::Resource	1	0x00CDE27C	0x00CFB954	0x00CFB9A4	interval only	absent			79
+factory	MtFile::FileInfo	1	0x00CDF488	0x00CFCB60	0x00CFCBB0	extra and interval	extra	596	arm	79
+factory	nSwkbd::SoundInterface	1	0x00CE0F38	0x00CFE610	0x00CFE660	interval only	absent			79
+factory	nSwkbd::TextCheckInterface	1	0x00CE11BC	0x00CFE894	0x00CFE8E4	interval only	absent			79
+factory	nSwkbd::GUI::ButtonBase	1	0x00CE11C4	0x00CFE89C	0x00CFE8EC	interval only	absent			79
+factory	nSwkbd::GUI::QwertyKeySet	1	0x00CE1614	0x00CFECF0	0x00CFED40	main and interval	main	29018	arm	79
+factory	nSwkbd::GUI::CellPhoneKeySet	1	0x00CE1CD8	0x00CFF3B4	0x00CFF404	main and interval	main	29028	arm	79
+factory	nSwkbd::GUI::Key	1	0x00CE1E08	0x00CFF4E4	0x00CFF534	interval only	absent			79
+factory	nSwkbd::GUI::KeySet	1	0x00CE1E8C	0x00CFF568	0x00CFF5B8	interval only	absent			79
+factory	nSwkbd::GUI::Widget	1	0x00CE1F34	0x00CFF610	0x00CFF660	interval only	absent			79
+factory	rCnsIK	1	0x00CE26D4	0x00CFFDB0	0x00CFFE00	main and interval	main	29046	arm	79
+factory	rCnsIK::JointInfo	1	0x00CE2734	0x00CFFE10	0x00CFFE60	main and interval	main	29047	arm	79
+factory	rGrass::cCluster	1	0x00CE28BC	0x00CFFF98	0x00CFFFE8	main and interval	main	29050	arm	79
+factory	sLtHID	1	0x00CE2E14	0x00D004F0	0x00D00540	interval only	absent			79
+factory	uCoord	1	0x00CE3580	0x00D00C5C	0x00D00CAC	interval only	absent			79
+factory	uEnemy	1	0x00CE5050	0x00D0272C	0x00D0277C	interval only	absent			79
+factory	uLight	1	0x00CE50A8	0x00D02784	0x00D027D4	interval only	absent			79
+factory	uModel::Constraint	1	0x00CE50F4	0x00D027D0	0x00D02820	interval only	absent			79
+factory	uShell	1	0x00CE58D4	0x00D02FB0	0x00D03000	interval only	absent			79
+factory	cSystem	1	0x00CE5D48	0x00D03424	0x00D03474	interval only	absent			79
+factory	nApplet::ErrorMessage	1	0x00CE5D9C	0x00D03478	0x00D034C8	interval only	absent			79
+factory	nApplet::Common	1	0x00CE5DD8	0x00D034B4	0x00D03504	interval only	absent			79
+factory	sApplet	1	0x00CE66FC	0x00D03DD8	0x00D03E28	interval only	absent			79
+factory	uCamera	1	0x00CE7098	0x00D04774	0x00D047C4	interval only	absent			79
+factory	uFilter	1	0x00CE746C	0x00D04B48	0x00D04B98	interval only	absent			79
+factory	uPlChar	1	0x00CE7818	0x00D04EF4	0x00D04F44	interval only	absent			79
+factory	uPlayer	1	0x00CE8AB0	0x00D0618C	0x00D061DC	interval only	absent			79
+factory	uShadow	1	0x00CE8B98	0x00D06274	0x00D062C4	interval only	absent			79
+factory	MtObject	1	0x00CEA138	0x00D07814	0x00D07864	interval only	absent			79
+factory	aMapBase	1	0x00CEA2E4	0x00D079C0	0x00D07A10	interval only	absent			79
+factory	nNetwork::Protocol	1	0x00CEBBEC	0x00D092C8	0x00D09318	interval only	absent			79
+factory	rTexture	1	0x00CEC3E4	0x00D09D1C	0x00D09D6C	main and interval	main	29339	arm	79
+factory	sCapture	1	0x00CEC480	0x00D09DB8	0x00D09E08	main and interval	main	29340	arm	79
+factory	cResource	1	0x00CEE590	0x00D0C018	0x00D0C068	interval only	absent			79
+factory	rEnemyCmd	1	0x00CEE7FC	0x00D0C284	0x00D0C2D4	main and interval	main	29397	arm	79
+factory	rLtShader	1	0x00CEE900	0x00D0C388	0x00D0C3D8	main and interval	main	29398	arm	79
+factory	rMaterial	1	0x00CEE990	0x00D0C418	0x00D0C468	main and interval	main	29399	arm	79
+factory	sHitcheck	1	0x00CEEAA0	0x00D0C528	0x00D0C578	main and interval	main	29401	arm	79
+getter	aGameSys	1	0x0020F3F8			multiple accessors				
+getter	aGameSys	1	0x005C0F00			multiple accessors				
+getter	cArea	1	0x005C6CA0			multiple accessors				
+getter	aGameSys	1	0x006394F8			multiple accessors				
+getter	aGameSys	1	0x0063E2D4			multiple accessors				
+getter	aGameSys	1	0x00643E44			multiple accessors				
+getter	aDemo	1	0x00B5EDE4			multiple accessors				
+getter	aGameSys	1	0x00B66304			multiple accessors				
+getter	aDemo	1	0x00BC6580			multiple accessors				
+getter	MtGeomAABB	1	0x00CAE3E8	0x00CC9490	0x00CC94E0	interval only	absent			79
+getter	MtGeomLine	1	0x00CAE8C0	0x00CC9968	0x00CC99B8	interval only	absent			79
+getter	MtGeomRayY	1	0x00CAEA84	0x00CC9B2C	0x00CC9B7C	interval only	absent			79
+getter	MtRegistry	1	0x00CB2F28	0x00CCDFD0	0x00CCE020	interval only	absent			79
+getter	nCollision::cObjectBase	1	0x00CB38E0	0x00CCEAD8	0x00CCEB28	interval only	absent			79
+getter	nCollision::uPreviewModel	1	0x00CB3960	0x00CCEB58	0x00CCEBA8	interval only	absent			79
+getter	nCollision::cCollisionNode	1	0x00CB39F4	0x00CCEBEC	0x00CCEC3C	interval only	absent			79
+getter	nCollision::cGeometryJoint	1	0x00CB3F14	0x00CCF10C	0x00CCF15C	interval only	absent			79
+getter	nCollision::cScrCommonFilter	1	0x00CB3F9C	0x00CCF194	0x00CCF1E4	interval only	absent			79
+getter	nCollision::cScrGeometryParam	1	0x00CB4010	0x00CCF208	0x00CCF258	interval only	absent			79
+getter	nCollision::cGeometryExpansion	1	0x00CB4084	0x00CCF27C	0x00CCF2CC	interval only	absent			79
+getter	nCollision::cCollisionNodeGroup	1	0x00CB4150	0x00CCF348	0x00CCF398	interval only	absent			79
+getter	nCollision::cGeometryJointGroup	1	0x00CB4234	0x00CCF42C	0x00CCF47C	interval only	absent			79
+getter	nCollision::cCollisionNodeObject	1	0x00CB4364	0x00CCF55C	0x00CCF5AC	interval only	absent			79
+getter	nCollision::cAllocaterIntermediate	1	0x00CB4378	0x00CCF570	0x00CCF5C0	interval only	absent			79
+getter	nCollision::cMotionSequenceSupport	1	0x00CB4404	0x00CCF5FC	0x00CCF64C	interval only	absent			79
+getter	nCollision::cScrGeometryGroupParam	1	0x00CB4464	0x00CCF65C	0x00CCF6AC	interval only	absent			79
+getter	nCollision::cScrCollisionMoveMatrix	1	0x00CB4500	0x00CCF6F8	0x00CCF748	interval only	absent			79
+getter	nCollision::cGeometry	1	0x00CB4608	0x00CCF800	0x00CCF850	interval only	absent			79
+getter	rCnsMatrix	1	0x00CB4708	0x00CCF900	0x00CCF950	interval only	absent			79
+getter	rCnsTinyIK	1	0x00CB4768	0x00CCF960	0x00CCF9B0	interval only	absent			79
+getter	rCollision	1	0x00CB4828	0x00CCFA20	0x00CCFA70	interval only	absent			79
+getter	rEmSetData	1	0x00CB48A4	0x00CCFA9C	0x00CCFAEC	interval only	absent			79
+getter	rEnemyData	1	0x00CB4920	0x00CCFB18	0x00CCFB68	interval only	absent			79
+getter	rGeometry2::cGeometryArray	1	0x00CB49F4	0x00CCFBEC	0x00CCFC3C	interval only	absent			79
+getter	rGeometry2	1	0x00CB4A74	0x00CCFC6C	0x00CCFCBC	interval only	absent			79
+getter	rGeometry2::cGeometry	1	0x00CB4B34	0x00CCFD2C	0x00CCFD7C	interval only	absent			79
+getter	rGeometry3	1	0x00CB4BCC	0x00CCFDC4	0x00CCFE14	interval only	absent			79
+getter	rGrassWind	1	0x00CB4C84	0x00CCFE7C	0x00CCFECC	interval only	absent			79
+getter	rGrassWind::cParamSet	1	0x00CB4CE8	0x00CCFEE0	0x00CCFF30	interval only	absent			79
+getter	rQuestData	1	0x00CB4D58	0x00CCFF50	0x00CCFFA0	interval only	absent			79
+getter	rScheduler	1	0x00CB4E40	0x00CD0038	0x00CD0088	interval only	absent			79
+getter	rVibration	1	0x00CB4ED8	0x00CD00D0	0x00CD0120	interval only	absent			79
+getter	sBlackList	1	0x00CB4F4C	0x00CD0144	0x00CD0194	interval only	absent			79
+getter	sCollision::SbcInfoBase	1	0x00CB4FA4	0x00CD019C	0x00CD01EC	interval only	absent			79
+getter	sCollision::SbcLockInfo	1	0x00CB5054	0x00CD024C	0x00CD029C	interval only	absent			79
+getter	sCollision::cSbcArrayBP::cDBVTMaster	1	0x00CB50DC	0x00CD02D4	0x00CD0324	interval only	absent			79
+getter	sCollision::cSbcArrayBP	1	0x00CB51B0	0x00CD03A8	0x00CD03F8	interval only	absent			79
+getter	sCollision::TriangleInfo	1	0x00CB525C	0x00CD0454	0x00CD04A4	interval only	absent			79
+getter	sCollision::cSbcSkinMesh::cRegisterInfo	1	0x00CB52C4	0x00CD04BC	0x00CD050C	interval only	absent			79
+getter	sCollision::cSbcSkinMesh	1	0x00CB538C	0x00CD0584	0x00CD05D4	interval only	absent			79
+getter	sCollision::ActiveNodeInfo	1	0x00CB53E0	0x00CD05D8	0x00CD0628	interval only	absent			79
+getter	sCollision::cSbcMoveMatrix	1	0x00CB543C	0x00CD0634	0x00CD0684	interval only	absent			79
+getter	sCollision::cSbcHeightField::cHeightField	1	0x00CB54AC	0x00CD06A4	0x00CD06F4	interval only	absent			79
+getter	sCollision::cSbcHeightField	1	0x00CB5538	0x00CD0730	0x00CD0780	interval only	absent			79
+getter	sCollision::ScrCollisionInfo	1	0x00CB558C	0x00CD0784	0x00CD07D4	interval only	absent			79
+getter	sCollision::cSbcMoveReserveInfo	1	0x00CB55E4	0x00CD07DC	0x00CD082C	interval only	absent			79
+getter	sCollision::ScrCollisionInfoBase	1	0x00CB5668	0x00CD0860	0x00CD08B0	interval only	absent			79
+getter	sCollision::ScrCollisionInfoFind	1	0x00CB5850	0x00CD0A48	0x00CD0A98	interval only	absent			79
+getter	sCollision::ScrCollisionInfoFind4	1	0x00CB58AC	0x00CD0AA4	0x00CD0AF4	interval only	absent			79
+getter	sCollision::cSbcRegistReserveInfo	1	0x00CB591C	0x00CD0B14	0x00CD0B64	interval only	absent			79
+getter	sCollision::ColliderActiveNodeInfo	1	0x00CB5988	0x00CD0B80	0x00CD0BD0	interval only	absent			79
+getter	sCollision::cSbcMoveReserveInfoAll	1	0x00CB59E0	0x00CD0BD8	0x00CD0C28	interval only	absent			79
+getter	sCollision::cSystemInitializeParam	1	0x00CB5ADC	0x00CD0CD4	0x00CD0D24	interval only	absent			79
+getter	sCollision::ColliderPassiveNodeInfo	1	0x00CB5B50	0x00CD0D48	0x00CD0D98	interval only	absent			79
+getter	sCollision::ScrCollisionInfoOriginal	1	0x00CB5BAC	0x00CD0DA4	0x00CD0DF4	interval only	absent			79
+getter	sCollision::cSbcMoveResetReserveInfo	1	0x00CB5C04	0x00CD0DFC	0x00CD0E4C	interval only	absent			79
+getter	sCollision::ScrCollisionInfoCastConvex	1	0x00CB5C90	0x00CD0E88	0x00CD0ED8	interval only	absent			79
+getter	sCollision::ScrCollisionInfoGetAreaPoly	1	0x00CB5D20	0x00CD0F18	0x00CD0F68	interval only	absent			79
+getter	sCollision::ScrCollisionInfoPreTraverse	1	0x00CB5D7C	0x00CD0F74	0x00CD0FC4	interval only	absent			79
+getter	sCollision::cSbcMoveResetReserveInfoAll	1	0x00CB5DD4	0x00CD0FCC	0x00CD101C	interval only	absent			79
+getter	sCollision::ScrCollisionInfoAdjustPosition	1	0x00CB5E90	0x00CD1088	0x00CD10D8	interval only	absent			79
+getter	sCollision::Sbc::Parts	1	0x00CB8174	0x00CD336C	0x00CD33BC	interval only	absent			79
+getter	sCollision::Sbc	1	0x00CB8180	0x00CD3378	0x00CD33C8	interval only	absent			79
+getter	sCollision::Node	1	0x00CB81F4	0x00CD33EC	0x00CD343C	interval only	absent			79
+getter	sCollision::Param	1	0x00CB8424	0x00CD361C	0x00CD366C	interval only	absent			79
+getter	sCollision	1	0x00CB8430	0x00CD3628	0x00CD3678	interval only	absent			79
+getter	sCollision::SbcInfo	1	0x00CB8ECC	0x00CD40C4	0x00CD4114	interval only	absent			79
+getter	sCollision::Collider::cNodeListArray	1	0x00CB902C	0x00CD4224	0x00CD4274	interval only	absent			79
+getter	sCollision::Collider	1	0x00CB90BC	0x00CD42B4	0x00CD4304	interval only	absent			79
+getter	sCollision::NodeList	1	0x00CB9110	0x00CD4308	0x00CD4358	interval only	absent			79
+getter	sCollision::SbcObject::cRegisterInfo	1	0x00CB9184	0x00CD437C	0x00CD43CC	interval only	absent			79
+getter	sCollision::SbcObject	1	0x00CB928C	0x00CD4484	0x00CD44D4	interval only	absent			79
+getter	sCollision::cColArray	1	0x00CB931C	0x00CD4514	0x00CD4564	interval only	absent			79
+getter	sEventDemo	1	0x00CB9370	0x00CD4568	0x00CD45B8	interval only	absent			79
+getter	sMhNetwork	1	0x00CB93E0	0x00CD45D8	0x00CD4628	interval only	absent			79
+getter	sVibration	1	0x00CB9C30	0x00CD4E28	0x00CD4E78	interval only	absent			79
+getter	uBaseModel	1	0x00CB9D34	0x00CD4F2C	0x00CD4F7C	interval only	absent			79
+getter	uCnsMatrix	1	0x00CB9D90	0x00CD4F88	0x00CD4FD8	interval only	absent			79
+getter	uCnsTinyIK	1	0x00CB9E48	0x00CD5040	0x00CD5090	interval only	absent			79
+getter	uDOFFilter	1	0x00CB9EE8	0x00CD50E0	0x00CD5130	interval only	absent			79
+getter	uEffect000	1	0x00CB9F6C	0x00CD5164	0x00CD51B4	interval only	absent			79
+getter	uEffect001	1	0x00CB9FD8	0x00CD51D0	0x00CD5220	interval only	absent			79
+getter	uEffect002	1	0x00CBA054	0x00CD524C	0x00CD529C	interval only	absent			79
+getter	uEffect003	1	0x00CBA0C0	0x00CD52B8	0x00CD5308	interval only	absent			79
+getter	uEffect004	1	0x00CBA12C	0x00CD5324	0x00CD5374	interval only	absent			79
+getter	uEffect005	1	0x00CBA198	0x00CD5390	0x00CD53E0	interval only	absent			79
+getter	uEffect006	1	0x00CBA25C	0x00CD5454	0x00CD54A4	interval only	absent			79
+getter	uEffect007	1	0x00CBA2E0	0x00CD54D8	0x00CD5528	interval only	absent			79
+getter	uEffect008	1	0x00CBA358	0x00CD5550	0x00CD55A0	interval only	absent			79
+getter	uEffect009	1	0x00CBA3C4	0x00CD55BC	0x00CD560C	interval only	absent			79
+getter	uEffect010	1	0x00CBA448	0x00CD5640	0x00CD5690	interval only	absent			79
+getter	uEffect011	1	0x00CBA50C	0x00CD5704	0x00CD5754	interval only	absent			79
+getter	uEffect012	1	0x00CBA590	0x00CD5788	0x00CD57D8	interval only	absent			79
+getter	uEffect013	1	0x00CBA610	0x00CD5808	0x00CD5858	interval only	absent			79
+getter	uEffect014	1	0x00CBA688	0x00CD5880	0x00CD58D0	interval only	absent			79
+getter	uEffect015	1	0x00CBA6F4	0x00CD58EC	0x00CD593C	interval only	absent			79
+getter	uEffect016	1	0x00CBA760	0x00CD5958	0x00CD59A8	interval only	absent			79
+getter	uEffect021	1	0x00CBA7E4	0x00CD59DC	0x00CD5A2C	interval only	absent			79
+getter	uEffect022	1	0x00CBA864	0x00CD5A5C	0x00CD5AAC	interval only	absent			79
+getter	uEventDemo	1	0x00CBA90C	0x00CD5B04	0x00CD5B54	interval only	absent			79
+getter	uGeometry2	1	0x00CBA9D4	0x00CD5BCC	0x00CD5C1C	interval only	absent			79
+getter	uGeometry3	1	0x00CBAA74	0x00CD5C6C	0x00CD5CBC	interval only	absent			79
+getter	uGrassWind::cSwingParameters	1	0x00CBAAC8	0x00CD5CC0	0x00CD5D10	interval only	absent			79
+getter	uGrassWind	1	0x00CBAB00	0x00CD5CF8	0x00CD5D48	interval only	absent			79
+getter	uKowareObj::KowareActionParam	1	0x00CBABB4	0x00CD5DAC	0x00CD5DFC	interval only	absent			79
+getter	uKowareObj	1	0x00CBAC08	0x00CD5E00	0x00CD5E50	interval only	absent			79
+getter	uKowareSdl	1	0x00CBAC6C	0x00CD5E64	0x00CD5EB4	interval only	absent			79
+getter	uMhCapture	1	0x00CBACC0	0x00CD5EB8	0x00CD5F08	interval only	absent			79
+getter	uMhEftChar	1	0x00CBAD30	0x00CD5F28	0x00CD5F78	interval only	absent			79
+getter	uMhNpcBase	1	0x00CBAD88	0x00CD5F80	0x00CD5FD0	interval only	absent			79
+getter	uMhNpcQCap	1	0x00CBADEC	0x00CD5FE4	0x00CD6034	interval only	absent			79
+getter	uOtomoChar::Constraint	1	0x00CBAE48	0x00CD6040	0x00CD6090	interval only	absent			79
+getter	uOtomoChar	1	0x00CBAEA0	0x00CD6098	0x00CD60E8	interval only	absent			79
+getter	uScheduler	1	0x00CBB0C8	0x00CD62C0	0x00CD6310	interval only	absent			79
+getter	uSpotLight	1	0x00CBB1C4	0x00CD63BC	0x00CD640C	interval only	absent			79
+getter	MtAllocator	1	0x00CBB1F8	0x00CD63F0	0x00CD6440	interval only	absent			79
+getter	MtGeomAABB4	1	0x00CBB5C8	0x00CD67C0	0x00CD6810	interval only	absent			79
+getter	MtGeomPlane	1	0x00CBB628	0x00CD6820	0x00CD6870	interval only	absent			79
+getter	MtHeapArray	1	0x00CBB694	0x00CD688C	0x00CD68DC	interval only	absent			79
+getter	MtNetObject	1	0x00CBB770	0x00CD6968	0x00CD69B8	interval only	absent			79
+getter	aDLContents	1	0x00CBB894	0x00CD6A8C	0x00CD6ADC	interval only	absent			79
+getter	cBlendState	1	0x00CBB904	0x00CD6AFC	0x00CD6B4C	interval only	absent			79
+getter	cHttpClient	1	0x00CBBCDC	0x00CD7098	0x00CD70E8	interval only	absent			79
+getter	cLbStageSub	1	0x00CBBD5C	0x00CD7118	0x00CD7168	interval only	absent			79
+getter	cPrimBuffer	1	0x00CBBDCC	0x00CD7188	0x00CD71D8	interval only	absent			79
+getter	cQuestBoard	1	0x00CBBEF4	0x00CD72B0	0x00CD7300	interval only	absent			79
+getter	cRemoteCall	1	0x00CBBF54	0x00CD7310	0x00CD7360	interval only	absent			79
+getter	rCameraList	1	0x00CBBFC0	0x00CD737C	0x00CD73CC	interval only	absent			79
+getter	rConstraint	1	0x00CBBFE0	0x00CD739C	0x00CD73EC	interval only	absent			79
+getter	rConvexHull	1	0x00CBC0E4	0x00CD74A0	0x00CD74F0	interval only	absent			79
+getter	rDynamicSbc	1	0x00CBC19C	0x00CD7558	0x00CD75A8	interval only	absent			79
+getter	rECPackData	1	0x00CBC218	0x00CD75D4	0x00CD7624	interval only	absent			79
+getter	rEffectAnim	1	0x00CBC298	0x00CD7654	0x00CD76A4	interval only	absent			79
+getter	rEffectList	1	0x00CBC45C	0x00CD7818	0x00CD7868	interval only	absent			79
+getter	rEnemyAtari	1	0x00CBC4D8	0x00CD7894	0x00CD78E4	interval only	absent			79
+getter	rItemPopSet	1	0x00CBC57C	0x00CD7A68	0x00CD7AB8	interval only	absent			79
+getter	rLayoutFont	1	0x00CBC684	0x00CD7B70	0x00CD7BC0	interval only	absent			79
+getter	rMotionList	1	0x00CBC728	0x00CD7C14	0x00CD7C64	interval only	absent			79
+getter	sNetControl	1	0x00CBC78C	0x00CD7C78	0x00CD7CC8	interval only	absent			79
+getter	uActorModel::Constraint	1	0x00CBC7F0	0x00CD7CDC	0x00CD7D2C	interval only	absent			79
+getter	uActorModel	1	0x00CBC91C	0x00CD7E08	0x00CD7E58	interval only	absent			79
+getter	uBaseEffect	1	0x00CBCEA8	0x00CD8394	0x00CD83E4	interval only	absent			79
+getter	uConstraint::cConstraint	1	0x00CBD200	0x00CD86EC	0x00CD873C	interval only	absent			79
+getter	uConstraint	1	0x00CBD214	0x00CD8700	0x00CD8750	interval only	absent			79
+getter	uDynamicSbc	1	0x00CBD350	0x00CD883C	0x00CD888C	interval only	absent			79
+getter	uEffectBase	1	0x00CBD3A4	0x00CD8890	0x00CD88E0	interval only	absent			79
+getter	uEndCredits	1	0x00CBD3F8	0x00CD88E4	0x00CD8934	interval only	absent			79
+getter	uFadeFilter	1	0x00CBD474	0x00CD8960	0x00CD89B0	interval only	absent			79
+getter	uFreeCamera	1	0x00CBD520	0x00CD8A0C	0x00CD8A5C	interval only	absent			79
+getter	uGsParticle	1	0x00CBD7A8	0x00CD8C94	0x00CD8CE4	interval only	absent			79
+getter	uHazeFilter	1	0x00CBD8A4	0x00CD8D90	0x00CD8DE0	interval only	absent			79
+getter	uMhEftModel	1	0x00CBD910	0x00CD8DFC	0x00CD8E4C	interval only	absent			79
+getter	uMhNpcLobby	1	0x00CBD970	0x00CD8E5C	0x00CD8EAC	interval only	absent			79
+getter	uMhNpcQJiji	1	0x00CBD9F0	0x00CD8EDC	0x00CD8F2C	interval only	absent			79
+getter	uMhNpcQpugi	1	0x00CBDA70	0x00CD8F5C	0x00CD8FAC	interval only	absent			79
+getter	uMhNpcQuest	1	0x00CBDAE0	0x00CD8FCC	0x00CD901C	interval only	absent			79
+getter	uMhStageEft	1	0x00CBDB64	0x00CD9050	0x00CD90A0	interval only	absent			79
+getter	uPartsModel	1	0x00CBDBDC	0x00CD90C8	0x00CD9118	interval only	absent			79
+getter	uPointLight	1	0x00CBDC30	0x00CD911C	0x00CD916C	interval only	absent			79
+getter	uSpotShadow	1	0x00CBDCE8	0x00CD91D4	0x00CD9224	interval only	absent			79
+getter	uSwingModel	1	0x00CBDD78	0x00CD9264	0x00CD92B4	interval only	absent			79
+getter	MtFileStream	1	0x00CBDDD8	0x00CD92C4	0x00CD9314	interval only	absent			79
+getter	MtGeomConvex	1	0x00CBDE4C	0x00CD9338	0x00CD9388	interval only	absent			79
+getter	MtGeomSphere	1	0x00CBE050	0x00CD953C	0x00CD958C	interval only	absent			79
+getter	MtNetRanking::Score	1	0x00CBE2BC	0x00CD97A8	0x00CD97F8	interval only	absent			79
+getter	MtNetRanking	1	0x00CBE2C8	0x00CD97B4	0x00CD9804	interval only	absent			79
+getter	cEquipDetail	1	0x00CBE3EC	0x00CD98D8	0x00CD9928	interval only	absent			79
+getter	cIDPanelEdit	1	0x00CBE440	0x00CDA4CC	0x00CDA51C	interval only	absent			79
+getter	cPanelCommon	1	0x00CBE4A8	0x00CDA534	0x00CDA584	interval only	absent			79
+getter	cPrimTagList	1	0x00CBE524	0x00CDA5B0	0x00CDA600	interval only	absent			79
+getter	rEffectStrip	1	0x00CBE5A4	0x00CDA630	0x00CDA680	interval only	absent			79
+getter	rEnemyDtBase	1	0x00CBE654	0x00CDA6E0	0x00CDA730	interval only	absent			79
+getter	rEnemyDtTune	1	0x00CBE6D4	0x00CDA760	0x00CDA7B0	interval only	absent			79
+getter	rItemPopList	1	0x00CBE768	0x00CDA878	0x00CDA8C8	interval only	absent			79
+getter	rLayoutAnime	1	0x00CBE7E0	0x00CDA8F0	0x00CDA940	interval only	absent			79
+getter	rLtSoundBank	1	0x00CBECB8	0x00CDADC8	0x00CDAE18	interval only	absent			79
+getter	rMovieOnDisk	1	0x00CBED30	0x00CDAE40	0x00CDAE90	interval only	absent			79
+getter	sAppSaveData	1	0x00CBED54	0x00CDAE64	0x00CDAEB4	interval only	absent			79
+getter	sGameControl	1	0x00CBEDAC	0x00CDAEBC	0x00CDAF0C	interval only	absent			79
+getter	sLtPrimitive	1	0x00CBEE14	0x00CDAF24	0x00CDAF74	interval only	absent			79
+getter	sMhCollision	1	0x00CBEE98	0x00CDAFA8	0x00CDAFF8	interval only	absent			79
+getter	sSaveConvert	1	0x00CBEF14			no peer				
+getter	uBloomFilter	1	0x00CBEF68	0x00CDAFFC	0x00CDB04C	interval only	absent			79
+getter	uBokehFilter	1	0x00CBEFBC	0x00CDB050	0x00CDB0A0	interval only	absent			79
+getter	uCameraLight	1	0x00CBF018	0x00CDB0AC	0x00CDB0FC	interval only	absent			79
+getter	uCameraModel	1	0x00CBF0A4	0x00CDB138	0x00CDB188	interval only	absent			79
+getter	uColorFilter	1	0x00CBF138	0x00CDB1CC	0x00CDB21C	interval only	absent			79
+getter	uCuboidLight	1	0x00CBF18C	0x00CDB220	0x00CDB270	interval only	absent			79
+getter	uGrassEffect	1	0x00CBF1B0	0x00CDB244	0x00CDB294	interval only	absent			79
+getter	uKowareModel	1	0x00CBF268	0x00CDB2FC	0x00CDB34C	interval only	absent			79
+getter	uLobbyPlayer	1	0x00CBF398	0x00CDB42C	0x00CDB47C	interval only	absent			79
+getter	uMhBillboard	1	0x00CBF44C	0x00CDB4E0	0x00CDB530	interval only	absent			79
+getter	uMhLbNpcBase	1	0x00CBF524	0x00CDB5B8	0x00CDB608	interval only	absent			79
+getter	uMhNpcQOtomo::Constraint	1	0x00CBF580	0x00CDB614	0x00CDB664	interval only	absent			79
+getter	uMhNpcQOtomo	1	0x00CBF5D8	0x00CDB66C	0x00CDB6BC	interval only	absent			79
+getter	uMhSSpreview	1	0x00CBF660	0x00CDB6F4	0x00CDB744	interval only	absent			79
+getter	uMhScheduler	1	0x00CBF6D4	0x00CDB768	0x00CDB7B8	interval only	absent			79
+getter	uOrthoCamera	1	0x00CBF780	0x00CDB814	0x00CDB864	interval only	absent			79
+getter	uPointShadow	1	0x00CBF81C	0x00CDB8B0	0x00CDB900	interval only	absent			79
+getter	uSoundStream	1	0x00CBF870	0x00CDB904	0x00CDB954	interval only	absent			79
+getter	uSwkbdLayout	1	0x00CBF8CC	0x00CDB960	0x00CDB9B0	interval only	absent			79
+getter	uWeaponModel	1	0x00CBF96C	0x00CDBA00	0x00CDBA50	interval only	absent			79
+getter	MtDtiSelecter	1	0x00CBF9F4	0x00CDBA88	0x00CDBAD8	interval only	absent			79
+getter	MtGeomCapsule	1	0x00CBFD48	0x00CDBDDC	0x00CDBE2C	interval only	absent			79
+getter	MtGeomPlaneXZ	1	0x00CBFECC	0x00CDBF60	0x00CDBFB0	interval only	absent			79
+getter	MtNetUniqueId	1	0x00CC014C	0x00CDC1E0	0x00CDC230	interval only	absent			79
+getter	MtPerformance	1	0x00CC036C	0x00CDC400	0x00CDC450	interval only	absent			79
+getter	cBVHCollision::cWorkBuildOnlineFast	1	0x00CC03FC	0x00CDC490	0x00CDC4E0	interval only	absent			79
+getter	cBVHCollision	1	0x00CC04BC	0x00CDC550	0x00CDC5A0	interval only	absent			79
+getter	cIDPanelTrash	1	0x00CC0510	0x00CDC5A4	0x00CDC5F4	interval only	absent			79
+getter	cParticleNode	1	0x00CC0BA0	0x00CDCC34	0x00CDCC84	interval only	absent			79
+getter	rCnsTinyChain	1	0x00CC0C50	0x00CDCCE4	0x00CDCD34	interval only	absent			79
+getter	rCollisionObj::cPartsData	1	0x00CC0CF4	0x00CDCD88	0x00CDCDD8	interval only	absent			79
+getter	rCollisionObj	1	0x00CC0D74	0x00CDCE08	0x00CDCE58	interval only	absent			79
+getter	rQuestInfoTbl	1	0x00CC0DF0	0x00CDCE84	0x00CDCED4	interval only	absent			79
+getter	rStageInfoSet::SICylinder	1	0x00CC0E84	0x00CDCF18	0x00CDCF68	interval only	absent			79
+getter	rStageInfoSet::SIPosition	1	0x00CC0EFC	0x00CDCF90	0x00CDCFE0	interval only	absent			79
+getter	rStageInfoSet	1	0x00CC0F50	0x00CDCFE4	0x00CDD034	interval only	absent			79
+getter	rStageInfoSet::SISphere	1	0x00CC0FE0	0x00CDD074	0x00CDD0C4	interval only	absent			79
+getter	sEquipManager	1	0x00CC1048	0x00CDD0DC	0x00CDD12C	interval only	absent			79
+getter	sSoundControl	1	0x00CC10BC	0x00CDD150	0x00CDD1A0	interval only	absent			79
+getter	uAmbientLight	1	0x00CC11C4	0x00CDD258	0x00CDD2A8	interval only	absent			79
+getter	uCameraEffect	1	0x00CC1240	0x00CDD2D4	0x00CDD324	interval only	absent			79
+getter	uCapsuleLight	1	0x00CC1294	0x00CDD328	0x00CDD378	interval only	absent			79
+getter	uCnsTinyChain::cChainNode	1	0x00CC1348	0x00CDD3DC	0x00CDD42C	interval only	absent			79
+getter	uCnsTinyChain::cChainGroup	1	0x00CC13C4	0x00CDD458	0x00CDD4A8	interval only	absent			79
+getter	uCnsTinyChain	1	0x00CC1418	0x00CDD4AC	0x00CDD4FC	interval only	absent			79
+getter	uMhActorModel	1	0x00CC14F0	0x00CDD764	0x00CDD7B4	interval only	absent			79
+getter	uMhDynamicSbc	1	0x00CC1558	0x00CDD7CC	0x00CDD81C	interval only	absent			79
+getter	uMhEftCtrl000	1	0x00CC15C4	0x00CDD838	0x00CDD888	interval only	absent			79
+getter	uMhEftCtrl001	1	0x00CC1630	0x00CDD8A4	0x00CDD8F4	interval only	absent			79
+getter	uMhEftCtrl002	1	0x00CC169C	0x00CDD910	0x00CDD960	interval only	absent			79
+getter	uMhEftCtrl003	1	0x00CC1708	0x00CDD97C	0x00CDD9CC	interval only	absent			79
+getter	uMhEftCtrl004	1	0x00CC1774	0x00CDD9E8	0x00CDDA38	interval only	absent			79
+getter	uMhEftCtrl005	1	0x00CC17E0	0x00CDDA54	0x00CDDAA4	interval only	absent			79
+getter	uMhEftCtrl006	1	0x00CC184C	0x00CDDAC0	0x00CDDB10	interval only	absent			79
+getter	uMhEftCtrl007	1	0x00CC18B8	0x00CDDB2C	0x00CDDB7C	interval only	absent			79
+getter	uMhEftCtrl008	1	0x00CC1924	0x00CDDB98	0x00CDDBE8	interval only	absent			79
+getter	uMhEftCtrl009	1	0x00CC19A8	0x00CDDC1C	0x00CDDC6C	interval only	absent			79
+getter	uMhEftCtrl010	1	0x00CC1A14	0x00CDDC88	0x00CDDCD8	interval only	absent			79
+getter	uMhHazeFilter	1	0x00CC1A70	0x00CDDCE4	0x00CDDD34	interval only	absent			79
+getter	uMhNpcQHittou	1	0x00CC1AE4	0x00CDDD58	0x00CDDDA8	interval only	absent			79
+getter	uMhScreenShot	1	0x00CC1B38	0x00CDDDAC	0x00CDDDFC	interval only	absent			79
+getter	uMotionCamera	1	0x00CC1B8C	0x00CDDE00	0x00CDDE50	interval only	absent			79
+getter	uSceneCapture	1	0x00CC1BE0	0x00CDDE54	0x00CDDEA4	interval only	absent			79
+getter	uSimpleEffect	1	0x00CC1DE8	0x00CDE05C	0x00CDE0AC	interval only	absent			79
+getter	uStageDataSet	1	0x00CC1E48	0x00CDE0BC	0x00CDE10C	interval only	absent			79
+getter	uStageGimmick	1	0x00CC1EF8	0x00CDE16C	0x00CDE1BC	interval only	absent			79
+getter	uSynchroModel	1	0x00CC1F4C	0x00CDE1C0	0x00CDE210	interval only	absent			79
+getter	uWeaponInsect	1	0x00CC2008	0x00CDE27C	0x00CDE2CC	interval only	absent			79
+getter	MtCollisionGjk	1	0x00CC216C	0x00CDE3E0	0x00CDE430	interval only	absent			79
+getter	MtCollisionMpr	1	0x00CC21D8	0x00CDE44C	0x00CDE49C	interval only	absent			79
+getter	MtCtrAllocator	1	0x00CC21EC	0x00CDE460	0x00CDE4B0	interval only	absent			79
+getter	MtGeomCylinder	1	0x00CC24D4	0x00CDE748	0x00CDE798	interval only	absent			79
+getter	MtGeomTriangle	1	0x00CC27EC	0x00CDEA60	0x00CDEAB0	interval only	absent			79
+getter	MtMemoryStream	1	0x00CC2A6C	0x00CDECE0	0x00CDED30	interval only	absent			79
+getter	MtPropertyList	1	0x00CC2B90	0x00CDEE04	0x00CDEE54	interval only	absent			79
+getter	cGridCollision	1	0x00CC2BE4	0x00CDF14C	0x00CDF19C	interval only	absent			79
+getter	cMhEftBaseData	1	0x00CC2C74	0x00CDF1DC	0x00CDF22C	interval only	absent			79
+getter	cPrimTexHandle	1	0x00CC2E30	0x00CDF398	0x00CDF3E8	interval only	absent			79
+getter	cQuestDownload	1	0x00CC2F20	0x00CDF488	0x00CDF4D8	interval only	absent			79
+getter	cWeaponControl	1	0x00CC3230	0x00CDF798	0x00CDF7E8	interval only	absent			79
+getter	nCollisionUtil::cOwnerSystem	1	0x00CC330C	0x00CDF874	0x00CDF8C4	interval only	absent			79
+getter	rEnemyTuneData	1	0x00CC3378	0x00CDF8E0	0x00CDF930	interval only	absent			79
+getter	rEventActorTbl	1	0x00CC3408	0x00CDF970	0x00CDF9C0	interval only	absent			79
+getter	rGrass2Setting	1	0x00CC3494	0x00CDF9FC	0x00CDFA4C	interval only	absent			79
+getter	rLayoutMessage	1	0x00CC35B0	0x00CDFB18	0x00CDFB68	interval only	absent			79
+getter	rLtSoundReverb::cSoundReverbData	1	0x00CC3714	0x00CDFC7C	0x00CDFCCC	interval only	absent			79
+getter	rLtSoundReverb	1	0x00CC37C0	0x00CDFD28	0x00CDFD78	interval only	absent			79
+getter	rLtSoundSource	1	0x00CC382C	0x00CDFD94	0x00CDFDE4	interval only	absent			79
+getter	rMovieOnMemory	1	0x00CC38AC	0x00CDFE14	0x00CDFE64	interval only	absent			79
+getter	rSoundCurveSet	1	0x00CC3A8C	0x00CDFFF4	0x00CE0044	interval only	absent			79
+getter	rSoundMotionSe::cSoundMotionSeData	1	0x00CC3B34	0x00CE009C	0x00CE00EC	interval only	absent			79
+getter	rSoundMotionSe	1	0x00CC3BD8	0x00CE0140	0x00CE0190	interval only	absent			79
+getter	rSoundSequence	1	0x00CC3C58	0x00CE01C0	0x00CE0210	interval only	absent			79
+getter	rStageAreaInfo::FloorObjParam	1	0x00CC3D00	0x00CE0268	0x00CE02B8	interval only	absent			79
+getter	rStageAreaInfo	1	0x00CC3DC0	0x00CE0328	0x00CE0378	interval only	absent			79
+getter	rSwkbdSubGroup	1	0x00CC3E38	0x00CE03A0	0x00CE03F0	interval only	absent			79
+getter	sLtGpuParticle	1	0x00CC3EE8	0x00CE0450	0x00CE04A0	interval only	absent			79
+getter	uEffectEmitter	1	0x00CC4020	0x00CE0588	0x00CE05D8	interval only	absent			79
+getter	uGeometry2Base	1	0x00CC41D4	0x00CE073C	0x00CE078C	interval only	absent			79
+getter	uGrassWindLine	1	0x00CC42E4	0x00CE084C	0x00CE089C	interval only	absent			79
+getter	uInfiniteLight	1	0x00CC4384	0x00CE08EC	0x00CE093C	interval only	absent			79
+getter	uLayoutMonnyan	1	0x00CC4A44	0x00CE0FAC	0x00CE0FFC	interval only	absent			79
+getter	uMhEftCtrlBase	1	0x00CC4AF0	0x00CE1058	0x00CE10A8	interval only	absent			79
+getter	uMhNpcNiguruma	1	0x00CC4B9C	0x00CE1104	0x00CE1154	interval only	absent			79
+getter	uMhSoundStream	1	0x00CC4C1C	0x00CE1184	0x00CE11D4	interval only	absent			79
+getter	uOutlineFilter	1	0x00CC4CA4	0x00CE120C	0x00CE125C	interval only	absent			79
+getter	uSchedulerEdit	1	0x00CC4D50	0x00CE12B8	0x00CE1308	interval only	absent			79
+getter	uSoundMotionSe	1	0x00CC4DA4	0x00CE130C	0x00CE135C	interval only	absent			79
+getter	uSoundSequence	1	0x00CC4FAC	0x00CE1514	0x00CE1564	interval only	absent			79
+getter	uTVNoiseFilter	1	0x00CC5048	0x00CE15B0	0x00CE1600	interval only	absent			79
+getter	uUniformShadow	1	0x00CC50FC	0x00CE1664	0x00CE16B4	interval only	absent			79
+getter	MtCollisionUtil::MtFunc32X2	1	0x00CC519C	0x00CE1704	0x00CE1754	interval only	absent			79
+getter	MtCollisionUtil::MtFuncBase	1	0x00CC51FC	0x00CE1764	0x00CE17B4	interval only	absent			79
+getter	MtCollisionUtil::MtDtiObject	1	0x00CC5284	0x00CE17EC	0x00CE183C	interval only	absent			79
+getter	MtCollisionUtil::MtFuncPtr32	1	0x00CC52E4	0x00CE184C	0x00CE189C	interval only	absent			79
+getter	MtCollisionUtil::MtDataBuffer	1	0x00CC534C	0x00CE18B4	0x00CE1904	interval only	absent			79
+getter	MtCollisionUtil::MtDtiSelecter	1	0x00CC53A8	0x00CE1910	0x00CE1960	interval only	absent			79
+getter	MtCollisionUtil::MtListElement	1	0x00CC5430	0x00CE1998	0x00CE19E8	interval only	absent			79
+getter	MtCollisionUtil::MtDtiSelecterIntermediate	1	0x00CC5494	0x00CE19FC	0x00CE1A4C	interval only	absent			79
+getter	MtCollisionUtil::MtFunc	1	0x00CC550C	0x00CE1A74	0x00CE1AC4	interval only	absent			79
+getter	MtCollisionUtil::MtList	1	0x00CC5574	0x00CE1ADC	0x00CE1B2C	interval only	absent			79
+getter	MtCollisionUtil::MtFunc32	1	0x00CC55E8	0x00CE1B50	0x00CE1BA0	interval only	absent			79
+getter	MtCollisionUtil::MtArrayEx	1	0x00CC5668	0x00CE1BD0	0x00CE1C20	interval only	absent			79
+getter	MtCollisionUtil::MtFuncPtr	1	0x00CC56E0	0x00CE1C48	0x00CE1C98	interval only	absent			79
+getter	MtCollisionUtil::MtTreeDTI	1	0x00CC573C	0x00CE1CA4	0x00CE1CF4	interval only	absent			79
+getter	MtHeapAllocator	1	0x00CC57C0	0x00CE1D28	0x00CE1D78	interval only	absent			79
+getter	cGeomConvexHull	1	0x00CC5EA4	0x00CE2550	0x00CE25A0	interval only	absent			79
+getter	cMHSoundEmitter	1	0x00CC5EFC	0x00CE25A8	0x00CE25F8	interval only	absent			79
+getter	cMhMotionEffect	1	0x00CC6040	0x00CE26EC	0x00CE273C	interval only	absent			79
+getter	cPrimTagManager	1	0x00CC6098	0x00CE2744	0x00CE2794	interval only	absent			79
+getter	nSwkbdSoundCtrl	1	0x00CC60F0	0x00CE279C	0x00CE27EC	interval only	absent			79
+getter	rCnsJointOffset	1	0x00CC6144	0x00CE27F0	0x00CE2840	interval only	absent			79
+getter	rEnemyDtBaseBui	1	0x00CC61E0	0x00CE288C	0x00CE28DC	interval only	absent			79
+getter	rEnemyDtBaseEtc	1	0x00CC6240	0x00CE28EC	0x00CE293C	interval only	absent			79
+getter	rEnemyDtBaseMap	1	0x00CC62D4	0x00CE2980	0x00CE29D0	interval only	absent			79
+getter	rEnemyDtBasePos	1	0x00CC637C	0x00CE2A28	0x00CE2A78	interval only	absent			79
+getter	rGeometry2Group	1	0x00CC641C	0x00CE2AC8	0x00CE2B18	interval only	absent			79
+getter	rLtSoundRequest	1	0x00CC65D8	0x00CE2C84	0x00CE2CD4	interval only	absent			79
+getter	rMHSoundEmitter	1	0x00CC6650	0x00CE2CFC	0x00CE2D4C	interval only	absent			79
+getter	rMhMotionEffect::cMhMotionEffectData	1	0x00CC66B0	0x00CE2D5C	0x00CE2DAC	interval only	absent			79
+getter	rMhMotionEffect	1	0x00CC6754	0x00CE2E00	0x00CE2E50	interval only	absent			79
+getter	uCnsJointOffset	1	0x00CC67B4	0x00CE2E60	0x00CE2EB0	interval only	absent			79
+getter	uGeometry2Group	1	0x00CC68A0	0x00CE2F4C	0x00CE2F9C	interval only	absent			79
+getter	uGrassWindPoint	1	0x00CC69A0	0x00CE304C	0x00CE309C	interval only	absent			79
+getter	uMhSimpleEffect	1	0x00CC69FC	0x00CE30A8	0x00CE30F8	interval only	absent			79
+getter	uSceneCaptureEx	1	0x00CC6A74	0x00CE3120	0x00CE3170	interval only	absent			79
+getter	uSwkbdSceneBase	1	0x00CC6A88	0x00CE3134	0x00CE3184	interval only	absent			79
+getter	MtBlockAllocator	1	0x00CC6B0C	0x00CE31B8	0x00CE3208	interval only	absent			79
+getter	cMHSoundSequence	1	0x00CC6B64	0x00CE3210	0x00CE3260	interval only	absent			79
+getter	cParticleManager	1	0x00CC6FB0	0x00CE365C	0x00CE36AC	interval only	absent			79
+getter	rEnemyAtkHitData	1	0x00CC72D0	0x00CE397C	0x00CE39CC	interval only	absent			79
+getter	rLayoutAnimeList	1	0x00CC7348	0x00CE39F4	0x00CE3A44	interval only	absent			79
+getter	rMHSoundSequence	1	0x00CC73CC	0x00CE3A78	0x00CE3AC8	interval only	absent			79
+getter	rSoundSequenceSe::SequenceSe	1	0x00CC7460	0x00CE3B0C	0x00CE3B5C	interval only	absent			79
+getter	rSoundSequenceSe::SequenceSe::Command	1	0x00CC74C8	0x00CE3B74	0x00CE3BC4	interval only	absent			79
+getter	rSoundSequenceSe	1	0x00CC756C	0x00CE3C18	0x00CE3C68	interval only	absent			79
+getter	rStageCameraData	1	0x00CC75E4	0x00CE3C90	0x00CE3CE0	interval only	absent			79
+getter	uCrossFadeFilter	1	0x00CC7644	0x00CE3CF0	0x00CE3D40	interval only	absent			79
+getter	uHemiSphereLight	1	0x00CC7748	0x00CE3DF4	0x00CE3E44	interval only	absent			79
+getter	uLayoutScheduler	1	0x00CC779C	0x00CE3E48	0x00CE3E98	interval only	absent			79
+getter	uMaterialControl::Controller	1	0x00CC7818	0x00CE3EC4	0x00CE3F14	interval only	absent			79
+getter	uMaterialControl	1	0x00CC78CC	0x00CE3F78	0x00CE3FC8	interval only	absent			79
+getter	uMultiBlurFilter	1	0x00CC7920	0x00CE3FCC	0x00CE401C	interval only	absent			79
+getter	uOtomoSkill_horn	1	0x00CC79A4	0x00CE4050	0x00CE40A0	interval only	absent			79
+getter	uOtomoSkill_tank	1	0x00CC7A20	0x00CE40CC	0x00CE411C	interval only	absent			79
+getter	uScrollCollision	1	0x00CC7A34	0x00CE40E0	0x00CE4130	interval only	absent			79
+getter	uSoundSequenceSe	1	0x00CC7AF8	0x00CE41A4	0x00CE41F4	interval only	absent			79
+getter	uSwingJointModel	1	0x00CC7B88	0x00CE4234	0x00CE4284	interval only	absent			79
+getter	MtClipboardStream	1	0x00CC7BE0	0x00CE428C	0x00CE42DC	interval only	absent			79
+getter	MtExHeapAllocator	1	0x00CC7C64	0x00CE4310	0x00CE4360	interval only	absent			79
+getter	MtGeomLineSegment	1	0x00CC8254	0x00CE4900	0x00CE4950	interval only	absent			79
+getter	cStateMachineBase::StateBase	1	0x00CC8A9C	0x00CE52AC	0x00CE52FC	interval only	absent			79
+getter	rECPackLevelUpTbl	1	0x00CC8B0C	0x00CE531C	0x00CE536C	interval only	absent			79
+getter	rSoundAttributeSe::cSoundAttributeSeData	1	0x00CC8BBC	0x00CE53CC	0x00CE541C	interval only	absent			79
+getter	rSoundAttributeSe	1	0x00CC8C2C	0x00CE543C	0x00CE548C	interval only	absent			79
+getter	rSoundSimpleCurve	1	0x00CC8D58	0x00CE5568	0x00CE55B8	interval only	absent			79
+getter	rSoundSimpleCurve::Element	1	0x00CC8DCC	0x00CE55DC	0x00CE562C	interval only	absent			79
+getter	sSoftwareKeyboard::TouchPanelWatcher	1	0x00CC8E44	0x00CE5654	0x00CE56A4	interval only	absent			79
+getter	sSoftwareKeyboard	1	0x00CC8E98	0x00CE56A8	0x00CE56F8	interval only	absent			79
+getter	uImagePlaneFilter	1	0x00CC8EEC	0x00CE56FC	0x00CE574C	interval only	absent			79
+getter	uMotionBlurFilter	1	0x00CC8F7C	0x00CE578C	0x00CE57DC	interval only	absent			79
+getter	uRadialBlurFilter	1	0x00CC8FD0	0x00CE57E0	0x00CE5830	interval only	absent			79
+getter	uSwkbdCommonScene	1	0x00CC90A4	0x00CE58B4	0x00CE5904	interval only	absent			79
+getter	uSwkbdNoticeScene	1	0x00CC9100	0x00CE5910	0x00CE5960	interval only	absent			79
+getter	uSwkbdTenKeyScene	1	0x00CC9168	0x00CE5978	0x00CE59C8	interval only	absent			79
+getter	uSynchroSpotLight	1	0x00CC925C	0x00CE5A6C	0x00CE5ABC	interval only	absent			79
+getter	MtCtrHeapAllocator	1	0x00CC92B0	0x00CE5AC0	0x00CE5B10	interval only	absent			79
+getter	MtDefaultAllocator	1	0x00CC9354	0x00CE5B64	0x00CE5BB4	interval only	absent			79
+getter	MtGeomLineSegment4	1	0x00CC99B4	0x00CE61C4	0x00CE6214	interval only	absent			79
+getter	MtPerformanceTimer	1	0x00CC9A0C	0x00CE621C	0x00CE626C	interval only	absent			79
+getter	MtStackMemoryBlock	1	0x00CC9A70	0x00CE6280	0x00CE62D0	interval only	absent			79
+getter	MtVirtualAllocator	1	0x00CC9AF4	0x00CE6304	0x00CE6354	interval only	absent			79
+getter	cColliderNodeParam	1	0x00CC9B84	0x00CE6394	0x00CE63E4	interval only	absent			79
+getter	cParticleGenerator	1	0x00CC9DEC	0x00CE66E8	0x00CE6738	interval only	absent			79
+getter	cPrimBufferManager	1	0x00CC9E68	0x00CE6764	0x00CE67B4	interval only	absent			79
+getter	rSwkbdMessageTable	1	0x00CCA048	0x00CE6944	0x00CE6994	interval only	absent			79
+getter	uGeometry2Collider::cContactInfo	1	0x00CCA0AC	0x00CE69A8	0x00CE69F8	interval only	absent			79
+getter	uGeometry2Collider::cNodeGeometryInfo	1	0x00CCA114	0x00CE6A10	0x00CE6A60	interval only	absent			79
+getter	uGeometry2Collider	1	0x00CCA1F4	0x00CE6AF0	0x00CE6B40	interval only	absent			79
+getter	uLytAnimeScheduler	1	0x00CCA2E8	0x00CE6BE4	0x00CE6C34	interval only	absent			79
+getter	uMhMaterialControl	1	0x00CCA374	0x00CE6C70	0x00CE6CC0	interval only	absent			79
+getter	uMhMaterialControl::ChangeMat	1	0x00CCA3E0	0x00CE6CDC	0x00CE6D2C	interval only	absent			79
+getter	uOtomoSkill_rocket	1	0x00CCA464	0x00CE6D60	0x00CE6DB0	interval only	absent			79
+getter	uSwkbdFullKeyScene	1	0x00CCA520	0x00CE6E1C	0x00CE6E6C	interval only	absent			79
+getter	uSwkbdKeySceneBase	1	0x00CCA534	0x00CE6E30	0x00CE6E80	interval only	absent			79
+getter	uSynchroPointLight	1	0x00CCA628	0x00CE6F24	0x00CE6F74	interval only	absent			79
+getter	MtPhysicalAllocator	1	0x00CCA6AC	0x00CE6FA8	0x00CE6FF8	interval only	absent			79
+getter	MtScalableAllocator	1	0x00CCA770	0x00CE706C	0x00CE70BC	interval only	absent			79
+getter	rLtSoundSourceADPCM	1	0x00CCACC0	0x00CE7704	0x00CE7754	interval only	absent			79
+getter	uColorCorrectFilter	1	0x00CCADE0	0x00CE7824	0x00CE7874	interval only	absent			79
+getter	uColorCorrectFilter::Corrector	1	0x00CCAEB4	0x00CE78F8	0x00CE7948	interval only	absent			79
+getter	uGrassWindDirection	1	0x00CCD9CC	0x00CEA410	0x00CEA460	interval only	absent			79
+getter	uMhNpcQHittouGunner	1	0x00CCDA64	0x00CEA4A8	0x00CEA4F8	interval only	absent			79
+getter	uMhNpcQHittouLeader	1	0x00CCDB20	0x00CEA564	0x00CEA5B4	interval only	absent			79
+getter	uMhRadialBlurFilter	1	0x00CCDB74	0x00CEA5B8	0x00CEA608	interval only	absent			79
+getter	uScrollCollisionSbc	1	0x00CCDBEC	0x00CEA630	0x00CEA680	interval only	absent			79
+getter	MtCtrDeviceAllocator	1	0x00CCDC40	0x00CEA684	0x00CEA6D4	interval only	absent			79
+getter	MtMemoryCachedStream	1	0x00CCDCA0	0x00CEA6E4	0x00CEA734	interval only	absent			79
+getter	MtPerformanceCounter	1	0x00CCDCF8	0x00CEA73C	0x00CEA78C	interval only	absent			79
+getter	cDynamicBVHCollision::Node	1	0x00CCDEB4	0x00CEA8F8	0x00CEA948	interval only	absent			79
+getter	cDynamicBVHCollision	1	0x00CCDF50	0x00CEA994	0x00CEA9E4	interval only	absent			79
+getter	cEffectUnitGenerator	1	0x00CCDFAC	0x00CEA9F0	0x00CEAA40	interval only	absent			79
+getter	rLtProceduralTexture	1	0x00CCE37C	0x00CEB070	0x00CEB0C0	interval only	absent			79
+getter	rRenderTargetTexture	1	0x00CCE3F0	0x00CEB0E4	0x00CEB134	interval only	absent			79
+getter	rSoundDirectionalSet	1	0x00CCE5D0	0x00CEB2C4	0x00CEB314	interval only	absent			79
+getter	uLytMessageScheduler	1	0x00CCE630	0x00CEB324	0x00CEB374	interval only	absent			79
+getter	uSwkbdQwertyKeyScene	1	0x00CCE6AC	0x00CEB3A0	0x00CEB3F0	interval only	absent			79
+getter	uSwkbdTextAreaLayout	1	0x00CCE738	0x00CEB42C	0x00CEB47C	interval only	absent			79
+getter	MtGeomLineSweptSphere	1	0x00CCE7C4	0x00CEB4B8	0x00CEB508	interval only	absent			79
+getter	cParticleGeneratorHit	1	0x00CCEC40	0x00CEB9A8	0x00CEB9F8	interval only	absent			79
+getter	cParticleNodeInfinite	1	0x00CCECA8	0x00CEBA10	0x00CEBA60	interval only	absent			79
+getter	cPrimTexHandleManager	1	0x00CCED68	0x00CEBAD0	0x00CEBB20	interval only	absent			79
+getter	rCollisionHeightField	1	0x00CCEE08	0x00CEBB70	0x00CEBBC0	interval only	absent			79
+getter	rLtSoundStreamRequest	1	0x00CCEFCC	0x00CEBD34	0x00CEBD84	interval only	absent			79
+getter	uOtomoSkill_jumpstand	1	0x00CCF05C	0x00CEBDC4	0x00CEBE14	interval only	absent			79
+getter	cColliderGeometryParam	1	0x00CCF0C8	0x00CEBE30	0x00CEBE80	interval only	absent			79
+getter	cParticleGeneratorLine	1	0x00CCF124	0x00CEBE8C	0x00CEBEDC	interval only	absent			79
+getter	rLtSoundCategoryFilter::cCategoryFilterData	1	0x00CCF1E8	0x00CEBF50	0x00CEBFA0	interval only	absent			79
+getter	rLtSoundCategoryFilter	1	0x00CCF290	0x00CEBFF8	0x00CEC048	interval only	absent			79
+getter	uImagePlaneFilterRange::cCylinderFixY	1	0x00CCF318	0x00CEC080	0x00CEC0D0	interval only	absent			79
+getter	uImagePlaneFilterRange	1	0x00CCF3B0	0x00CEC118	0x00CEC168	interval only	absent			79
+getter	cParticleGeneratorLight	1	0x00CCF40C	0x00CEC174	0x00CEC1C4	interval only	absent			79
+getter	cParticleGeneratorModel	1	0x00CCF468	0x00CEC1D0	0x00CEC220	interval only	absent			79
+getter	cParticleGeneratorTrail	1	0x00CCF4C4	0x00CEC22C	0x00CEC27C	interval only	absent			79
+getter	rSwkbdMessageStyleTable	1	0x00CCF698	0x00CEC400	0x00CEC450	interval only	absent			79
+getter	uGeometry2GroupCollider	1	0x00CCF704	0x00CEC46C	0x00CEC4BC	interval only	absent			79
+getter	MtCtrStaticHeapAllocator	1	0x00CCF760	0x00CEC4C8	0x00CEC518	interval only	absent			79
+getter	cParticleGeneratorCustom	1	0x00CCF7BC	0x00CEC524	0x00CEC574	interval only	absent			79
+getter	cParticleGeneratorFilter	1	0x00CCF818	0x00CEC580	0x00CEC5D0	interval only	absent			79
+getter	uScrollCollisionGeometry::cGeometryInfo	1	0x00CCF884	0x00CEC5EC	0x00CEC63C	interval only	absent			79
+getter	uScrollCollisionGeometry	1	0x00CCF948	0x00CEC6B0	0x00CEC700	interval only	absent			79
+getter	cParticleGeneratorPolygon	1	0x00CCF9A4	0x00CEC824	0x00CEC874	interval only	absent			79
+getter	cParticleGeneratorTexline	1	0x00CCFA00	0x00CEC880	0x00CEC8D0	interval only	absent			79
+getter	cParticleGeneratorPolyline	1	0x00CCFA5C	0x00CECA2C	0x00CECA7C	interval only	absent			79
+getter	rSoundSequenceIntermediate	1	0x00CCFAD0	0x00CECAA0	0x00CECAF0	interval only	absent			79
+getter	uSwkbdConversionAreaLayout	1	0x00CCFB8C	0x00CECB5C	0x00CECBAC	interval only	absent			79
+getter	cParticleGeneratorBillboard	1	0x00CCFBE8	0x00CECBB8	0x00CECC08	interval only	absent			79
+getter	cParticleGeneratorLensFlare	1	0x00CCFC44	0x00CECC14	0x00CECC64	interval only	absent			79
+getter	cParticleGeneratorPrimModel	1	0x00CCFCA0	0x00CECC70	0x00CECCC0	interval only	absent			79
+getter	cParticleGeneratorLightShaft	1	0x00CCFCFC	0x00CECCCC	0x00CECD1C	interval only	absent			79
+getter	uSwkbdNumberCheckNoticeScene	1	0x00CCFD60	0x00CECD30	0x00CECD80	interval only	absent			79
+getter	cParticleGeneratorAxisPolygon	1	0x00CCFDBC	0x00CECD8C	0x00CECDDC	interval only	absent			79
+getter	cParticleGeneratorLitePolygon	1	0x00CCFE18	0x00CECDE8	0x00CECE38	interval only	absent			79
+getter	uScrollCollisionGeometryModel	1	0x00CCFF00	0x00CECED0	0x00CECF20	interval only	absent			79
+getter	cParticleGeneratorLitePolyline	1	0x00CDA4CC	0x00CF7554	0x00CF75A4	interval only	absent			79
+getter	cParticleGeneratorPolygonStrip	1	0x00CDA528	0x00CF75B0	0x00CF7600	interval only	absent			79
+getter	uSwkbdTextAreaFixedWidthLayout	1	0x00CDA674	0x00CF76FC	0x00CF774C	interval only	absent			79
+getter	cParticleGeneratorLiteBillboard	1	0x00CDA6D0	0x00CF7758	0x00CF77A8	interval only	absent			79
+getter	cParticleGeneratorSizeBillboard	1	0x00CDA72C	0x00CF77B4	0x00CF7804	interval only	absent			79
+getter	uSwkbdBannedCharCheckNoticeScene	1	0x00CDA790	0x00CF7818	0x00CF7868	interval only	absent			79
+getter	uSwkbdBannedWordCheckNoticeScene	1	0x00CDA7F4	0x00CF787C	0x00CF78CC	interval only	absent			79
+getter	uSwkbdParentalControlsNoticeScene	1	0x00CDA860	0x00CF78E8	0x00CF7938	interval only	absent			79
+getter	uScrollCollisionGeometryGroupModel	1	0x00CDA92C	0x00CF79B4	0x00CF7A04	interval only	absent			79
+getter	uSwkbdApplicationTextCheckNoticeScene	1	0x00CDA990	0x00CF7A18	0x00CF7A68	interval only	absent			79
+getter	cPop	1	0x00CDB258	0x00CF82E0	0x00CF8330	interval only	absent			79
+getter	nCec::MessageBox	1	0x00CDB288	0x00CF8310	0x00CF8360	interval only	absent			79
+getter	nCec::Message	1	0x00CDB2C4	0x00CF834C	0x00CF839C	interval only	absent			79
+getter	nCec::Allocator	1	0x00CDB2FC	0x00CF8384	0x00CF83D4	interval only	absent			79
+getter	nCec::MessageID	1	0x00CDB338	0x00CF83C0	0x00CF8410	interval only	absent			79
+getter	nHID::CameraParam	1	0x00CDB534	0x00CF871C	0x00CF876C	interval only	absent			79
+getter	nHID::SingleCameraParam	1	0x00CDB58C	0x00CF8774	0x00CF87C4	interval only	absent			79
+getter	nHID::StereoCameraParam	1	0x00CDB604	0x00CF87EC	0x00CF883C	interval only	absent			79
+getter	nHID::CameraCalibrationData	1	0x00CDB634	0x00CF881C	0x00CF886C	interval only	absent			79
+getter	nNgc::ProfanityFilter	1	0x00CDB6A0	0x00CF8888	0x00CF88D8	interval only	absent			79
+getter	nYuv::EncodeParam	1	0x00CDB6D0	0x00CF88B8	0x00CF8908	interval only	absent			79
+getter	nYuv::RgbBuffer	1	0x00CDB6DC	0x00CF88C4	0x00CF8914	interval only	absent			79
+getter	nYuv::YuvBuffer	1	0x00CDB6E8	0x00CF88D0	0x00CF8920	interval only	absent			79
+getter	sApp::Item	1	0x00CDBD98	0x00CF91B4	0x00CF9204	interval only	absent			79
+getter	sApp	1	0x00CDBDF4	0x00CF9210	0x00CF9260	interval only	absent			79
+getter	sCec::InformationThread	1	0x00CDBE00	0x00CF921C	0x00CF926C	interval only	absent			79
+getter	sCec	1	0x00CDBE0C	0x00CF9228	0x00CF9278	interval only	absent			79
+getter	sPad::TouchStatus	1	0x00CDBEBC	0x00CF93D4	0x00CF9424	interval only	absent			79
+getter	sPad::ExtraPadSearchThread	1	0x00CDBF78	0x00CF9490	0x00CF94E0	interval only	absent			79
+getter	sPad::Pad	1	0x00CDC090	0x00CF95A8	0x00CF95F8	interval only	absent			79
+getter	sPad	1	0x00CDC0E4	0x00CF95FC	0x00CF964C	interval only	absent			79
+getter	sPop	1	0x00CDC19C	0x00CF96B4	0x00CF9704	interval only	absent			79
+getter	uFog	1	0x00CDC1D0	0x00CF96E8	0x00CF9738	interval only	absent			79
+getter	uGas	1	0x00CDC2E4	0x00CF9904	0x00CF9954	interval only	absent			79
+getter	MtMap	1	0x00CDC3A4	0x00CF99C4	0x00CF9A14	interval only	absent			79
+getter	aDemo	1	0x00CDC534			multiple accessors				
+getter	aInit	1	0x00CDC598	0x00CF9C70	0x00CF9CC0	interval only	absent			79
+getter	cArea	1	0x00CDC5AC			multiple accessors				
+getter	cDraw	1	0x00CDC660	0x00CF9D38	0x00CF9D88	interval only	absent			79
+getter	cItem	1	0x00CDC6D4	0x00CF9DAC	0x00CF9DFC	interval only	absent			79
+getter	cPrim	1	0x00CDC728	0x00CF9E00	0x00CF9E50	interval only	absent			79
+getter	cUnit	1	0x00CDC7BC	0x00CF9E94	0x00CF9EE4	interval only	absent			79
+getter	cWind	1	0x00CDCA20	0x00CFA0F8	0x00CFA148	interval only	absent			79
+getter	nDraw::BlendState	1	0x00CDCA78	0x00CFA150	0x00CFA1A0	interval only	absent			79
+getter	nDraw::DMABufferEx	1	0x00CDCB08	0x00CFA1E0	0x00CFA230	interval only	absent			79
+getter	nDraw::IndexBuffer	1	0x00CDCB88	0x00CFA260	0x00CFA2B0	interval only	absent			79
+getter	nDraw::InputLayout	1	0x00CDCBE4	0x00CFA2BC	0x00CFA30C	interval only	absent			79
+getter	nDraw::MaterialStd	1	0x00CDCCB4	0x00CFA38C	0x00CFA3DC	interval only	absent			79
+getter	nDraw::CommandCache	1	0x00CDCD48	0x00CFA420	0x00CFA470	interval only	absent			79
+getter	nDraw::GpuAllocator	1	0x00CDCDA0	0x00CFA478	0x00CFA4C8	interval only	absent			79
+getter	nDraw::MaterialNull	1	0x00CDCE04	0x00CFA4DC	0x00CFA52C	interval only	absent			79
+getter	nDraw::MaterialToon	1	0x00CDCEB0	0x00CFA588	0x00CFA5D8	interval only	absent			79
+getter	nDraw::SamplerState	1	0x00CDCF08	0x00CFA5E0	0x00CFA630	interval only	absent			79
+getter	nDraw::VertexBuffer	1	0x00CDCF88	0x00CFA660	0x00CFA6B0	interval only	absent			79
+getter	nDraw::DisplayBuffer	1	0x00CDCFF4	0x00CFA6CC	0x00CFA71C	interval only	absent			79
+getter	nDraw::MaterialStdCM	1	0x00CDD058	0x00CFA730	0x00CFA780	interval only	absent			79
+getter	nDraw::MaterialStdLM	1	0x00CDD0BC	0x00CFA794	0x00CFA7E4	interval only	absent			79
+getter	nDraw::MaterialStdNM	1	0x00CDD120	0x00CFA7F8	0x00CFA848	interval only	absent			79
+getter	nDraw::MaterialStdRM	1	0x00CDD184	0x00CFA85C	0x00CFA8AC	interval only	absent			79
+getter	nDraw::VramAllocator	1	0x00CDD1E0	0x00CFA8B8	0x00CFA908	interval only	absent			79
+getter	nDraw::MaterialShadow	1	0x00CDD244	0x00CFA91C	0x00CFA96C	interval only	absent			79
+getter	nDraw::MaterialToonNM	1	0x00CDD2A8	0x00CFA980	0x00CFA9D0	interval only	absent			79
+getter	nDraw::MaterialToonSM	1	0x00CDD30C	0x00CFA9E4	0x00CFAA34	interval only	absent			79
+getter	nDraw::MaterialToonSp	1	0x00CDD370	0x00CFAA48	0x00CFAA98	interval only	absent			79
+getter	nDraw::MaterialOutline	1	0x00CDD41C	0x00CFAAF4	0x00CFAB44	interval only	absent			79
+getter	nDraw::MaterialStdCMNM	1	0x00CDD480	0x00CFAB58	0x00CFABA8	interval only	absent			79
+getter	nDraw::MaterialStdLMNM	1	0x00CDD4E4	0x00CFABBC	0x00CFAC0C	interval only	absent			79
+getter	nDraw::MaterialStdRMNM	1	0x00CDD548	0x00CFAC20	0x00CFAC70	interval only	absent			79
+getter	nDraw::RasterizerState	1	0x00CDD5A0	0x00CFAC78	0x00CFACC8	interval only	absent			79
+getter	nDraw::DepthStencilView	1	0x00CDD5FC	0x00CFACD4	0x00CFAD24	interval only	absent			79
+getter	nDraw::MaterialConstant	1	0x00CDD6A8	0x00CFAD80	0x00CFADD0	interval only	absent			79
+getter	nDraw::MaterialToonSMEM	1	0x00CDD70C	0x00CFADE4	0x00CFAE34	interval only	absent			79
+getter	nDraw::MaterialToonSMLM	1	0x00CDD770	0x00CFAE48	0x00CFAE98	interval only	absent			79
+getter	nDraw::MaterialToonSpNM	1	0x00CDD7D4	0x00CFAEAC	0x00CFAEFC	interval only	absent			79
+getter	nDraw::RenderTargetView	1	0x00CDD90C	0x00CFAFE4	0x00CFB034	interval only	absent			79
+getter	nDraw::DepthStencilState	1	0x00CDD964	0x00CFB03C	0x00CFB08C	interval only	absent			79
+getter	nDraw::MaterialConstantFog	1	0x00CDD9C8	0x00CFB0A0	0x00CFB0F0	interval only	absent			79
+getter	nDraw::Scene	1	0x00CDDA40	0x00CFB118	0x00CFB168	interval only	absent			79
+getter	nDraw::Buffer	1	0x00CDDAB4	0x00CFB18C	0x00CFB1DC	interval only	absent			79
+getter	nDraw::Texture	1	0x00CDDD14	0x00CFB3EC	0x00CFB43C	interval only	absent			79
+getter	nDraw::Material	1	0x00CDDFFC	0x00CFB6D4	0x00CFB724	interval only	absent			79
+getter	nDraw::Resource	1	0x00CDE284	0x00CFB95C	0x00CFB9AC	interval only	absent			79
+getter	nDraw::Animation	1	0x00CDE3A0	0x00CFBA78	0x00CFBAC8	interval only	absent			79
+getter	nDraw::DMABuffer	1	0x00CDE428	0x00CFBB00	0x00CFBB50	interval only	absent			79
+getter	nIWnn::IWnn	1	0x00CDE50C	0x00CFBBE4	0x00CFBC34	interval only	absent			79
+getter	nPrim::PrimVertex	1	0x00CDE5FC	0x00CFBCD4	0x00CFBD24	interval only	absent			79
+getter	sArea	1	0x00CDE6F0	0x00CFBDC8	0x00CFBE18	interval only	absent			79
+getter	sArea::AreaInfo	1	0x00CDE780	0x00CFBE58	0x00CFBEA8	interval only	absent			79
+getter	sBoss::Data	1	0x00CDE7E8	0x00CFBEC0	0x00CFBF10	interval only	absent			79
+getter	sBoss::Iter	1	0x00CDE884	0x00CFBF5C	0x00CFBFAC	interval only	absent			79
+getter	sBoss::List	1	0x00CDE8F0	0x00CFBFC8	0x00CFC018	interval only	absent			79
+getter	sBoss	1	0x00CDE97C	0x00CFC054	0x00CFC0A4	interval only	absent			79
+getter	sMain	1	0x00CDE9D8	0x00CFC0B0	0x00CFC100	interval only	absent			79
+getter	sTool	1	0x00CDEA38	0x00CFC110	0x00CFC160	interval only	absent			79
+getter	sUnit	1	0x00CDEB40	0x00CFC218	0x00CFC268	interval only	absent			79
+getter	sUnit::MoveLine	1	0x00CDEBC4	0x00CFC29C	0x00CFC2EC	interval only	absent			79
+getter	sUnit::UnitGroup	1	0x00CDEC44	0x00CFC31C	0x00CFC36C	interval only	absent			79
+getter	MtFile	1	0x00CDF404	0x00CFCADC	0x00CFCB2C	interval only	absent			79
+getter	MtFile::FileInfo	1	0x00CDF4D0	0x00CFCBA8	0x00CFCBF8	interval only	absent			79
+getter	MtTree::Node	1	0x00CDF550	0x00CFCC28	0x00CFCC78	interval only	absent			79
+getter	MtTree	1	0x00CDF5B4	0x00CFCC8C	0x00CFCCDC	interval only	absent			79
+getter	aArena	1	0x00CDF674	0x00CFCD4C	0x00CFCD9C	interval only	absent			79
+getter	aEvent	1	0x00CDF72C	0x00CFCE04	0x00CFCE54	interval only	absent			79
+getter	aMap00	1	0x00CDF798	0x00CFCE70	0x00CFCEC0	interval only	absent			79
+getter	aMap01	1	0x00CDF804	0x00CFCEDC	0x00CFCF2C	interval only	absent			79
+getter	aMap02	1	0x00CDF870	0x00CFCF48	0x00CFCF98	interval only	absent			79
+getter	aMap03	1	0x00CDF8DC	0x00CFCFB4	0x00CFD004	interval only	absent			79
+getter	aMap04	1	0x00CDF948	0x00CFD020	0x00CFD070	interval only	absent			79
+getter	aMap05	1	0x00CDF9B4	0x00CFD08C	0x00CFD0DC	interval only	absent			79
+getter	aMap06	1	0x00CDFA20	0x00CFD0F8	0x00CFD148	interval only	absent			79
+getter	aMap07	1	0x00CDFA8C	0x00CFD164	0x00CFD1B4	interval only	absent			79
+getter	aMap08	1	0x00CDFAF8	0x00CFD1D0	0x00CFD220	interval only	absent			79
+getter	aMap09	1	0x00CDFB64	0x00CFD23C	0x00CFD28C	interval only	absent			79
+getter	aMap10	1	0x00CDFBD0	0x00CFD2A8	0x00CFD2F8	interval only	absent			79
+getter	aMap11	1	0x00CDFC3C	0x00CFD314	0x00CFD364	interval only	absent			79
+getter	aMap12	1	0x00CDFCA8	0x00CFD380	0x00CFD3D0	interval only	absent			79
+getter	aMap13	1	0x00CDFD14	0x00CFD3EC	0x00CFD43C	interval only	absent			79
+getter	aMap14	1	0x00CDFD80	0x00CFD458	0x00CFD4A8	interval only	absent			79
+getter	aMap15	1	0x00CDFDEC	0x00CFD4C4	0x00CFD514	interval only	absent			79
+getter	aMap16	1	0x00CDFE58	0x00CFD530	0x00CFD580	interval only	absent			79
+getter	aMap17	1	0x00CDFEC4	0x00CFD59C	0x00CFD5EC	interval only	absent			79
+getter	aMap18	1	0x00CDFF30	0x00CFD608	0x00CFD658	interval only	absent			79
+getter	aMap19	1	0x00CDFF9C	0x00CFD674	0x00CFD6C4	interval only	absent			79
+getter	aMap20	1	0x00CE0008	0x00CFD6E0	0x00CFD730	interval only	absent			79
+getter	aQuest	1	0x00CE00E0	0x00CFD7B8	0x00CFD808	interval only	absent			79
+getter	cMhCec	1	0x00CE0160	0x00CFD838	0x00CFD888	interval only	absent			79
+getter	cShell	1	0x00CE01DC	0x00CFD8B4	0x00CFD904	interval only	absent			79
+getter	cSwing	1	0x00CE0254	0x00CFD92C	0x00CFD97C	interval only	absent			79
+getter	nSwkbd::CharWriter	1	0x00CE04A4	0x00CFDB7C	0x00CFDBCC	interval only	absent			79
+getter	nSwkbd::TextWriter	1	0x00CE0668	0x00CFDD40	0x00CFDD90	interval only	absent			79
+getter	nSwkbd::LineManager	1	0x00CE06D0	0x00CFDDA8	0x00CFDDF8	interval only	absent			79
+getter	nSwkbd::TextManager::CellPhoneInput	1	0x00CE07E0	0x00CFDEB8	0x00CFDF08	interval only	absent			79
+getter	nSwkbd::TextManager	1	0x00CE0C54	0x00CFE32C	0x00CFE37C	interval only	absent			79
+getter	nSwkbd::DialogButton	1	0x00CE0CB4	0x00CFE38C	0x00CFE3DC	interval only	absent			79
+getter	nSwkbd::InputManager	1	0x00CE0D68	0x00CFE440	0x00CFE490	interval only	absent			79
+getter	nSwkbd::LinkListNode	1	0x00CE0DCC	0x00CFE4A4	0x00CFE4F4	interval only	absent			79
+getter	nSwkbd::SceneManager	1	0x00CE0E58	0x00CFE530	0x00CFE580	interval only	absent			79
+getter	nSwkbd::DialogManager	1	0x00CE0EAC	0x00CFE584	0x00CFE5D4	interval only	absent			79
+getter	nSwkbd::MessageManager	1	0x00CE0F2C	0x00CFE604	0x00CFE654	interval only	absent			79
+getter	nSwkbd::AnimationObject	1	0x00CE1048	0x00CFE720	0x00CFE770	interval only	absent			79
+getter	nSwkbd::ConversionManager	1	0x00CE112C	0x00CFE804	0x00CFE854	interval only	absent			79
+getter	nSwkbd::SubGroupContainer	1	0x00CE11B0	0x00CFE888	0x00CFE8D8	interval only	absent			79
+getter	nSwkbd::GUI::ButtonBase	1	0x00CE11CC	0x00CFE8A4	0x00CFE8F4	interval only	absent			79
+getter	nSwkbd::GUI::GridKeySet	1	0x00CE12E0	0x00CFE9BC	0x00CFEA0C	interval only	absent			79
+getter	nSwkbd::GUI::KanaKeySet	1	0x00CE13D8	0x00CFEAB4	0x00CFEB04	interval only	absent			79
+getter	nSwkbd::GUI::InputButton	1	0x00CE1450	0x00CFEB2C	0x00CFEB7C	interval only	absent			79
+getter	nSwkbd::GUI::RadioButton	1	0x00CE14CC	0x00CFEBA8	0x00CFEBF8	interval only	absent			79
+getter	nSwkbd::GUI::QwertyKeySet	1	0x00CE1728	0x00CFEE04	0x00CFEE54	interval only	absent			79
+getter	nSwkbd::GUI::RepeatButton	1	0x00CE17B4	0x00CFEE90	0x00CFEEE0	interval only	absent			79
+getter	nSwkbd::GUI::ToggleButton	1	0x00CE1840	0x00CFEF1C	0x00CFEF6C	interval only	absent			79
+getter	nSwkbd::GUI::RadioButtonEx	1	0x00CE18CC	0x00CFEFA8	0x00CFEFF8	interval only	absent			79
+getter	nSwkbd::GUI::TouchOnButton	1	0x00CE194C	0x00CFF028	0x00CFF078	interval only	absent			79
+getter	nSwkbd::GUI::ConversionArea	1	0x00CE19E8	0x00CFF0C4	0x00CFF114	interval only	absent			79
+getter	nSwkbd::GUI::RepeatButtonEx	1	0x00CE1A98	0x00CFF174	0x00CFF1C4	interval only	absent			79
+getter	nSwkbd::GUI::CellPhoneKeySet	1	0x00CE1D24	0x00CFF400	0x00CFF450	interval only	absent			79
+getter	nSwkbd::GUI::RepeatInputButton	1	0x00CE1DFC	0x00CFF4D8	0x00CFF528	interval only	absent			79
+getter	nSwkbd::GUI::Key	1	0x00CE1E10	0x00CFF4EC	0x00CFF53C	interval only	absent			79
+getter	nSwkbd::GUI::Button	1	0x00CE1E80	0x00CFF55C	0x00CFF5AC	interval only	absent			79
+getter	nSwkbd::GUI::KeySet	1	0x00CE1E94	0x00CFF570	0x00CFF5C0	interval only	absent			79
+getter	nSwkbd::GUI::MulKey	1	0x00CE1F28	0x00CFF604	0x00CFF654	interval only	absent			79
+getter	nSwkbd::GUI::Widget	1	0x00CE1F3C	0x00CFF618	0x00CFF668	interval only	absent			79
+getter	nSwkbd::GUI::Manager	1	0x00CE1FE0	0x00CFF6BC	0x00CFF70C	interval only	absent			79
+getter	nSwkbd::GUI::ButtonEx	1	0x00CE20B8	0x00CFF794	0x00CFF7E4	interval only	absent			79
+getter	nSwkbd::GUI::EditArea	1	0x00CE2124	0x00CFF800	0x00CFF850	interval only	absent			79
+getter	nSwkbd::GUI::TextArea	1	0x00CE2194	0x00CFF870	0x00CFF8C0	interval only	absent			79
+getter	NormalKey	1	0x00CE2258	0x00CFF934	0x00CFF984	interval only	absent			79
+getter	nSwkbd::GUI::TenKeySet	1	0x00CE2348	0x00CFFA24	0x00CFFA74	interval only	absent			79
+getter	nSwkbd::GUI::ToggleKey	1	0x00CE23CC	0x00CFFAA8	0x00CFFAF8	interval only	absent			79
+getter	nSwkbd::ItemLink	1	0x00CE2438	0x00CFFB14	0x00CFFB64	interval only	absent			79
+getter	nSwkbd::SubGroup	1	0x00CE24E0	0x00CFFBBC	0x00CFFC0C	interval only	absent			79
+getter	nSwkbd::internal::LinkListImpl	1	0x00CE2590	0x00CFFC6C	0x00CFFCBC	interval only	absent			79
+getter	nSwkbd::MessageEx	1	0x00CE2618	0x00CFFCF4	0x00CFFD44	interval only	absent			79
+getter	rChain	1	0x00CE26BC	0x00CFFD98	0x00CFFDE8	interval only	absent			79
+getter	rCnsIK	1	0x00CE271C	0x00CFFDF8	0x00CFFE48	interval only	absent			79
+getter	rCnsIK::JointInfo	1	0x00CE27AC	0x00CFFE88	0x00CFFED8	interval only	absent			79
+getter	rGrass::cChainGrass	1	0x00CE284C	0x00CFFF28	0x00CFFF78	interval only	absent			79
+getter	rGrass	1	0x00CE28A4	0x00CFFF80	0x00CFFFD0	interval only	absent			79
+getter	rGrass::cCluster	1	0x00CE2904	0x00CFFFE0	0x00D00030	interval only	absent			79
+getter	rGrass::cSetting	1	0x00CE2970	0x00D0004C	0x00D0009C	interval only	absent			79
+getter	rModel	1	0x00CE2B34	0x00D00210	0x00D00260	interval only	absent			79
+getter	rMovie	1	0x00CE2BB4	0x00D00290	0x00D002E0	interval only	absent			79
+getter	rNulls	1	0x00CE2C3C	0x00D00318	0x00D00368	interval only	absent			79
+getter	sEnemy	1	0x00CE2D9C	0x00D00478	0x00D004C8	interval only	absent			79
+getter	sGrass	1	0x00CE2DF0	0x00D004CC	0x00D0051C	interval only	absent			79
+getter	sLtHID::CameraThread	1	0x00CE2DFC	0x00D004D8	0x00D00528	interval only	absent			79
+getter	sLtHID::YuvEncodeThread	1	0x00CE2E08	0x00D004E4	0x00D00534	interval only	absent			79
+getter	sLtHID	1	0x00CE2E38	0x00D00514	0x00D00564	interval only	absent			79
+getter	sMhCec	1	0x00CE2EA8	0x00D00584	0x00D005D4	interval only	absent			79
+getter	sMhPad	1	0x00CE2FA0	0x00D0067C	0x00D006CC	interval only	absent			79
+getter	sMouse	1	0x00CE3064	0x00D00740	0x00D00790	interval only	absent			79
+getter	sMovie	1	0x00CE3110	0x00D007EC	0x00D0083C	interval only	absent			79
+getter	sOtomo	1	0x00CE31C8	0x00D008A4	0x00D008F4	interval only	absent			79
+getter	sQuest	1	0x00CE3220	0x00D008FC	0x00D0094C	interval only	absent			79
+getter	sScene	1	0x00CE327C	0x00D00958	0x00D009A8	interval only	absent			79
+getter	sStage	1	0x00CE3410	0x00D00AEC	0x00D00B3C	interval only	absent			79
+getter	uCnsIK	1	0x00CE3480	0x00D00B5C	0x00D00BAC	interval only	absent			79
+getter	uCnsIK::JointInfo	1	0x00CE34D4	0x00D00BB0	0x00D00C00	interval only	absent			79
+getter	uCnsIK::uCnsJoint	1	0x00CE356C	0x00D00C48	0x00D00C98	interval only	absent			79
+getter	uCoord	1	0x00CE3588	0x00D00C64	0x00D00CB4	interval only	absent			79
+getter	uEm001	1	0x00CE3778	0x00D00E54	0x00D00EA4	interval only	absent			79
+getter	uEm007	1	0x00CE37E0	0x00D00EBC	0x00D00F0C	interval only	absent			79
+getter	uEm009	1	0x00CE3848	0x00D00F24	0x00D00F74	interval only	absent			79
+getter	uEm011	1	0x00CE38B0	0x00D00F8C	0x00D00FDC	interval only	absent			79
+getter	uEm015	1	0x00CE3918	0x00D00FF4	0x00D01044	interval only	absent			79
+getter	uEm016	1	0x00CE3980	0x00D0105C	0x00D010AC	interval only	absent			79
+getter	uEm017	1	0x00CE39E8	0x00D010C4	0x00D01114	interval only	absent			79
+getter	uEm019	1	0x00CE3A50	0x00D0112C	0x00D0117C	interval only	absent			79
+getter	uEm020	1	0x00CE3AB8	0x00D01194	0x00D011E4	interval only	absent			79
+getter	uEm022	1	0x00CE3B20	0x00D011FC	0x00D0124C	interval only	absent			79
+getter	uEm023	1	0x00CE3BC0	0x00D0129C	0x00D012EC	interval only	absent			79
+getter	uEm024	1	0x00CE3C28	0x00D01304	0x00D01354	interval only	absent			79
+getter	uEm025	1	0x00CE3CE4	0x00D013C0	0x00D01410	interval only	absent			79
+getter	uEm026	1	0x00CE3D58	0x00D01434	0x00D01484	interval only	absent			79
+getter	uEm027	1	0x00CE3DE4	0x00D014C0	0x00D01510	interval only	absent			79
+getter	uEm028	1	0x00CE3E4C	0x00D01528	0x00D01578	interval only	absent			79
+getter	uEm030	1	0x00CE3EB4	0x00D01590	0x00D015E0	interval only	absent			79
+getter	uEm031	1	0x00CE3F1C	0x00D015F8	0x00D01648	interval only	absent			79
+getter	uEm032	1	0x00CE3F84	0x00D01660	0x00D016B0	interval only	absent			79
+getter	uEm033	1	0x00CE3FEC	0x00D016C8	0x00D01718	interval only	absent			79
+getter	uEm034	1	0x00CE40C8	0x00D017A4	0x00D017F4	interval only	absent			79
+getter	uEm036	1	0x00CE4130	0x00D0180C	0x00D0185C	interval only	absent			79
+getter	uEm038	1	0x00CE4198	0x00D01874	0x00D018C4	interval only	absent			79
+getter	uEm042	1	0x00CE422C	0x00D01908	0x00D01958	interval only	absent			79
+getter	uEm044	1	0x00CE4294	0x00D01970	0x00D019C0	interval only	absent			79
+getter	uEm046	1	0x00CE42FC	0x00D019D8	0x00D01A28	interval only	absent			79
+getter	uEm047	1	0x00CE4364	0x00D01A40	0x00D01A90	interval only	absent			79
+getter	uEm048	1	0x00CE43CC	0x00D01AA8	0x00D01AF8	interval only	absent			79
+getter	uEm050	1	0x00CE4434	0x00D01B10	0x00D01B60	interval only	absent			79
+getter	uEm051	1	0x00CE449C	0x00D01B78	0x00D01BC8	interval only	absent			79
+getter	uEm052	1	0x00CE4504	0x00D01BE0	0x00D01C30	interval only	absent			79
+getter	uEm056	1	0x00CE456C	0x00D01C48	0x00D01C98	interval only	absent			79
+getter	uEm057	1	0x00CE45D4	0x00D01CB0	0x00D01D00	interval only	absent			79
+getter	uEm058	1	0x00CE463C	0x00D01D18	0x00D01D68	interval only	absent			79
+getter	uEm061	1	0x00CE46A4	0x00D01D80	0x00D01DD0	interval only	absent			79
+getter	uEm062	1	0x00CE470C	0x00D01DE8	0x00D01E38	interval only	absent			79
+getter	uEm063	1	0x00CE4774	0x00D01E50	0x00D01EA0	interval only	absent			79
+getter	uEm064	1	0x00CE47DC	0x00D01EB8	0x00D01F08	interval only	absent			79
+getter	uEm065	1	0x00CE4844	0x00D01F20	0x00D01F70	interval only	absent			79
+getter	uEm067	1	0x00CE48AC	0x00D01F88	0x00D01FD8	interval only	absent			79
+getter	uEm068	1	0x00CE4914	0x00D01FF0	0x00D02040	interval only	absent			79
+getter	uEm072	1	0x00CE497C	0x00D02058	0x00D020A8	interval only	absent			79
+getter	uEm073	1	0x00CE49E4	0x00D020C0	0x00D02110	interval only	absent			79
+getter	uEm077	1	0x00CE4A4C	0x00D02128	0x00D02178	interval only	absent			79
+getter	uEm081	1	0x00CE4AB4	0x00D02190	0x00D021E0	interval only	absent			79
+getter	uEm083	1	0x00CE4B1C	0x00D021F8	0x00D02248	interval only	absent			79
+getter	uEm088	1	0x00CE4B90	0x00D0226C	0x00D022BC	interval only	absent			79
+getter	uEm089	1	0x00CE4BF8	0x00D022D4	0x00D02324	interval only	absent			79
+getter	uEm099	1	0x00CE4C60	0x00D0233C	0x00D0238C	interval only	absent			79
+getter	uEm101	1	0x00CE4CC8	0x00D023A4	0x00D023F4	interval only	absent			79
+getter	uEm103	1	0x00CE4D30	0x00D0240C	0x00D0245C	interval only	absent			79
+getter	uEm105	1	0x00CE4D98	0x00D02474	0x00D024C4	interval only	absent			79
+getter	uEm107	1	0x00CE4E00	0x00D024DC	0x00D0252C	interval only	absent			79
+getter	uEm116	1	0x00CE4E68	0x00D02544	0x00D02594	interval only	absent			79
+getter	uEm118	1	0x00CE4EC8	0x00D025A4	0x00D025F4	interval only	absent			79
+getter	uEmXXX	1	0x00CE4F30	0x00D0260C	0x00D0265C	interval only	absent			79
+getter	uEnemy::emConstraint	1	0x00CE4FE4	0x00D026C0	0x00D02710	interval only	absent			79
+getter	uEnemy	1	0x00CE5058	0x00D02734	0x00D02784	interval only	absent			79
+getter	uLight	1	0x00CE50B0	0x00D0278C	0x00D027DC	interval only	absent			79
+getter	uModel::JointDAGNode	1	0x00CE51B8	0x00D02894	0x00D028E4	interval only	absent			79
+getter	uModel::Joint	1	0x00CE53A0	0x00D02A7C	0x00D02ACC	interval only	absent			79
+getter	uModel::Motion	1	0x00CE548C	0x00D02B68	0x00D02BB8	interval only	absent			79
+getter	uModel	1	0x00CE5498	0x00D02B74	0x00D02BC4	interval only	absent			79
+getter	uMovie::Player::AsyncReader	1	0x00CE55C8	0x00D02CA4	0x00D02CF4	interval only	absent			79
+getter	uMovie::Player	1	0x00CE5740	0x00D02E1C	0x00D02E6C	interval only	absent			79
+getter	uMovie::Player::Decoder	1	0x00CE5794	0x00D02E70	0x00D02EC0	interval only	absent			79
+getter	uMovie	1	0x00CE57D4	0x00D02EB0	0x00D02F00	interval only	absent			79
+getter	uOcean	1	0x00CE5838	0x00D02F14	0x00D02F64	interval only	absent			79
+getter	uOtomo	1	0x00CE58C8	0x00D02FA4	0x00D02FF4	interval only	absent			79
+getter	uShell	1	0x00CE58DC	0x00D02FB8	0x00D03008	interval only	absent			79
+getter	uStage	1	0x00CE593C	0x00D03018	0x00D03068	interval only	absent			79
+getter	MtArray	1	0x00CE59B0	0x00D0308C	0x00D030DC	interval only	absent			79
+getter	aViewer	1	0x00CE5A14	0x00D030F0	0x00D03140	interval only	absent			79
+getter	cLbMain	1	0x00CE5CE4	0x00D033C0	0x00D03410	interval only	absent			79
+getter	cResult	1	0x00CE5D3C	0x00D03418	0x00D03468	interval only	absent			79
+getter	cSystem	1	0x00CE5D50	0x00D0342C	0x00D0347C	interval only	absent			79
+getter	nApplet::HomeButton	1	0x00CE5D5C	0x00D03438	0x00D03488	interval only	absent			79
+getter	nApplet::ErrorMessage	1	0x00CE5DC0	0x00D0349C	0x00D034EC	interval only	absent			79
+getter	nApplet::Sleep	1	0x00CE5DCC	0x00D034A8	0x00D034F8	interval only	absent			79
+getter	nApplet::Common	1	0x00CE5E08	0x00D034E4	0x00D03534	interval only	absent			79
+getter	nApplet::ExtraPad	1	0x00CE5E78	0x00D03554	0x00D035A4	interval only	absent			79
+getter	nApplet::ECommerce	1	0x00CE5EB0	0x00D0358C	0x00D035DC	interval only	absent			79
+getter	nLayout::ConstantBuffer	1	0x00CE6454	0x00D03B30	0x00D03B80	interval only	absent			79
+getter	rGrass2	1	0x00CE6554	0x00D03C30	0x00D03C80	interval only	absent			79
+getter	rLayout	1	0x00CE65E8	0x00D03CC4	0x00D03D14	interval only	absent			79
+getter	rMotion	1	0x00CE66E4	0x00D03DC0	0x00D03E10	interval only	absent			79
+getter	sApplet	1	0x00CE672C	0x00D03E08	0x00D03E58	interval only	absent			79
+getter	sCamera	1	0x00CE69D4	0x00D040B0	0x00D04100	interval only	absent			79
+getter	sCamera::Viewport	1	0x00CE6AD4	0x00D041B0	0x00D04200	interval only	absent			79
+getter	sDaemon	1	0x00CE6AE0	0x00D041BC	0x00D0420C	interval only	absent			79
+getter	sEffect	1	0x00CE6DA4	0x00D04480	0x00D044D0	interval only	absent			79
+getter	sLayout	1	0x00CE6E70	0x00D0454C	0x00D0459C	interval only	absent			79
+getter	sMhArea	1	0x00CE6ECC	0x00D045A8	0x00D045F8	interval only	absent			79
+getter	sMhMain	1	0x00CE6F20	0x00D045FC	0x00D0464C	interval only	absent			79
+getter	sMhTool	1	0x00CE6F80	0x00D0465C	0x00D046AC	interval only	absent			79
+getter	sMhUnit	1	0x00CE6FE4	0x00D046C0	0x00D04710	interval only	absent			79
+getter	sPlayer	1	0x00CE708C	0x00D04768	0x00D047B8	interval only	absent			79
+getter	uCamera	1	0x00CE70A0	0x00D0477C	0x00D047CC	interval only	absent			79
+getter	uEffect	1	0x00CE7440	0x00D04B1C	0x00D04B6C	interval only	absent			79
+getter	uFilter	1	0x00CE7474	0x00D04B50	0x00D04BA0	interval only	absent			79
+getter	uGrass2	1	0x00CE74CC	0x00D04BA8	0x00D04BF8	interval only	absent			79
+getter	uLayout	1	0x00CE7520	0x00D04BFC	0x00D04C4C	interval only	absent			79
+getter	uMHchar::Constraint	1	0x00CE7580	0x00D04C5C	0x00D04CAC	interval only	absent			79
+getter	uMHchar	1	0x00CE7640	0x00D04D1C	0x00D04D6C	interval only	absent			79
+getter	uPlayer::Constraint	1	0x00CE769C	0x00D04D78	0x00D04DC8	interval only	absent			79
+getter	uPlChar	1	0x00CE7820	0x00D04EFC	0x00D04F4C	interval only	absent			79
+getter	uPlayer	1	0x00CE8AB8	0x00D06194	0x00D061E4	interval only	absent			79
+getter	uPopObj	1	0x00CE8B44	0x00D06220	0x00D06270	interval only	absent			79
+getter	uShadow	1	0x00CE8BA0	0x00D0627C	0x00D062CC	interval only	absent			79
+getter	MhHitAtk	1	0x00CE8BFC	0x00D062D8	0x00D06328	interval only	absent			79
+getter	MhHitObj	1	0x00CE8C50	0x00D0632C	0x00D0637C	interval only	absent			79
+getter	MtObject	1	0x00CEA174	0x00D07850	0x00D078A0	interval only	absent			79
+getter	MtStream	1	0x00CEA1CC	0x00D078A8	0x00D078F8	interval only	absent			79
+getter	MtThread	1	0x00CEA274	0x00D07950	0x00D079A0	interval only	absent			79
+getter	aGameSys	1	0x00CEA2D8			multiple accessors				
+getter	aNewGame	1	0x00CEA338	0x00D07A14	0x00D07A64	interval only	absent			79
+getter	aVillage	1	0x00CEA3BC	0x00D07A98	0x00D07AE8	interval only	absent			79
+getter	cLbLight	1	0x00CEA454	0x00D07B30	0x00D07B80	interval only	absent			79
+getter	cPrimObj	1	0x00CEA548	0x00D07C24	0x00D07C74	interval only	absent			79
+getter	nNetwork::BlockQueue	1	0x00CEA6E4	0x00D07DC0	0x00D07E10	interval only	absent			79
+getter	nNetwork::TagChecker::RpcSyncAns	1	0x00CEA748	0x00D07E24	0x00D07E74	interval only	absent			79
+getter	nNetwork::TagChecker::RpcSyncReq	1	0x00CEA7AC	0x00D07E88	0x00D07ED8	interval only	absent			79
+getter	nNetwork::TagChecker	1	0x00CEA8AC	0x00D07F88	0x00D07FD8	interval only	absent			79
+getter	nNetwork::UpdaterPtr	1	0x00CEA924	0x00D08000	0x00D08050	interval only	absent			79
+getter	nNetwork::BlockBuffer	1	0x00CEA9B4	0x00D08090	0x00D080E0	interval only	absent			79
+getter	nNetwork::SearchKeyPtr	1	0x00CEAA3C	0x00D08118	0x00D08168	interval only	absent			79
+getter	nNetwork::ScoreOptionPtr	1	0x00CEAA9C	0x00D08178	0x00D081C8	interval only	absent			79
+getter	nNetwork::SearchFilterPtr	1	0x00CEAB08	0x00D081E4	0x00D08234	interval only	absent			79
+getter	nNetwork::SessionDatabase	1	0x00CEAB9C	0x00D08278	0x00D082C8	interval only	absent			79
+getter	nNetwork::SessionListener	1	0x00CEAC9C	0x00D08378	0x00D083C8	interval only	absent			79
+getter	nNetwork::ProtocolStandard::Queue	1	0x00CEAE44	0x00D08520	0x00D08570	interval only	absent			79
+getter	nNetwork::ProtocolStandard	1	0x00CEAE50	0x00D0852C	0x00D0857C	interval only	absent			79
+getter	nNetwork::SearchKeyListPtr	1	0x00CEAEC8	0x00D085A4	0x00D085F4	interval only	absent			79
+getter	nNetwork::ProtocolBroadcast	1	0x00CEAF38	0x00D08614	0x00D08664	interval only	absent			79
+getter	nNetwork::RpcNetSystem_Core	1	0x00CEAFA0	0x00D0867C	0x00D086CC	interval only	absent			79
+getter	nNetwork::RpcNetSystem_Entry	1	0x00CEB00C	0x00D086E8	0x00D08738	interval only	absent			79
+getter	nNetwork::RpcNetSystem_Leave	1	0x00CEB070	0x00D0874C	0x00D0879C	interval only	absent			79
+getter	nNetwork::RpcNetSystem_Match	1	0x00CEB0E0	0x00D087BC	0x00D0880C	interval only	absent			79
+getter	nNetwork::SearchFilterListPtr	1	0x00CEB158	0x00D08834	0x00D08884	interval only	absent			79
+getter	nNetwork::RpcNetSystem_RouteKey	1	0x00CEB1CC	0x00D088A8	0x00D088F8	interval only	absent			79
+getter	nNetwork::RpcNetSystem_AnsDetour	1	0x00CEB230	0x00D0890C	0x00D0895C	interval only	absent			79
+getter	nNetwork::RpcNetSystem_LinkState	1	0x00CEB294	0x00D08970	0x00D089C0	interval only	absent			79
+getter	nNetwork::RpcNetSystem_ReqDetour	1	0x00CEB2F8	0x00D089D4	0x00D08A24	interval only	absent			79
+getter	nNetwork::RpcNetSystem_Terminate	1	0x00CEB368	0x00D08A44	0x00D08A94	interval only	absent			79
+getter	nNetwork::RpcNetSystem_TryConnect	1	0x00CEB3CC	0x00D08AA8	0x00D08AF8	interval only	absent			79
+getter	nNetwork::RpcNetSystem_HealthCheck	1	0x00CEB430	0x00D08B0C	0x00D08B5C	interval only	absent			79
+getter	nNetwork::RpcNetSystem_RouteKeyAck	1	0x00CEB494	0x00D08B70	0x00D08BC0	interval only	absent			79
+getter	nNetwork::Route	1	0x00CEB520	0x00D08BFC	0x00D08C4C	interval only	absent			79
+getter	nNetwork::Member	1	0x00CEB600	0x00D08CDC	0x00D08D2C	interval only	absent			79
+getter	nNetwork::Talker	1	0x00CEB75C	0x00D08E38	0x00D08E88	interval only	absent			79
+getter	nNetwork::Connect	1	0x00CEB814	0x00D08EF0	0x00D08F40	interval only	absent			79
+getter	nNetwork::Context	1	0x00CEB8AC	0x00D08F88	0x00D08FD8	interval only	absent			79
+getter	nNetwork::Session	1	0x00CEB904	0x00D08FE0	0x00D09030	interval only	absent			79
+getter	nNetwork::Session::StateBase	1	0x00CEBA38	0x00D09114	0x00D09164	interval only	absent			79
+getter	nNetwork::Callback::Entry	1	0x00CEBAA0	0x00D0917C	0x00D091CC	interval only	absent			79
+getter	nNetwork::Callback::Queue	1	0x00CEBBD4	0x00D092B0	0x00D09300	interval only	absent			79
+getter	nNetwork::Callback	1	0x00CEBBE0	0x00D092BC	0x00D0930C	interval only	absent			79
+getter	nNetwork::nRanking::Object	1	0x00CEBC98	0x00D09374	0x00D093C4	interval only	absent			79
+getter	nNetwork::nRanking::Object::StateBase	1	0x00CEBCF4	0x00D093D0	0x00D09420	interval only	absent			79
+getter	nNetwork::BlockPool	1	0x00CEBDA0	0x00D0947C	0x00D094CC	interval only	absent			79
+getter	nNetwork::Transport::ForwardQueue	1	0x00CEBE4C	0x00D09528	0x00D09578	interval only	absent			79
+getter	nNetwork::Transport	1	0x00CEC068	0x00D09744	0x00D09794	interval only	absent			79
+getter	nNetwork::VoiceChat	1	0x00CEC150	0x00D0982C	0x00D0987C	interval only	absent			79
+getter	rArchive::AsyncStream	1	0x00CEC1B8	0x00D09894	0x00D098E4	interval only	absent			79
+getter	rArchive::CompressStream	1	0x00CEC278	0x00D09954	0x00D099A4	interval only	absent			79
+getter	rArchive::DecompressStream	1	0x00CEC2D8	0x00D099B4	0x00D09A04	interval only	absent			79
+getter	rArchive::UncompressReader	1	0x00CEC350	0x00D09A2C	0x00D09A7C	interval only	absent			79
+getter	rArchive	1	0x00CEC3CC	0x00D09AA8	0x00D09AF8	interval only	absent			79
+getter	rTexture	1	0x00CEC468	0x00D09DA0	0x00D09DF0	interval only	absent			79
+getter	sCapture	1	0x00CEC4DC	0x00D09E14	0x00D09E64	interval only	absent			79
+getter	sHitPush	1	0x00CEC544	0x00D09E7C	0x00D09ECC	interval only	absent			79
+getter	sLoadSub	1	0x00CEC59C	0x00D09ED4	0x00D09F24	interval only	absent			79
+getter	sLtSound::CategoryFilter	1	0x00CEC7F0	0x00D0A128	0x00D0A178	interval only	absent			79
+getter	sLtSound	1	0x00CECAFC	0x00D0A434	0x00D0A484	interval only	absent			79
+getter	sMhLight	1	0x00CECB90	0x00D0A4C8	0x00D0A518	interval only	absent			79
+getter	sNetwork	1	0x00CECCF8	0x00D0A630	0x00D0A680	interval only	absent			79
+getter	uLbStage	1	0x00CECD58	0x00D0A690	0x00D0A6E0	interval only	absent			79
+getter	uSoundSe	1	0x00CECE34	0x00D0A76C	0x00D0A7BC	interval only	absent			79
+getter	MhHitBody	1	0x00CECECC	0x00D0A804	0x00D0A854	interval only	absent			79
+getter	MhSbcInfo	1	0x00CECF88	0x00D0A8C0	0x00D0A910	interval only	absent			79
+getter	MtGeomOBB	1	0x00CEDF74	0x00D0B8AC	0x00D0B8FC	interval only	absent			79
+getter	MtGeomRay	1	0x00CEE378	0x00D0BCB0	0x00D0BD00	interval only	absent			79
+getter	aContinue	1	0x00CEE4A4	0x00D0BDDC	0x00D0BE2C	interval only	absent			79
+getter	cMhMotion	1	0x00CEE4FC	0x00D0BF84	0x00D0BFD4	interval only	absent			79
+getter	cResource	1	0x00CEE598	0x00D0C020	0x00D0C070	interval only	absent			79
+getter	cTutorial	1	0x00CEE66C	0x00D0C0F4	0x00D0C144	interval only	absent			79
+getter	rChainCol	1	0x00CEE710	0x00D0C198	0x00D0C1E8	interval only	absent			79
+getter	rEffect2D	1	0x00CEE7E4	0x00D0C26C	0x00D0C2BC	interval only	absent			79
+getter	rEnemyCmd	1	0x00CEE8E8	0x00D0C370	0x00D0C3C0	interval only	absent			79
+getter	rLtShader	1	0x00CEE978	0x00D0C400	0x00D0C450	interval only	absent			79
+getter	rMaterial	1	0x00CEE9F4	0x00D0C47C	0x00D0C4CC	interval only	absent			79
+getter	rVertices	1	0x00CEEA88	0x00D0C510	0x00D0C560	interval only	absent			79
+getter	sHitcheck	1	0x00CEEB54	0x00D0C5DC	0x00D0C62C	interval only	absent			79
+getter	sKeyboard	1	0x00CEEC18	0x00D0C6A0	0x00D0C6F0	interval only	absent			79
+getter	sLtRender	1	0x00CEEEB0	0x00D0C938	0x00D0C988	interval only	absent			79
+getter	sLtShader	1	0x00CEEFEC	0x00D0CA74	0x00D0CAC4	interval only	absent			79
+getter	sMhCamera	1	0x00CEFB00	0x00D0D588	0x00D0D5D8	interval only	absent			79
+getter	sMhEffect	1	0x00CEFB78	0x00D0D600	0x00D0D650	interval only	absent			79
+getter	sMhLayout	1	0x00CEFEF0	0x00D0D978	0x00D0D9C8	interval only	absent			79
+getter	sQuestNpc	1	0x00CEFFB0	0x00D0DA38	0x00D0DA88	interval only	absent			79
+getter	sResource::RemoteInfo	1	0x00CF0028	0x00D0DAB0	0x00D0DB00	interval only	absent			79
+getter	sResource	1	0x00CF0090	0x00D0DB18	0x00D0DB68	interval only	absent			79
+getter	sResource::TypeInfo	1	0x00CF00F8	0x00D0DB80	0x00D0DBD0	interval only	absent			79
+getter	sSaveData::ExtBannerFile	1	0x00CF0134	0x00D0DBBC	0x00D0DC0C	interval only	absent			79
+getter	sSaveData	1	0x00CF0170	0x00D0DBF8	0x00D0DC48	interval only	absent			79
+getter	sToolBase	1	0x00CF01D8	0x00D0DC60	0x00D0DCB0	interval only	absent			79
+getter	sUserData	1	0x00CF02F0	0x00D0DD7C	0x00D0DDCC	interval only	absent			79
+getter	uCnsGroup::cNode	1	0x00CF03D8	0x00D0DE64	0x00D0DEB4	interval only	absent			79
+getter	uCnsGroup::cGroup	1	0x00CF0448	0x00D0DED4	0x00D0DF24	interval only	absent			79
+getter	uCnsGroup	1	0x00CF0454	0x00D0DEE0	0x00D0DF30	interval only	absent			79
+getter	uCnsGroup::cCnsChild	1	0x00CF04D8	0x00D0DF64	0x00D0DFB4	interval only	absent			79
+getter	uColorFog	1	0x00CF0564	0x00D0DFF0	0x00D0E040	interval only	absent			79
+getter	uEffect2D	1	0x00CF083C	0x00D0E2C8	0x00D0E318	interval only	absent			79
+getter	uEmOption	1	0x00CF08A8	0x00D0E334	0x00D0E384	interval only	absent			79
+getter	uEventObj	1	0x00CF0958	0x00D0E3E4	0x00D0E434	interval only	absent			79
+getter	uIdSprite	1	0x00CF0A30	0x00D0E4BC	0x00D0E50C	interval only	absent			79
+getter	uLobbyNpc	1	0x00CF0A84	0x00D0E510	0x00D0E560	interval only	absent			79
+getter	uMhCamera	1	0x00CF0AF4	0x00D0E580	0x00D0E5D0	interval only	absent			79
+getter	uMhEffect	1	0x00CF0B48	0x00D0E5D4	0x00D0E624	interval only	absent			79
+getter	uMhFilter	1	0x00CF0B9C	0x00D0E628	0x00D0E678	interval only	absent			79
+getter	uShell000	1	0x00CF0C24	0x00D0E6B0	0x00D0E700	interval only	absent			79
+getter	uShell001	1	0x00CF0CC8	0x00D0E754	0x00D0E7A4	interval only	absent			79
+getter	uShell002	1	0x00CF0D60	0x00D0E7EC	0x00D0E83C	interval only	absent			79
+getter	uShell003	1	0x00CF0DF4	0x00D0E880	0x00D0E8D0	interval only	absent			79
+getter	uShell004	1	0x00CF0EB0	0x00D0E93C	0x00D0E98C	interval only	absent			79
+getter	uShell005	1	0x00CF0F38	0x00D0E9C4	0x00D0EA14	interval only	absent			79
+getter	uShell006	1	0x00CF0FD0	0x00D0EA5C	0x00D0EAAC	interval only	absent			79
+getter	uShell007	1	0x00CF1068	0x00D0EAF4	0x00D0EB44	interval only	absent			79
+getter	uShell008	1	0x00CF10FC	0x00D0EB88	0x00D0EBD8	interval only	absent			79
+getter	uShell009	1	0x00CF1184	0x00D0EC10	0x00D0EC60	interval only	absent			79
+getter	uShell010	1	0x00CF1218	0x00D0ECA4	0x00D0ECF4	interval only	absent			79
+getter	uShell011	1	0x00CF12AC	0x00D0ED38	0x00D0ED88	interval only	absent			79
+getter	uShell012	1	0x00CF1350	0x00D0EDDC	0x00D0EE2C	interval only	absent			79
+getter	uShell013	1	0x00CF1400	0x00D0EE8C	0x00D0EEDC	interval only	absent			79
+getter	uShell014	1	0x00CF1498	0x00D0EF24	0x00D0EF74	interval only	absent			79
+getter	uShell015	1	0x00CF1530	0x00D0EFBC	0x00D0F00C	interval only	absent			79
+getter	uShell016	1	0x00CF15C8	0x00D0F054	0x00D0F0A4	interval only	absent			79
+getter	uShell017	1	0x00CF1640	0x00D0F0CC	0x00D0F11C	interval only	absent			79
+getter	uShell018	1	0x00CF16C8	0x00D0F154	0x00D0F1A4	interval only	absent			79
+getter	uShell019	1	0x00CF1750	0x00D0F1DC	0x00D0F22C	interval only	absent			79
+getter	uShell020	1	0x00CF17E8	0x00D0F274	0x00D0F2C4	interval only	absent			79
+getter	uShell021	1	0x00CF1870	0x00D0F2FC	0x00D0F34C	interval only	absent			79
+getter	uShell022	1	0x00CF18F8	0x00D0F384	0x00D0F3D4	interval only	absent			79
+getter	uShell023	1	0x00CF199C	0x00D0F428	0x00D0F478	interval only	absent			79
+getter	uShell024	1	0x00CF1A4C	0x00D0F4D8	0x00D0F528	interval only	absent			79
+getter	uShell025	1	0x00CF1AD4	0x00D0F560	0x00D0F5B0	interval only	absent			79
+getter	uShell026	1	0x00CF1B84	0x00D0F610	0x00D0F660	interval only	absent			79
+getter	uShell027	1	0x00CF1C18	0x00D0F6A4	0x00D0F6F4	interval only	absent			79
+getter	uShell028	1	0x00CF1CAC	0x00D0F738	0x00D0F788	interval only	absent			79
+getter	uShell029	1	0x00CF1D34	0x00D0F7C0	0x00D0F810	interval only	absent			79
+getter	uShell030	1	0x00CF1DCC	0x00D0F858	0x00D0F8A8	interval only	absent			79
+getter	uShell031	1	0x00CF1E54	0x00D0F8E0	0x00D0F930	interval only	absent			79
+getter	uShell032	1	0x00CF1EDC	0x00D0F968	0x00D0F9B8	interval only	absent			79
+getter	uShell033	1	0x00CF1FB4	0x00D0FA40	0x00D0FA90	interval only	absent			79
+getter	uShell034	1	0x00CF203C	0x00D0FAC8	0x00D0FB18	interval only	absent			79
+getter	uShell035	1	0x00CF20C4	0x00D0FB50	0x00D0FBA0	interval only	absent			79
+getter	uShell036	1	0x00CF2158	0x00D0FBE4	0x00D0FC34	interval only	absent			79
+getter	uShell037	1	0x00CF21EC	0x00D0FC78	0x00D0FCC8	interval only	absent			79
+getter	uShell038	1	0x00CF2274	0x00D0FD00	0x00D0FD50	interval only	absent			79
+getter	uShell039	1	0x00CF22FC	0x00D0FD88	0x00D0FDD8	interval only	absent			79
+getter	uShell040	1	0x00CF2384	0x00D0FE10	0x00D0FE60	interval only	absent			79
+getter	uShell041	1	0x00CF240C	0x00D0FE98	0x00D0FEE8	interval only	absent			79
+getter	uShell042	1	0x00CF24A0	0x00D0FF2C	0x00D0FF7C	interval only	absent			79
+getter	uShell043	1	0x00CF2538	0x00D0FFC4	0x00D10014	interval only	absent			79
+getter	uShell044	1	0x00CF25D0	0x00D1005C	0x00D100AC	interval only	absent			79
+getter	uShell045	1	0x00CF2664	0x00D100F0	0x00D10140	interval only	absent			79
+getter	uShell046	1	0x00CF2720	0x00D101AC	0x00D101FC	interval only	absent			79
+getter	uShell047	1	0x00CF27CC	0x00D10258	0x00D102A8	interval only	absent			79
+getter	uShell048	1	0x00CF2860	0x00D102EC	0x00D1033C	interval only	absent			79
+getter	uShell049	1	0x00CF292C	0x00D103B8	0x00D10408	interval only	absent			79
+getter	uShell050	1	0x00CF29C4	0x00D10450	0x00D104A0	interval only	absent			79
+getter	uShell051	1	0x00CF2A58	0x00D104E4	0x00D10534	interval only	absent			79
+getter	uShell052	1	0x00CF2B04	0x00D10590	0x00D105E0	interval only	absent			79
+getter	uShell053	1	0x00CF2B98	0x00D10624	0x00D10674	interval only	absent			79
+getter	uShell054	1	0x00CF2C88	0x00D10714	0x00D10764	interval only	absent			79
+getter	uShell055	1	0x00CF2D10	0x00D1079C	0x00D107EC	interval only	absent			79
+getter	uShell056	1	0x00CF2DA4	0x00D10830	0x00D10880	interval only	absent			79
+getter	uShell057	1	0x00CF2E3C	0x00D108C8	0x00D10918	interval only	absent			79
+getter	uShell058	1	0x00CF2ED4	0x00D10960	0x00D109B0	interval only	absent			79
+getter	uShell059	1	0x00CF2F5C	0x00D109E8	0x00D10A38	interval only	absent			79
+getter	uShellXXX	1	0x00CF2FE4	0x00D10A70	0x00D10AC0	interval only	absent			79
+getter	uStageSet	1	0x00CF303C	0x00D10AC8	0x00D10B18	interval only	absent			79
+getter	uWeapon00	1	0x00CF30C8	0x00D10B54	0x00D10BA4	interval only	absent			79
+getter	uWeapon01	1	0x00CF318C	0x00D10C18	0x00D10C68	interval only	absent			79
+getter	uWeapon02	1	0x00CF3218	0x00D10CA4	0x00D10CF4	interval only	absent			79
+getter	uWeapon03	1	0x00CF32A4	0x00D10D30	0x00D10D80	interval only	absent			79
+getter	uWeapon04	1	0x00CF3304	0x00D10D90	0x00D10DE0	interval only	absent			79
+getter	uWeapon07	1	0x00CF3390	0x00D10E1C	0x00D10E6C	interval only	absent			79
+getter	uWeapon08	1	0x00CF341C	0x00D10EA8	0x00D10EF8	interval only	absent			79
+getter	uWeapon09	1	0x00CF34CC	0x00D10F58	0x00D10FA8	interval only	absent			79
+getter	uWeapon10	1	0x00CF355C	0x00D10FE8	0x00D11038	interval only	absent			79
+getter	uWeapon11	1	0x00CF35E8	0x00D11074	0x00D110C4	interval only	absent			79
+getter	uWeapon12	1	0x00CF369C	0x00D11128	0x00D11178	interval only	absent			79
+getter	uWeapon13	1	0x00CF3748	0x00D111D4	0x00D11224	interval only	absent			79
+getter	uWeapon14	1	0x00CF37EC	0x00D11278	0x00D112C8	interval only	absent			79
+initializer	MtFile::FileInfo	2	0x00CFFE3C	0x00D1D914	0x00D1D964	interval only	absent			80
+initializer	aArena	1	0x00D00544	0x00D1E01C	0x00D1E06C	main and interval	main	29629	arm	80
+initializer	aMap01	1	0x00D00674	0x00D1E14C	0x00D1E19C	interval only	absent			80
+initializer	cMhCec	1	0x00D0114C	0x00D1EC24	0x00D1EC74	main and interval	main	29654	arm	80
+initializer	cShell	1	0x00D011F0	0x00D1ECC8	0x00D1ED18	main and interval	main	29656	arm	80
+initializer	nSwkbd::SoundInterface	2	0x00D01360	0x00D1EE38	0x00D1EE88	interval only	absent			80
+initializer	rModel	1	0x00D01718	0x00D1F1F0	0x00D1F240	main and interval	main	29662	arm	80
+initializer	sEnemy	1	0x00D0177C	0x00D1F254	0x00D1F2A4	interval only	absent			80
+initializer	sGrass	1	0x00D01800	0x00D1F2D8	0x00D1F328	main and interval	main	29664	arm	80
+initializer	sMhCec	1	0x00D01980	0x00D1F458	0x00D1F4A8	main and interval	main	29666	arm	80
+initializer	sQuest	1	0x00D01B74	0x00D1F64C	0x00D1F69C	main and interval	main	29670	arm	80
+initializer	sScene	1	0x00D06C2C	0x00D24704	0x00D24754	main and interval	main	29671	arm	80
+initializer	uEm001	1	0x00D06E74	0x00D2494C	0x00D2499C	main and interval	main	29675	arm	80
+initializer	uEm019	1	0x00D07840	0x00D25318	0x00D25368	main and interval	main	29682	arm	80
+initializer	uEm050	1	0x00D0AF4C	0x00D28A24	0x00D28A74	main and interval	main	29703	arm	80
+initializer	uModel	1	0x00D0EF9C	0x00D2CA74	0x00D2CAC4	main and interval	main	29734	arm	80
+initializer	uStage	1	0x00D0F24C	0x00D2CD24	0x00D2CD74	main and interval	main	29738	arm	80
+initializer	aViewer	1	0x00D0F9D4	0x00D2D4AC	0x00D2D4FC	main and interval	main	29740	arm	80
+initializer	cLbMain	1	0x00D0FB44	0x00D2D61C	0x00D2D66C	main and interval	main	29743	arm	80
+initializer	nApplet::Common	1	0x00D100E8	0x00D2DBC0	0x00D2DC10	main and interval	main	29749	arm	80
+initializer	rLayout	1	0x00D102DC	0x00D2DDB4	0x00D2DE04	main and interval	main	29751	arm	80
+initializer	sDaemon	1	0x00D104C8	0x00D2DFA0	0x00D2DFF0	main and interval	main	29755	arm	80
+initializer	uEffect	1	0x00D10878	0x00D2E350	0x00D2E3A0	main and interval	main	29764	arm	80
+initializer	uPopObj	1	0x00D11330	0x00D2EE08	0x00D2EE58	main and interval	main	29770	arm	80
+initializer	MtObject	1	0x00D11564	0x00D2F03C	0x00D2F08C	main and interval	main	29773	arm	80
+initializer	MtThread	1	0x00D11938	0x00D2F410	0x00D2F460	main and interval	main	29775	arm	80
+initializer	aNewGame	1	0x00D11A74	0x00D2F54C	0x00D2F59C	main and interval	main	29778	arm	80
+initializer	cLbLight	1	0x00D12130	0x00D2FC08	0x00D2FC58	main and interval	main	29781	arm	80
+initializer	rTexture	1	0x00D124F4	0x00D3013C	0x00D3018C	main and interval	main	29787	arm	80
+initializer	sMhLight	1	0x00D12764	0x00D303AC	0x00D303FC	main and interval	main	29792	arm	80
+initializer	uSoundSe	1	0x00D12BDC	0x00D30824	0x00D30874	main and interval	main	29798	arm	80
+initializer	aContinue	1	0x00D13EE8	0x00D31B30	0x00D31B80	main and interval	main	29803	arm	80
+initializer	cMhMotion	1	0x00D14F34	0x00D32B7C	0x00D32BCC	main and interval	main	29806	arm	80
+initializer	cTutorial	1	0x00D1501C	0x00D32C64	0x00D32CB4	main and interval	main	29808	arm	80
+initializer	rEffect2D	1	0x00D15180	0x00D32DC8	0x00D32E18	main and interval	main	29810	arm	80
+initializer	sHitcheck	1	0x00D153D0	0x00D33018	0x00D33068	main and interval	main	29815	arm	80
+initializer	sQuestNpc	1	0x00D15F10	0x00D33B58	0x00D33BA8	main and interval	main	29822	arm	80
+initializer	sToolBase	1	0x00D1615C	0x00D33DA4	0x00D33DF4	main and interval	main	29825	arm	80
+initializer	uEffect2D	1	0x00D163D8	0x00D34020	0x00D34070	main and interval	main	29828	arm	80
+initializer	uMhCamera	1	0x00D1681C	0x00D34464	0x00D344B4	main and interval	main	29834	arm	80
+initializer	uShell000	1	0x00D16A94	0x00D346DC	0x00D3472C	main and interval	main	29837	arm	80
+initializer	uShell003	1	0x00D186F0	0x00D36338	0x00D36388	main and interval	main	29840	arm	80
+initializer	uShell008	1	0x00D18B28	0x00D36770	0x00D367C0	main and interval	main	29845	arm	80
+initializer	uShell013	1	0x00D1939C	0x00D36FE4	0x00D37034	main and interval	main	29850	arm	80
+initializer	uShell014	1	0x00D19850	0x00D37498	0x00D374E8	main and interval	main	29851	arm	80
+initializer	uShell048	1	0x00D1AF14	0x00D38B5C	0x00D38BAC	interval only	absent			80
+initializer	uShell050	1	0x00D1B0AC	0x00D38CF4	0x00D38D44	interval only	absent			80
+initializer	uShell052	1	0x00D1B34C	0x00D38F94	0x00D38FE4	interval only	absent			80
+initializer	uShell055	1	0x00D1B4E0	0x00D39128	0x00D39178	interval only	absent			80
+initializer	uShell058	1	0x00D1B9A8	0x00D395F0	0x00D39640	main and interval	main	29895	arm	80
+initializer	uWeapon09	1	0x00D1C3F4	0x00D3A03C	0x00D3A08C	interval only	absent			80
+initializer	uWeapon11	1	0x00D1C95C	0x00D3A5A4	0x00D3A5F4	main and interval	main	29908	arm	80
+initializer	MhSbcInfo	1	0x00D1D16C	0x00D3B13C	0x00D3B18C	main and interval	main	29918	arm	80
+initializer	nDraw::Scene	1	0x00D1D6C0	0x00D3B690	0x00D3B6E0	main and interval	main	29921	arm	80
+initializer	rCnsMatrix	1	0x00D1DB3C	0x00D3BB0C	0x00D3BB5C	main and interval	main	29922	arm	80
+initializer	rGeometry3	1	0x00D1DE68	0x00D3BE38	0x00D3BE88	main and interval	main	29928	arm	80
+initializer	rScheduler	1	0x00D1E04C	0x00D3C01C	0x00D3C06C	main and interval	main	29931	arm	80
+initializer	sCollision::cSystemInitializeParam	4	0x00D1E184	0x00D3C154	0x00D3C1A4	interval only	absent			80
+initializer	sMhNetwork	1	0x00D1E4E4	0x00D3C4B4	0x00D3C504	main and interval	main	29936	arm	80
+initializer	uBaseModel	1	0x00D1E744	0x00D3C714	0x00D3C764	main and interval	main	29939	arm	80
+initializer	uEffect003	1	0x00D1F1C0	0x00D3D190	0x00D3D1E0	main and interval	main	29946	arm	80
+initializer	uEffect010	1	0x00D1F5C0	0x00D3D590	0x00D3D5E0	main and interval	main	29953	arm	80
+initializer	uEffect021	1	0x00D1FA68	0x00D3DA38	0x00D3DA88	main and interval	main	29960	arm	80
+initializer	uGeometry2	1	0x00D20FE0	0x00D3EFB0	0x00D3F000	main and interval	main	29963	arm	80
+initializer	uKowareObj	4	0x00D2127C	0x00D3F24C	0x00D3F29C	interval only	absent			80
+initializer	uMhEftChar	1	0x00D21860	0x00D3F830	0x00D3F880	main and interval	main	29968	arm	80
+initializer	MtGeomAABB4	1	0x00D21EF4	0x00D3FEC4	0x00D3FF14	main and interval	main	29976	arm	80
+initializer	MtNetUniqueId	1	0x00D22014	0x00D3FFE4	0x00D40034	main and interval	main	29978	arm	80
+initializer	MtNetObject	1	0x00D22188	0x00D40158	0x00D401A8	main and interval	main	29981	arm	80
+initializer	cBlendState	1	0x00D22270	0x00D40240	0x00D40290	main and interval	main	29983	arm	80
+initializer	cLbStageSub	1	0x00D22544	0x00D40514	0x00D40564	main and interval	main	29985	arm	80
+initializer	cPrimBuffer	1	0x00D22760	0x00D40730	0x00D40780	main and interval	main	29987	arm	80
+initializer	rCameraList	1	0x00D22D18	0x00D40CE8	0x00D40D38	main and interval	main	29995	arm	80
+initializer	rDynamicSbc	1	0x00D22EA8	0x00D40E78	0x00D40EC8	main and interval	main	29998	arm	80
+initializer	rLayoutFont	1	0x00D23168	0x00D411A0	0x00D411F0	main and interval	main	30005	arm	80
+initializer	uDynamicSbc	1	0x00D25254	0x00D4328C	0x00D432DC	main and interval	main	30012	arm	80
+initializer	MtGeomSphere	1	0x00D25ED0	0x00D43F08	0x00D43F58	main and interval	main	30027	arm	80
+initializer	cEquipDetail	1	0x00D26104	0x00D4413C	0x00D4418C	interval only	absent			80
+initializer	cPrimTagList	1	0x00D26568	0x00D448B4	0x00D44904	main and interval	main	30034	arm	80
+initializer	nApplet::Sleep	1	0x00D26674	0x00D449C0	0x00D44A10	main and interval	main	30035	arm	80
+initializer	rEffectStrip	1	0x00D290F0	0x00D4743C	0x00D4748C	main and interval	main	30040	arm	80
+initializer	uBloomFilter	1	0x00D2956C	0x00D478B8	0x00D47908	main and interval	main	30050	arm	80
+initializer	uLobbyPlayer	1	0x00D29854	0x00D47BA0	0x00D47BF0	main and interval	main	30056	arm	80
+initializer	uMhScheduler	1	0x00D29B84	0x00D47ED0	0x00D47F20	main and interval	main	30060	arm	80
+initializer	MtDtiSelecter	1	0x00D2A440	0x00D4878C	0x00D487DC	main and interval	main	30068	arm	80
+initializer	nNetwork::Route	1	0x00D2B234	0x00D49580	0x00D495D0	main and interval	main	30078	arm	80
+initializer	rCnsTinyChain	1	0x00D2B300	0x00D4964C	0x00D4969C	main and interval	main	30079	arm	80
+initializer	uMhDynamicSbc	1	0x00D2C2A8	0x00D4A5F4	0x00D4A644	main and interval	main	30088	arm	80
+initializer	uMhEftCtrl009	1	0x00D2C784	0x00D4AAD0	0x00D4AB20	interval only	absent			80
+initializer	uMhNpcQHittou	1	0x00D2CC58	0x00D4AFA4	0x00D4AFF4	interval only	absent			80
+initializer	uSimpleEffect	1	0x00D2CF98	0x00D4B2E4	0x00D4B334	main and interval	main	30103	arm	80
+initializer	cGridCollision	1	0x00D2D768	0x00D4BCE4	0x00D4BD34	main and interval	main	30116	arm	80
+initializer	cMhEftBaseData	1	0x00D2E190	0x00D4C70C	0x00D4C75C	main and interval	main	30117	arm	80
+initializer	nNetwork::Member	1	0x00D2E788	0x00D4CD04	0x00D4CD54	main and interval	main	30124	arm	80
+initializer	rEnemyTuneData	1	0x00D2E98C	0x00D4CF08	0x00D4CF58	main and interval	main	30127	arm	80
+initializer	rSoundCurveSet	1	0x00D2EC64	0x00D4D1E0	0x00D4D230	main and interval	main	30132	arm	80
+initializer	rSwkbdSubGroup	1	0x00D2EF3C	0x00D4D4B8	0x00D4D508	main and interval	main	30136	arm	80
+initializer	sLtGpuParticle	1	0x00D2F018	0x00D4D594	0x00D4D5E4	interval only	absent			80
+initializer	uEffectEmitter	1	0x00D2F1A4	0x00D4D720	0x00D4D770	main and interval	main	30140	arm	80
+initializer	uLayoutMonnyan	1	0x00D2F280	0x00D4D7FC	0x00D4D84C	main and interval	main	30142	arm	80
+initializer	uMhEftCtrlBase	1	0x00D2F760	0x00D4DCDC	0x00D4DD2C	main and interval	main	30143	arm	80
+initializer	uSoundMotionSe	1	0x00D2FAB8	0x00D4E034	0x00D4E084	main and interval	main	30147	arm	80
+initializer	uTVNoiseFilter	1	0x00D2FC04	0x00D4E180	0x00D4E1D0	main and interval	main	30150	arm	80
+initializer	cMHSoundEmitter	1	0x00D30E70	0x00D4F4A8	0x00D4F4F8	main and interval	main	30154	arm	80
+initializer	nApplet::ExtraPad	1	0x00D31024	0x00D4F65C	0x00D4F6AC	main and interval	main	30157	arm	80
+initializer	nNetwork::Context	1	0x00D3125C	0x00D4F894	0x00D4F8E4	main and interval	main	30161	arm	80
+initializer	nSwkbd::GUI::Button	1	0x00D313A4	0x00D4F9DC	0x00D4FA2C	main and interval	main	30163	arm	80
+initializer	nSwkbd::GUI::MulKey	1	0x00D31494	0x00D4FACC	0x00D4FB1C	main and interval	main	30165	arm	80
+initializer	nSwkbd::MessageEx	1	0x00D31578	0x00D4FBB0	0x00D4FC00	main and interval	main	30167	arm	80
+initializer	rCnsJointOffset	1	0x00D3168C	0x00D4FCC4	0x00D4FD14	main and interval	main	30170	arm	80
+initializer	uCnsJointOffset	1	0x00D31BA8	0x00D501E0	0x00D50230	main and interval	main	30180	arm	80
+initializer	cMHSoundSequence	1	0x00D31DD0	0x00D50408	0x00D50458	main and interval	main	30185	arm	80
+initializer	cIDPanelTrash	2	0x00D33064	0x00D5169C	0x00D516EC	interval only	absent			80
+initializer	nApplet::ECommerce	1	0x00D33408	0x00D51A40	0x00D51A90	interval only	absent			80
+initializer	nNetwork::SessionDatabase	1	0x00D33A00	0x00D52038	0x00D52088	main and interval	main	30197	arm	80
+initializer	nSwkbd::GUI::Manager	1	0x00D33C0C	0x00D52244	0x00D52294	main and interval	main	30199	arm	80
+initializer	rEnemyAtkHitData	1	0x00D33D7C	0x00D523B4	0x00D52404	main and interval	main	30202	arm	80
+initializer	rStageCameraData	1	0x00D34008	0x00D52640	0x00D52690	main and interval	main	30206	arm	80
+initializer	uCrossFadeFilter	1	0x00D34114	0x00D5274C	0x00D5279C	main and interval	main	30208	arm	80
+initializer	uOtomoSkill_horn	1	0x00D342C8	0x00D52900	0x00D52950	main and interval	main	30211	arm	80
+initializer	uOtomoSkill_tank	1	0x00D3433C	0x00D52974	0x00D529C4	interval only	absent			80
+initializer	uSoundSequenceSe	1	0x00D34494	0x00D52ACC	0x00D52B1C	main and interval	main	30214	arm	80
+initializer	cStateMachineBase::StateBase	1	0x00D34710	0x00D52D48	0x00D52D98	main and interval	main	30217	arm	80
+initializer	nApplet::HomeButton	1	0x00D3499C	0x00D52FD4	0x00D53024	main and interval	main	30220	arm	80
+initializer	nDraw::SamplerState	1	0x00D34DDC	0x00D53414	0x00D53464	main and interval	main	30225	arm	80
+initializer	nYuv::EncodeParam	1	0x00D34FDC	0x00D53614	0x00D53664	main and interval	main	30228	arm	80
+initializer	nNetwork::VoiceChat	1	0x00D35124	0x00D5375C	0x00D537AC	main and interval	main	30230	arm	80
+initializer	nSwkbd::LineManager	1	0x00D352D8	0x00D53910	0x00D53960	main and interval	main	30233	arm	80
+initializer	rECPackLevelUpTbl	1	0x00D35444	0x00D53A7C	0x00D53ACC	main and interval	main	30235	arm	80
+initializer	uImagePlaneFilter	1	0x00D35A00	0x00D54038	0x00D54088	main and interval	main	30241	arm	80
+initializer	uSwkbdTenKeyScene	1	0x00D35E98	0x00D544D0	0x00D54520	main and interval	main	30247	arm	80
+initializer	cPrimBufferManager	1	0x00D35FEC	0x00D54624	0x00D54674	main and interval	main	30250	arm	80
+initializer	nDraw::DisplayBuffer	1	0x00D36084	0x00D546BC	0x00D5470C	main and interval	main	30252	arm	80
+initializer	nLayout::ConstantBuffer	1	0x00D361DC	0x00D54814	0x00D54864	interval only	absent			80
+initializer	NormalKey	1	0x00D363E4	0x00D54A1C	0x00D54A6C	main and interval	main	30257	arm	80
+initializer	uLytAnimeScheduler	1	0x00D36AAC	0x00D550E4	0x00D55134	main and interval	main	30266	arm	80
+initializer	uOtomoSkill_rocket	1	0x00D36BF0	0x00D55228	0x00D55278	main and interval	main	30268	arm	80
+initializer	MtScalableAllocator	1	0x00D36D48	0x00D55380	0x00D553D0	main and interval	main	30271	arm	80
+initializer	nApplet::ErrorMessage	1	0x00D36E40	0x00D554E8	0x00D55538	main and interval	main	30274	arm	80
+initializer	nSwkbd::GUI::GridKeySet	1	0x00D37528	0x00D55BD0	0x00D55C20	main and interval	main	30279	arm	80
+initializer	uMhNpcQHittouGunner	1	0x00D377C8	0x00D55E70	0x00D55EC0	main and interval	main	30283	arm	80
+initializer	uMhNpcQHittouLeader	1	0x00D3783C	0x00D55EE4	0x00D55F34	interval only	absent			80
+initializer	cEffectUnitGenerator	1	0x00D37D5C	0x00D56404	0x00D56454	main and interval	main	30287	arm	80
+initializer	nDraw::MaterialOutline	1	0x00D37DE4	0x00D5648C	0x00D564DC	main and interval	main	30288	arm	80
+initializer	nSwkbd::MessageManager	1	0x00D37F64	0x00D5660C	0x00D5665C	main and interval	main	30291	arm	80
+initializer	rLtProceduralTexture	1	0x00D37FEC	0x00D56694	0x00D566E4	main and interval	main	30292	arm	80
+initializer	uLytMessageScheduler	1	0x00D382C0	0x00D56968	0x00D569B8	main and interval	main	30297	arm	80
+initializer	MtGeomLineSweptSphere	1	0x00D384C4	0x00D56B6C	0x00D56BBC	main and interval	main	30300	arm	80
+initializer	cParticleGeneratorHit	1	0x00D38DE8	0x00D57490	0x00D574E0	main and interval	main	30303	arm	80
+initializer	nSwkbd::AnimationObject	1	0x00D390D0	0x00D57778	0x00D577C8	main and interval	main	30308	arm	80
+initializer	rCollisionHeightField	1	0x00D393A4	0x00D57A4C	0x00D57A9C	main and interval	main	30313	arm	80
+initializer	uOtomoSkill_jumpstand	1	0x00D397BC	0x00D57E64	0x00D57EB4	main and interval	main	30317	arm	80
+initializer	cParticleGeneratorLine	1	0x00D399EC	0x00D58094	0x00D580E4	main and interval	main	30319	arm	80
+initializer	nDraw::DepthStencilState	1	0x00D39A88	0x00D58130	0x00D58180	main and interval	main	30321	arm	80
+initializer	cParticleGeneratorLight	1	0x00D3A31C	0x00D589C4	0x00D58A14	main and interval	main	30328	arm	80
+initializer	nNetwork::SessionListener	1	0x00D3A494	0x00D58B3C	0x00D58B8C	main and interval	main	30331	arm	80
+initializer	rSwkbdMessageStyleTable	1	0x00D3A6D8	0x00D58D80	0x00D58DD0	main and interval	main	30335	arm	80
+initializer	cParticleGeneratorTexline	1	0x00D3ACA4	0x00D5934C	0x00D5939C	main and interval	main	30343	arm	80
+initializer	uSwkbdConversionAreaLayout	1	0x00D3AE50	0x00D59570	0x00D595C0	main and interval	main	30348	arm	80
+initializer	cParticleGeneratorLensFlare	1	0x00D3B004	0x00D59724	0x00D59774	main and interval	main	30350	arm	80
+initializer	uScrollCollisionGeometryModel	1	0x00D3B230	0x00D59950	0x00D599A0	main and interval	main	30354	arm	80
+initializer	cParticleGeneratorPolygonStrip	1	0x00D3B404	0x00D59B24	0x00D59B74	main and interval	main	30356	arm	80
+initializer	uScrollCollisionGeometryGroupModel	1	0x00D3B4B8	0x00D59BD8	0x00D59C28	main and interval	main	30358	arm	80
+initializer	nNgc::ProfanityFilter	1	0x00D3B884	0x00D5A0B8	0x00D5A108	main and interval	main	30362	arm	80
+initializer	uGas	1	0x00D3BC8C	0x00D5A6EC	0x00D5A73C	main and interval	main	30370	arm	80
+initializer	aDemo	1	0x00D3BD18	0x00D5A778	0x00D5A7C8	main and interval	main	30371	arm	80
+initializer	cDraw	1	0x00D3BEA4	0x00D5A904	0x00D5A954	main and interval	main	30374	arm	80
+initializer	cPrim	1	0x00D3C274	0x00D5ACD4	0x00D5AD24	main and interval	main	30376	arm	80
+initializer	cWind	1	0x00D3C340	0x00D5ADA0	0x00D5ADF0	main and interval	main	30378	arm	80
+initializer	sTool	1	0x00D3C708	0x00D5B168	0x00D5B1B8	main and interval	main	30383	arm	80

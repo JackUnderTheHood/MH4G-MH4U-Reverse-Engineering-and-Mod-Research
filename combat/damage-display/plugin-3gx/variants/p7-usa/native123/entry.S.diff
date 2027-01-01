@@ -1,0 +1,16 @@
+--- p7-jpn/source/native123/entry.S
++++ p7-usa/source/native123/entry.S
+@@ -30,11 +30,11 @@
+     mov r2,r8
+ .ifdef NATIVE123_SHARED
+     ldr pc,continuation
+-continuation: .word 0x00aed610
++continuation: .word 0x00b047f4
+ .else
+     mov r1,r7
+     ldr pc,continuation
+-continuation: .word 0x00aed614
++continuation: .word 0x00b047f8
+ .endif
+ fault:
+     /* A restore conflict cannot safely continue the native renderer. Preserve

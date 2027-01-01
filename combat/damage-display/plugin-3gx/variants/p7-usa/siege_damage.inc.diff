@@ -1,0 +1,73 @@
+--- p7-jpn/source/siege_damage.inc
++++ p7-usa/source/siege_damage.inc
+@@ -3,11 +3,11 @@
+ 
+ bool NativeGreatDesertSiegeContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x00685684, 0xe5d60024) && NativeWord(0x006856ac, 0xe5801c8c) &&
+-           NativeWord(0x006856b4, 0xe5801c90) && NativeWord(0x009947c8, 0xe5911c90) &&
+-           NativeWord(0x00ae288c, 0xe5d2205a) && NativeWord(0x00ae2898, 0x15900a98) &&
+-           NativeWord(0x00ae28a8, 0x00f976b8) && NativeWord(0x00ce42e8, 0xe5801000) &&
+-           NativeWord(0x00ce42f8, 0x00e47c08);
++    return NativeWord(0x0069c360, 0xe5d60024) && NativeWord(0x0069c388, 0xe5801c8c) &&
++           NativeWord(0x0069c390, 0xe5801c90) && NativeWord(0x009ab0d0, 0xe5911c90) &&
++           NativeWord(0x00af9a70, 0xe5d2205a) && NativeWord(0x00af9a7c, 0x15900a98) &&
++           NativeWord(0x00af9a8c, 0x00fb6b7c) && NativeWord(0x00d019c4, 0xe5801000) &&
++           NativeWord(0x00d019d4, 0x00e6815c);
+ }
+ 
+ uint32_t GreatDesertSiegeHunter(uint32_t shell, uint8_t subtype, uint32_t owner,
+@@ -17,14 +17,14 @@
+     uint8_t model = 0, mode = 0, emitter = 0, hunterSlot = 0;
+     // Resolve the local shooter through the same quest slot used by the native shell and player lookup.
+     if (!WordObject(victim, 0xe28) || !WordObject(state, 0x1c0) ||
+-        !Process::Read32(victim, victimType) || victimType != 0x00e47c08 ||
++        !Process::Read32(victim, victimType) || victimType != 0x00e6815c ||
+         !Process::Read8(state + 0x1c0, model) || model != 46 ||
+-        !Process::Read32(0x00f976b8, quest) || !WordObject(quest, 0xc90) ||
++        !Process::Read32(0x00fb6b7c, quest) || !WordObject(quest, 0xc90) ||
+         !Process::Read32(quest + 0xc8c, stage) || (stage & 0xff) != 6 ||
+         !Process::Read8(quest + 0x5a, mode) || mode == 1 ||
+         !Process::Read32(quest + 0xc90, slot) || slot >= 4 ||
+         !Process::Read8(shell + 0x130, emitter) || emitter != slot ||
+-        !Process::Read32(0x00f98f08, manager) || !WordObject(manager, 0xaa4) ||
++        !Process::Read32(0x00fb83e8, manager) || !WordObject(manager, 0xaa4) ||
+         !Process::Read32(manager + 0xa98 + slot * 4, local) || local != owner ||
+         !WordObject(local, 0xe30) || !Process::Read32(local + 0xe30, hunterState) ||
+         !WordObject(hunterState, 9) || !Process::Read8(hunterState + 9, hunterSlot) || hunterSlot != slot)
+@@ -34,14 +34,14 @@
+ 
+ bool NativeSiegeContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x0064c8a4, 0xe5dc9009) && NativeWord(0x0064b668, 0xe5cd2004) &&
+-           NativeWord(0x00c5b574, 0xebf4e4a7) && NativeWord(0x00c5b594, 0xe5c40130) &&
+-           NativeWord(0x00c5b618, 0x00e4d628) && NativeWord(0x00c5b4b4, 0xebf4e4c9) &&
+-           NativeWord(0x00c5ac08, 0xebf4e6f4) && NativeWord(0x00c59e94, 0xebf4ea51) &&
+-           NativeWord(0x00c59ec0, 0xebf4ea46) && NativeWord(0x00c5a0d4, 0xebf4e9c1) &&
+-           NativeWord(0x00336498, 0xeb0c546e) && NativeWord(0x006a34e0, 0xebfea05c) &&
+-           NativeWord(0x00992d40, 0xe5d50138) && NativeWord(0x00992d50, 0x05950134) &&
+-           NativeWord(0x00992d80, 0x05845068) && NativeWord(0x00992e10, 0x05c4c07c);
++    return NativeWord(0x0066345c, 0xe5dc9009) && NativeWord(0x00662220, 0xe5cd2004) &&
++           NativeWord(0x00c76624, 0xebf4d2bd) && NativeWord(0x00c76644, 0xe5c40130) &&
++           NativeWord(0x00c766c8, 0x00e6dc2c) && NativeWord(0x00c76564, 0xebf4d2df) &&
++           NativeWord(0x00c75cb8, 0xebf4d50a) && NativeWord(0x00c74f44, 0xebf4d867) &&
++           NativeWord(0x00c74f70, 0xebf4d85c) && NativeWord(0x00c75184, 0xebf4d7d7) &&
++           NativeWord(0x0033c27c, 0xeb0c97e3) && NativeWord(0x006b9d64, 0xebfea129) &&
++           NativeWord(0x009a9648, 0xe5d50138) && NativeWord(0x009a9658, 0x05950134) &&
++           NativeWord(0x009a9688, 0x05845068) && NativeWord(0x009a9718, 0x05c4c07c);
+ }
+ 
+ bool ReadSiegeOwner(uint32_t source, uint32_t shell, uint8_t subtype,
+@@ -82,10 +82,10 @@
+         !Process::Read32(shell, vtable) || !Process::Read32(shell + 0xfc, identity)) return {};
+ 
+     const uint8_t type = identity >> 16, subtype = identity >> 8;
+-    if (readHunterBarrels && type == 3 && vtable == 0x00e4cdd8) {
++    if (readHunterBarrels && type == 3 && vtable == 0x00e6d3dc) {
+         hunterState = HunterBarrelState(source, shell, subtype);
+         if (!hunterState) return {};
+-    } else if (!readSiegeDamage || type != 0x16 || vtable != 0x00e4d628 ||
++    } else if (!readSiegeDamage || type != 0x16 || vtable != 0x00e6dc2c ||
+                !ReadSiegeOwner(source, shell, subtype, victim, state, hunterState)) return {};
+ 
+     if (!WordObject(victim, 0xe28) || !WordObject(state, 0x4b0) ||

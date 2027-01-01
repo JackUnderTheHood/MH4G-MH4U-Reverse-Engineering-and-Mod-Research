@@ -1,0 +1,8 @@
+id	project	label	sha256
+LXS001	stock	JPN name selection, packed text rows and pane traversal	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+LXS002	stock	USA name selection, packed text rows and pane traversal	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+LXS003	stock	EUR name selection, packed text rows and pane traversal	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+LXS004	research	Layer handles and message resolution with synthetic records	3a3069e4593edc2d7a048653be7a9d6eeb722c85c16fd1e055050bb357182ea2
+LXS005	research	Shared bounded entry, stack and memory controls	38c9fed482d3beeefe9429584f8de478b3bf2b8db336be90075fca7099bb2777
+LXS006	research	Equipment name and pane users	8cf53f06bede26244a539f521fe5f88b1ab7db5323334177273587066693bef5
+LXS007	research	Prior text and pool observations	0ea87e999b56840d963dad3d0e63f90818f574847378daf4a31424650cd082e4

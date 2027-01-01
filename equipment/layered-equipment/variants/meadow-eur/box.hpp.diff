@@ -1,0 +1,38 @@
+--- modernized-eur/source/box.hpp
++++ meadow-eur/source/box.hpp
+@@ -478,12 +478,14 @@
+ }
+ 
+ 
++#include "valor_box.inc"
+ bool BoundMenu(Byte* menu) {
+     return menu && menu == appearance.menu && menu[activePage] == appearanceState &&
+            menu[0] == appearanceState && menu[6] == appearanceCategory;
+ }
+ extern "C" bool HasTransmogRow(Byte* menu) { return BoundMenu(menu); }
+ extern "C" bool ShiftAppearanceIndex(Byte* menu) {
++    if (InHunterArts(menu)) return true;
+     return BoundMenu(menu) && menu[9] == 1 && menu[0xb] == 5 + customRows;
+ }
+ 
+@@ -663,10 +665,12 @@
+         menu[0xa] = 7;
+         EnableHallPreview(menu, game);
+     }
++    BindHunterArts(menu);
+     Wardrobe::Restore(At<Byte*>(menu,0x10));
+ }
+ 
+ extern "C" void ReleaseAppearance(Byte* layout) {
++    ReleaseHunterArts(layout);
+     if (!appearance.menu || appearance.menu + appearanceLayout != layout) return;
+     if (appearance.menu[2] == 1 && appearance.menu[0xa] == 7) appearance.menu[0xa] = 4;
+     At<float>(layout, 0xfc) = appearance.cursorOrigin;
+@@ -684,6 +688,7 @@
+ }
+ 
+ extern "C" unsigned ShowTransmogHelp(Byte* menu) {
++    if (InHunterArts(menu)) { PaintBoxArts(); return 1; }
+     if (!ShiftAppearanceIndex(menu)) return 0;
+     if (menu[7] >= customRows) return 2;
+     auto* help = reinterpret_cast<Byte*>(helpOwner);

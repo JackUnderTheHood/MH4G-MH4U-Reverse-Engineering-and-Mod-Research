@@ -1,0 +1,38 @@
+link_id	stable_id	ghidra_function_ids	jpn_start_address	jpn_end_address	association_kind	link_status	is_full_ghidra_function	is_basic_block	is_private_overlay	is_data_address	evidence_ids
+link.mh4.fn.combat.damage_accumulate	mh4.fn.combat.damage_accumulate	16091	0x00919598	0x00919870	full_function	confirmed	1	0	0	0	EV-SOL-SQLITE-001;EV-SOL-P1-FINAL-001
+link.mh4.fn.combat.final_damage_submit	mh4.fn.combat.final_damage_submit	21199	0x00BCFBEC	0x00BD2EF4	logical_basic_block	partial	0	1	0	0	EV-SOL-SQLITE-001;EV-SOL-P1-FINAL-001
+link.mh4.fn.honing.life_v6_classifier	mh4.fn.honing.life_v6_classifier		0x00DCDDF0	0x00DCDFFF	private_overlay	unresolved	0	0	1	0	EV-SOL-P1-GP-001;EV-SOL-P0-CAVE-001
+link.mh4.fn.honing.life_v6_cooldown_update	mh4.fn.honing.life_v6_cooldown_update		0x00DCE08C	0x00DCE0A7	private_overlay	unresolved	0	0	1	0	EV-SOL-P0-CAVE-001
+link.mh4.fn.honing.life_v6_damage_entry	mh4.fn.honing.life_v6_damage_entry	21199	0x00BD1AF0	0x00BD1AF4	logical_basic_block_and_overlay	partial	0	1	1	0	EV-SOL-P0-ABI-001;EV-SOL-P1-GP-001
+link.mh4.fn.honing.life_v6_recovery_formula	mh4.fn.honing.life_v6_recovery_formula		0x00DCE0AC	0x00DCE0C7	private_overlay	unresolved	0	0	1	0	EV-SOL-P0-CAVE-001;EV-SOL-P1-FINAL-001
+link.mh4.fn.honing.native_life_eligibility	mh4.fn.honing.native_life_eligibility	21199	0x00BD1AF0	0x00BD1C14	logical_basic_block	partial	0	1	0	0	EV-LIFE-STATIC-002;EV-SOL-SQLITE-001
+link.mh4.fn.honing.native_probability_path	mh4.fn.honing.native_probability_path	21199	0x00BD1E50	0x00BD1E60	logical_basic_block	partial	0	1	0	0	EV-LIFE-STATIC-002;EV-SOL-SQLITE-001
+link.mh4.fn.honing.native_recovery_apply	mh4.fn.honing.native_recovery_apply	21199	0x00BD1C18	0x00BD1C1C	logical_basic_block	partial	0	1	0	0	EV-LIFE-STATIC-001;EV-SOL-SQLITE-001
+link.mh4.fn.memory.mutable_timer_storage	mh4.fn.memory.mutable_timer_storage		0x0106CFFC	0x0106CFFF	data_address	unresolved	0	0	0	1	EV-LUMA-001;EV-SOL-P0-CAVE-001
+link.mh4.fn.memory.player_base_ctor	mh4.fn.memory.player_base_ctor	12263	0x00611320	0x006113A4	full_function	confirmed	1	0	0	0	EV-LIFE-STATIC-002
+link.mh4.fn.monster.monster_hp_read	mh4.fn.monster.monster_hp_read				unresolved	unresolved	0	0	0	0	EV-LIFE-DYN-001;EV-CB-GP-002;EV-GL-DYN-001
+link.mh4.fn.monster.monster_slot_lookup	mh4.fn.monster.monster_slot_lookup				unresolved	unresolved	0	0	0	0	EV-SESSION-JPN-001;EV-LIFE-DYN-001
+link.mh4.fn.player.body_resource_lookup	mh4.fn.player.body_resource_lookup				unresolved	unresolved	0	0	0	0	EV-BODY-STATIC-001;EV-SESSION-JPN-001
+link.mh4.fn.player.life_resource_lookup	mh4.fn.player.life_resource_lookup				unresolved	unresolved	0	0	0	0	EV-SESSION-JPN-001;EV-PORT-USA-001
+link.mh4.fn.player.player_root_resolver	mh4.fn.player.player_root_resolver				unresolved	unresolved	0	0	0	0	EV-SESSION-JPN-001;EV-PORT-USA-001;EV-PORT-EUR-001
+link.mh4.fn.player.weapon_state_lookup	mh4.fn.player.weapon_state_lookup				unresolved	unresolved	0	0	0	0	EV-LIFE-FIELD-002;EV-SESSION-JPN-001
+link.mh4.fn.presentation.body_resource_helper	mh4.fn.presentation.body_resource_helper	19766	0x00B2ECA4	0x00B2EFC8	full_function	confirmed	1	0	0	0	EV-BODY-STATIC-001;EV-SOL-SQLITE-001
+link.mh4.fn.presentation.life_custom_green	mh4.fn.presentation.life_custom_green		0x00DCE1A4	0x00DCE2C4	private_overlay	unresolved	0	0	1	0	EV-LUMA-001;EV-SOL-P0-CAVE-001
+link.mh4.fn.presentation.life_effect_dispatch	mh4.fn.presentation.life_effect_dispatch	21199	0x00BD1C18	0x00BD1C1C	logical_basic_block	partial	0	1	0	0	EV-LIFE-STATIC-001;EV-SOL-SQLITE-001
+link.mh4.fn.scheduler.life_timer_update	mh4.fn.scheduler.life_timer_update	19237	0x00AEFE68	0x00AEFEA4	full_function	confirmed	1	0	0	0	EV-LIFE-STATIC-002;EV-SOL-SQLITE-001
+link.mh4.fn.unknown.cave_literal_seed_001	mh4.fn.unknown.cave_literal_seed_001	26232	0x00DCDFC0	0x00DCDFC3	ghidra_overgrouped_data	partial	0	0	1	1	EV-CB-GP-001;EV-SOL-P0-CAVE-001
+link.mh4.fn.unknown.damage_path_candidate_001	mh4.fn.unknown.damage_path_candidate_001	22943	0x00CA8578	0x00CA8758	logical_basic_block	partial	0	1	0	0	EV-CB-STATIC-001;EV-SOL-P1-PHIAL-001
+link.mh4.fn.unknown.gl_special_action_001	mh4.fn.unknown.gl_special_action_001	22871	0x00C9BCFC	0x00C9BE00	logical_basic_block	partial	0	1	0	0	EV-GL-STATIC-001
+link.mh4.fn.unknown.gl_special_action_002	mh4.fn.unknown.gl_special_action_002	22871	0x00C9BE00	0x00C9BFD8	logical_basic_block	partial	0	1	0	0	EV-GL-STATIC-001
+link.mh4.fn.unknown.motion_getter_consumer_001	mh4.fn.unknown.motion_getter_consumer_001	19271	0x00AF1A10	0x00AF1A18	bounded_block	partial	0	1	0	0	EV-CB-GP-004;EV-CB-GP-006
+link.mh4.fn.unknown.resource_material_warmup_001	mh4.fn.unknown.resource_material_warmup_001				unresolved	unresolved	0	0	0	0	EV-BODY-DYN-001;EV-LUMA-001
+link.mh4.fn.weapon.cb.double_charge_slash_gp_hook	mh4.fn.weapon.cb.double_charge_slash_gp_hook	19906;19414	0x00B05488	0x00B56184	hook_sites_and_overlay	partial	0	1	1	0	EV-CB-GP-003;EV-CB-GP-005;EV-SOL-P0-ABI-001
+link.mh4.fn.weapon.cb.ed_ii_path	mh4.fn.weapon.cb.ed_ii_path	22964;22945	0x00CAA81C	0x00CA875C	bounded_callsite_and_callee	partial	0	1	0	0	EV-CB-STATIC-001;EV-SOL-P1-PHIAL-001
+link.mh4.fn.weapon.cb.fast_morph_gp_hook	mh4.fn.weapon.cb.fast_morph_gp_hook	19906;19414	0x00B05538	0x00B56160	hook_sites_and_overlay	partial	0	1	1	0	EV-CB-GP-003;EV-CB-GP-004;EV-SOL-P0-ABI-001
+link.mh4.fn.weapon.cb.gp_contact_consumer	mh4.fn.weapon.cb.gp_contact_consumer	22935;22947	0x00CA7864	0x00CA8914	bounded_callsite_chain	partial	0	1	0	0	EV-CB-GP-004;EV-SOL-P1-GP-001
+link.mh4.fn.weapon.cb.phial_submit	mh4.fn.weapon.cb.phial_submit	22945;22958	0x00CA875C	0x00CA9410	constructor_family	partial	0	1	0	0	EV-CB-STATIC-001;EV-SOL-P1-PHIAL-001
+link.mh4.fn.weapon.cb.saed_path	mh4.fn.weapon.cb.saed_path	22943;22496	0x00C60264	0x00CA8674	staged_handler_blocks	partial	0	1	0	0	EV-CB-STATIC-001;EV-SOL-P1-SAED-001
+link.mh4.fn.weapon.cb.shared_gp_cave	mh4.fn.weapon.cb.shared_gp_cave	26232	0x00DCDCE8	0x00DCDFFF	ghidra_overgrouped_private_overlay	partial	0	0	1	0	EV-CB-GP-003;EV-SOL-P0-CAVE-001
+link.mh4.fn.weapon.gl.shell_classifier	mh4.fn.weapon.gl.shell_classifier				unresolved	unresolved	0	0	0	0	EV-GL-STATIC-001;EV-GL-DYN-001
+link.mh4.fn.weapon.gl.shell_submit	mh4.fn.weapon.gl.shell_submit	12894;12940	0x0064B528	0x0064C498	constructor_family	partial	0	1	0	0	EV-GL-STATIC-001;EV-SOL-P1-FINAL-001
+link.mh4.fn.weapon.lbg.rapid_submission	mh4.fn.weapon.lbg.rapid_submission				unresolved	unresolved	0	0	0	0	EV-LIFE-DYN-001;EV-GL-DYN-001

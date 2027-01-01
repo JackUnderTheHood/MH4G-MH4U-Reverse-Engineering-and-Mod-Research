@@ -1,0 +1,20 @@
+--- p7-jpn/source/native123/main.cpp
++++ p7-usa/source/native123/main.cpp
+@@ -133,7 +133,7 @@
+     const bool privateStep=empty && !started && warmed==6 && stockStep<StockSteps && warmFrames<120;
+     if (empty && !warming && !privateStep) { D1::Quiet(); return 0; }
+     if (!Mapped(sp, 0xc8, MEMPERM_READ) || !Mapped(renderer, 0x6af4, MEMPERM_READ) ||
+-        renderer < 0xa0 || Word(0x01037c38) != renderer-0xa0 || Word(renderer+4) != 0x31c ||
++        renderer < 0xa0 || Word(0x010572cc) != renderer-0xa0 || Word(renderer+4) != 0x31c ||
+         hud_r3_upper_frame_match(sp, renderer) != 1) return 0;
+     const u32 stamp = Word(renderer+0x6af0);
+     if (seenStamp && lastBatchStamp == stamp) return 0;
+@@ -186,7 +186,7 @@
+ 
+ namespace Native123 {
+ void Patch() {
+-    baseline = Process::GetTitleID() == 0x000400000011D700ULL && SharedAdapter::HasNativePreimages();
++    baseline = Process::GetTitleID() == 0x0004000000126300ULL && SharedAdapter::HasNativePreimages();
+     startupGate=InstallOnce();
+ }
+ void AddTo(PluginMenu &menu) {

@@ -1,0 +1,55 @@
+--- meadow-jpn/source/valor_phial_visuals.inc
++++ meadow-usa/source/valor_phial_visuals.inc
+@@ -2,8 +2,8 @@
+ constexpr char valorPhialMarker[] = "effect\\efl\\wp\\gaxe\\valor_blast";
+ constexpr char valorPhialShock[] = "effect\\efl\\wp\\gaxe\\valor_shock";
+ constexpr char valorPhialColumn[] = "effect\\efl\\wp\\gaxe\\valor_phial";
+-constexpr u32 phialFxSites[] = {0x00c607c0, 0x00c61180, 0x00c605cc, 0x00c3a754};
+-constexpr u32 phialFxWords[] = {0xebfe3786, 0xebfe34fa, 0xebfe37e7, 0xebfecf85};
++constexpr u32 phialFxSites[] = {0x00c7b868, 0x00c7c228, 0x00c7b674, 0x00c55804};
++constexpr u32 phialFxWords[] = {0xebfe3376, 0xebfe30ea, 0xebfe33d7, 0xebfecb73};
+ Hook phialFxHooks[4];
+ 
+ struct PhialMarker {
+@@ -145,18 +145,18 @@
+         // 515680 passes the fixed position. Preserve C60580's RNG consumption and native hit sites.
+         const auto pitch = u32(Field<u16>(column + 0x110));
+         const auto yaw = u32(Field<u16>(column + 0x114));
+-        const float forward = 270.0f * Native<0x00555290, float>(pitch) - 200.0f;
+-        converted.localOffset[0] = Field<float>(column + 0x100) + Native<0x005552c8, float>(yaw) * forward;
+-        converted.localOffset[1] = Field<float>(column + 0x104) - Native<0x005552c8, float>(pitch) * 270.0f;
+-        converted.localOffset[2] = Field<float>(column + 0x108) + Native<0x00555290, float>(yaw) * forward;
++        const float forward = 270.0f * Native<0x00568b90, float>(pitch) - 200.0f;
++        converted.localOffset[0] = Field<float>(column + 0x100) + Native<0x00568bc8, float>(yaw) * forward;
++        converted.localOffset[1] = Field<float>(column + 0x104) - Native<0x00568bc8, float>(pitch) * 270.0f;
++        converted.localOffset[2] = Field<float>(column + 0x108) + Native<0x00568b90, float>(yaw) * forward;
+         __builtin_memset(converted.transformEnd + 4, 0, 12);
+     }
+     valorEffectPath.store(path, std::memory_order_relaxed);
+     valorEffectRequest.store(u32(&converted), std::memory_order_release);
+-    const auto owner = attached ? Native<0x00bee5e0, u32>(particles, &converted)
+-                                : Native<0x00bee570, u32>(particles, &converted);
++    const auto owner = attached ? Native<0x00c08648, u32>(particles, &converted)
++                                : Native<0x00c085d8, u32>(particles, &converted);
+     valorEffectRequest.store(0, std::memory_order_release);
+-    if (!Heap(owner) || Field(owner) != 0x00e4cb28) return 0;
++    if (!Heap(owner) || Field(owner) != 0x00e6d12c) return 0;
+     if (!(Field(owner + 0x118) & 0x01000000) || !Field(owner + 0x1f0)) {
+         RetireSheatheCue(owner);
+         return 0;
+@@ -167,12 +167,12 @@
+ extern "C" __attribute__((used, noinline))
+ void ValorPhialFxPolicy(SharedAdapter::ReplayFrame* frame, unsigned which) {
+     frame->lr = phialFxSites[which] + 4;
+-    frame->next = which ? 0x00bee570 : 0x00bee5e0;
++    frame->next = which ? 0x00c085d8 : 0x00c08648;
+     // C605CC is the native super discharge burst. Keep all positions and variants.
+     if (which == 2) return;
+     const u32 shell = frame->r[4], manager = frame->r[0];
+-    if (!Heap(shell) || !Heap(manager) || manager != Field(0x01037c24) ||
+-        Field(shell) != (which == 3 ? 0x00e4cdd8u : 0x00e4d8c8u)) return;
++    if (!Heap(shell) || !Heap(manager) || manager != Field(0x010572a4) ||
++        Field(shell) != (which == 3 ? 0x00e6d3dcu : 0x00e6deccu)) return;
+     const auto type = Field<u8>(shell + 0xfd);
+     if ((which == 3 && (type < 0xde || type > 0xe4)) || (which != 3 && type > 5)) return;
+     const auto actor = Blade(Field(shell + 0x134));

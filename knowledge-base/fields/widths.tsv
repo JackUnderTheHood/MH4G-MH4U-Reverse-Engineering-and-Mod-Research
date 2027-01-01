@@ -1,0 +1,54 @@
+field	bytes	corroboration	scope
+AF186	42	NDF043	Only seven six-byte details in the ordinary preset copy.
+GF104	4	DF032	Word at the current HP address in the reviewed monster path.
+GF105	4	DF033	Word used by the upper-limit calculation.
+GF145	304	size.motion-layer	Stride of the main motion layer, independent of total player size.
+HF065	1	DF204	One active byte relative to the slot origin.
+LF071	4	IF102	The target in this report is a monster state.
+LF087	1	LF086	Byte access on the Japanese emitter path, with a decrement store at 0x00C60600.
+MF144	4	FTF626	A member-relative file position.
+MF146	4	FTF630	A member-relative position for the point list.
+AF004	42000	WCF005	Maximum of 1500 rows. Check the equipment count before indexing. This view includes the Japanese owner header.
+AF007	42000	WCF005	Maximum of 1500 rows. Check the equipment count before indexing. This view includes the Western owner header.
+AF010	42000	WCF005	Maximum of 1500 rows at stride 28. This offset is already inside the character.
+AF287	2	WCF092	Length at +0x148 in the ARM transport ABI, separate from the game copy limit.
+DF120	152	PJF035	Type 22 only. The next record begins at +0x200. Recheck other carriers independently.
+DF139	4	AMF035	Single precision on the observed poison path.
+DF140	4	AMF060	Single precision for the independent visual countdown.
+HF035	196	WCF011	Measured window from the ring header to the index, excluding that index. Only the final 192 bytes are samples.
+HF036	4	WCF056	Index word after all 32 rows. The supported range is 0 through 31.
+HF062	3392	WCF093	Eight camera slots of 424 bytes starting at +0x18. Use the active and screen checks.
+HF064	4	WCF093	Address only. The draw path checks for zero before reading the object.
+HF070	96	WCF101	Six vectors of four floats finish immediately before the view at +0x98.
+HF071	64	LVF026	First four by four view in the slot.
+HF072	64	LVF027	First four by four projection in the slot.
+HF077	156	SDF074	Three surface descriptors of 52 bytes.
+HF078	156	SDF075	Three surface descriptors of 52 bytes.
+HF079	156	SDF076	Three surface descriptors of 52 bytes.
+HF094	6496	WCF012	Exact zero-fill window for Arena setup. The complete town allocation is larger.
+HF101	2	WCF059	Halfword store after truncating the calculated value to eight bits.
+HF128	1	WCF012	Arena setup writes 13 as a single byte.
+HF146	4	WCF094	One packed word. The control at +0x58 responds independently.
+HF147	4	WCF094	Descriptor word read and written by the ordinary texture path.
+HF148	4	WCF094	Descriptor word for the selected format.
+HF161	4	GUF014	Storage word with the low 12 bits assigned to width. The advance is separate.
+IF117	16	CTF026	Eight halfwords. Signed and unsigned interpretations depend on the operation.
+MF023	16	size.mod-bounds	Sphere slot in the 144-byte bounds block.
+MF024	32	size.mod-bounds	Two 16-byte vector slots including any padding.
+MF025	48	size.mod-bounds	Three 16-byte axis slots before the center at +0x70. Padding has no assigned role.
+MF049	4	WCF095	Word per ordinal. The ordinal step is 12 bytes.
+MF050	4	WCF095	Word per ordinal. The ordinal step is 12 bytes.
+MF051	4	WCF095	Word per ordinal. The ordinal step is 12 bytes.
+MF052	4	WCF095	Word per ordinal. The ordinal step is 12 bytes.
+MF053	4	WCF095	Word per ordinal. The ordinal step is 12 bytes.
+MF133	4	WCF070	One list head pointer. Use the linked count and follow next links.
+QF157	184	WCF098	All 46 rows of ID and quantity. The ID-only scan ends two bytes earlier.
+QF268	5600	WCF051	Maximum 1400 four-byte rows. The offset includes the Japanese owner header.
+QF269	300	RWF027	Appraisal staging only. The count begins after the array.
+QF374	32	WCF099	Eight cache pointers. Bound the last page with the active count.
+RF038	4	WCF096	The qualified trigger reads a word as recorded in RS048.
+RF042	1	GF060	Only the pending burst mask is described here.
+RF122	4	WCF096	MHXX reference only. The high nibble and the wrapper mode are distinct.
+RF158	4	WCF041	Read a word, clear its low four bits, then use the pointed-to matrix.
+RF216	4	SDF025	The 0x40 mask belongs to a word at the pending location.
+TF032	8192	DEF029	Exactly 1024 eight-byte pairs. The following field is outside the clear.

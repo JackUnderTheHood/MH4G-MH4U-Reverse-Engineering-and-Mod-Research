@@ -1,0 +1,16 @@
+{
+  "A32_branch": 17350,
+  "A32_call": 197100,
+  "T16_branch": 107,
+  "T32_call": 324,
+  "different_target": 25,
+  "matched_branch": 17457,
+  "matched_call": 197424,
+  "matched_function_pairs": 99658,
+  "original_rows": 215176,
+  "owned_calls": 197416,
+  "unknown": 270,
+  "unpaired_calls": 8,
+  "unresolved_branch": 92,
+  "unresolved_call": 203
+}

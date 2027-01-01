@@ -1,0 +1,58 @@
+{
+  "eur": {
+    "diagrams_type_1": 605,
+    "duplicate_names_in_group": 0,
+    "groups": 12043,
+    "guide_archives": 75,
+    "labels_type_3": 2025,
+    "layout_members": 2268,
+    "pages": 205,
+    "records": {
+      "0": 143735,
+      "1": 37929,
+      "2": 12043,
+      "3": 28873,
+      "4": 4994,
+      "5": 400
+    }
+  },
+  "jpn": {
+    "diagrams_type_1": 121,
+    "duplicate_names_in_group": 0,
+    "groups": 2433,
+    "guide_archives": 15,
+    "labels_type_3": 405,
+    "layout_members": 477,
+    "pages": 41,
+    "records": {
+      "0": 28777,
+      "1": 7823,
+      "2": 2433,
+      "3": 5976,
+      "4": 1178,
+      "5": 380
+    }
+  },
+  "usa": {
+    "diagrams_type_1": 605,
+    "duplicate_names_in_group": 0,
+    "groups": 12043,
+    "guide_archives": 75,
+    "labels_type_3": 2025,
+    "layout_members": 2268,
+    "pages": 205,
+    "records": {
+      "0": 143735,
+      "1": 37929,
+      "2": 12043,
+      "3": 28865,
+      "4": 4990,
+      "5": 395
+    }
+  },
+  "western_comparison": {
+    "common_after_keyboard_directory": 2267,
+    "exact_path_and_label": 2240,
+    "localized_dictionary": 1
+  }
+}

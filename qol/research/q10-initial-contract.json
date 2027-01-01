@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "stage": "Q10_initial_contract",
+  "status": "static_shared_rate_boundary_closed_runtime_pending",
+  "module_id": "unassigned",
+  "feature": "item_combination_success_100",
+  "target": {
+    "title": "MH4G",
+    "region": "JPN/localized-JPN",
+    "version": "1.2",
+    "code_sha256": "EB2B6B9C4BC10D2C9EA5B00D05E87A6A5BBAD4768298B17C6D24E8F50F6283D5"
+  },
+  "independent_enable_flag": true,
+  "required_sources": [
+    "menu",
+    "quest_touch_panel",
+    "item_box"
+  ],
+  "provisional_observation_event": {
+    "name": "COMBINATION_ATTEMPT_POLICY",
+    "fields": [
+      "session_epoch",
+      "attempt_epoch",
+      "source_kind",
+      "recipe_id",
+      "native_eligible",
+      "native_effective_rate"
+    ]
+  },
+  "provisional_policy_response": {
+    "fields": [
+      "accepted_attempt_epoch",
+      "force_success"
+    ],
+    "enabled_valid_response": {
+      "force_success": true
+    }
+  },
+  "requested_framework_adapters": [
+    "validated FUN_0062B4E8 entry/return adapter with native fallback",
+    "actual-attempt caller identity at 0x0062AF90",
+    "presentation/query caller identity through 0x0062B3AC"
+  ],
+  "requested_writebacks": [
+    "bounded success-decision override for the current validated attempt"
+  ],
+  "preserve_native": [
+    "recipe eligibility",
+    "input material consumption",
+    "output item identity",
+    "output quantity selection",
+    "inventory capacity handling",
+    "combination-list discovery",
+    "continuous-combination sequencing",
+    "messages and sounds"
+  ],
+  "forbidden": [
+    "module-owned native hook",
+    "target-specific absolute address in module",
+    "direct game-memory write by module",
+    "global RNG modification",
+    "recipe-table mutation",
+    "combination-book or skill emulation",
+    "save-data mutation",
+    "presentation-only false 100 percent"
+  ],
+  "excluded_bundled_cheat_sites": [
+    "0x005F9764 always-list/matching route",
+    "0x00A21698 equipment/list construction route",
+    "0x00C01300 bitset membership route",
+    "0x00B400B0 selector 0xF0 action route",
+    "0x00B40CD8 selector 0xF0 action route"
+  ],
+  "fail_open_on": [
+    "disabled",
+    "target mismatch",
+    "session mismatch",
+    "invalid source inventory",
+    "invalid recipe",
+    "attempt epoch mismatch",
+    "module unavailable",
+    "adapter fault"
+  ],
+  "evidence": {
+    "request_preserved": true,
+    "official_gameplay_contract_only": true,
+    "native_function_identified": true,
+    "native_words_verified": true,
+    "shared_rate_function": "FUN_0062B4E8",
+    "cheat_rate_anchor": "0x0062B678",
+    "actual_attempt_consumer": "0x0062AF90",
+    "presentation_query_consumer": "0x0062B3AC",
+    "actual_transaction_function": "FUN_0062AF3C",
+    "actual_random_compare": "0x0062B05C",
+    "clean_and_j4m_boundary_words_match": true,
+    "runtime_observed": false,
+    "azahar_validated": false,
+    "luma3ds_validated": false
+  }
+}

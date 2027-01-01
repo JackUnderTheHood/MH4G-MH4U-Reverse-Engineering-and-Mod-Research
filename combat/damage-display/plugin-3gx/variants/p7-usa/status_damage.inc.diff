@@ -1,0 +1,175 @@
+--- p7-jpn/source/status_damage.inc
++++ p7-usa/source/status_damage.inc
+@@ -1,29 +1,29 @@
+-// MH4G JPN v1.2. Damage Display observes poison and Blast separately from weapon contacts.
++// MH4U USA v1.1. Damage Display observes poison and Blast separately from weapon contacts.
+ extern "C" {
+ alignas(4) uint32_t shared_poison_pending = 0;
+ }
+ 
+ namespace {
+-constexpr uint32_t PoisonSite = 0x0090a224;
+-constexpr uint32_t PoisonDeathSite = 0x0090a3b0;
+-constexpr uint32_t PoisonContinueSite = 0x0090a3c4;
+-constexpr uint32_t BlastSite = 0x00901180;
++constexpr uint32_t PoisonSite = 0x009209c0;
++constexpr uint32_t PoisonDeathSite = 0x00920b4c;
++constexpr uint32_t PoisonContinueSite = 0x00920b60;
++constexpr uint32_t BlastSite = 0x00917920;
+ constexpr uint32_t PoisonCommit[] = {
+-    0xeb006bbf, 0xe59a0000, 0xe59011b4, 0xe3110001, 0x0a000005,
+-    0xe59003e8, 0xe3500000, 0xca000002, 0xe3a01001, 0xe1a00004, 0xebffe8c2,
++    0xeb006c0c, 0xe59a0000, 0xe59011b4, 0xe3110001, 0x0a000005,
++    0xe59003e8, 0xe3500000, 0xca000002, 0xe3a01001, 0xe1a00004, 0xebffe8c3,
+ };
+ constexpr uint32_t PoisonNormalMerge[] = {
+     0xe3590000, 0x0a00003e, 0xe5942e28, 0xe2691000, 0xe1a06001, 0xe1a00004,
+-    0xe59223ec, 0xeb006bad, 0xe59a1000, 0xe5d101c0, 0xe3500018, 0x13500053,
++    0xe59223ec, 0xeb006bfa, 0xe59a1000, 0xe5d101c0, 0xe3500018, 0x13500053,
+     0x0a000022, 0xe350006e, 0x1350006f, 0x0a00001f, 0xea000034,
+ };
+ constexpr uint32_t PoisonDecision[] = {
+     0xe5940e28, 0xe2800c7a, 0xe1d006be, 0xe3500000, 0x0a000016,
+     0xe5940e28, 0xe59013e8, 0xe3510000, 0xca000012, 0xe5d0041a,
+-    0xe3500000, 0x1a00000c, 0xe1a00004, 0xeb00cea6, 0xe3500000,
++    0xe3500000, 0x1a00000c, 0xe1a00004, 0xeb00cf05, 0xe3500000,
+     0xe320f000, 0x0a000007, 0xe59d0040, 0xe3500000, 0x0a000016,
+     0xe5941e28, 0xe3a00026, 0xe2811b01, 0xe1c102b6, 0xea000483,
+-    0xe3a01001, 0xe1a00004, 0xebffe865, 0xe5941e28,
++    0xe3a01001, 0xe1a00004, 0xebffe866, 0xe5941e28,
+ };
+ constexpr uint32_t PoisonDeathReason[] = {
+     0xe5940e28, 0xe59f17bc, 0xe19110b0, 0xe3510000, 0x0a000005, 0xe5902420, 0xe3a01c02,
+@@ -68,8 +68,8 @@
+                                  bool allowModelRoot = false) {
+     uint32_t vtable = 0, getter = 0, model = 0, bank = 0, map = 0, count = 0;
+     uint8_t slot = 0xff;
+-    if (joint >= 256 || !Process::Read32(actor, vtable) || vtable < 0x00d40000 ||
+-        vtable > 0x00ebffac || !Process::Read32(vtable + 0x54, getter) || getter != 0x00ce51c4 ||
++    if (joint >= 256 || !Process::Read32(actor, vtable) || vtable < 0x00ded000 ||
++        vtable > 0x00edffac || !Process::Read32(vtable + 0x54, getter) || getter != 0x00d028a0 ||
+         !Process::Read32(actor + 0xf0, model) || !WordObject(model, 0x207) ||
+         !Process::Read32(model + 0x68, count) || !count || count > 256 ||
+         !Process::Read32(actor + 0x228, map) || map != model + 0x108 ||
+@@ -148,7 +148,7 @@
+     uint32_t root = 0, node = 0, emd = 0, tune = 0, params = 0, joint = 0;
+     const unsigned row = 0x10 + 0x14 * part;
+     if (!Process::Read8(state + 0x1c0, model) || model >= 0x80 ||
+-        !Process::Read32(0x00f1a230, root) || !WordObject(root, model * 4 + 3) ||
++        !Process::Read32(0x00f3a020, root) || !WordObject(root, model * 4 + 3) ||
+         !Process::Read32(root + model * 4, node) || !WordObject(node, 3) ||
+         !Process::Read32(node, emd) || !WordObject(emd, 0xb7) ||
+         !Process::Read32(emd + 0xb4, tune) || !WordObject(tune, 0x57) ||
+@@ -298,9 +298,9 @@
+                  "add r1, sp, #192\n"
+                  "bl SharedPoisonBefore\n"
+                  RESTORE_STATUS_REGISTERS
+-                 "ldr lr, =0x00925128\n"
++                 "ldr lr, =0x0093b9f8\n"
+                  "blx lr\n"
+-                 "ldr lr, =0x0090a228\n"
++                 "ldr lr, =0x009209c4\n"
+                  // Replay the stock 1-HP allowance before sampling the poison-only merge.
+                  "ldr r0, [r10]\n"
+                  "ldr r1, [r0, #0x1b4]\n"
+@@ -311,16 +311,16 @@
+                  "bgt 1f\n"
+                  "mov r1, #1\n"
+                  "mov r0, r4\n"
+-                 "ldr lr, =0x0090455c\n"
++                 "ldr lr, =0x0091acfc\n"
+                  "blx lr\n"
+-                 "ldr lr, =0x0090a250\n"
++                 "ldr lr, =0x009209ec\n"
+                  "1:\n"
+                  SAVE_STATUS_REGISTERS
+                  "add r0, sp, #192\n"
+                  "bl SharedPoisonAfter\n"
+                  RESTORE_STATUS_REGISTERS
+                  "add sp, sp, #24\n"
+-                 "ldr pc, =0x0090a250\n");
++                 "ldr pc, =0x009209ec\n");
+ }
+ 
+ // Most monster updates have no pending lethal tick. Keep their original instruction and flags
+@@ -338,8 +338,8 @@
+                      "bl SharedPoisonFinished\n" RESTORE_STATUS_REGISTERS "b 2b\n"); \
+     }
+ 
+-POISON_FINISH_REPLAY(SharedPoisonDeathReplay, "strh r0, [r1, #0x26]\n", "0x0090a3b4", "mov r3, #0\n")
+-POISON_FINISH_REPLAY(SharedPoisonContinueReplay, "ldr r1, [r4, #0xe28]\n", "0x0090a3c8", "mov r3, lr\n")
++POISON_FINISH_REPLAY(SharedPoisonDeathReplay, "strh r0, [r1, #0x26]\n", "0x00920b50", "mov r3, #0\n")
++POISON_FINISH_REPLAY(SharedPoisonContinueReplay, "ldr r1, [r4, #0xe28]\n", "0x00920b64", "mov r3, lr\n")
+ #undef POISON_FINISH_REPLAY
+ #undef RESTORE_STATUS_REGISTERS
+ #undef SAVE_STATUS_REGISTERS
+@@ -354,7 +354,7 @@
+     const uint32_t generation = captureGeneration.load(std::memory_order_acquire);
+     if (!(generation & 1)) return;
+     const auto *saved = reinterpret_cast<const uint32_t *>(frame + 1);
+-    if (saved[7] != 0x00909b64) return;
++    if (saved[7] != 0x00920300) return;
+     const uint32_t actor = frame->r[4], amount = frame->r[6];
+     const uint32_t state = LargeMonsterState(actor);
+     uint8_t part = 0, phase = 0;
+@@ -372,32 +372,32 @@
+     bool poisonOwned = false, blastOwned = false;
+     for (const auto &hook : inventory) {
+         poisonOwned |= hook.site >= PoisonSite && hook.site <= PoisonContinueSite;
+-        blastOwned |= hook.site >= 0x00901164 && hook.site <= BlastSite;
++        blastOwned |= hook.site >= 0x00917904 && hook.site <= BlastSite;
+     }
+     constexpr uint32_t JointGetter[] = {
+         0xe3510000, 0xba00000b, 0xe5902228, 0xe6e21071, 0xe5d11000, 0xe35100ff,
+         0x0a000006, 0xe0612181, 0xe5900224, 0xe0822082, 0xe3a01008, 0xe0811182, 0xe0800001,
+         0xe12fff1e, 0xe28000b0, 0xe12fff1e,
+     };
+-    if (!StatusWords(0x00ce51c4, JointGetter) || !NativeWord(0x0094aa6c, 0xe5842228) ||
+-        !NativeWord(0x0094aabc, 0xe8820022)) return;
++    if (!StatusWords(0x00d028a0, JointGetter) || !NativeWord(0x00961384, 0xe5842228) ||
++        !NativeWord(0x009613d4, 0xe8820022)) return;
+     constexpr uint32_t BubbleBranch[] = {
+         0xe5d011c0, 0xe3510011, 0x13510012, 0x1a000004, 0xe5d011ca,
+         0xe351000a, 0x05d001cb, 0x03500061, 0x0a000006,
+     };
+-    alternateBubbleSupported = StatusWords(0x00925f04, BubbleBranch) &&
+-        NativeWord(0x00925f44, 0xed9f0a3f) && NativeWord(0x00925f88, 0xeddf0a32) &&
+-        NativeWord(0x00925f94, 0xed9f1a30) && NativeWord(0x00925fd8, 0xe3a0105e) &&
+-        NativeWord(0x00925fec, 0xe3a02003) && NativeWord(0x0092600c, 0xec800a03) &&
+-        NativeWord(0x00926030, 0xeb0b21fa) && NativeWord(0x00926048, 0) &&
+-        NativeWord(0x00926058, 0x43750000) && NativeWord(0x0092605c, 0xc27c0000);
++    alternateBubbleSupported = StatusWords(0x0093c7d4, BubbleBranch) &&
++        NativeWord(0x0093c814, 0xed9f0a3f) && NativeWord(0x0093c858, 0xeddf0a32) &&
++        NativeWord(0x0093c864, 0xed9f1a30) && NativeWord(0x0093c8a8, 0xe3a0105e) &&
++        NativeWord(0x0093c8bc, 0xe3a02003) && NativeWord(0x0093c8dc, 0xec800a03) &&
++        NativeWord(0x0093c900, 0xeb0b2fe0) && NativeWord(0x0093c918, 0) &&
++        NativeWord(0x0093c928, 0x43750000) && NativeWord(0x0093c92c, 0xc27c0000);
+     if (!poisonOwned && StatusWords(PoisonSite, PoisonCommit) &&
+-        StatusWords(0x0090a250, PoisonNormalMerge) && StatusWords(0x0090a354, PoisonDecision) &&
+-        StatusWords(0x0090a400, PoisonDeathReason) && NativeWord(0x0090a350, 0xea000004) &&
+-        NativeWord(0x00909930, 0xe92d4ff0) && NativeWord(0x00909944, 0xed2d8b06) &&
+-        NativeWord(0x00909948, 0xe24dd05c) && NativeWord(0x00925128, 0xe52d4004) &&
+-        NativeWord(0x0090455c, 0xe5900e28) && NativeWord(0x009045a4, 0xe12fff1e) &&
+-        NativeWord(0x00386478, 0x12905008)) {
++        StatusWords(0x009209ec, PoisonNormalMerge) && StatusWords(0x00920af0, PoisonDecision) &&
++        StatusWords(0x00920b9c, PoisonDeathReason) && NativeWord(0x00920aec, 0xea000004) &&
++        NativeWord(0x009200cc, 0xe92d4ff0) && NativeWord(0x009200e0, 0xed2d8b06) &&
++        NativeWord(0x009200e4, 0xe24dd05c) && NativeWord(0x0093b9f8, 0xe52d4004) &&
++        NativeWord(0x0091acfc, 0xe5900e28) && NativeWord(0x0091ad44, 0xe12fff1e) &&
++        NativeWord(0x00391124, 0x12905008)) {
+         // Install both settlement observers before admitting the producer.
+         if (!(AttachReplay(poisonDeathHook, PoisonDeathSite, 0xe1c102b6,
+                            reinterpret_cast<uint32_t>(SharedPoisonDeathReplay)) &&
+@@ -409,9 +409,9 @@
+             if (poisonDeathHook.IsEnabled()) poisonDeathHook.Disable();
+         }
+     }
+-    if (!blastOwned && StatusWords(0x00901164, BlastCommit) && NativeWord(0x00909b60, 0xebffdd6a) &&
+-        NativeWord(0x00bd2600, 0xe3100802) && NativeWord(0x00919de4, 0xe1c011be) &&
+-        NativeWord(0x009011c0, 0xeb007453) && NativeWord(0x0091e364, 0xe5b04010))
++    if (!blastOwned && StatusWords(0x00917904, BlastCommit) && NativeWord(0x009202fc, 0xebffdd6b) &&
++        NativeWord(0x00bec628, 0xe3100802) && NativeWord(0x009305b8, 0xe1c011be) &&
++        NativeWord(0x00917960, 0xeb00748f) && NativeWord(0x00934bf4, 0xe5b04010))
+         AttachReplay(blastHook, BlastSite, BlastCommit[7], reinterpret_cast<uint32_t>(SharedBlastCommitReplay));
+ }
+ }

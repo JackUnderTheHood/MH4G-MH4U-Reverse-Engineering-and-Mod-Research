@@ -1,0 +1,440 @@
+source	target	relation	scope
+AF018	AF071	overlap	Armor pigment and weapon honing depend on different equipment kinds.
+AF071	EXF027	conditional	A witness of this exact item checks the high two bits at byte +0x13. The native halfword starts at +0x12.
+AF185	NDF041	same	Seven inventory indices at the start of a stock preset.
+AF186	NDF043	same	Seven six-byte subrecords. The two final bytes are outside the copy.
+AF227	EXF022	conditional	For an unused donor and the documented marker only, the witness can carry recovery information.
+AF227	EXF024	conditional	For an unused donor and the documented marker only, the witness can carry recovery information.
+AF227	EXF026	conditional	Kind and comparison mode determine which witness bytes can change.
+AF227	EXF027	conditional	Kind and comparison mode determine which witness bytes can change.
+DF167	FTF761	same	A codepoint selects a glyph key. Keep all equal-key rows for regional review.
+DF204	HF065	same	Active flag relative to the camera slot. The manager has a separate base.
+EXF003	QF377	clarifies	Character slot in the bank header. Preserve the older unknown as history.
+FTF605	FTF606	overlap	Two disjoint masks share one size word.
+GF005	GF146	nested	In the main layer, +0x240 plus +4 gives +0x244.
+GF005	VF008	same	Actor-relative logical motion, before resource lookup.
+GF021	QF046	same	Actor-relative packed action word.
+GF021	VF012	conditional	Actor +0x11A8 is body +0x370 only when the active link points at actor +0xE38.
+GF024	QF156	same	The item selector uses the action halfword under its own group gate.
+HSF021	GF026	same	Active hunter body link. The inline address is an initialization case.
+HSF021	LF003	same	Active hunter body link. The inline address is an initialization case.
+HSF021	QF047	same	Active hunter body link. The inline address is an initialization case.
+HSF022	GF025	same	Hunter work pointer for the tested actor.
+HSF022	QF048	same	Hunter work pointer for the tested actor.
+HSF027	QF208	same	This selector also participates in effect location lookup.
+HSF029	HSF046	separate	Body keys and the work loss counter are separate even for the same player.
+HSF032	LF039	same	Current HP after dereferencing the body link.
+HSF032	QF158	same	Current HP after dereferencing the body link.
+HSF032	QF322	separate	Offset +0x34C on the body is HP. The same number on monster state refers to an alert observation.
+HSF032	mh4.field.player.current_hp	same	Current HP after dereferencing the body link.
+HSF033	LF040	same	The maximum is a separate halfword.
+HSF033	QF159	same	The maximum is a separate halfword.
+HSF033	mh4.field.player.maximum_hp	same	The maximum is a separate halfword.
+HSF035	IF035	separate	Stamina and primary candidate timers have unrelated bases.
+HSF037	IF036	separate	The overshoot value and secondary candidate timers have unrelated bases.
+HSF039	GF023	same	Body +0x371 gates the HP path. Use the context pointer current at the action write.
+HSF040	QF053	same	The item path changes the motion rate. Other actions may write it independently.
+HSF041	GF028	same	Same working flags in the reviewed guard cases. Admission and impact reduction use different bits.
+HSF041	VF085	same	Same working flags in the reviewed guard cases. Admission and impact reduction use different bits.
+HSF049	GF047	same	The recoil calculation starts from this byte.
+HSF050	QF207	same	The item identity has different consumers in sharpening and rate selection.
+HSF060	QF164	same	Follow the current HP node after the native update.
+IF005	DF031	same	Monster state pointer on the owner. Always reacquire it after removal or reuse.
+IF005	HSF021	separate	Use the actor type to select the state root.
+IF005	QF312	same	Monster state pointer on the owner. Always reacquire it after removal or reuse.
+IF011	QF316	same	Factory selector for the admitted roster instance.
+IF013	QF317	same	Slot position does not identify an instance across epochs.
+IF014	QF318	same	Constructor key in the reviewed roster state.
+IF017	QF313	same	An active byte contributes to admission.
+IF046	QF320	same	The QoL case uses the primary selector only.
+IF049	QF321	same	This column provides a hunter index on the admitted primary path. Keep the auxiliary meaning open on other paths.
+IF102	DF032	same	Current HP of the same monster state in the reviewed hit path.
+IF102	GF104	same	Current HP of the same monster state in the reviewed hit path.
+IF102	LF071	same	Current HP of the same monster state in the reviewed hit path.
+IF102	QF323	same	Current HP of the same monster state in the reviewed hit path.
+IF103	DF033	same	Second HP word. Its role depends on the helper and caller.
+IF103	GF105	same	Second HP word. Its role depends on the helper and caller.
+IF104	GF106	same	Float used by the bounded lower clamp.
+IF127	QF326	same	Request byte in the reviewed departure route.
+IF128	QF327	same	Transition byte. Separate from a completed departure.
+IF129	QF328	same	Raw reason passed by the reviewed branch.
+IF130	QF329	same	Raw requested destination, before resolution.
+LYF011	QF155	overlap	The inventory kind is the first byte of this view.
+MF002	FTF602	same	Bounded 64-byte field in the ARC directory.
+MF003	FTF603	same	Dispatch key before suffix interpretation.
+MF004	FTF604	same	Stored member length.
+MF005	FTF605	same	Low 24 bits for this stock archive revision.
+MF006	FTF607	same	Member start relative to the archive.
+MF009	FTF680	same	Material-name area in the E6 header.
+MF010	FTF681	same	Draw directory in the E6 header.
+MF011	FTF682	same	Start of the vertex stream.
+MF012	FTF683	same	Start of the index stream.
+MF014	FTF684	same	Bits 12 through 23 select the material.
+MF018	FTF685	same	Offset counted in halfwords.
+MF019	FTF686	same	Count includes connector indices.
+MF029	FTF615	same	Part count in SBC-FF.
+MF030	FTF616	same	Additional 16-bit count in SBC-FF.
+MF031	FTF617	same	Link count in SBC-FF.
+MF032	FTF618	same	Face count in SBC-FF.
+MF033	FTF619	same	Vertex count in SBC-FF.
+MF034	FTF620	overlap	Start is one word within the link range.
+MF035	FTF621	overlap	Start is one word within the face range.
+MF036	FTF622	overlap	Base is one word within the vertex range.
+MF144	FTF626	same	Map directory in a qualified EMD file.
+MF145	FTF629	same	Room position count within a 16-byte entry.
+MF146	FTF630	same	File-relative position list. Bounds depend on the room count.
+QF253	HSF057	separate	Targeting and gauge links use distinct HUD contexts. Relative positions cannot identify a layout.
+QF319	IF092	overlap	A little-endian halfword groups two accepted action bytes.
+QF319	IF093	overlap	A little-endian halfword groups two accepted action bytes.
+QF365	NDF047	same	List count in the descriptor.
+QF366	NDF048	same	List capacity in the descriptor.
+QF369	NDF049	same	Active row pointer. Restore it when releasing an extension.
+QF375	EXF002	same	Bank tag, independent of the page representation.
+QF376	EXF005	same	Revision compared after validating the bank.
+QF378	EXF004	same	Exact character name payload comparison.
+QF379	EXF006	same	The checksum omits its own word.
+QF380	EXF007	overlap	Two words in the legacy page pair or flat marker pair.
+QF380	EXF008	overlap	Two words in the legacy page pair or flat marker pair.
+VF012	GF023	overlap	Observe the order of group and substate writes inside this packed word.
+VF012	GF024	overlap	Observe the order of group and substate writes inside this packed word.
+QNF031	HSF051	same	Identical manager root and regional word. Quest code 100 has a dedicated hunter predicate.
+QNF031	MF228	conditional	The terrain profile uses the correct code location in Japan only.
+QNF032	MF228	overlap	In USA and EUR the low half of the terrain policy read overlaps the decreasing counter. The recorded Japanese offsets differ.
+QNF033	MF229	same	Same manager to resource link with separately confirmed regional displacements.
+QNF034	MF231	same	Native member link and terrain policy agree.
+QNF035	HSF052	same	The quest wrapper and the eligibility checks use the same manager byte.
+QNF054	QNF063	separate	A file-relative displacement and an intro descriptor pointer belong to different bases.
+QNF046	QF260	separate	A projected quotient and a reward-grid discriminator belong to separate evidence contexts. Do not join these views on the label QuestResult.
+MCF021	GF147	same	Both use the advanced cursor under the layer base.
+MCF022	GF148	same	Both use the snapshot of the old cursor.
+MCF023	GF149	same	Playback endpoint within a motion layer.
+MCF028	GF155	same	Four interval mask words for this layer.
+MCF017	GF146	same	Logical ID within a layer.
+MCF021	VF009	nested	First layer +0x4C equals actor +0x28C after a normal advance.
+MCF022	VF010	nested	First layer +0x50 equals actor +0x290 after a normal advance.
+MCF011	HSF023	same	The same actor word is used by motion and one stamina path.
+EPF017	IF073	same	The Japanese state displacement agrees. The new cases check the same access in both Western programs.
+EPF019	IF077	same	The Japanese state displacement agrees. The new cases check the same access in both Western programs.
+EPF020	IF078	same	The Japanese state displacement agrees. The new cases check the same access in both Western programs.
+EPF022	IF079	same	The Japanese state displacement agrees. The new cases check the same access in both Western programs.
+EPF026	IF092	same	The Japanese state displacement agrees. The new cases check the same access in both Western programs.
+EPF027	IF089	same	The Japanese state displacement agrees. The new cases check the same access in both Western programs.
+EPF029	IF090	same	The Japanese state displacement agrees. The new cases check the same access in both Western programs.
+SEF008	IF033	nested	The new tests establish the narrower access only. Do not widen the store to the previous container.
+SEF009	IF034	nested	The new tests establish the narrower access only. Do not widen the store to the previous container.
+SEF016	IF040	nested	The new tests establish the narrower access only. Do not widen the store to the previous container.
+SEF010	IF031	clarifies	Same start and span. The replay checks the local operation, independent of older semantic labels.
+SEF011	IF032	clarifies	Same start and span. The replay checks the local operation, independent of older semantic labels.
+SEF012	IF035	clarifies	Same start and span. The replay checks the local operation, independent of older semantic labels.
+SEF013	IF036	clarifies	Same start and span. The replay checks the local operation, independent of older semantic labels.
+SEF017	IF041	clarifies	Same start and span. The replay checks the local operation, independent of older semantic labels.
+SEF018	IF042	clarifies	Same start and span. The replay checks the local operation, independent of older semantic labels.
+SCF013	IF053	clarifies	Three floating-point coordinates in the measured actor state.
+SCF019	IF147	same	The byte also controls a separate departure check.
+SCF030	LF069	overlap	The new measurements locate four primary scores at the beginning of the earlier region.
+SCF036	DF034	same	The received factor is reused before score changes.
+SCF030	SEF010	separate	A positive event can fill a threshold and add a different amount to the score.
+SCF048	IF046	overlap	The earlier base identifies one byte. This view checks both selector indices.
+SCF049	IF047	overlap	The earlier base identifies one byte. This view checks both selector indices.
+SCF050	IF048	overlap	The earlier base identifies one byte. This view checks both selector indices.
+ECF012	IF127	clarifies	Same current-state byte. The regional probes distinguish writes from a later clear.
+ECF013	IF128	clarifies	Same current-state byte. The regional probes distinguish writes from a later clear.
+ECF014	IF129	clarifies	Same current-state byte. The regional probes distinguish writes from a later clear.
+ECF015	IF130	clarifies	Same current-state byte. The regional probes distinguish writes from a later clear.
+ECF023	IF143	clarifies	Same state and offset. The new cases vary the relevant input or control flag and check the result.
+ECF024	IF144	clarifies	Same state and offset. The new cases vary the relevant input or control flag and check the result.
+ECF025	IF145	clarifies	Same state and offset. The new cases vary the relevant input or control flag and check the result.
+ECF026	IF146	clarifies	Same state and offset. The new cases vary the relevant input or control flag and check the result.
+ECF028	IF126	clarifies	Same state and offset. The new cases vary the relevant input or control flag and check the result.
+ECF043	IF132	overlap	One byte inside the earlier four-byte view. Adjacent fields have independent writers.
+ECF044	IF132	overlap	One byte inside the earlier four-byte view. Adjacent fields have independent writers.
+VTF003	IF102	clarifies	Controlled program reads and writes extend the earlier Japanese state view to three titles.
+VTF004	IF103	clarifies	Controlled program reads and writes extend the earlier Japanese state view to three titles.
+VTF005	IF104	clarifies	Controlled program reads and writes extend the earlier Japanese state view to three titles.
+FCF003	IF002	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF004	IF003	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF005	IF004	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF006	IF005	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF007	IF011	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF008	IF012	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF009	IF013	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF010	IF014	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+FCF011	IF017	clarifies	Exact constructor or publication site. The new observation is bounded to setup.
+XGF015	QF324	same	Same byte through the current owner state pointer.
+XGF016	QF325	same	Same byte through the current owner state pointer.
+TKF009	CF028	same	Japanese manager link in the archived CPU observation and the controlled main root.
+TKF026	LF029	same	Japanese main root and the corresponding historical clock view at this phase.
+TKF026	CF029	same	Japanese main root and the corresponding historical clock view at this phase.
+TKF033	LF030	same	Japanese main root and the corresponding historical clock view at this phase.
+TKF033	CF030	same	Japanese main root and the corresponding historical clock view at this phase.
+TKF036	LF031	same	Japanese main root and the corresponding historical clock view at this phase.
+CTF026	DF038	same	Same state base and eight halfwords. The reset does not identify the source.
+CTF026	IF117	same	Same state base and eight halfwords. The reset does not identify the source.
+CTF037	IF054	clarifies	Only the tested angle consumer and snapshot. The producer keeps its earlier scope.
+CTF038	XGF019	same	Actor scale product in the same monster state.
+CTF090	DF069	same	Event retained from the selected pair to the resolver. Each caller consumes its own bits or value.
+CTF091	DF070	same	Event retained from the selected pair to the resolver. Each caller consumes its own bits or value.
+CTF096	IF120	clarifies	Two contact consumers now have a specific interpretation. Other reaction bits stay open.
+CTF100	CTF106	nested	Start of a relative contact history in a target-specific base.
+CTF101	CTF107	nested	The ID array begins two bytes after the cursor.
+CTF102	CTF106	nested	Start of a relative contact history in a target-specific base.
+CTF103	CTF107	nested	The ID array begins two bytes after the cursor.
+CTF104	CTF106	nested	Start of a relative contact history in a target-specific base.
+CTF105	CTF107	nested	The ID array begins two bytes after the cursor.
+AMF023	VTF039	nested	The poison reference occupies the first word of the five-member sequence.
+AMF035	DF139	same	The same actor timer advances by a single-precision step.
+AMF036	DF137	same	The outer helper reads the same signed halfword.
+AMF060	DF140	same	The observed reload identifies the same visual timer.
+PJF010	DF131	same	Same session global and displacement in the covered JPN path.
+PJF011	DF132	same	Same session global and displacement in the covered JPN path.
+PJF011	AMF071	same	Same session global and displacement in the covered JPN path.
+PJF011	QF258	same	Same session global and displacement in the covered JPN path.
+PJF031	DF119	same	The specific type 22 control uses this position in the broader carrier record.
+PJF032	DF116	same	The specific type 22 control uses this position in the broader carrier record.
+PJF033	DF117	same	The specific type 22 control uses this position in the broader carrier record.
+PJF034	DF118	same	The specific type 22 control uses this position in the broader carrier record.
+PJF035	DF120	same	The specific type 22 control uses this position in the broader carrier record.
+GNF009	ORF060	same	The outcome masks refer to the same word in the composite table path.
+GNF025	ORF077	overlap	The initializer writes the low byte. The member refresh tests the containing word.
+GNF027	RF076	conditional	The independently tested field corresponds to the pointer in the MHXX reference. Confirm the generator class in each title.
+GNF028	RF077	conditional	The MHXX reference is a comparison. The current assignment loop independently reads the compact index as a halfword.
+GCF016	ORF075	same	The concrete owner also receives this vector from one ordinary packet route. The input source differs.
+GCF025	RF075	conditional	The MHXX reference uses the same relative position. The current three-title result follows an independent mounted generator test.
+GCF028	RF078	conditional	The MHXX reference uses the same relative position. The current three-title result follows an independent mounted generator test.
+GCF031	RF085	conditional	The MHXX reference uses the same relative position. The current three-title result follows an independent mounted generator test.
+GCF033	RF086	conditional	The MHXX reference describes the upper half of the word at +0xCC. MH4G and MH4U write that halfword at +0xCE. Verify the class and build.
+GCF035	GNF035	same	Use the same mounted generator before and after the sizing step.
+FAF057	FAF019	overlap	The variant byte is inside the context word. Its bits do not overlap the low-byte camera mask.
+GUF005	DF169	same	The base and effective Japanese main counts also fit the directory walk.
+GUF011	DF168	same	The page is the low byte of this word, including in the decimal subset.
+GUF014	HF161	clarifies	The low 12 bits specify the texture window width. The spacing metric has its own word.
+GUF035	DF175	same	This pointer reaches the loaded header, including its directory counts.
+DPF011	TF141	same	The tested body and destination bases match the historical record construction.
+DPF017	TF142	same	The tested body and destination bases match the historical record construction.
+DPF018	TF143	same	The tested body and destination bases match the historical record construction.
+DPF010	GUF082	nested	The body starts at byte 16 of the full leaf.
+DPF013	TF147	conditional	The two final components equal the products for the computed rectangle with anchor zero.
+DPF013	TF148	conditional	The two final components equal the products for the computed rectangle with anchor zero.
+DPF035	TF079	same	An exercised native binding can update this context texture slot.
+DPF036	TF080	same	An exercised native binding can update this context texture slot.
+DPF038	GUF077	overlap	The first source is the font tag written by the layout producer.
+DPF052	TF092	same	This is the same context slot in the tested draw paths.
+DPF052	FAF032	same	This is the same context slot in the tested draw paths.
+DPF055	TF069	same	This is the same context slot in the tested draw paths.
+DPF072	TF054	same	Measured entry partition and ordering pass.
+DPF073	TF055	same	Measured entry partition and ordering pass.
+DPF075	TF058	same	Measured entry partition and ordering pass.
+DPF079	TF075	same	Measured entry partition and ordering pass.
+LVF009	FAF015	same	The outer slot walk and inner preparation both read this byte.
+LVF011	FAF016	same	Slot side and group share the active slot byte.
+LVF014	DF248	same	The native view prefix was compared to this combined matrix.
+LVF023	FAF019	overlap	A program variant and pass flags also live in this word.
+LVF022	DPF019	overlap	The first three words can contribute to a selected HUD position.
+LVF025	DF244	same	The sample is from the camera manager used by this slot.
+LVF043	LVF036	nested	The tested call uses the camera manager plus 0xDA8 as argument zero.
+LVF044	LVF038	nested	The tested call uses the camera manager plus 0xDA8 as argument zero.
+LVF031	TF042	same	The published pointer selects the active Common group.
+DRF010	DF244	clarifies	The same four bytes are compared as a float in the linked release. The earlier zero case was sufficient.
+KIF020	AF273	clarifies	Same JPN pointer. The three-image poll establishes the Western offset independently.
+CYF036	QF162	same	Slot zero uses the same halfword and threshold as the earlier movement check.
+CYF039	CYF031	overlap	The override flag is bit 14 in the first word.
+CYF039	GF028	same	Both operations follow the same working pointer and select the same word.
+CYF040	GF029	same	Both operations follow the same working pointer and select the same word.
+CYF042	GF060	same	The regional setter is also the earlier burst byte operation.
+CYF047	QF129	same	The regional probe checks the same two slots against mismatched type and timer inputs.
+CYF048	QF157	nested	This names the first halfword of the earlier item-bar row view.
+RWF018	RCF033	overlap	Character +0xF220 supplies both capacity bits and an item history word.
+RWF027	QF269	same	The older JPN view agrees. Western coordinates were exercised by the linked paths.
+RWF028	QF270	same	The older JPN view agrees. Western coordinates were exercised by the linked paths.
+RWF044	XGF020	conditional	The same offset appears in a decay test. The camera comparison does not assign a universal physical unit.
+AUF047	RF188	same	The tri-region tests check the same signed request value as the original recipient study.
+AUF060	FTF813	conditional	File group word four is an ordinal. The loaded version is a resolved pointer.
+AUF061	FTF814	clarifies	The third word is the total weight. The earlier failed additive-length hypothesis remains available.
+AUF106	RF187	clarifies	This field is the first of the two separately measured terms.
+APF040	AF018	overlap	Mode in the high byte observed through a halfword load.
+APF040	AF071	overlap	Same offset, different kinds and meaning. Do not apply the armor mask to honing.
+APF041	AF073	overlap	A category-specific option read also spans the next byte.
+APF065	APF066	overlap	Disjoint bits within a single word.
+HNF026	APF035	overlap	Two ranges of bits in one halfword. The armor update compares only the first five.
+HNF029	LF005	nested	First inline model exposes the word through the player base when the body is inline.
+HNF029	LF006	nested	The second mirror uses the same offset on the next model.
+HNF036	AF071	overlap	Same two honing bits through different access widths.
+HNF036	LF004	nested	The player-relative offset holds with an inline body at +0xE38.
+HNF034	HNF035	overlap	Row selector and increments use disjoint bits.
+IVF039	CYF048	nested	First pouch key is the halfword at body +0x236.
+IVF040	CYF049	nested	First pouch amount is the halfword at body +0x238.
+IVF039	RWF021	separate	Box and pouch rows have separate owners despite identical stride.
+IVF046	QF157	overlap	Starts at the same ID. Only the first eight slots form the short bank.
+IVF046	IVF044	separate	Actor copy and character data use different bases.
+IVF047	IVF045	separate	32 active rows versus 24 saved rows.
+IVF058	CYF039	overlap	The alternate motion branch reads one bit of the earlier word.
+IVF050	IVF051	overlap	Separate flags in the same status word.
+PTF021	IF026	same	The historical card uses the corrected family base. Follow P through owner +0x8D88.
+PTF021	mh4.field.ai.seltas_partner	same	The historical card uses the corrected family base. Follow P through owner +0x8D88.
+PTF022	IF027	same	The historical card uses the corrected family base. Follow P through owner +0x8D88.
+PTF022	mh4.field.ai.queen_partner	same	The historical card uses the corrected family base. Follow P through owner +0x8D88.
+PTF031	PTF030	overlap	One byte with disjoint masks.
+LCF042	IF018	overlap	The byte is the first member of a wider reset span.
+LCF064	LCF066	nested	The event argument is the manager displaced by 0x350.
+LCF065	LCF067	nested	The event argument is the manager displaced by 0x350.
+LCF070	LCF071	overlap	Different bits in one word.
+LCF095	LCF096	overlap	The two masks do not share any set bits.
+LCF078	LCF097	nested	The state-relative handle belongs to the record at 0xD48.
+LCF079	LCF097	nested	The state-relative handle belongs to the record at 0x1C10.
+DMF033	QNF037	overlap	This consumer accepts either of two bits in the quest word.
+DMF042	IMF167	same	This is the end of the tested modifier lifetime.
+DMF047	SCF053	same	One byte gates both consumers.
+DMF071	DMF070	overlap	Distinct masks occupy the same byte.
+DMF072	DMF070	overlap	Distinct masks occupy the same byte.
+DMF073	DMF070	overlap	Distinct masks occupy the same byte.
+DMF074	DMF070	overlap	Distinct masks occupy the same byte.
+DMF075	DMF070	overlap	Distinct masks occupy the same byte.
+RTF045	RTF047	overlap	Different exception sets share the byte.
+RTF046	SEF016	overlap	Bit one is one of two masks consumed during mode-four publication.
+RTF053	ECF032	same	The updated level also has a separate rate consumer.
+RTF059	RTF046	overlap	Separate bit groups within one halfword.
+RTF060	RTF030	overlap	Both masks are needed for the bounded gauge path.
+SNF020	SEF008	same	The second mask is the primary eligibility byte.
+SNF022	SEF009	same	The second companion mask is the active secondary byte.
+SNF026	SNF027	overlap	One test bypasses the other.
+SNF029	RTF037	overlap	Action publication sets both low bits.
+SNF063	MF058	same	The segment service and both filters use this pointer location.
+BIF075	APF062	separate	Different bytes of the same packed word select a rule and an ancestor.
+BIF073	DF145	clarifies	The selected part record contains the transform at offset eight. The base stores a bank of 168-byte records.
+SGF023	AMF018	overlap	The low byte selects the slot.
+SGF023	AMF019	overlap	The high byte is a separate transient marker.
+SGF024	IMF023	nested	One byte within the first six-byte part record.
+AEF049	CYF039	nested	The predicate isolates one bit in the first mask word.
+LXF035	LXF036	separate	Two nonoverlapping masks on one word.
+TYF016	TF010	same	The first count belongs to the node state.
+TYF017	TF011	same	The second count belongs to the node state.
+TYF016	GUF069	separate	The same offset in a character layout selects alignment.
+TYF017	GUF070	separate	The same offset in a character layout contains an extent option byte.
+GUF066	TF009	same	The font slot belongs to the working character layout.
+TYF038	TYF039	separate	Separate bits select a slot and enable the basis.
+TYF032	TF145	separate	The rectangle belongs to the workspace and the factor belongs to a leaf.
+TYF032	TF146	separate	The rectangle does not identify a child by address.
+HPF069	GUF082	overlap	The low-byte extent switch does not change the high output ordinal.
+HPF069	HPF070	separate	The ordinary and extended slot arrays share a destination index space.
+HPF082	DPF040	overlap	The low halfword is the processed count. The high bit belongs to dirty state.
+PAF043	HF132	overlap	The previous desk observation identified the first position of the measured array.
+PAF044	HF133	overlap	The previous desk observation identified the first position of the measured array.
+PAF045	HF135	overlap	The previous desk observation identified the first position of the measured array.
+PAF049	HF098	overlap	The previous desk observation identified the first position of the measured array.
+PAF044	HF134	nested	The offer pointer occupies the third slot of the ten-entry array.
+TMF040	HPF070	overlap	Bit seven and the combined index can change independently.
+TMF043	HPF071	overlap	The byte store preserves the prototype index in the upper three bytes.
+MOF031	DF146	separate	Two model contexts use a similar remap pattern. Keep their owner and lifetime checks separate.
+UCF018	GCF036	nested	The sample counter is the second word of the initialized pair.
+CVF029	CVF049	separate	The same displacement from different owners gives a model pointer and an activity bit.
+GEF046	DF076	same	The builder and the earlier contact notes observe the same event position at different steps.
+GEF047	DF077	same	The builder and the earlier contact notes observe the same event position at different steps.
+GEF048	DF078	same	The builder and the earlier contact notes observe the same event position at different steps.
+GEF049	GF083	same	The builder and the earlier contact notes observe the same event position at different steps.
+GEF054	CTF095	overlap	The tested operation sets bit zero. Other code at the same byte tests bit three or sets bit one.
+GEF051	DF066	overlap	The returned coordinate triple starts at the contact X word.
+GEF052	DF071	same	The ordinary addition consumes the low halfword at the same position.
+GEF053	GF091	overlap	The contact selector takes only three bits of the packed word.
+GEF061	GF084	same	The earlier receiving record uses the same description pointer.
+GEF060	CTF091	separate	An accumulating total on the receiver and a serial on the event both sit at offset 52.
+GEF062	GEF053	separate	One side holds a history cursor and the other supplies a selector.
+DEF022	DEF023	separate	Same offset in two objects. Only one word constrains the range.
+DEF029	TF032	overlap	The same beginning covers 1024 eight-byte pairs in the measured clear. This does not validate oversized input counts.
+DEF039	DEF037	separate	A name key and the registered pointer can occupy matching offsets in separate tables.
+DEF062	DEF063	nested	The two half values are at offset eight inside the first block.
+DEF044	DEF065	same	The base initializes this position and a later checksum replaces it.
+PPF016	TF103	same	The initializer and earlier consumer evidence use the same context member.
+PPF017	TF104	same	The initializer and earlier consumer evidence use the same context member.
+PPF018	TF105	same	The initializer and earlier consumer evidence use the same context member.
+PPF027	TF121	same	The optional loop reads a separate source through the pointer at offset 12.
+TXF044	DF182	same	Same descriptor origin and member position under the tested texture role.
+TXF045	DF183	same	Same descriptor origin and member position under the tested texture role.
+TXF048	PF076	same	Same descriptor origin and member position under the tested texture role.
+TXF067	HF146	same	Same descriptor origin and member position under the tested texture role.
+TXF068	HF147	same	Same descriptor origin and member position under the tested texture role.
+TXF069	HF148	same	Same descriptor origin and member position under the tested texture role.
+TXF070	PF077	same	Same descriptor origin and member position under the tested texture role.
+TXF148	FTF881	same	Both identify the graphics child within the resource. The negative control returns a null allocation.
+EKF023	BAF031	overlap	The broad selector is tested again as a per-channel bit on the animated branch.
+EKF024	BAF031	overlap	The broad selector is tested again as a per-channel bit on the animated branch.
+EKF025	BAF031	overlap	The broad selector is tested again as a per-channel bit on the animated branch.
+EKF029	ORF060	overlap	The current reader tests one bit of a shared state word.
+PGF026	RF140	same	The earlier Japanese base field is the same word on this model path. Its first historical decrement remains open.
+PGF033	GCF030	overlap	One option inside the measured generator word.
+PGF034	GCF030	overlap	One option inside the measured generator word.
+PGF035	GCF036	nested	The first word of the two initialized counters.
+TIF018	GCF030	overlap	The callback mode shares the word with the gain mode.
+TIF038	BAF056	nested	One element in the independently measured setter array.
+TIF039	BAF056	nested	One element in the independently measured setter array.
+TIF040	BAF057	nested	One element in the independently measured setter array.
+TIF041	BAF057	nested	One element in the independently measured setter array.
+TIF042	BAF057	nested	One element in the independently measured setter array.
+TIF044	BAF059	nested	One element in the independently measured setter array.
+TIF045	BAF059	nested	One element in the independently measured setter array.
+TIF046	BAF059	nested	One element in the independently measured setter array.
+TIF050	GCF030	overlap	Selection of the motion service is separate from gain and owner mode.
+LTF042	PGF037	overlap	Byte pair in the high half of the measured option word.
+BCF015	ORF062	clarifies	The earlier word transfer was correct. The receiving service uses a floating resource rate, so the earlier key interpretation is superseded.
+BCF020	EKF028	overlap	The high half biases the first group pass. The low half is the scheduled step count visible to the key sampler.
+BCF023	ORF074	overlap	Separate the mode result from the low lifecycle options.
+BCF029	ORF067	nested	Inside the link that starts at +0x210 on this owner.
+BCF030	ORF067	nested	Inside the link that starts at +0x210 on this owner.
+BCF031	ORF067	nested	Inside the link that starts at +0x210 on this owner.
+BCF032	ORF067	nested	Inside the link that starts at +0x210 on this owner.
+BCF033	ORF067	nested	Inside the link that starts at +0x210 on this owner.
+BCF043	BAF020	nested	Translation within the first transform.
+ELF044	PGF038	overlap	The admission copy is wider than the later angle control.
+ELF039	GCF030	overlap	This option is independent of square and callback selection.
+ELF064	GCF030	overlap	Separate the schedule nibble from the gain nibble.
+ELF065	PGF037	overlap	The same range has two bits toggled before preparation.
+PKF014	PKF015	overlap	The four-code test ignores the first three bytes and last four of the longer range.
+CMF043	PKF022	nested	Each service argument is inside the twelve-byte copy.
+CMF043	PKF023	nested	Each service argument is inside the twelve-byte copy.
+CMF043	PKF024	nested	Each service argument is inside the twelve-byte copy.
+MRF025	DCF035	overlap	The same control word also carries the threshold helper selection in bit zero.
+MRF035	DCF032	nested	Main layer +0x44 is actor +0x240 plus 0x44.
+MRF042	MCF019	overlap	Hold and transform selection share the same word.
+MRF045	MRF046	nested	The second 32-bit word of the three-angle input is updated independently.
+KDF023	QF160	same	The earlier B edge uses one bit of this working press word.
+KDF037	VF013	same	The maintained W14 reads and the writes in three native programs use halfwords.
+KDF041	QF161	same	The roll command is bit four of this first output word.
+WSF028	IVF046	overlap	The short bank is part of the tested search. The scan skips quantities.
+WSF028	QF157	overlap	The same row base supplies IDs on a four-byte stride.
+IGF023	HSF054	overlap	Same byte as the signed gate. This path checks equality and writes a new state.
+IGF039	KDF047	overlap	The same word has other command masks. Preserve them when observing this bit.
+WPF021	QF121	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF022	QF122	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF023	QF123	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF024	QF124	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF025	QF125	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF026	QF126	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF027	QF127	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF028	QF128	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF029	QF206	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF030	QF207	same	The JPN item report keeps its original scope. The new setup and reset probes check this member in all three programs.
+WPF031	QF130	clarifies	The initial store uses a float zero. An old freeze write does not establish normal runtime use.
+WPF030	HSF050	same	Read the current item after setup. The use code is separate from the slot that contains it.
+WPF034	HSF029	same	The four settings become key inputs to the actor predicate.
+WPF036	CYF041	same	This reset clears a member used later in the burst condition.
+SQF036	WPF058	overlap	One of the two words copied together by the Wystone overload. Other producers can write just the second word.
+SQF037	WPF058	overlap	One of the two words copied together by the Wystone overload. Other producers can write just the second word.
+SQF040	SQF039	overlap	The indexed view covers eleven pointers. This entry selects one of them.
+SQF040	RF183	same	JPN position established by earlier evidence. The replay checks the slot address on all three targets.
+SQF041	SQF039	overlap	The indexed view covers eleven pointers. This entry selects one of them.
+SQF041	RF184	same	JPN position established by earlier evidence. The replay checks the slot address on all three targets.
+AQF023	AUF093	overlap	The fourth parameter word can be an owner in the attached command.
+TLF020	QF052	same	The byte written by this award also has a normal-end check in the JPN item study. The two paths are distinct.
+IRF012	FTF848	overlap	A single word carries size, selector and the three high bits. Their masks are disjoint.
+RF158	LVF016	clarifies	The aligned address supplies both the draw request and the key calculation.
+WCF051	RWF017	nested	The first row belongs to this maximum extent. Its offset includes the regional header in the older view.
+WCF052	RWF018	conditional	Convert both to the same base first. The reward view includes the outer header.
+WCF053	AF072	overlap	Only bit 3 in this path.
+WCF054	AF072	overlap	Only bits 4 and 5 in this path.
+WCF059	HF101	same	The selected ordinal is zero-extended before the halfword store.
+WCF070	MF133	same	The active list, links and key match the independently recovered pool views.
+WCF070	LCF085	same	The active list, links and key match the independently recovered pool views.
+WCF071	LCF086	same	The active list, links and key match the independently recovered pool views.
+WCF073	LCF087	same	The active list, links and key match the independently recovered pool views.
+WCF074	LCF088	same	The active list, links and key match the independently recovered pool views.
+WCF075	LCF089	same	The active list, links and key match the independently recovered pool views.
+WCF079	LCF091	same	The active list, links and key match the independently recovered pool views.

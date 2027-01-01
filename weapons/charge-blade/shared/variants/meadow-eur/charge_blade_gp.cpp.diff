@@ -1,0 +1,53 @@
+--- meadow-usa/source/charge_blade_gp.cpp
++++ meadow-eur/source/charge_blade_gp.cpp
+@@ -45,7 +45,7 @@
+ }
+ 
+ extern "C" __attribute__((naked, used)) void FastContactNative() {
+-    asm volatile("strb r9, [r0, #0x371]\nldr pc, =0x00b1c754\n");
++    asm volatile("strb r9, [r0, #0x371]\nldr pc, =0x00b1c7a4\n");
+ }
+ extern "C" __attribute__((naked, used)) void ChargeResultContinue() {
+     asm volatile("bx lr\n");
+@@ -57,7 +57,7 @@
+                  "ldr r3, =0x00340400\n"
+                  "ldr ip, [r4, #0x60]\n"
+                  "cmp ip, #0\n"
+-                 "ldr lr, =0x00cc4350\n"
++                 "ldr lr, =0x00cc43a0\n"
+                  "blx lr\n"
+                  "pop {r4, pc}\n");
+ }
+@@ -68,7 +68,7 @@
+     const u32 settings = Settings();
+     if (route == 3) {
+         // Replay the native GP helper's tail branch to the original flag setter.
+-        f->next = 0x00b6d440;
++        f->next = 0x00b6d490;
+         u32 player = 0, state = 0, action = 0, flags = 0;
+         if ((settings & circular) && r[1] == 0x2000 &&
+             Process::Read32(0x0108bb8c, player) && player == r[0] && PlayerAddress(player) &&
+@@ -141,12 +141,12 @@
+ 
+ namespace {
+ bool AttachContact() {
+-    return SharedAdapter::AttachReplay(contactHook, 0x00b1c750, 0xe5c09371,
++    return SharedAdapter::AttachReplay(contactHook, 0x00b1c7a0, 0xe5c09371,
+                                        reinterpret_cast<u32>(&GpContactReplay));
+ }
+ 
+ bool AttachNativeWindow() {
+-    return SharedAdapter::AttachReplay(nativeWindowHook, 0x00cc29a0, 0xeafaaaa6,
++    return SharedAdapter::AttachReplay(nativeWindowHook, 0x00cc29f0, 0xeafaaaa6,
+                                        reinterpret_cast<u32>(&GpNativeWindowReplay));
+ }
+ 
+@@ -154,7 +154,7 @@
+     const u32 previous = gpEnabled.load(std::memory_order_relaxed);
+     const char* label = bit == fast ? "Fast morph slash GP" : "Charged slash GP";
+     if (!(previous & bit)
+-        && ((bit == charge && !SharedAdapter::NativeWord(0x00cc4350, 0xe92d41f0))
++        && ((bit == charge && !SharedAdapter::NativeWord(0x00cc43a0, 0xe92d41f0))
+             || !SharedAdapter::AttachGpWindow() ||
+             !(bit == fast ? AttachContact() : SharedAdapter::AttachActionSetter()))) {
+         entry->Name() = std::string(label) + ": hook refused";

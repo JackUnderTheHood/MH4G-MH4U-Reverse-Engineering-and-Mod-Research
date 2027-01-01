@@ -1,0 +1,361 @@
+{
+  "02ff49956a790401826e8fd98a45a1c426ea22321c61480f32ac6318269f2c81": {
+    "bytes": 540672,
+    "name": "source/native123/atlas.bin",
+    "owner": "damage-display",
+    "role": "digit atlas",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-jpn",
+      "modernized-usa",
+      "p7-eur",
+      "p7-jpn",
+      "p7-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "133294c00fd00875bc1a303b3397814522e168eb5f534b1f2805af18db019784": {
+    "bytes": 1721,
+    "name": "source/valor_hit_data.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "18e5474bf755a09970b6353ca5047a50b428421fc29950d1043847da8b1064bd": {
+    "bytes": 84539,
+    "name": "source/valor_step_commands.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-jpn",
+      "meadow-jpn",
+      "r2v128-jpn"
+    ]
+  },
+  "275f820d52a14a1885e4360222a2debbbf2004001837b51fd9701a3005754ace": {
+    "bytes": 84601,
+    "name": "source/valor_step_commands.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-usa"
+    ]
+  },
+  "3be0ea6f2cd282715f320d48e4588f59ab60e57273e75173f0bb98e76b1bf70f": {
+    "bytes": 595,
+    "name": "source/q14_advanced_ids.inc",
+    "owner": "qol",
+    "role": "quest roster generated from private quest records",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-usa",
+      "r2v128-eur",
+      "r2v128-usa"
+    ]
+  },
+  "625897eda58f59dbc6c4a9e73e2e18b32bc361368029758a79d198591e2bcaa3": {
+    "bytes": 704,
+    "name": "source/private_redSwordSide.inc",
+    "owner": "cb-valor",
+    "role": "modified title command rows",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "6e03996216ae3dd090b54107f626d87dd2b6178b18b14e8511049832f5efdbaf": {
+    "bytes": 15155,
+    "name": "source/valor_art_data.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-jpn",
+      "meadow-jpn",
+      "r2v128-jpn"
+    ]
+  },
+  "6f06e5d38c0e33e5f8a175e4e585e1fd957e9e0494be264c3680df2e10b747a2": {
+    "bytes": 922,
+    "name": "source/private_redLoadedII.inc",
+    "owner": "cb-valor",
+    "role": "modified title command rows",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "7319b1e51f4b9847534093efef40cce3a70ec809e7f3fd37a868124bc101043a": {
+    "bytes": 5031,
+    "name": "source/short_forms.inc",
+    "owner": "layered-equipment",
+    "role": "localized equipment strings",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-usa",
+      "r2v128-eur",
+      "r2v128-usa"
+    ]
+  },
+  "735196f91b7b72adfe2de424fd1dc8c9ca2532f848c470ab74f08d31e3b261e8": {
+    "bytes": 199,
+    "name": "source/valor_sheathe_shape_data.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "81f894c2fe99fb8afec481380a19f1696b7ea386b08348a7f8fe2e4f82cb410c": {
+    "bytes": 921,
+    "name": "source/private_redEmptyII.inc",
+    "owner": "cb-valor",
+    "role": "modified title command rows",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "83eba6da39b1a9759b2a464433eae2ceee8b5241a1992a2125b68876c3faef2c": {
+    "bytes": 5332,
+    "name": "source/metrics.inc",
+    "owner": "layered-equipment",
+    "role": "font metrics",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-usa",
+      "r2v128-eur",
+      "r2v128-usa"
+    ]
+  },
+  "86b68f8da5a0e2c3aadd5914165df8b4f291526b03a668ea645fe957e0b73e7f": {
+    "bytes": 1347,
+    "name": "source/valor_gauge_data.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "8cb2f44cdb70bf18d84bc9ad24d5d997054335c002931874c7f0dc92b6e5c807": {
+    "bytes": 1030,
+    "name": "source/valor_saw_data.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "a5e12058d21c17294c4c7fb1fd95a3e731ffae5295b096f4155943d11c107a73": {
+    "bytes": 139803,
+    "name": "source/inventory.inc",
+    "owner": "layered-equipment",
+    "role": "generated western equipment data",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-usa",
+      "r2v128-eur",
+      "r2v128-usa"
+    ]
+  },
+  "b477c8ea843d74ef573ad1a0494948fd100b26c29c51626b8cb49b3af99f00ef": {
+    "bytes": 15155,
+    "name": "source/valor_art_data.hpp",
+    "owner": "cb-valor",
+    "role": "private W14 profiles and command data",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-usa",
+      "r2v128-eur",
+      "r2v128-usa"
+    ]
+  },
+  "bfda32085411a31898278b80ade4e0050fbdabaad443a364454afd49e97272f1": {
+    "bytes": 979511,
+    "name": "source/catalog_entries.inc",
+    "owner": "layered-equipment",
+    "role": "generated Japanese equipment data",
+    "stages": [
+      "feedback7-jpn",
+      "meadow-jpn",
+      "modernized-jpn",
+      "r2v128-jpn"
+    ]
+  },
+  "c61c15da36420453e8df3ccdea162d5ebe862f8a307c0e9572d91723ac05a258": {
+    "bytes": 17036,
+    "name": "source/q17_opaque_spans.inc",
+    "owner": "qol",
+    "role": "texture measurements for the sharpness HUD",
+    "stages": [
+      "feedback7-jpn",
+      "meadow-jpn",
+      "modernized-jpn",
+      "qol-jpn",
+      "r2v128-jpn"
+    ]
+  },
+  "d974391298d0931637e059c4013d3ddc55b02387ee8dff662ba709a0dcc84044": {
+    "bytes": 1286,
+    "name": "source/native123/common/mh4g_digits/glyph_bounds.inc",
+    "owner": "damage-display",
+    "role": "native glyph measurements",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-jpn",
+      "modernized-usa",
+      "p7-eur",
+      "p7-jpn",
+      "p7-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  },
+  "f18e66f1d1ee2edb1d105bdd184dc0431f79f63119885c92236564b46c06bdff": {
+    "bytes": 588,
+    "name": "source/q14_advanced_ids.inc",
+    "owner": "qol",
+    "role": "quest roster generated from private quest records",
+    "stages": [
+      "feedback7-jpn",
+      "meadow-jpn",
+      "modernized-jpn",
+      "p7-eur",
+      "p7-jpn",
+      "p7-usa",
+      "qol-jpn",
+      "r2v128-jpn"
+    ]
+  },
+  "fa6cb40118bf015d1bce4757335ce784151a11afef35600eaa1170ed71cb637d": {
+    "bytes": 17204,
+    "name": "source/q17_opaque_spans.inc",
+    "owner": "qol",
+    "role": "texture measurements for the sharpness HUD",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-usa",
+      "r2v128-eur",
+      "r2v128-usa"
+    ]
+  },
+  "fef44a2b992ae38da25ec0e58246b77d7e2a129461254dd95f871a93a2a06ce1": {
+    "bytes": 6464,
+    "name": "source/native123/mesh.bin",
+    "owner": "damage-display",
+    "role": "digit mesh",
+    "stages": [
+      "feedback7-eur",
+      "feedback7-jpn",
+      "feedback7-usa",
+      "meadow-eur",
+      "meadow-jpn",
+      "meadow-usa",
+      "modernized-eur",
+      "modernized-jpn",
+      "modernized-usa",
+      "p7-eur",
+      "p7-jpn",
+      "p7-usa",
+      "r2v128-eur",
+      "r2v128-jpn",
+      "r2v128-usa"
+    ]
+  }
+}

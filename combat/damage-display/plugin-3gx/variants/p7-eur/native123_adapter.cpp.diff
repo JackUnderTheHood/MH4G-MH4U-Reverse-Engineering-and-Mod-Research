@@ -1,0 +1,11 @@
+--- p7-jpn/source/native123_adapter.cpp
++++ p7-eur/source/native123_adapter.cpp
+@@ -3,7 +3,7 @@
+ 
+ namespace SharedAdapter {
+ namespace {
+-constexpr u32 Site = 0x00aed60c;
++constexpr u32 Site = 0x00b04840;
+ constexpr u32 Native = 0xe1a02008;
+ constexpr u32 Next = 0xe1a01007;
+ CTRPluginFramework::Hook renderHook;

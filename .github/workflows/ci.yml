@@ -1,0 +1,34 @@
+name: Source and offline checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B tools/check.py
+      - run: python -B -m unittest discover -s tests
+      - run: python -B tools/gp.py
+      - run: python -B tools/demo.py
+      - run: python -B knowledge-base/query.py --check
+      - run: python -B combat/damage-display/shared/tools/verify_sources.py
+      - name: Windows desktop and synthetic author checks
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP "terrain-build"
+          .\terrain\editor\build.ps1 -Distribution $work -Synthetic -CompileTests -AssetHosts -Pond
+      - run: python -B tools/check.py

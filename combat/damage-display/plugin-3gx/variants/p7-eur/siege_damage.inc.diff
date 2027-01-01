@@ -1,0 +1,42 @@
+--- p7-usa/source/siege_damage.inc
++++ p7-eur/source/siege_damage.inc
+@@ -3,11 +3,11 @@
+ 
+ bool NativeGreatDesertSiegeContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x0069c360, 0xe5d60024) && NativeWord(0x0069c388, 0xe5801c8c) &&
+-           NativeWord(0x0069c390, 0xe5801c90) && NativeWord(0x009ab0d0, 0xe5911c90) &&
+-           NativeWord(0x00af9a70, 0xe5d2205a) && NativeWord(0x00af9a7c, 0x15900a98) &&
+-           NativeWord(0x00af9a8c, 0x00fb6b7c) && NativeWord(0x00d019c4, 0xe5801000) &&
+-           NativeWord(0x00d019d4, 0x00e6815c);
++    return NativeWord(0x0069c394, 0xe5d60024) && NativeWord(0x0069c3bc, 0xe5801c8c) &&
++           NativeWord(0x0069c3c4, 0xe5801c90) && NativeWord(0x009ab108, 0xe5911c90) &&
++           NativeWord(0x00af9ac0, 0xe5d2205a) && NativeWord(0x00af9acc, 0x15900a98) &&
++           NativeWord(0x00af9adc, 0x00fb6b7c) && NativeWord(0x00d01a14, 0xe5801000) &&
++           NativeWord(0x00d01a24, 0x00e6815c);
+ }
+ 
+ uint32_t GreatDesertSiegeHunter(uint32_t shell, uint8_t subtype, uint32_t owner,
+@@ -34,14 +34,14 @@
+ 
+ bool NativeSiegeContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x0066345c, 0xe5dc9009) && NativeWord(0x00662220, 0xe5cd2004) &&
+-           NativeWord(0x00c76624, 0xebf4d2bd) && NativeWord(0x00c76644, 0xe5c40130) &&
+-           NativeWord(0x00c766c8, 0x00e6dc2c) && NativeWord(0x00c76564, 0xebf4d2df) &&
+-           NativeWord(0x00c75cb8, 0xebf4d50a) && NativeWord(0x00c74f44, 0xebf4d867) &&
+-           NativeWord(0x00c74f70, 0xebf4d85c) && NativeWord(0x00c75184, 0xebf4d7d7) &&
+-           NativeWord(0x0033c27c, 0xeb0c97e3) && NativeWord(0x006b9d64, 0xebfea129) &&
+-           NativeWord(0x009a9648, 0xe5d50138) && NativeWord(0x009a9658, 0x05950134) &&
+-           NativeWord(0x009a9688, 0x05845068) && NativeWord(0x009a9718, 0x05c4c07c);
++    return NativeWord(0x00663484, 0xe5dc9009) && NativeWord(0x00662248, 0xe5cd2004) &&
++           NativeWord(0x00c76674, 0xebf4d2b7) && NativeWord(0x00c76694, 0xe5c40130) &&
++           NativeWord(0x00c76718, 0x00e6dc2c) && NativeWord(0x00c765b4, 0xebf4d2d9) &&
++           NativeWord(0x00c75d08, 0xebf4d504) && NativeWord(0x00c74f94, 0xebf4d861) &&
++           NativeWord(0x00c74fc0, 0xebf4d856) && NativeWord(0x00c751d4, 0xebf4d7d1) &&
++           NativeWord(0x0033c2a0, 0xeb0c97e4) && NativeWord(0x006b9d98, 0xebfea126) &&
++           NativeWord(0x009a9680, 0xe5d50138) && NativeWord(0x009a9690, 0x05950134) &&
++           NativeWord(0x009a96c0, 0x05845068) && NativeWord(0x009a9750, 0x05c4c07c);
+ }
+ 
+ bool ReadSiegeOwner(uint32_t source, uint32_t shell, uint8_t subtype,

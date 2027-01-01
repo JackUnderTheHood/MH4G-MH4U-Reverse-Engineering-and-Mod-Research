@@ -1,0 +1,11 @@
+--- modernized-usa/source/catalog_reader.inc
++++ modernized-eur/source/catalog_reader.inc
+@@ -11,7 +11,7 @@
+     {"ger/data/tm5_names.dat", 273100u, 0x0d48aff4u},
+     {"ita/data/tm5_names.dat", 270480u, 0x6ecf2668u}
+ };
+-constexpr unsigned api[] = { 0x00cfca8cu, 0x0064c6b0u, 0x0064c82cu, 0x0064c714u, 0x0064e68cu };
++constexpr unsigned api[] = { 0x00cfcadcu, 0x0064c6d8u, 0x0064c854u, 0x0064c73cu, 0x0064e6b4u };
+ constexpr unsigned guards[] = { 0xe92d4070u, 0xe92d41f0u, 0xe5d01008u, 0xe92d4010u, 0xe92d4010u };
+ struct Table {
+     unsigned magic, format, locale, entries;

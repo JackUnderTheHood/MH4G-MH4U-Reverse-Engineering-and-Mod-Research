@@ -1,0 +1,65 @@
+field	mask	values
+AF008	0x01	Sex selector for the armor model
+AF032	0x01	Forwarded to armor resolution
+AF038	0xC0	Either high bit on the tested armor definition
+AF071	0xC000	Honing comparison on a halfword
+AF072	0xF8	Attachment bits on the supported weapon witness
+AF073	0x01	Polishing may clear this bit
+AF074		Growth through native level 3
+AF173	0x80000000	Edited transfer
+AF245	0x3FFF	One bit per remembered category, kinds 7 to 20
+DF072		0x2001 in the qualified siege branch
+DF138	0x02	Active poison
+DF149	0x00000001	Party comparison
+DF167		0x30 through 0x39 in the selected records
+DF225		0x10000
+DF226		0x500
+DF230		0xD001
+DF238		0x32434552
+EXF002		VGQ1
+EXF003		Zero-based character slot 0 through 2
+EXF005		Nonzero, compare revisions by signed difference
+EXF007		0x32514E47 or page 0 through 1
+EXF008		0xCDAEB1B8 or page 0 through 2
+EXF027	0xC0	Byte +0x13, high part of the little-endian +0x12 halfword
+GF028	0x00002010	0x10 admission and 0x2000 impact reduction have different effects
+GF060	0x02	Phial burst path
+IF042		0xFF sentinel
+IF131		Zero test on the script branch
+LYF014	0x80	Relic compact definition
+LYF015	0x00FF	Select one six-byte lookup row
+LYF016	0x00FF	Select one fourteen-byte row
+LYF017	0x00FF	Level input
+LYF019		255 after intercepted initializer
+MF005	0x00FFFFFF	Expanded size in the measured ARC directory
+MF014	0x00FFF000	Material index in this model revision
+NDF041		0xFFFF for absent equipment
+QF012	0x00000600	0x400 cold and 0x200 heat
+QF031		0x314C4F51
+QF062		0xFFFF special stash value
+QF156		0x55 or 0x56 for the group-zero item path
+QF160	0x00000040	B press in the roll gate
+QF161	0x00000010	Logical roll command
+QF162		At least 0x32 for the native heading branch
+QF207		0xA8 ordinary and 0x305 supply
+QF252	0x00000008	Pre-remap input test
+QF255	0xE0	Upper bits clear in the first availability test
+QF256	0xE0	Upper bits clear in the second availability test
+QF313		Nonzero for active roster admission
+QF321		Index below 4 in the hunter test
+QF322		1 engaged, 2 warning in the observed cases
+QF363		Zero denotes an empty record on this path
+QF366		50 and 10 on stock lists, 100 and 30 when extended
+QF367		Indices 0 through 31
+QF368		Indices 32 through 63
+QF370		0 through 8
+QF371		45100 through 45109 on the native counter cache
+QF375		0x31514756
+QF380		Flat marker and complement or two page indices
+VF107	0x00010000	Contact path at the documented source index
+RF042	0x02	Burst pending in the qualified contact state
+RF122	0xF0000000	Root mode in the MHXX comparison. Excludes the wrapper bits.
+RF216	0x40	Pending ULCD edit flag. A read or write alone does not show a frame change.
+HF146	0x07FF07FF	Width occupies bits 16 through 26 and height bits zero through ten in the tested writer.
+HF147	0xF0000	Last relative level in bits 16 through 19.
+HF161	0xFFF	Horizontal texture window. Read spacing separately.

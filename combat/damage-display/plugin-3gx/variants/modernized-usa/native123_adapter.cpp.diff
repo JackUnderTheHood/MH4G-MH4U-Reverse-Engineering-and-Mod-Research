@@ -1,0 +1,11 @@
+--- modernized-jpn/source/native123_adapter.cpp
++++ modernized-usa/source/native123_adapter.cpp
+@@ -4,7 +4,7 @@
+ extern "C" bool ModernDamageBootFail(unsigned code);
+ namespace SharedAdapter {
+ namespace {
+-constexpr u32 Site = 0x00aed60c;
++constexpr u32 Site = 0x00b047f0;
+ constexpr u32 Native = 0xe1a02008;
+ constexpr u32 Next = 0xe1a01007;
+ CTRPluginFramework::Hook renderHook;

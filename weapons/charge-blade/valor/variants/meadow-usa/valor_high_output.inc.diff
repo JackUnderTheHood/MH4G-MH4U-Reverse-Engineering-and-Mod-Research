@@ -1,0 +1,32 @@
+--- meadow-jpn/source/valor_high_output.inc
++++ meadow-usa/source/valor_high_output.inc
+@@ -1,7 +1,7 @@
+-constexpr u32 highOutputRowsSite = 0x00cac5b0, highOutputRowsWord = 0xe59f13b4;
++constexpr u32 highOutputRowsSite = 0x00cc7658, highOutputRowsWord = 0xe59f13b4;
+ constexpr u32 highOutputTierWord = 0xe1d006fe;
+ constexpr u32 highOutputTiers[] = {
+-    0x00cac628, 0x00cac6a8, 0x00cac708, 0x00cac840, 0x00cac8a8, 0x00cac9f4, 0x00cacac8,
++    0x00cc76d0, 0x00cc7750, 0x00cc77b0, 0x00cc78e8, 0x00cc7950, 0x00cc7a9c, 0x00cc7b70,
+ };
+ constexpr u16 sheatheHighOutputClip = 0x05bf;
+ Hook highOutputRowsHook, highOutputTierHooks[7];
+@@ -53,7 +53,7 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void ValorHighOutputRowsPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+-    frame->r[1] = Field(0x00cac96c);
++    frame->r[1] = Field(0x00cc7a14);
+     frame->next = highOutputRowsSite + 4;
+     if (frame->r[4] != highOutput.actor.player ||
+         (!enabled.load(std::memory_order_acquire) && !(RedModeOn() && highOutput.opening == &thirdHighOutput))) return;
+@@ -64,8 +64,8 @@
+     frame->r[1] = u32(highOutput.opening) - highOutput.variant * sizeof(MotionRow);
+     if (highOutput.opening == &sheatheHighOutput && Field<u8>(actor.body + 5) == 1 &&
+         Field<u16>(actor.player + 0x244) == sheatheHighOutputClip) {
+-        if (!Native<0x00af1d90, u32>(actor.player) || Play(actor, sheatheHighOutputReady))
+-            frame->next = 0x00cac6d8;
++        if (!Native<0x00b08f8c, u32>(actor.player) || Play(actor, sheatheHighOutputReady))
++            frame->next = 0x00cc7780;
+     }
+ }
+ 

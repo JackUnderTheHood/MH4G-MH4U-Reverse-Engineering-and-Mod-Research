@@ -1,0 +1,20 @@
+--- meadow-usa/source/gathering_input.cpp
++++ modernized-usa/source/gathering_input.cpp
+@@ -37,7 +37,7 @@
+ bool Guest(u32 addr) { return addr >= 0x08000000 && addr < 0x0ffec000 && !(addr & 3); }
+ bool IsLocal(u32 player) {
+     u32 root = 0;
+-    return Guest(player) && Process::Read32(0x0108bb8c, root) && root == player;
++    return Guest(player) && Process::Read32(0x0108260c, root) && root == player;
+ }
+ bool Snapshot(u32 player, Owner& out) {
+     out.player = player;
+@@ -897,7 +897,7 @@
+     const bool enable = !gatheringReady.load(std::memory_order_acquire);
+     u32 player = 0, action = 0;
+     if (!lock.held || session.scope.entrySp || session.entrySp
+-        || !Process::Read32(0x0108bb8c, player)
++        || !Process::Read32(0x0108260c, player)
+         || (player && (!IsLocal(player) || !Process::Read32(player + 0x11a8, action)
+             || GatheringFamily(action) != NoFamily || IsCannonPickup(action)))) {
+         entry->Name() = enable ? "Gathering QoL: OFF (retry while idle)" : "Gathering QoL: ON (retry while idle)";

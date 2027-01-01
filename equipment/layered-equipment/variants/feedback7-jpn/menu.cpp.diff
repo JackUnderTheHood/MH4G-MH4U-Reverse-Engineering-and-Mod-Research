@@ -1,0 +1,99 @@
+--- meadow-jpn/source/menu.cpp
++++ feedback7-jpn/source/menu.cpp
+@@ -1115,14 +1115,18 @@
+     if (!Wardrobe::Enabled() || !mannequin) return;
+     auto* profile = Wardrobe::Get(slot, block);
+     if (!profile || (block[0x18] & 1) != (mannequin[0] & 1)) return;
++    const auto limit=Wardrobe::BlockLimit(block);
++    if (!limit) return;
++    const bool planned=Wardrobe::Plan(profile,block,nullptr,limit)<limit;
+     for (unsigned i = 0; i < 6; ++i) {
+         const auto index = At<std::uint16_t>(block, 0x104 + i * 2);
+-        if (index >= Wardrobe::maxItems) continue;
++        if (index >= limit) continue;
+         auto* original = block + 0x173e + 28 * index;
+         auto* copy = mannequin + 0x32 + 28 * i;
+         if (i ? copy[0] != i : copy[0] < 7 || copy[0] > 20) continue;
+         if (copy[0] != original[0] || At<std::uint16_t>(copy, 2) != At<std::uint16_t>(original, 2)) continue;
+-        const auto donor = Wardrobe::Lookup(*profile, index, original, block[0x18] & 1);
++        auto donor = Wardrobe::Lookup(*profile, index, original, block[0x18] & 1);
++        if (!donor && planned) donor=Wardrobe::Projected(*profile,index,original,block[0x18]&1,limit);
+         if (donor) Wardrobe::VisualRecord(copy, original, donor, i != 0);
+     }
+ }
+@@ -1254,6 +1258,7 @@
+     if (!TransmogActive()) return getModel(context, equipped, sex, defaults);
+ #endif
+     const unsigned part = Column(equipped[0]);
++    if (part<5) Wardrobe::RefreshBinding(part,avatar,nullptr);
+     if (part >= 5) return getModel(context, equipped, sex, defaults);
+     const auto& binding = preview.donor && preview.avatar == avatar && preview.base.part == part
+         ? preview : applied[part];
+@@ -1268,12 +1273,14 @@
+ 
+ // Only the local avatar's pending and active model reads are redirected.
+ // The box, the two avatar records, and all inventory/stat lookups stay native.
+-extern "C" unsigned TransmogWeaponModel(Byte* record, unsigned caller) {
++extern "C" unsigned TransmogWeaponModel(Byte* record, unsigned caller, Byte* soundActor) {
+     if (!record || !Wardrobe::Enabled()) return 0;
++    if (caller == 0x308094 || caller == 0x308154) return Wardrobe::SoundModel(record,soundActor);
+     if (caller == 0x00ae2608 || caller == 0x00ae271c || caller == 0x00baa7f4 || caller == 0x00baa44c)
+         return Wardrobe::FieldAppearance<true>(record, record[0], weaponPart);
+     if (caller != 0x00648048 && caller != 0x006495b8 && caller != 0x00649660 && caller != 0x002d1fec)
+         return 0;
++    Wardrobe::RefreshBinding(weaponPart,nullptr,record);
+     const auto& binding = preview.donor && preview.base.part == weaponPart ? preview : applied[weaponPart];
+     const auto kind = binding.base.kind;
+     if (!binding.donor || !binding.params || kind < 7 || kind > 20 ||
+@@ -1334,16 +1341,11 @@
+                   "Exact slot at every valid equipment address");
+     const Word slot = (offset * reciprocal) >> 16;
+     if (slot >= Wardrobe::maxItems || slot * stride != offset) return false;
+-    const auto save = At<Word>(character, 0x50);
+-    if (save < Wardrobe::slots) {
+-        const auto& cached = Wardrobe::profiles[save];
+-        if (cached.loaded && Wardrobe::SameHunter(cached.data, character + 0x58))
+-            return cached.data.items[slot].donor && slot < Capacity(character) &&
+-                   Wardrobe::Lookup(cached, slot, record, character[0x70] & 1);
+-    }
+-    if (slot >= Capacity(character)) return false;
++    if (!record[0] || record[0]==6 || record[0]>20) return false;
++    const auto limit=Capacity(character);
++    if (slot>=limit || limit>Wardrobe::maxItems) return false;
+     if (auto* profile = Wardrobe::Current(character))
+-        return Wardrobe::Lookup(*profile, slot, record, character[0x70] & 1) != 0;
++        return Wardrobe::BoxLook(*profile,character,slot,record,limit);
+     const auto& binding = applied[Column(record[0])];
+     if (!binding.donor || !binding.base.character ||
+         record != binding.base.character + 0x1796 + binding.base.slot * 28 ||
+@@ -1547,9 +1549,16 @@
+ }
+ 
+ extern "C" void TransmogBoxIcon(Byte* record, Byte* icon, Word original) {
+-    if (!icon || !BoxBinding(record)) return;
++    if (!icon) return;
+     const Word current = At<Word>(icon, 0x30);
+-    if (current == original) {
++    const bool normalMark=current==0xffff0000u;
++    const bool dimMark=current==0xff660000u;
++    const Word tail=normalMark ? 0xff00ffffu : 0xff006666u;
++    const bool ours=(normalMark||dimMark) && At<Word>(icon,0x34)==current &&
++        At<Word>(icon,0x38)==tail && At<Word>(icon,0x3c)==tail;
++    const bool marked=BoxBinding(record);
++    if (!marked && !ours) return;
++    if (marked && current == original) {
+         Gradient(icon + 0x30);
+         return;
+     }
+@@ -1559,7 +1568,10 @@
+         (((original & 255) * 100) >> 8) |
+         ((((original >> 8) & 255) * 100) & 0xff00u) |
+         ((((original >> 16) & 255) * 100) & 0xff00u) << 8;
+-    if (current == dim) Gradient(icon + 0x30, true);
++    if (!marked) {
++        const Word reset=dimMark ? dim : original;
++        for (unsigned i=0;i<4;++i) At<Word>(icon,0x30+4*i)=reset;
++    } else if (current == dim) Gradient(icon + 0x30, true);
+ }
+ 
+ extern "C" void TransmogBoxName(Byte* record, Byte* ui) {

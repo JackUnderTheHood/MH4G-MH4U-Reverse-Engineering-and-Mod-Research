@@ -1,0 +1,18 @@
+--- meadow-jpn/source/shared_gp_window.cpp
++++ meadow-eur/source/shared_gp_window.cpp
+@@ -11,13 +11,13 @@
+     const auto opening = ChargeBladeGp::ApplySharedWindow(frame->r[0], frame->r[1]);
+     if (opening.player) ChargeBladeGp::ObserveSharedWindow(opening);
+     frame->r[0] += 0xa000;
+-    frame->next = 0x00b56164;
++    frame->next = 0x00b6d494;
+ }
+ 
+ FRAME_REPLAY(GpWindowReplay, 0, SharedGpWindowPolicy)
+ 
+ bool AttachGpWindow() {
+-    return AttachReplay(gpWindow, 0x00b56160, 0xe2800a0a,
++    return AttachReplay(gpWindow, 0x00b6d490, 0xe2800a0a,
+                         reinterpret_cast<uint32_t>(&GpWindowReplay));
+ }
+ }

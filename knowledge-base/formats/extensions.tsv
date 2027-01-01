@@ -1,0 +1,71 @@
+layout	bytes	name	offset	stride	count	type	rule	evidence
+VGQ1	39568	tag	+0x00	4	1	ascii	VGQ1 for both page schemes	EXF002
+VGQ1	39568	revision	+0x04	4	1	u32	Nonzero and ordered by signed difference	EXF005
+VGQ1	39568	slot	+0x08	4	1	u32	Character index 0 to 2	EXF003
+VGQ1	39568	name	+0x0C	1	24	bytes	Compare exactly	EXF004
+VGQ1	39568	checksum	+0x24	4	1	u32	FNV-1a excluding this word	EXF006
+VGQ1	39568	temporary_page	+0x28	4	1	u32	Flat 0x32514E47 or page 0 to 1	EXF007
+VGQ1	39568	registered_page	+0x2C	4	1	u32	Flat 0xCDAEB1B8 or page 0 to 2	EXF008
+VGQ1	39568	temporary	+0x30	304	100	GuildQuestRecord	Active native window has 50 records	QF381
+VGQ1	39568	registered	+0x76F0	304	30	GuildQuestRecord	Active native window has 10 records	QF382
+GuildQuestRecord	304	prefix	+0x00	1	24	opaque	Preserve unreviewed bytes	QF384
+GuildQuestRecord	304	identity	+0x18	1	8	bytes	Use exact equality on occupied records	QF362
+GuildQuestRecord	304	body	+0x20	1	265	opaque	Preserve unreviewed bytes	QF384
+GuildQuestRecord	304	level	+0x129	1	1	u8	Nonzero means occupied	QF363
+GuildQuestRecord	304	rare	+0x12A	1	1	u8	Rare flag in the projection fixture	QF364
+GuildQuestRecord	304	tail	+0x12B	1	5	opaque	Preserve unreviewed bytes	QF384
+WardrobeItem	30	witness	+0x00	1	28	bytes	Native record or donor-zero hint	AF227
+WardrobeItem	30	donor	+0x1C	2	1	u16	Zero means unbound	AF228
+MTG1	45048	tag	+0x00	4	1	ascii	MTG1	AF209
+MTG1	45048	version	+0x04	4	1	u32	Must equal 1	AF210
+MTG1	45048	slot	+0x08	4	1	u32	Character index 0 to 2	AF211
+MTG1	45048	revision	+0x0C	4	1	u32	Nonzero	AF212
+MTG1	45048	name	+0x10	1	24	bytes	Compare after slot selection	AF213
+MTG1	45048	sex	+0x28	4	1	u32	Zero or one	AF214
+MTG1	45048	bindings	+0x2C	30	1500	WardrobeItem	One per position, halfword alignment	AF215
+MTG1	45048	checksum	+0xAFF4	4	1	u32	FNV-1a of preceding bytes	AF224
+MTG2	51048	tag	+0x00	4	1	ascii	MTG2	AF217
+MTG2	51048	version	+0x04	4	1	u32	Must equal 2	AF218
+MTG2	51048	slot	+0x08	4	1	u32	Character index 0 to 2	AF219
+MTG2	51048	revision	+0x0C	4	1	u32	Nonzero	AF220
+MTG2	51048	name	+0x10	1	24	bytes	Compare after slot selection	AF221
+MTG2	51048	sex	+0x28	4	1	u32	Zero or one	AF222
+MTG2	51048	bindings	+0x2C	30	1500	WardrobeItem	One per position, halfword alignment	AF223
+MTG2	51048	tones	+0xAFF4	4	1500	u32	Indexed by inventory position	AF225
+MTG2	51048	checksum	+0xC764	4	1	u32	FNV-1a of preceding bytes	AF226
+Look	14	donors	+0x00	2	6	u16	Five armor parts and weapon	AF241
+Look	14	kind	+0x0C	1	1	u8	Weapon kind 7 through 20 for projection	AF242
+Look	14	used	+0x0D	1	1	u8	Require one before remembering	AF243
+OutfitExtra	80	weapons	+0x00	2	14	u16	Index by kind minus seven	AF244
+OutfitExtra	80	mask	+0x1C	2	1	u16	Low 14 bits control category memory	AF245
+OutfitExtra	80	pad	+0x1E	2	1	opaque	Preserve as read	EXF028
+OutfitExtra	80	tones	+0x20	4	5	u32	Per-armor slot	AF246
+OutfitExtra	80	name	+0x34	2	14	utf16	Fixed code units	AF247
+VLS1	1164	tag	+0x00	4	1	ascii	VLS1	EXF028
+VLS1	1164	revision	+0x04	4	1	u32	Nonzero revision	EXF028
+VLS1	1164	slot	+0x08	4	1	u32	Character index 0 to 2	EXF028
+VLS1	1164	name	+0x0C	1	24	bytes	Exact comparison during selection	EXF028
+VLS1	1164	checksum	+0x24	4	1	u32	FNV-1a excluding this word	EXF028
+VLS1	1164	looks	+0x28	14	40	Look	Appearance-only entries	EXF028
+VLS1	1164	equipment	+0x258	14	40	Look	Native preset snapshots	EXF028
+VLS1	1164	initialized	+0x488	4	1	u32	Nonzero after seeding	EXF028
+VLS2	5164	tag	+0x00	4	1	ascii	VLS2	AF236
+VLS2	5164	revision	+0x04	4	1	u32	Nonzero revision	AF237
+VLS2	5164	slot	+0x08	4	1	u32	Character index 0 to 2	AF238
+VLS2	5164	name	+0x0C	1	24	bytes	Exact comparison during selection	AF239
+VLS2	5164	checksum	+0x24	4	1	u32	FNV-1a excluding this word	AF240
+VLS2	5164	looks	+0x28	14	40	Look	Appearance-only entries	AF231
+VLS2	5164	equipment	+0x258	14	40	Look	Native preset snapshots	AF232
+VLS2	5164	initialized	+0x488	4	1	u32	Nonzero after seeding	AF233
+VLS2	5164	extra	+0x48C	80	40	OutfitExtra	Category memory, tones and name	AF234
+VLS2	5164	preset_tones	+0x110C	20	40	u32[5]	One row per equipment preset	AF235
+VFT1	8	tag	+0x00	4	1	ascii	VFT1	MF219
+VFT1	8	records	+0x04	4	1	u32	Number of VftRecord groups that follow	MF219
+VftRecord	28	quest	+0x00	4	1	u32	Low 16 bits at member +0xC0	MF220
+VftRecord	28	stage	+0x04	4	1	u32	Byte at member +0xC4	MF221
+VftRecord	28	size	+0x08	4	1	u32	Aligned size 0xC8 to 0x2800	MF222
+VftRecord	28	headers	+0x0C	4	3	u32	Match member +0x28 through +0x30	MF223
+VftRecord	28	edits	+0x18	4	1	u32	Follow immediately with 1 to 50 VftEdit triples	MF224
+VftEdit	12	offset	+0x00	4	1	u32	Aligned member offset from +0xC8	MF225
+VftEdit	12	original	+0x04	4	1	u32	Old word	MF225
+VftEdit	12	replacement	+0x08	4	1	u32	New word	MF225

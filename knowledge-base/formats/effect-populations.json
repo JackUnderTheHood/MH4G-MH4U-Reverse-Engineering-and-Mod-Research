@@ -1,0 +1,99 @@
+{
+  "comparisons": {
+    "jpn-eur": {
+      "common_names": 2295,
+      "different_body_sets": 0,
+      "left_only_names": 0,
+      "left_only_pairs": 0,
+      "right_only_names": 0,
+      "right_only_pairs": 0,
+      "shared_pairs": 2295
+    },
+    "jpn-usa": {
+      "common_names": 2295,
+      "different_body_sets": 0,
+      "left_only_names": 0,
+      "left_only_pairs": 0,
+      "right_only_names": 0,
+      "right_only_pairs": 0,
+      "shared_pairs": 2295
+    },
+    "usa-eur": {
+      "common_names": 2295,
+      "different_body_sets": 0,
+      "left_only_names": 0,
+      "left_only_pairs": 0,
+      "right_only_names": 0,
+      "right_only_pairs": 0,
+      "shared_pairs": 2295
+    }
+  },
+  "regions": {
+    "eur": {
+      "bodies": 2167,
+      "names": 2295,
+      "occurrences": 5017,
+      "pairs": 2295,
+      "repeated_occurrences": 2722,
+      "typed_requests": {
+        "rEffectAnim": {
+          "before": 4336,
+          "elsewhere": 17347
+        },
+        "rModel": {
+          "before": 5296,
+          "elsewhere": 3654
+        },
+        "rTexture": {
+          "before": 4273,
+          "elsewhere": 17346
+        }
+      },
+      "variable_names": 0
+    },
+    "jpn": {
+      "bodies": 2167,
+      "names": 2295,
+      "occurrences": 3217,
+      "pairs": 2295,
+      "repeated_occurrences": 922,
+      "typed_requests": {
+        "rEffectAnim": {
+          "before": 1832,
+          "elsewhere": 12831
+        },
+        "rModel": {
+          "before": 3188,
+          "elsewhere": 3242
+        },
+        "rTexture": {
+          "before": 1817,
+          "elsewhere": 12830
+        }
+      },
+      "variable_names": 0
+    },
+    "usa": {
+      "bodies": 2167,
+      "names": 2295,
+      "occurrences": 5017,
+      "pairs": 2295,
+      "repeated_occurrences": 2722,
+      "typed_requests": {
+        "rEffectAnim": {
+          "before": 4336,
+          "elsewhere": 17347
+        },
+        "rModel": {
+          "before": 5296,
+          "elsewhere": 3654
+        },
+        "rTexture": {
+          "before": 4273,
+          "elsewhere": 17346
+        }
+      },
+      "variable_names": 0
+    }
+  }
+}

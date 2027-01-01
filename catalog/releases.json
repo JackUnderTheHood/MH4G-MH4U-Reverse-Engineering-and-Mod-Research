@@ -1,0 +1,764 @@
+{
+  "history": "https://github.com/JackUnderTheHood/MH4G-MH4U-Charge-Blade-Reverse-Engineering",
+  "inspected_branch": "main",
+  "maintainer": "JackUnderTheHood",
+  "releases": [
+    {
+      "artifacts": {
+        "eur": {
+          "file": "MH4U_EUR_v1.1_CB_Fast_Morph_GP_v3_Azahar.zip",
+          "ips_sha256": "56b266f5fa86346d79339ee84258fc878b23b49408684b7b6df3237ab3024ab2",
+          "local_zip_sha256": "d6350d54b3cf27804575db46cff770580fc1438240887df2786cb0f3a63e1793"
+        },
+        "jpn": {
+          "file": "MH4G_JPN_v1.2_CB_Fast_Morph_GP_v3_Azahar.zip",
+          "ips_sha256": "3eb88248d44a9efe4a83a372a5ea682779bab2be8f3e6e8f9101763b88aca8f4",
+          "local_zip_sha256": "60616f01515bf84be8fccb8206aa6123467b8c48f251be9ca4625002fc0accbc"
+        },
+        "usa": {
+          "file": "MH4U_USA_v1.1_CB_Fast_Morph_GP_v3_Azahar.zip",
+          "ips_sha256": "683b2ad2a378ca404ca7976f6d3e6721397a77fab3357ab2c019cefb5ed932fe",
+          "local_zip_sha256": "c0058f7072850b2e5007324554b0aea8c404b0cb3e40cd17a6b20b6b3cbcf303"
+        }
+      },
+      "commit": "fcd3fec913516b0226f9b0bb966c78e909d6615a",
+      "components": [
+        "cb-fast-morph-gp"
+      ],
+      "date": "2026-08-13",
+      "evidence": [
+        "gp-public"
+      ],
+      "format": [
+        "ExeFS IPS",
+        "ZIP"
+      ],
+      "id": "gp-v3",
+      "kits": [],
+      "limits": "Local historical comparison only. Superseded action-identity overlay. No v3 rebuild or RC endorsement.",
+      "name": "Fast Morph GP",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "historical",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "url": "https://github.com/JackUnderTheHood/MH4G-MH4U-Charge-Blade-Reverse-Engineering/releases/tag/v3.0.0",
+      "version": "v3.0.0"
+    },
+    {
+      "artifacts": {
+        "eur": {
+          "cave_sha256": "4e4f629850081a860a04bb900e851003d90dc015e932267638912e6bf04508c6",
+          "filename": "MH4U_EUR_v1.1_CB_Fast_Morph_GP_v4_Azahar.zip",
+          "ips_sha256": "9ee2ea36755f2de9da8cd3e9a7ddb1252ae77692e5b6917093407efb6e94ebb8",
+          "zip_sha256": "45fdabe3fca7ccdce65a2c7598e03350faa935d545ca86b6036625ac2e5bc072"
+        },
+        "jpn": {
+          "cave_sha256": "aaa7112b2cd0acf9573b812c99eea51515f679cd96c09c3ed32991d294bb204d",
+          "filename": "MH4G_JPN_v1.2_CB_Fast_Morph_GP_v4_Azahar.zip",
+          "ips_sha256": "e5d501c0df01e84637b2f3eaa8885f20d02ff7ce28d553bef2b19b18a4e01bbb",
+          "zip_sha256": "fdeedfc771596a2f38731a504fa06d29ae10598b4c89f20e99a993da63968451"
+        },
+        "usa": {
+          "cave_sha256": "14982faae73fe128e45e7eeb5d5062f186c2a98d335a74f770e971f8a21434b4",
+          "filename": "MH4U_USA_v1.1_CB_Fast_Morph_GP_v4_Azahar.zip",
+          "ips_sha256": "8fe5d86027b253d0a22d2caf64bfa1c5d4ad516278058875765b1d3e007d0d53",
+          "zip_sha256": "00d3dd17dd9367b00d5f690e22c8bf8deae4293ad6551c92727eeb0aa0aa5c9e"
+        }
+      },
+      "commit": "535b1746eabc5b95dbcb76490a8fb0268352c9b9",
+      "components": [
+        "cb-fast-morph-gp"
+      ],
+      "date": "2026-08-17",
+      "evidence": [
+        "gp-public",
+        "gp-rebuild",
+        "gp-branches"
+      ],
+      "format": [
+        "ExeFS IPS",
+        "ZIP"
+      ],
+      "id": "gp-fast",
+      "kits": [],
+      "limits": "Independent emulator acceptance by region in the historical publication. Chained sword entry is outside the original Combined filter. Hardware unknown.",
+      "name": "Fast Morph GP v4",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "public historical release",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "url": "https://github.com/JackUnderTheHood/MH4G-MH4U-Charge-Blade-Reverse-Engineering/releases/tag/v4.0.0",
+      "version": "v4.0.0"
+    },
+    {
+      "artifacts": {
+        "eur": {
+          "cave_sha256": "94b758c77bbdee75ebd878d5603c5df2ac57c24eba258a7c43f642db302675ec",
+          "filename": "MH4U_EUR_v1.1_CB_Double_Charge_Slash_GP_v1_Azahar.zip",
+          "ips_sha256": "5228fdd244c98f398d3a2f4f2749127bf7901e29fd61eafa2eb4e4dccd4e508f",
+          "zip_sha256": "88b45e5cdb0ded33e4f2814eec4ab44cf4268586ffb9802a464133b672968f48"
+        },
+        "jpn": {
+          "cave_sha256": "5c1a13cc3bb8a1747533382c98a034f88b2427e436fffcf65e3b1b6313d57529",
+          "filename": "MH4G_JPN_v1.2_CB_Double_Charge_Slash_GP_v1_Azahar.zip",
+          "ips_sha256": "14304976231981954d45eaabbb87210226981c1c9bdd8fbf7af27497d3bc25dd",
+          "zip_sha256": "6b7f39fe35c17d81e806819f0037d3af8c7b29dd8eb90f25640a03587e70693e"
+        },
+        "usa": {
+          "cave_sha256": "0ef6754a6a01875c61ecc99a5d81a27a39e297d11e9b6975c13d33a5e66e639f",
+          "filename": "MH4U_USA_v1.1_CB_Double_Charge_Slash_GP_v1_Azahar.zip",
+          "ips_sha256": "6be2096f62b39c301948a531fc6f2ffcd0aa1f9017d7a58f018a7504c437b691",
+          "zip_sha256": "58b0c1cdcc6a5429f20bf1b15cdb5de4c69637e0903818afa1148c3398718856"
+        }
+      },
+      "commit": "535b1746eabc5b95dbcb76490a8fb0268352c9b9",
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp"
+      ],
+      "date": "2026-08-17",
+      "evidence": [
+        "gp-public",
+        "gp-rebuild",
+        "gp-branches"
+      ],
+      "format": [
+        "ExeFS IPS",
+        "ZIP"
+      ],
+      "id": "gp-combined",
+      "kits": [],
+      "limits": "Independent emulator acceptance by region in the historical publication. Chained sword entry is outside the original Combined filter. Hardware unknown.",
+      "name": "Double Charge Slash GP v1 with Fast Morph GP v4",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "public historical release",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "url": "https://github.com/JackUnderTheHood/MH4G-MH4U-Charge-Blade-Reverse-Engineering/releases/tag/v4.0.0",
+      "version": "v4.0.0"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life"
+      ],
+      "date": "2026-08-29",
+      "evidence": [
+        "life-rebuild",
+        "life-hardware"
+      ],
+      "format": [
+        "ExeFS IPS",
+        "ZIP"
+      ],
+      "id": "life-v6",
+      "kits": [
+        "life-eur",
+        "life-jpn",
+        "life-usa"
+      ],
+      "limits": "Three user-reported real-device passes for the corrected builds. Earlier executable-page timer is excluded.",
+      "name": "Weapon Honing Life v6 Merged GP",
+      "platforms": [
+        "Azahar",
+        "Luma3DS"
+      ],
+      "status": "corrected hardware release",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "v6"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life"
+      ],
+      "evidence": [
+        "life-rebuild"
+      ],
+      "format": [
+        "ExeFS IPS"
+      ],
+      "id": "life-v61",
+      "ips_sha256": "b16a8cbe67090dc046f83a1f08f0a5fc1551df7727fc007e169f31b6e446208d",
+      "kits": [],
+      "limits": "Do not extend the v6 user reports to the selector change.",
+      "name": "Life selector correction",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "offline candidate",
+      "targets": [
+        "jpn"
+      ],
+      "version": "v6.1"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol"
+      ],
+      "evidence": [
+        "qol-history"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "qol-history",
+      "kits": [],
+      "limits": "See the ledger for individual targets, names and the alternate sharpness gauge package.",
+      "manifest": "qol/research/release-ledger.json",
+      "name": "QoL historical standalone releases",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "historical",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "1.1.2–1.1.13"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol"
+      ],
+      "dates": {
+        "eur": "2026-12-04",
+        "jpn": "2026-12-11",
+        "usa": "2026-12-04"
+      },
+      "evidence": [
+        "qol-history",
+        "qol-features",
+        "kit-replay"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "qol-latest",
+      "kits": [
+        "qol-eur",
+        "qol-jpn",
+        "qol-usa"
+      ],
+      "limits": "JPN Q17 test.22 presentation accepted. The final batching change has offline checks. USA and EUR gameplay evidence is for 1.1.7.",
+      "name": "Latest independent QoL by region",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "selected standalone",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": {
+        "eur": "1.1.8",
+        "jpn": "1.1.13",
+        "usa": "1.1.8"
+      }
+    },
+    {
+      "components": [
+        "damage-display"
+      ],
+      "evidence": [
+        "damage-cro"
+      ],
+      "format": [
+        "CRO research"
+      ],
+      "id": "cro-paused",
+      "kits": [],
+      "limits": "JPN only. Missing legacy build tools. R380 reached conditional Common entry, with submission and presentation unresolved.",
+      "name": "Native damage display",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "paused",
+      "targets": [
+        "jpn"
+      ],
+      "version": "EV532–R380"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display"
+      ],
+      "date": "2026-12-13",
+      "evidence": [
+        "damage-p7",
+        "kit-replay"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "p7",
+      "kits": [
+        "p7-eur",
+        "p7-jpn",
+        "p7-usa"
+      ],
+      "limits": "P7 is the original field-tested line. R1 and HUD64 are experiments. Hardware unknown.",
+      "name": "Damage Display P7 with QoL 1.1.9",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "regional baseline",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "P7"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display",
+        "layered-equipment"
+      ],
+      "date": "2026-12-13",
+      "evidence": [
+        "layered-history",
+        "damage-p7",
+        "kit-replay"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "modern121",
+      "kits": [
+        "modern121-all"
+      ],
+      "limits": "Violet negative-affinity response has offline coverage. Packaging does not confirm console compatibility.",
+      "name": "MH4GMH4U Modernized Pack",
+      "platforms": [
+        "Azahar",
+        "Luma3DS"
+      ],
+      "status": "historical",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "1.2.1"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display",
+        "layered-equipment"
+      ],
+      "date": "2026-12-13",
+      "evidence": [
+        "layered-history",
+        "layered-persistence",
+        "kit-replay"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "modern13",
+      "kits": [
+        "modern13-all",
+        "modern13-eur-azahar",
+        "modern13-eur-luma",
+        "modern13-jpn-azahar",
+        "modern13-jpn-luma",
+        "modern13-usa-azahar",
+        "modern13-usa-luma"
+      ],
+      "limits": "Same loaded images as 1.2.1. Restore the dependency notices before considering a distribution. Hardware and online visibility remain unverified here.",
+      "name": "MH4GMH4U Modernized Pack",
+      "platforms": [
+        "Azahar",
+        "Luma3DS"
+      ],
+      "status": "selected Modernized reference",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "1.3"
+    },
+    {
+      "archive": {
+        "filename": "MH4G-JPN-v1.2-Valor-Charge-Blade-Modernized-v1.3-Standalone-Azahar.zip",
+        "selector_sha256": "663b0f22dd1605ad892fa44353b15399f52a532292f5fe584c9e5ae22786c5e4",
+        "zip_sha256": "7470bd92751b0349451369cd32fbd319ae35eda9a1f902932af473a6684a3c79"
+      },
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display",
+        "layered-equipment",
+        "cb-valor"
+      ],
+      "date": "unknown",
+      "evidence": [
+        "valor-lineage"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "valor-standalone",
+      "kits": [],
+      "limits": "Selector points to a retired path. Archive copy located and hash verified. No standalone source rebuild claimed.",
+      "name": "Valor Charge Blade standalone",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "historical",
+      "targets": [
+        "jpn"
+      ],
+      "version": "test.119"
+    },
+    {
+      "archive": {
+        "filename": "MH4G-MH4U-Valor-v1.1.0-JPN-USA-EUR-Azahar.zip",
+        "selector_sha256": "3c45f473f1fd4db55031f59393b767d52605132485e983df665753d4536145f5",
+        "zip_sha256": "130ec954f291ef60874223f7a34f63206592ff475ebc3b0300e7fd47bbdef719"
+      },
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display",
+        "layered-equipment",
+        "cb-valor"
+      ],
+      "date": "2026-12-21",
+      "evidence": [
+        "valor-lineage"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "valor-regional",
+      "kits": [],
+      "limits": "Selector points to a retired path. Archive copy located and hash verified. No standalone source rebuild claimed.",
+      "name": "Valor Charge Blade standalone",
+      "platforms": [
+        "Azahar"
+      ],
+      "status": "historical",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "1.1.0"
+    },
+    {
+      "components": [
+        "terrain-editor"
+      ],
+      "evidence": [
+        "editor-format"
+      ],
+      "format": [
+        "Windows x64 WPF source"
+      ],
+      "id": "editor",
+      "kits": [],
+      "limits": "Compiled 0.12.2, 0.12.3, 0.12.4 and the optional Pond compiler. The 0.12.4 offscreen desktop regression passed 132,555 assertions. Manual UI and installation tests remain open.",
+      "name": "Terrain Editor",
+      "platforms": [
+        "Windows"
+      ],
+      "status": "selected desktop source",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "0.12.4"
+    },
+    {
+      "components": [
+        "flattened-terrain"
+      ],
+      "evidence": [
+        "terrain-history",
+        "terrain-routes"
+      ],
+      "format": [
+        "map edits",
+        "route metadata"
+      ],
+      "id": "terrain-exports",
+      "kits": [],
+      "limits": "See the per-revision record for predecessor requirements and comparisons. Versions name exports.",
+      "manifest": "terrain/flattened-terrain/recipes/release-chain.json",
+      "name": "Flattened Terrain",
+      "platforms": [
+        "Azahar",
+        "Luma3DS"
+      ],
+      "status": "historical export chain",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "0.12.2–0.12.8"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display",
+        "layered-equipment",
+        "cb-valor",
+        "flattened-terrain"
+      ],
+      "date": "2026-12-24",
+      "evidence": [
+        "valor-lineage",
+        "bank-owners",
+        "terrain-routes",
+        "kit-replay"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "meadow",
+      "kits": [
+        "meadow-eur-azahar",
+        "meadow-eur-luma",
+        "meadow-jpn-azahar",
+        "meadow-jpn-both",
+        "meadow-jpn-luma",
+        "meadow-usa-azahar",
+        "meadow-usa-luma"
+      ],
+      "limits": "User acceptance pertains to the observed Meadow changes. The two platform shapes have separate links. Hardware unknown.",
+      "name": "Valor Charge Blade + Flattened Terrain",
+      "platforms": [
+        "Azahar",
+        "Luma3DS"
+      ],
+      "selectors": {
+        "Azahar": {
+          "hardware_tested": false,
+          "memory_mib": 10,
+          "receipt_sha256": "4543f02e80dca6b3202137dec89514a0c545c3b6b2f048198d04838f7828d56c",
+          "selector_sha256": "e3ae16cc91b090def43cb422181bf106a824f21fcf5cbf6f05d4272860a6c337",
+          "test_checksums_sha256": "78c57ea533902614309de42d6d4f6ccbf06f6d638f21e388f5711dc48853f175"
+        },
+        "Luma3DS": {
+          "hardware_tested": false,
+          "memory_mib": 5,
+          "receipt_sha256": "a7c47f4d5df10c236a5ff48f1d7a79d86ad3f0b778360d6e50488588715c6692",
+          "selector_sha256": "8c33feec3462aa059d6f2e81eb6c19587005b6e37eb8929b91f730cad997519b",
+          "test_checksums_sha256": "78c57ea533902614309de42d6d4f6ccbf06f6d638f21e388f5711dc48853f175"
+        }
+      },
+      "status": "selected regional release",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "terrain": "0.12.8",
+      "version": "1.2.7"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display",
+        "layered-equipment",
+        "cb-valor",
+        "flattened-terrain"
+      ],
+      "date": "2026-12-25",
+      "evidence": [
+        "bank-owners",
+        "qol-feedback",
+        "damage-p7",
+        "layered-history",
+        "kit-replay"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "feedback7",
+      "kits": [
+        "feedback7-eur-azahar",
+        "feedback7-eur-luma",
+        "feedback7-jpn-azahar",
+        "feedback7-jpn-luma",
+        "feedback7-usa-azahar",
+        "feedback7-usa-luma"
+      ],
+      "limits": "Separate from the selected release. No gameplay, online or hardware promotion.",
+      "name": "Valor Charge Blade + Flattened Terrain",
+      "platforms": [
+        "Azahar",
+        "Luma3DS"
+      ],
+      "status": "offline candidate",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "1.2.7 Feedback test.7"
+    },
+    {
+      "components": [
+        "knowledge-base"
+      ],
+      "evidence": [
+        "kb-index",
+        "kb-uncertainty",
+        "kb-structure",
+        "kb-studies",
+        "kb-tables",
+        "kb-regional",
+        "kb-phase3"
+      ],
+      "format": [
+        "TSV",
+        "Markdown",
+        "JSON",
+        "Python",
+        "HTML templates",
+        "JavaScript",
+        "CSS"
+      ],
+      "id": "kb-snapshot",
+      "kits": [],
+      "limits": "Rebuild the local SQLite cache from reviewed text. It contains no original instruction listing. No physical console acceptance follows from a static match.",
+      "name": "MH4G and MH4U research collection",
+      "platforms": [
+        "offline"
+      ],
+      "status": "local research candidate",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "Phase 3 research integration"
+    },
+    {
+      "components": [
+        "cb-fast-morph-gp",
+        "cb-charged-double-slash-gp",
+        "honing-life",
+        "qol",
+        "damage-display",
+        "layered-equipment",
+        "cb-valor",
+        "flattened-terrain"
+      ],
+      "date": "2026-12-27",
+      "date_basis": "normalized archive timestamp",
+      "evidence": [
+        "r2v128-build",
+        "kb-regional",
+        "damage-p7",
+        "layered-history",
+        "terrain-routes",
+        "kit-replay"
+      ],
+      "format": [
+        "CTRPF 3GX",
+        "RomFS",
+        "ZIP"
+      ],
+      "id": "r2v128",
+      "kits": [
+        "r2v128-eur-azahar",
+        "r2v128-eur-luma",
+        "r2v128-jpn-azahar",
+        "r2v128-jpn-both",
+        "r2v128-jpn-luma",
+        "r2v128-usa-azahar",
+        "r2v128-usa-luma"
+      ],
+      "limits": "Local reconstruction using private inputs. No runtime qualification or authorization to distribute the packages.",
+      "name": "Valor Charge Blade + Flattened Terrain",
+      "platforms": [
+        "Azahar",
+        "Luma3DS"
+      ],
+      "status": "official reference, rebuilt offline",
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "version": "1.2.8"
+    }
+  ],
+  "snapshot": "535b1746eabc5b95dbcb76490a8fb0268352c9b9"
+}

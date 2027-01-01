@@ -1,0 +1,53 @@
+--- meadow-jpn/source/valor_blue_shield.inc
++++ meadow-usa/source/valor_blue_shield.inc
+@@ -42,37 +42,37 @@
+         // material, so return it to the same surfaces without resetting
+         // the charge timer or replaying the shield activation sound.
+         if (part && restoreSlot && Heap(Field(model + 0xd80 + 4 * restoreSlot))) {
+-            Native<0x00af0174>(model, restoreSlot, 9u);
++            Native<0x00b07358>(model, restoreSlot, 9u);
+             return;
+         }
+-        Native<0x001a5418>(model);
+-        Native<0x002d1f28>(model, 0x1eu);
++        Native<0x001a63f4>(model);
++        Native<0x002d6cc8>(model, 0x1eu);
+         const auto equipment = actor.body + 0x1c0;
+         if (unsigned(Field<u8>(equipment)) - 7u < 14u && (Field<u16>(equipment + 0x12) >> 14))
+-            Native<0x00af0174>(model, 0u, 9u);
+-        if (!part) Native<0x00b3131c>(actor.player);
++            Native<0x00b07358>(model, 0u, 9u);
++        if (!part) Native<0x00b485fc>(actor.player);
+         return;
+     }
+     if (applied || Field(model + 0xd8c)) return;
+-    const auto manager = Field(0x01037c58);
++    const auto manager = Field(0x010572ec);
+     if (!Heap(manager)) return;
+     const auto table = Field(manager);
+-    if (table < 0x00100000 || table > 0x010ffffc - 0x38 || Field(table + 0x38) != 0x00bfb74c) return;
+-    const auto asset = Native<0x00bfb74c, u32>(manager, 0x010c6540u, blueMrl, 1u);
++    if (table < 0x00100000 || table > 0x010ffffc - 0x38 || Field(table + 0x38) != 0x00c16370) return;
++    const auto asset = Native<0x00c16370, u32>(manager, 0x010e7510u, blueMrl, 1u);
+     if (!Heap(asset)) return;
+-    if (Field(asset) == 0x00e4c3b4 && Heap(Field(asset + 0x64)) && Heap(Field(asset + 0x68)) &&
+-        Native<0x00bcd068, u32>(asset) == 1) {
+-        const auto material = Native<0x00bcd05c, u32>(asset, 0u);
++    if (Field(asset) == 0x00e6c9b8 && Heap(Field(asset + 0x64)) && Heap(Field(asset + 0x68)) &&
++        Native<0x00be6f94, u32>(asset) == 1) {
++        const auto material = Native<0x00be6f88, u32>(asset, 0u);
+         const auto ref = Heap(material) ? Field(material + 0x6c) : 0u;
+         if (ref && !Field(model + 0xd8c)) {
+             // Slot 3 is vacant on W14. AF0174 takes its own reference on matched surfaces.
+             Field(model + 0xd8c) = asset;
+-            Native<0x00af0174>(model, 3u, 9u);
++            Native<0x00b07358>(model, 3u, 9u);
+             Field(model + 0xd8c) = 0;
+             if (Field(surface + 0x6c) == ref) applied = ref;
+         }
+     }
+-    Native<0x00bc8848>(asset);
++    Native<0x00be2718>(asset);
+ }
+ 
+ inline __attribute__((always_inline)) void SyncBluePart(const Actor& actor, unsigned part, bool wanted, u32& applied, u32 restoreSlot = 0) {

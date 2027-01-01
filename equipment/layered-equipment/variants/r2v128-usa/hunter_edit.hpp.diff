@@ -1,0 +1,45 @@
+--- a/source/hunter_edit.hpp
++++ b/source/hunter_edit.hpp
+@@ -45,7 +45,10 @@
+     // regular restore path will publish and verify a nonempty bank.
+     auto* p=Wardrobe::Current(character);
+     if (!p) return;
++    Byte previous[nameSize];
++    __builtin_memcpy(previous,block,nameSize);
+     __builtin_memcpy(block,clean,nameSize);
++    Cabinet::changeName(character,previous);
+     __builtin_memcpy(p->data.name,clean,nameSize);
+     p->data.sex=newSex;
+     for (const auto& item:p->data.items) if (item.donor) {
+@@ -282,13 +285,27 @@
+         if (block[0x18+i] != profile.original[i]) return;
+         changed |= profile.original[i] != profile.result[i];
+     }
++    // The native holder and the request have both proved the slot and
++    // hunter identity. At title the field slot byte can still be stale.
++    Cabinet::editingOwner=character;
+     ApplyName(character,block,profile.confirmedName,profile.result[0]);
+-    if (!changed) return;
++    if (!changed){Cabinet::editingOwner=nullptr;return;}
+     const unsigned sex = profile.result[0];
+     for (unsigned i=0; i<19; ++i) block[0x18+i] = profile.result[i];
+     if (sex != request.sex) {
+         for (unsigned i=0; i<Wardrobe::maxItems; ++i) Convert(Item(block,i),sex);
+         for (unsigned kind=1; kind<=5; ++kind) Convert(block+0x40+28*kind,sex);
+-    }
+-    UpdateCard(character+0x85a60+request.slot*0x1200,block);
+-}
++        auto* p=Wardrobe::Current(character);
++        if(p) {
++            auto& scratch=Wardrobe::scratch;
++            scratch=p->data;
++            if(Wardrobe::ConvertBank(scratch,sex) || p->renamed)
++                Wardrobe::PublishBank(p);
++        }
++        Cabinet::active=false;
++        if(Cabinet::readStyles(character) && Cabinet::cache.h.revision &&
++           Cabinet::adaptSex(sex))Cabinet::persist(character);
++    }
++    Cabinet::editingOwner=nullptr;
++    UpdateCard(character +0x85a60+request.slot*0x1200,block);
++}

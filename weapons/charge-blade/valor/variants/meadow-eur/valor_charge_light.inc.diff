@@ -1,0 +1,29 @@
+--- meadow-jpn/source/valor_charge_light.inc
++++ meadow-eur/source/valor_charge_light.inc
+@@ -1,6 +1,6 @@
+ // Only the three W14 charge calls to shell 2D are conditional. Other shells keep their original dispatch.
+-constexpr u32 nativeChargeSites[] = {0x00caaaf8, 0x00caab7c, 0x00caaca4};
+-constexpr u32 nativeChargeWords[] = {0xebfd0bed, 0xebfd0bcc, 0xebfd0b82};
++constexpr u32 nativeChargeSites[] = {0x00cc5bf0, 0x00cc5c74, 0x00cc5d9c};
++constexpr u32 nativeChargeWords[] = {0xebfd07dd, 0xebfd07bc, 0xebfd0772};
+ Hook nativeChargeHooks[3];
+ constexpr char chargeLoopEffect[] = "effect\\efl\\wp\\gaxe\\valor_charge_loop";
+ constexpr char chargePreEffect[] = "effect\\efl\\wp\\gaxe\\valor_charge_pre";
+@@ -43,7 +43,7 @@
+     if (weak && same && LightStillEnabled() &&
+         charge.epoch == valorEpoch.load(std::memory_order_acquire) && OwnsSheatheCue(charge.cue) &&
+         Field(charge.cue.effect + 0x30) == charge.actor.player)
+-        Native<0x00ae8f30>(charge.cue.effect);
++        Native<0x00b00164>(charge.cue.effect);
+     else
+         StopSheatheCue(regularCharge.cue);
+     regularCharge = {};
+@@ -95,7 +95,7 @@
+ extern "C" __attribute__((used, noinline))
+ void ValorChargeShellPolicy(SharedAdapter::ReplayFrame* frame, unsigned which) {
+     frame->lr = nativeChargeSites[which] + 4;
+-    frame->next = 0x00bedab4;
++    frame->next = 0x00c07b6c;
+     if (frame->r[1] == 0x2d && ActiveChargeLight(frame->r[3])) {
+         frame->r[0] = 0;
+         frame->next = frame->lr;

@@ -1,0 +1,40 @@
+--- meadow-jpn/source/replay_frame.hpp
++++ p7-jpn/source/replay_frame.hpp
+@@ -10,24 +10,32 @@
+ }
+ 
+ // The policy receives the saved frame and selects its continuation.
+-#define FRAME_REPLAY(name, index, policy) \
++#define FRAME_REPLAY_IMPL(name, index, policy, save_status, save_registers, restore_registers, restore_status) \
+     extern "C" __attribute__((naked, used)) void name() { \
+         asm volatile("sub sp, sp, #4\n" \
+                      "push {r0-r12, lr}\n" \
+                      "mrs r1, cpsr\n" \
+-                     "vmrs r2, fpscr\n" \
++                     save_status \
+                      "push {r1, r2}\n" \
+                      "mov r0, sp\n" \
+                      "mov r1, #" #index "\n" \
+-                     "vpush {d0-d15}\n" \
++                     save_registers \
+                      "mov r4, sp\n" \
+                      "bic sp, sp, #7\n" \
+                      "bl " #policy "\n" \
+                      "mov sp, r4\n" \
+-                     "vpop {d0-d15}\n" \
++                     restore_registers \
+                      "pop {r1, r2}\n" \
+-                     "vmsr fpscr, r2\n" \
++                     restore_status \
+                      "msr cpsr_fs, r1\n" \
+                      "pop {r0-r12, lr}\n" \
+                      "ldr pc, [sp], #4\n"); \
+     }
++
++#define FRAME_REPLAY(name, index, policy) \
++    FRAME_REPLAY_IMPL(name, index, policy, "vmrs r2, fpscr\n", "vpush {d0-d15}\n", \
++                      "vpop {d0-d15}\n", "vmsr fpscr, r2\n")
++
++// The callee and its dependencies must use integer registers only.
++#define FRAME_REPLAY_INTEGER(name, index, policy) \
++    FRAME_REPLAY_IMPL(name, index, policy, "mov r2, #0\n", "", "", "")

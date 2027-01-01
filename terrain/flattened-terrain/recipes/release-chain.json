@@ -1,0 +1,58 @@
+[
+  {
+    "revision": "0.12.2-initial",
+    "original_mapping_sha256": "cf149b3a2decdfa3b3bdcc9d5e00c54a31cc5f4f6ec119deac6f7903ca97b104",
+    "original_inventory_sha256": "63fbfb2392d8098c84abd517b162dca73f1056942b3597f32708df9d41096b61",
+    "previous": null,
+    "historical_folder": "Valor-R2-Terrain-0.12.2"
+  },
+  {
+    "revision": "0.12.2-web-restoration",
+    "original_mapping_sha256": "df7ec937b6898aadb8e227ba1ad37fa087c2c25a6a1cba317e45fc4eb2f0ef1a",
+    "original_inventory_sha256": "bf7784cb8d6303f0ec64d668fb1abeaed85641651931c333c266d0a4339e6cbd",
+    "previous": "0.12.2-initial",
+    "historical_folder": "Valor-R2-Net-v1.2.2"
+  },
+  {
+    "revision": "0.12.3-dunes",
+    "original_mapping_sha256": "4d64f23b05544c6b181e5cc19e3a49aa4ca593e038c0a47e8f1b14ed9072ee74",
+    "original_inventory_sha256": "0593539529009109a8d6d811525845e66bc3f4d8d6cb982df36140c677aadcd9",
+    "previous": "0.12.2-web-restoration",
+    "historical_folder": "Valor-R2-Dunes-v1.2.3"
+  },
+  {
+    "revision": "0.12.4-ford",
+    "original_mapping_sha256": "54cee5f10fcead866b4a5a0c204b51e88b5b5cae5e4c5b15047691ec0a21b6a0",
+    "original_inventory_sha256": "6754cd4125465f77011630698f40c512ae583721a159a3c0ad1a2b19bc2fcc01",
+    "previous": "0.12.3-dunes",
+    "historical_folder": "Valor-R2-Ford-v1.2.4"
+  },
+  {
+    "revision": "0.12.5-pond",
+    "original_mapping_sha256": "1807b941cc99b2c81b13b83da79fd3c685b78a073ecf92b184e8b4b06fb34e21",
+    "original_inventory_sha256": "532723d1a2dfd4de4179a2cb859eed6110c282d650e50c184a52e81655e1de33",
+    "previous": "0.12.4-ford",
+    "historical_folder": "Valor-R2-Pool-v1.2.6-test.3"
+  },
+  {
+    "revision": "0.12.6-vista",
+    "original_mapping_sha256": "8dcfedcb050253e92d4dc862f23cf712890c6c6e787153f44881f82f6563e440",
+    "original_inventory_sha256": "20f979ee9c3ce1467533f7512888495de00078926a565a27d466b4772692df19",
+    "previous": "0.12.5-pond",
+    "historical_folder": "Valor-R2-Vista-0.12.6"
+  },
+  {
+    "revision": "0.12.7-terrace",
+    "original_mapping_sha256": "57be893973e8609a050dbaa4841c2e64a7bf522544c8c78a23f13b73d067c525",
+    "original_inventory_sha256": "0979086958ecb49a879901fea7fcbddc53344e4e215a260d61d62c4cad8cd175",
+    "previous": "0.12.6-vista",
+    "historical_folder": "Valor-R2-Terrace-0.12.7"
+  },
+  {
+    "revision": "0.12.8-meadow",
+    "original_mapping_sha256": "a3bd15d5bd96d41b073ed7fdca14320f020fd22fef7659bb75f2f6c0e003aa8c",
+    "original_inventory_sha256": "a1ce5fa410ea99d92c10d0ab6169c08d11f2c8ebc040a7dc824c0c0f9c1d90fe",
+    "previous": "0.12.7-terrace",
+    "historical_folder": "Valor-R2-Meadow-0.12.8"
+  }
+]

@@ -1,0 +1,84 @@
+--- meadow-usa/source/q12_whetstone.inc
++++ meadow-eur/source/q12_whetstone.inc
+@@ -10,15 +10,15 @@
+ constexpr u16 stone = 0x00a8, portable = 0x0305;
+ constexpr unsigned pouchStart = 8, pouchEnd = 40, emptyHand = 44;
+ 
+-constexpr u32 questInit = 0x00af996c, questReset = 0x00b69cb0;
+-constexpr u32 updateSelection = 0x00af924c, hudQuantity = 0x00b89dcc, barQuantity = 0x00b8ea94;
+-constexpr u32 sharpenBegin = 0x00b580e8, sharpenUpdate = 0x00b580cc;
+-constexpr u32 stockCommit = 0x00b58340, consumeItem = 0x00b58354;
+-constexpr u32 afterCommit = 0x00b58390, motionEnd = 0x00b58420;
+-constexpr u32 visualEffects = 0x00b5838c, exitAction = 0x00b581b4;
+-constexpr u32 endAction = 0x00b58424;
+-constexpr u32 nativeConsume = 0x00b6d484, nativeInfiniteItem = 0x005e5acc;
+-constexpr u32 nativeStickHeading = 0x00b3d0d8, nativeStickHeadingWord = 0xe92d4010;
++constexpr u32 questInit = 0x00af99bc, questReset = 0x00b69d00;
++constexpr u32 updateSelection = 0x00af929c, hudQuantity = 0x00b89e1c, barQuantity = 0x00b8eae4;
++constexpr u32 sharpenBegin = 0x00b58138, sharpenUpdate = 0x00b5811c;
++constexpr u32 stockCommit = 0x00b58390, consumeItem = 0x00b583a4;
++constexpr u32 afterCommit = 0x00b583e0, motionEnd = 0x00b58470;
++constexpr u32 visualEffects = 0x00b583dc, exitAction = 0x00b58204;
++constexpr u32 endAction = 0x00b58474;
++constexpr u32 nativeConsume = 0x00b6d4d4, nativeInfiniteItem = 0x005e5af4;
++constexpr u32 nativeStickHeading = 0x00b3d128, nativeStickHeadingWord = 0xe92d4010;
+ 
+ std::atomic<bool> rollEnabled{false};
+ std::atomic<u32> displayedSpare{0};
+@@ -78,7 +78,7 @@
+ bool IsQuestBar(u32 body) { return Holds(Slot(body, emptyHand), 0x0790, 1); }
+ 
+ void RememberQuest(u32 player) {
+-    if (!IsActorAddress(player) || !reinterpret_cast<u32(*)(u32)>(0x00d04f6c)(player))
++    if (!IsActorAddress(player) || !reinterpret_cast<u32(*)(u32)>(0x00d04fbc)(player))
+         return;
+     const u32 body = Field<u32>(player + bodyOffset);
+     ForgetQuest();
+@@ -166,9 +166,9 @@
+     if (!(Field<u32>(actor.body + 0x3a4) & 0x40) || !(Field<u32>(actor.body + 0x3d4) & 0x10))
+         return false;
+     const u32 inputState = Field<u32>(0x00fbeffc);
+-    if (!inputState || reinterpret_cast<u32(*)(u32, u32)>(0x006b3fe0)(inputState, 5) ||
+-        reinterpret_cast<u32(*)(u32)>(0x006b3c84)(inputState) ||
+-        !reinterpret_cast<u32(*)(u32, u32)>(0x00b1f4d8)(player, 150))
++    if (!inputState || reinterpret_cast<u32(*)(u32, u32)>(0x006b4014)(inputState, 5) ||
++        reinterpret_cast<u32(*)(u32)>(0x006b3cb8)(inputState) ||
++        !reinterpret_cast<u32(*)(u32, u32)>(0x00b1f528)(player, 150))
+         return false;
+     // B13FB4 supplies the Circle Pad threshold. The stock heading helper uses
+     // the current camera and stick angle. Turn before entering the forward roll.
+@@ -178,14 +178,14 @@
+     }
+     Gauge::CancelCue();
+     sharpening = {};
+-    reinterpret_cast<void(*)(u32, u32, u32, u32)>(0x00b1c6a0)(player, 0, 6, 0);
++    reinterpret_cast<void(*)(u32, u32, u32, u32)>(0x00b1c6f0)(player, 0, 6, 0);
+     return true;
+ }
+ 
+ // Observe the same pure crossing test used by the next native BL. With a
+ // null output pointer the helper does not modify any motion or effect state.
+ // Read the game's own VLDR literal. Do not hardcode a cursor or a wait count.
+-constexpr u32 flashCrossing = 0x00b0a3f8;
++constexpr u32 flashCrossing = 0x00b0a448;
+ void ObserveFlash(u32 player, SharedAdapter::ReplayFrame* f) {
+     auto& cue = Gauge::fx.cue;
+     // The flash crossing can be replayed by a paused or stepped clock.
+@@ -247,7 +247,7 @@
+             break;
+         case HudQuantity:
+             f->r[0] = Field<u16>(f->r[5]);
+-            f->next = IsDisplayedSpare(f->r[5], f->r[0]) ? 0x00b89e54 : hudQuantity + 4;
++            f->next = IsDisplayedSpare(f->r[5], f->r[0]) ? 0x00b89ea4 : hudQuantity + 4;
+             break;
+         case BarQuantity: {
+             f->lr = barQuantity + 4;
+@@ -330,7 +330,7 @@
+     {sharpenBegin, 0xe5c17005, Q12SharpenBegin}, {sharpenUpdate, 0xe3a01066, Q12RollInput},
+     {stockCommit, 0xe595029c, Q12StockCommit}, {consumeItem, 0xeb00544a, Q12Consume},
+     {afterCommit, 0xe3a02000, Q12AfterCommit}, {motionEnd, 0x0affff63, Q12MotionEnd},
+-    {barQuantity, 0xebe95c0c, Q12BarInfinity},
++    {barQuantity, 0xebe95c02, Q12BarInfinity},
+ };
+ static_assert(sizeof(sites) / sizeof(sites[0]) == EdgeCount, "Replay coverage");
+ 

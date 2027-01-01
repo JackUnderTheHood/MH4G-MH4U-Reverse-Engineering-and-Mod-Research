@@ -1,0 +1,346 @@
+--- meadow-usa/source/gathering_input.cpp
++++ meadow-eur/source/gathering_input.cpp
+@@ -168,12 +168,12 @@
+     extern "C" __attribute__((naked, used)) void name() { \
+         asm volatile(instruction "\nldr pc, =" #continuation "\n"); \
+     }
+-Q9_NATIVE(Q9InputBeginNative, "push {r4-r11, lr}", 0x00b1cda4)
+-Q9_NATIVE(Q9InputClearNative, "add sp, sp, #4", 0x00b1ce74)
+-Q9_NATIVE(Q9InputAfterClearNative, "ldrh r0, [r5, #0x12]", 0x00b1cf58)
+-Q9_NATIVE(Q9InputNormalNative, "ldr r0, [r7, #0x29c]", 0x00b1d3fc)
+-Q9_NATIVE(Q9CycleStartNative, "push {r4-r11, lr}", 0x00b566bc)
+-Q9_NATIVE(Q9CycleEndNative, "cmp r5, #10", 0x00b57110)
++Q9_NATIVE(Q9InputBeginNative, "push {r4-r11, lr}", 0x00b1cdf4)
++Q9_NATIVE(Q9InputClearNative, "add sp, sp, #4", 0x00b1cec4)
++Q9_NATIVE(Q9InputAfterClearNative, "ldrh r0, [r5, #0x12]", 0x00b1cfa8)
++Q9_NATIVE(Q9InputNormalNative, "ldr r0, [r7, #0x29c]", 0x00b1d44c)
++Q9_NATIVE(Q9CycleStartNative, "push {r4-r11, lr}", 0x00b5670c)
++Q9_NATIVE(Q9CycleEndNative, "cmp r5, #10", 0x00b57160)
+ #undef Q9_NATIVE
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -184,15 +184,15 @@
+     const bool zero = f->cpsr & 0x40000000;
+     switch (edge) {
+         case Begin: f->next = pc(Q9InputBeginNative); break;
+-        case Skip:  f->next = zero ? 0x00b1cdd4 : 0x00b1cf8c; if (zero) return; break;
+-        case Early: f->next = zero ? 0x00b1d400 : 0x00b1ce48; if (!zero) return; break;
++        case Skip:  f->next = zero ? 0x00b1ce24 : 0x00b1cfdc; if (zero) return; break;
++        case Early: f->next = zero ? 0x00b1d450 : 0x00b1ce98; if (!zero) return; break;
+         case ClearTail: f->next = pc(Q9InputClearNative); break;
+         case AfterClear: f->next = pc(Q9InputAfterClearNative); break;
+-        case Sample: f->r[0] = r[6]; f->next = 0x00b1d204; break;
++        case Sample: f->r[0] = r[6]; f->next = 0x00b1d254; break;
+         case Normal: f->next = pc(Q9InputNormalNative); break;
+         case CycleStart: f->next = pc(Q9CycleStartNative); break;
+         case CycleEnd: f->next = pc(Q9CycleEndNative); break;
+-        case CycleInterrupted: f->r[0] = r[4]; f->next = 0x00b570e8; break;
++        case CycleInterrupted: f->r[0] = r[4]; f->next = 0x00b57138; break;
+     }
+     if (!gatheringReady.load(std::memory_order_acquire))
+         return;
+@@ -266,10 +266,10 @@
+         return;
+     session.tool.Retire();
+     const bool crouched = IsCrouchedFamily(session.family);
+-    const bool stand = f.r[1] == 0 && f.r[2] == 0 && (f.lr == 0x00b407c0 || f.lr == 0x00b40418);
+-    const bool squat = f.r[1] == 0 && f.r[2] == 0x18 && crouched && f.lr == 0x00b40864;
+-    const bool comboStand = !crouched && f.r[2] == 0 && (f.lr == 0x00b404ec || f.lr == 0x00b4064c);
+-    const bool comboSquat = crouched && f.r[2] == 0xe && f.lr == 0x00b40840;
++    const bool stand = f.r[1] == 0 && f.r[2] == 0 && (f.lr == 0x00b40810 || f.lr == 0x00b40468);
++    const bool squat = f.r[1] == 0 && f.r[2] == 0x18 && crouched && f.lr == 0x00b408b4;
++    const bool comboStand = !crouched && f.r[2] == 0 && (f.lr == 0x00b4053c || f.lr == 0x00b4069c);
++    const bool comboSquat = crouched && f.r[2] == 0xe && f.lr == 0x00b40890;
+     const bool combo = f.r[1] == 0xa && (comboStand || comboSquat);
+     if (session.phase != Session::Complete || !(stand || squat || combo))
+         session.CancelCycle();
+@@ -280,11 +280,11 @@
+ }
+ 
+ extern "C" __attribute__((naked, used)) void GatheringNativeAwardNode() {
+-    asm volatile("ldrb r0, [r4, #0x2e]\nldr pc, =0x005b9690\n");
++    asm volatile("ldrb r0, [r4, #0x2e]\nldr pc, =0x005b96b8\n");
+ }
+ 
+ extern "C" __attribute__((naked, used)) void GatheringNativeAwardResult() {
+-    asm volatile("ldr r2, =0x00f029e4\nldr pc, =0x00b10b04\n");
++    asm volatile("ldr r2, =0x00f029e4\nldr pc, =0x00b10b54\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -295,10 +295,10 @@
+         // Resume the original loop increment or the fixed item's NOP.
+         if (route == 2)
+             ++f->r[4];
+-        f->next = route == 2 ? 0x0069de88 : 0x0069debc;
++        f->next = route == 2 ? 0x0069debc : 0x0069def0;
+         u32 caller = 0, world = 0;
+         if (!gatheringReady.load(std::memory_order_acquire) || f->r[0] > 2
+-            || !Process::Read32(sp + 0x2c, caller) || caller != 0x00b56bd0
++            || !Process::Read32(sp + 0x2c, caller) || caller != 0x00b56c20
+             || !Process::Read32(worldRoot, world) || world != f->r[5] || !Guest(world))
+             return;
+         u16 count = 0;
+@@ -330,7 +330,7 @@
+         Lock lock;
+         u32 caller = 0;
+         if (lock.held && session.phase == Session::Running && f->r[7] == session.owner.player
+-            && session.matchedAwardNode && Process::Read32(sp + 36, caller) && caller == 0x00b56e90)
++            && session.matchedAwardNode && Process::Read32(sp + 36, caller) && caller == 0x00b56ee0)
+             session.awarded = true;
+         return;
+     }
+@@ -338,13 +338,13 @@
+     // The native lookup saves the player's r4/r5 and the exact award caller.
+     u32 caller = 0, player = 0, family = 0;
+     Owner owner{};
+-    if (!Process::Read32(sp + 0x1c, caller) || caller != 0x00b56b9c
++    if (!Process::Read32(sp + 0x1c, caller) || caller != 0x00b56bec
+         || !Process::Read32(sp, player) || !Snapshot(player, owner)
+         || !Process::Read32(sp + 4, family))
+         return;
+     Lock lock;
+     if (!lock.held) {
+-        f->next = 0x005b9818;
++        f->next = 0x005b9840;
+         return;
+     }
+     const bool automatic = repeatAward.target.node && owner == repeatAward.owner
+@@ -357,7 +357,7 @@
+     const bool valid = ReadNode(owner, f->r[4], candidate);
+     if (automatic && (repeatAward.retired || !valid || !(candidate == repeatAward.target))) {
+         // Continue the original search before the foreign slot can lose a use.
+-        f->next = 0x005b9818;
++        f->next = 0x005b9840;
+         return;
+     }
+     if (tracking)
+@@ -370,7 +370,7 @@
+ FRAME_REPLAY(GatheringStashFallbackItem, 3, GatheringAwardPolicy)
+ 
+ extern "C" __attribute__((naked, used)) void Q9NativeConsume() {
+-    asm volatile("ldr lr, =0x00b109ec\nldr pc, =0x00b3c670\n");
++    asm volatile("ldr lr, =0x00b10a3c\nldr pc, =0x00b3c6c0\n");
+ }
+ 
+ bool ValidateLiveTool(u32 player, u32 family, bool consume) {
+@@ -396,7 +396,7 @@
+     const auto& r = f->r;
+     if (route < 2) {
+         f->r[1] = 0xbc;
+-        f->next = route == 0 ? 0x00b568f4 : 0x00b56934;
++        f->next = route == 0 ? 0x00b56944 : 0x00b56984;
+         if (gatheringReady.load(std::memory_order_acquire)) {
+             Lock lock;
+             if (lock.held && r[5] == route + 2)
+@@ -404,7 +404,7 @@
+         }
+         return;
+     }
+-    f->next = 0x00b109ec;
++    f->next = 0x00b10a3c;
+     if (!(f->cpsr & 0x40000000u))
+         return;
+     f->next = reinterpret_cast<u32>(&Q9NativeConsume);
+@@ -415,11 +415,11 @@
+         return;
+     const u32 sp = reinterpret_cast<u32>(f) + sizeof(*f);
+     u32 caller = 0, family = 0, player = 0;
+-    if (Process::Read32(sp + 36, caller) && caller == 0x00b56e90
++    if (Process::Read32(sp + 36, caller) && caller == 0x00b56ee0
+         && Process::Read32(sp + 16, family) && Process::Read32(sp + 12, player)
+         && player == r[7] && player == r[0] && ValidateLiveTool(player, family, true)) {
+-        f->next = 0x00b109ec;
+-        f->lr = 0x00b109ec;
++        f->next = 0x00b10a3c;
++        f->lr = 0x00b10a3c;
+     }
+ }
+ 
+@@ -431,12 +431,12 @@
+     extern "C" __attribute__((naked, used)) void name() { \
+         asm volatile(instruction "\nldr pc, =" #continuation "\n"); \
+     }
+-Q9_REPLAY_NATIVE(Q9PoolResetNative, "push {r4-r6, lr}", 0x005ab408)
+-Q9_REPLAY_NATIVE(Q9PoolRemoveNative, "push {r4-r6, lr}", 0x005b9e98)
+-Q9_REPLAY_NATIVE(Q9PoolRootNoopNative, "str r0, [r4]", 0x005baf90)
+-Q9_REPLAY_NATIVE(Q9PoolRootReplaceNative, "str r6, [r0]", 0x005bafdc)
+-Q9_REPLAY_NATIVE(Q9PoolRootOtherNative, "str r0, [r4]", 0x00cf9680)
+-Q9_REPLAY_NATIVE(Q9PromptNative, "strb r1, [r4, #0x16]", 0x00b8a4b0)
++Q9_REPLAY_NATIVE(Q9PoolResetNative, "push {r4-r6, lr}", 0x005ab430)
++Q9_REPLAY_NATIVE(Q9PoolRemoveNative, "push {r4-r6, lr}", 0x005b9ec0)
++Q9_REPLAY_NATIVE(Q9PoolRootNoopNative, "str r0, [r4]", 0x005bafb8)
++Q9_REPLAY_NATIVE(Q9PoolRootReplaceNative, "str r6, [r0]", 0x005bb004)
++Q9_REPLAY_NATIVE(Q9PoolRootOtherNative, "str r0, [r4]", 0x00cf96d0)
++Q9_REPLAY_NATIVE(Q9PromptNative, "strb r1, [r4, #0x16]", 0x00b8a500)
+ #undef Q9_REPLAY_NATIVE
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -502,7 +502,7 @@
+         && Process::Read8(prompt + 0x17, flags) && flags == 1
+         && Process::Read8(prompt + 0x19, count) && count == 0
+         && Process::Write8(prompt + 0x16, 0))
+-        f->next = 0x00b8a4b0;
++        f->next = 0x00b8a500;
+ }
+ 
+ FRAME_REPLAY(GatheringPoolReset, 0, GatheringLifetimePolicy)
+@@ -636,15 +636,15 @@
+     extern "C" __attribute__((naked, used)) void name() { \
+         asm volatile(instruction "\nldr pc, =" #continuation "\n"); \
+     }
+-Q9_NATIVE(Q9RuleEntryNative, "push {r0,r4-r11,lr}", 0x00b0d738)
+-Q9_NATIVE(Q9RuleNextNative, "ldrb r0, [r4,#0x16]!", 0x00b1073c)
+-Q9_NATIVE(Q9RuleFalseNative, "add sp, sp, #0x98", 0x00b10750)
+-Q9_NATIVE(Q9RuleTrueNative, "add sp, sp, #0x98", 0x00b10770)
+-Q9_NATIVE(Q9QueryReturnNative, "add sp, sp, #0x20", 0x005ba8b4)
+-Q9_NATIVE(Q9ToolCompareNative, ".word 0xe15a000b", 0x00b0fe70)
+-Q9_NATIVE(Q9ToolLoadInventoryNative, ".word 0xe19210ba", 0x00b28304)
+-Q9_NATIVE(Q9ToolLoadOtherNative, ".word 0xe19010ba", 0x00b28324)
+-Q9_NATIVE(Q9ToolLoadFinalNative, ".word 0xe19210b1", 0x00b0ff00)
++Q9_NATIVE(Q9RuleEntryNative, "push {r0,r4-r11,lr}", 0x00b0d788)
++Q9_NATIVE(Q9RuleNextNative, "ldrb r0, [r4,#0x16]!", 0x00b1078c)
++Q9_NATIVE(Q9RuleFalseNative, "add sp, sp, #0x98", 0x00b107a0)
++Q9_NATIVE(Q9RuleTrueNative, "add sp, sp, #0x98", 0x00b107c0)
++Q9_NATIVE(Q9QueryReturnNative, "add sp, sp, #0x20", 0x005ba8dc)
++Q9_NATIVE(Q9ToolCompareNative, ".word 0xe15a000b", 0x00b0fec0)
++Q9_NATIVE(Q9ToolLoadInventoryNative, ".word 0xe19210ba", 0x00b28354)
++Q9_NATIVE(Q9ToolLoadOtherNative, ".word 0xe19010ba", 0x00b28374)
++Q9_NATIVE(Q9ToolLoadFinalNative, ".word 0xe19210b1", 0x00b0ff50)
+ #undef Q9_NATIVE
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -696,13 +696,13 @@
+     const u32 wrapperSp = sp + 0x44;
+     u32 ret = 0, caller = 0, rule = 0, player = 0;
+     if (wrapperSp + 0xf4 != session.scope.entrySp
+-        || !Process::Read32(sp + 0x40, ret) || ret != 0x005b903c
+-        || !Process::Read32(wrapperSp + 0x10, caller) || (caller != 0x00b0fd58 && caller != 0x00b0f4fc)
++        || !Process::Read32(sp + 0x40, ret) || ret != 0x005b9064
++        || !Process::Read32(wrapperSp + 0x10, caller) || (caller != 0x00b0fda8 && caller != 0x00b0f54c)
+         || !Process::Read32(wrapperSp, rule))
+         return;
+     if (!Process::Read32(wrapperSp + 0xcc, player) || !MatchScope(player, wrapperSp + 0xf4))
+         return;
+-    const bool fd = caller == 0x00b0fd58;
++    const bool fd = caller == 0x00b0fda8;
+     const auto* table = ActiveTable();
+     if (!table || rule != table->address + 22u * (table->feIndex + unsigned(fd)))
+         return;
+@@ -746,7 +746,7 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void GatheringRepeatPolicy(ReplayFrame* f, unsigned) {
+-    f->next = 0x00b0d9a0;
++    f->next = 0x00b0d9f0;
+     if (f->lr == reinterpret_cast<u32>(&GatheringRepeatNativeReturn))
+         f->lr = f->next;
+     if (f->r[0] || !gatheringReady.load(std::memory_order_acquire))
+@@ -788,7 +788,7 @@
+ 
+ extern "C" __attribute__((naked, used)) void GatheringRepeat() {
+     asm volatile("ldr lr, =GatheringRepeatNativeReturn\n"
+-                 "ldr pc, =0x00b249a4\n"
++                 "ldr pc, =0x00b249f4\n"
+                  ".global GatheringRepeatNativeReturn\n"
+                  "GatheringRepeatNativeReturn:\n"
+                  "b GatheringRepeatSaved\n");
+@@ -796,10 +796,10 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void GatheringToolOperandPolicy(ReplayFrame* f, unsigned edge) {
+-    constexpr u32 fallthrough[] = {0x00b0fe70, 0x00b282f0, 0x00b28304, 0x00b28324, 0x00b0ff00};
++    constexpr u32 fallthrough[] = {0x00b0fec0, 0x00b28340, 0x00b28354, 0x00b28374, 0x00b0ff50};
+     void (*const native[])() = {Q9ToolCompareNative, nullptr, Q9ToolLoadInventoryNative,
+                                Q9ToolLoadOtherNative, Q9ToolLoadFinalNative};
+-    f->next = edge == 1 ? ((f->cpsr & 0x40000000) ? fallthrough[edge] : 0x00b28ed8)
++    f->next = edge == 1 ? ((f->cpsr & 0x40000000) ? fallthrough[edge] : 0x00b28f28)
+                         : reinterpret_cast<u32>(native[edge]);
+     if (!gatheringReady.load(std::memory_order_acquire))
+         return;
+@@ -809,20 +809,20 @@
+     if (outer) {
+         if (!IsFdRule(f->r[4]) || f->r[10] != 0xffff || !Process::Read32(sp + 0xb8, player))
+             return;
+-    } else if (!Process::Read32(sp + 100, caller) || caller != 0x00b0fed8
++    } else if (!Process::Read32(sp + 100, caller) || caller != 0x00b0ff28
+         || !Process::Read32(sp + 68, rule) || !IsFdRule(rule)
+         || !Process::Read32(sp + 108, absentSlot) || absentSlot != 0xffff) {
+         return;
+     }
+     // The exact FD no-slot route cannot execute a native inventory load.
+-    f->next = outer ? 0x00b1002c : 0x00b28408;
++    f->next = outer ? 0x00b1007c : 0x00b28458;
+     Lock lock;
+     const u32 entrySp = sp + (outer ? 0xe0 : 0x148);
+     u8 region = 0;
+     if (!lock.held || !MatchScope(player, entrySp) || !session.scope.family
+         || !Process::Read8(session.owner.body + 9, region) || region != session.scope.region)
+         return;
+-    f->next = edge == 0 ? 0x00b0feac : fallthrough[edge];
++    f->next = edge == 0 ? 0x00b0fefc : fallthrough[edge];
+     if (edge >= 2)
+         f->r[1] = ToolItem(session.scope.family);
+     if (edge == 4)
+@@ -847,26 +847,26 @@
+ bool AttachGathering() {
+     struct Route { u32 site; void (*handler)(); };
+     constexpr Route routes[] = {
+-        {0x00b1cda0, GatheringInputBegin}, {0x00b1cdd0, GatheringInputSkip},
+-        {0x00b1ce44, GatheringInputEarly}, {0x00b1ce70, GatheringInputClear},
+-        {0x00b1cf54, GatheringInputAfterClear}, {0x00b1d200, GatheringInputSample},
+-        {0x00b1d3f8, GatheringInputNormal}, {0x00b566b8, GatheringCycleStart},
+-        {0x00b5710c, GatheringCycleEnd}, {0x00b570e4, GatheringCycleInterrupted},
+-        {0x00b0d734, GatheringRuleEntry}, {0x00b10738, GatheringRuleNext},
+-        {0x00b1074c, GatheringRuleFalse}, {0x00b1076c, GatheringRuleTrue},
+-        {0x005ab404, GatheringPoolReset}, {0x005b9e94, GatheringPoolRemove},
+-        {0x00b0d99c, GatheringRepeat}, {0x005ba8b0, GatheringToolQuery},
+-        {0x005baf8c, GatheringManagerReset}, {0x005bafd8, GatheringManagerReplace},
+-        {0x00cf967c, GatheringManagerDetach}, {0x00b0fe6c, GatheringToolCompare},
+-        {0x00b282ec, GatheringToolBranch}, {0x00b28300, GatheringToolLoadInventory},
+-        {0x00b28320, GatheringToolLoadOther}, {0x00b0fefc, GatheringToolLoadFinal},
+-        {0x00b568f0, GatheringMineStart}, {0x00b56930, GatheringCatchStart},
+-        {0x00b109e8, GatheringToolConsume}, {0x00b8a4ac, GatheringPrompt},
+-        {0x00b14ab8, GatheringRateReplay}, {0x00b569e0, GatheringDelayReplay},
+-        {0x00b56a64, GatheringCannonDelay}, {0x00b56a78, GatheringFirstPhaseTick},
+-        {0x00b56744, GatheringRewardTick}, {0x00b56770, GatheringRewardGate},
+-        {0x00b570d0, GatheringRewardEnd}, {0x005b968c, GatheringAwardNode}, {0x00b10b00, GatheringAwardResult},
+-        {0x0069de84, GatheringStashReturnedItem}, {0x0069deb8, GatheringStashFallbackItem},
++        {0x00b1cdf0, GatheringInputBegin}, {0x00b1ce20, GatheringInputSkip},
++        {0x00b1ce94, GatheringInputEarly}, {0x00b1cec0, GatheringInputClear},
++        {0x00b1cfa4, GatheringInputAfterClear}, {0x00b1d250, GatheringInputSample},
++        {0x00b1d448, GatheringInputNormal}, {0x00b56708, GatheringCycleStart},
++        {0x00b5715c, GatheringCycleEnd}, {0x00b57134, GatheringCycleInterrupted},
++        {0x00b0d784, GatheringRuleEntry}, {0x00b10788, GatheringRuleNext},
++        {0x00b1079c, GatheringRuleFalse}, {0x00b107bc, GatheringRuleTrue},
++        {0x005ab42c, GatheringPoolReset}, {0x005b9ebc, GatheringPoolRemove},
++        {0x00b0d9ec, GatheringRepeat}, {0x005ba8d8, GatheringToolQuery},
++        {0x005bafb4, GatheringManagerReset}, {0x005bb000, GatheringManagerReplace},
++        {0x00cf96cc, GatheringManagerDetach}, {0x00b0febc, GatheringToolCompare},
++        {0x00b2833c, GatheringToolBranch}, {0x00b28350, GatheringToolLoadInventory},
++        {0x00b28370, GatheringToolLoadOther}, {0x00b0ff4c, GatheringToolLoadFinal},
++        {0x00b56940, GatheringMineStart}, {0x00b56980, GatheringCatchStart},
++        {0x00b10a38, GatheringToolConsume}, {0x00b8a4fc, GatheringPrompt},
++        {0x00b14b08, GatheringRateReplay}, {0x00b56a30, GatheringDelayReplay},
++        {0x00b56ab4, GatheringCannonDelay}, {0x00b56ac8, GatheringFirstPhaseTick},
++        {0x00b56794, GatheringRewardTick}, {0x00b567c0, GatheringRewardGate},
++        {0x00b57120, GatheringRewardEnd}, {0x005b96b4, GatheringAwardNode}, {0x00b10b50, GatheringAwardResult},
++        {0x0069deb8, GatheringStashReturnedItem}, {0x0069deec, GatheringStashFallbackItem},
+     };
+     constexpr unsigned count = sizeof(routes) / sizeof(routes[0]);
+     static Hook hooks[count];
+@@ -878,10 +878,10 @@
+         if (!words[i] || (!hooks[i].IsEnabled() && !SharedAdapter::NativeWord(routes[i].site, words[i])))
+             return false;
+     }
+-    if (!SharedAdapter::NativeWord(0x005ba8b4, 0xe8bd8ff0)
+-        || !SharedAdapter::NativeWord(0x0069de80, 0xeb13befc)
+-        || !SharedAdapter::NativeWord(0x0069deb4, 0xeb13beef)
+-        || !SharedAdapter::NativeWord(0x00b570c8, 0xe3500000)
++    if (!SharedAdapter::NativeWord(0x005ba8dc, 0xe8bd8ff0)
++        || !SharedAdapter::NativeWord(0x0069deb4, 0xeb13bf03)
++        || !SharedAdapter::NativeWord(0x0069dee8, 0xeb13bef6)
++        || !SharedAdapter::NativeWord(0x00b57118, 0xe3500000)
+         || !SharedAdapter::AttachActionSetter())
+         return false;
+     RegisterSharedActionObserver();

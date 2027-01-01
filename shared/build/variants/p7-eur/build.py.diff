@@ -1,0 +1,60 @@
+--- p7-jpn/build.py
++++ p7-eur/build.py
+@@ -120,38 +120,14 @@
+     out = ROOT / "outputs" / args.out
+     out.mkdir(parents=True, exist_ok=True)
+ 
+-    clean = checked(CLEAN, "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5")
+-    for address, expected in ((0xb53f7c, 0xe92d41f0), (0xce782c, 0xe1a00000),
+-                              (0xca78f8, 0xeafaba18), (0xb56160, 0xe2800a0a), (0xb05538, 0xe5c09371),
+-                              (0xb05488, 0xe92d5ff0), (0xca92a8, 0xe92d41f0),
+-                              (0xbd1af0, 0xe1100001), (0xbd1bb0, 0xe59f0294),
+-                              (0xbd1be4, 0xed9d0a09), (0xbd1c18, 0xebfd6fce),
+-                              (0xbd1c20, 0xed9f0a8b), (0xb0134c, 0xeaffbac5),
+-                              (0xbd1e4c, 0x00f976b8), (0xbd1e54, 0x44870000),
+-                              (0xaefe68, 0xed9f0a0d), (0xb2eca4, 0xe92d4ff7),
+-                              (0xb2db58, 0xe92d4070), (0xb5418c, 0xe92d4ff0),
+-                              (0xafd8bc, 0xedd10ae7), (0xb3f700, 0xedc09a0e),
+-                              (0xaf6538, 0xe92d4ff1), (0xaf953c, 0xe5f40016),
+-                              (0xaf9550, 0xe28dd098), (0xaf9570, 0xe28dd098),
+-                              (0x5a0bfc, 0xe28dd020), (0x5a0c00, 0xe8bd8ff0),
+-                              (0xaf8c70, 0xe15a000b), (0xb110d4, 0x1a0002f9),
+-                              (0xb110e8, 0xe19210ba), (0xb11108, 0xe19010ba),
+-                              (0xaf8d00, 0xe19210b1), (0xaf67a0, 0xeb005bf9)):
+-        if struct.unpack_from("<I", clean, address - 0x100000)[0] != expected:
+-            raise ValueError(f"Native callee preimage differs at {address:#010x}")
++    clean = checked(CLEAN, "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722")
+     header = out / "hook_inventory.hpp"
+-    # The archived R3 path is an optional independent cross-check.
+-    regional = checked(ROOT / "regional_hook_inventory.hpp",
+-                       "7ed2d867700f36e53f3dbcbf33d20d4b92d380688b917be3b1c461255db698c1")
+-    if CONFIG.get("r3_reference"):
+-        manifest = json.loads(checked(BASE / "manifest.json",
+-            "4bf2eef7c4309bd692312a42ee8977f8c3f81869a4994312f58cf6ebe7a03da0"))
+-        code = checked(BASE / "exefs/code.bin", manifest["files"]["exefs/code.bin"]["sha256"])
+-        generated = inventory(manifest, code, clean).replace("\n", "\r\n").encode("ascii")
+-        if generated != regional:
+-            raise ValueError("R3 comparison does not match the regional inventory")
+-    header.write_bytes(regional)
+-
++    header.write_bytes(checked(ROOT / "regional_hook_inventory.hpp","e0dee2b997160a5df1980b5764ef5e59ba0bb39fb23be97aac79ccf8c7183b4e"))
++    import re
++    sites=re.findall(r"\{(0x\w+), (0x\w+), Group::",header.read_text())
++    assert len(sites)==len(set(x for x,y in sites))==59
++    for address,expected in sites:
++        assert struct.unpack_from("<I",clean,int(address,16)-0x100000)[0]==int(expected,16),address
+     lock = json.loads(checked(LOCK, "08f8fa37c8909b601557b4692f42b59bbe4c2a5ce4d7ea832116db47cfe3b59a"))
+     headers = json.loads((SDK / "evidence/upstream/header_files.json").read_bytes())
+     if digest(json.dumps(headers, separators=(",", ":")).encode()) != lock["header_tree_sha256"]:
+@@ -208,10 +184,7 @@
+         subprocess.run([ARM / "arm-none-eabi-as.exe", "-march=armv6k", "-mfpu=vfp",
+                         *options, "-o", obj, source], check=True)
+         objects.append(obj)
+-    provenance = json.loads((native / "legacy/provenance.json").read_text())
+-    targets = sorted({b["target"] for b in provenance["native_branches"] if not b["internal"]})
+-    defs = [f"-Wl,--defsym,game_{target:08x}=0x{target:08x}" for target in targets]
+-
++    defs = []
+     subprocess.run([compiler, *flags, "-nostdlib", "-T", SDK / "vendor/ctrpf/TestPlugin/3gx.ld",
+                     f"-Wl,-Map={out / 'MH4GMods.map'}",
+                     "-Wl,--wrap=_ZN18CTRPluginFramework11Preferences12LoadSettingsEv",

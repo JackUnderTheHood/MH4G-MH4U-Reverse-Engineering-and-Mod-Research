@@ -1,0 +1,71 @@
+id	label	base	domain	jpn	usa	eur	records	scope
+offset.AF001	Selected save slot	CharacterOwner	native	+0x50	+0x50	+0x50	AF001	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF002	Native character save	CharacterOwner	native	+0x58	+0x5C	+0x5C	AF002;AF005	Owner-relative location from the three character layouts. The offsets within the save block use a different base.
+offset.AF003	Equipped indices	CharacterOwner	native	+0x15C	+0x160	+0x160	AF003;AF006	Owner-relative location from the three character layouts. The offsets within the save block use a different base.
+offset.AF004	Equipment box	CharacterOwner	native	+0x1796	+0x179A	+0x179A	AF004;AF007	Owner-relative location from the three character layouts. The offsets within the save block use a different base.
+offset.AF008	Native sex byte	CharacterSave	native	+0x18	+0x18	+0x18	AF008	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF009	Equipped index array	CharacterSave	native	+0x104	+0x104	+0x104	AF009	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF010	Equipment record array	CharacterSave	native	+0x173E	+0x173E	+0x173E	AF010	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF012	Equipment kind	EquipmentRecord	native	+0x00	+0x00	+0x00	AF012	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF013	Equipment definition ID	EquipmentRecord	native	+0x02	+0x02	+0x02	AF013	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF014	Native armor color	EquipmentRecord	native	+0x04	+0x04	+0x04	AF014	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF015	First decoration word	EquipmentRecord	native	+0x06	+0x06	+0x06	AF015	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF016	Second decoration word	EquipmentRecord	native	+0x08	+0x08	+0x08	AF016	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF017	Third decoration word	EquipmentRecord	native	+0x0A	+0x0A	+0x0A	AF017	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF018	Native pigment mode	EquipmentRecord	native	+0x13	+0x13	+0x13	AF018	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF184	Native preset table	CharacterSave	native	+0x12602	+0x12602	+0x12602	AF184	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF185	Preset indices	NativePreset	native	+0x00	+0x00	+0x00	AF185	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.AF186	Preset decorations	NativePreset	native	+0x2A	+0x2A	+0x2A	AF186	The appearance adapter checks these members relative to the named base. A save block has its own origin inside the character owner.
+offset.DF283	Builder record table	BuilderNode	profile	+0x18	+0x18	+0x18	DF283	The P7 adapter uses these fields when it inspects a fresh builder. Construction and acknowledgement do not establish the final image.
+offset.DF284	Builder capacity	BuilderNode	profile	+0x1C	+0x1C	+0x1C	DF284	The P7 adapter uses these fields when it inspects a fresh builder. Construction and acknowledgement do not establish the final image.
+offset.DF285	Builder constructed count	BuilderNode	profile	+0x20	+0x20	+0x20	DF285	The P7 adapter uses these fields when it inspects a fresh builder. Construction and acknowledgement do not establish the final image.
+offset.DF286	Builder sent count	BuilderNode	profile	+0x24	+0x24	+0x24	DF286	The P7 adapter uses these fields when it inspects a fresh builder. Construction and acknowledgement do not establish the final image.
+offset.DF287	Builder acknowledged count	BuilderNode	profile	+0x28	+0x28	+0x28	DF287	The P7 adapter uses these fields when it inspects a fresh builder. Construction and acknowledgement do not establish the final image.
+offset.DF288	Builder chain link	BuilderNode	profile	+0x40	+0x40	+0x40	DF288	The P7 adapter uses these fields when it inspects a fresh builder. Construction and acknowledgement do not establish the final image.
+offset.HF008	Primary layout view byte	layout	native	+0x249	U	U	HF008	The cited observation is Japanese. No corresponding Western member has been verified in this study.
+offset.HF067	Camera slot display	camera slot	native	+0x16	U	U	HF067	The cited observation is Japanese. No corresponding Western member has been verified in this study.
+offset.LF066	Resolver signed final amount	resolver stack	native	+0x24	U	U	LF066	The cited observation is Japanese. No corresponding Western member has been verified in this study.
+offset.LF071	Monster current HP	target state	native	+0x3E8	U	U	LF071	The cited observation is Japanese. No corresponding Western member has been verified in this study.
+offset.LF143	Primary native Life handle	body	profile	+0x6978	+0x6978	+0x6978	LF143	All three standalone Life apply wrappers use this displacement. Check the current body and resource before interpreting the handle.
+offset.LF144	Second Life handle mirror	body	native	+0x7A70	U	U	LF144	The cited observation is Japanese. No corresponding Western member has been verified in this study.
+offset.LF145	Resource identity	resource	profile	+0x58	+0x58	+0x58	LF145	All three standalone Life apply wrappers use this displacement. Check the current body and resource before interpreting the handle.
+offset.LF146	Hunter base glow slot	player	profile	+0xD80	+0xD80	+0xD80	LF146	All three standalone Life apply wrappers use this displacement. Check the current body and resource before interpreting the handle.
+offset.LF147	First body controller glow slot	player	profile	+0x22B8	+0x22B8	+0x22B8	LF147	All three standalone Life apply wrappers use this displacement. Check the current body and resource before interpreting the handle.
+offset.LF148	Second body controller glow slot	player	profile	+0x30E0	+0x30E0	+0x30E0	LF148	All three standalone Life apply wrappers use this displacement. Check the current body and resource before interpreting the handle.
+offset.LF149	Third body controller glow slot	player	profile	+0x3F08	+0x3F08	+0x3F08	LF149	All three standalone Life apply wrappers use this displacement. Check the current body and resource before interpreting the handle.
+offset.LF150	Fourth body controller glow slot	player	profile	+0x4D30	+0x4D30	+0x4D30	LF150	All three standalone Life apply wrappers use this displacement. Check the current body and resource before interpreting the handle.
+offset.MF107	SIS decoded default	SIS resource	native	+0x6C	+0x6C	+0x6C	MF107	Regional loader and route fixtures use this decoded field. Offsets in the original SIS file are separate.
+offset.MF108	SIS decoded array count	SIS resource	native	+0x80	+0x80	+0x80	MF108	Regional loader and route fixtures use this decoded field. Offsets in the original SIS file are separate.
+offset.MF109	SIS decoded array pointer	SIS resource	native	+0x8C	+0x8C	+0x8C	MF109	Regional loader and route fixtures use this decoded field. Offsets in the original SIS file are separate.
+offset.MF110	SIS decoded switch	SIS decoded record	native	+0x04	+0x04	+0x04	MF110	Regional loader and route fixtures use this decoded field. Offsets in the original SIS file are separate.
+offset.MF111	SIS room pointer array	route manager	native	+0x34C	+0x34C	+0x34C	MF111	Regional loader and route fixtures use this decoded field. Offsets in the original SIS file are separate.
+offset.MF119	IPS backing pointer	IPS resource	native	+0x64	+0x64	+0x64	MF119	The regional IPS loader uses this member in its resource object.
+offset.MF120	IPS area count	IPS resource	native	+0x68	+0x68	+0x68	MF120	The regional IPS loader uses this member in its resource object.
+offset.MF226	Native quest ID	quest v005	profile	+0xC0	+0xC0	+0xC0	MF226	After a valid v005 header, use the low half of this member word. The manager read can disagree in USA and EUR.
+offset.MF227	Native quest map	quest v005	profile	+0xC4	+0xC4	+0xC4	MF227	The low byte must agree with the requested stage for a position edit.
+offset.MF228	Terrain policy input word	quest manager	profile	+0xAD4C	+0xAD4C	+0xAD4C	MF228	The policy reads this address before checking the member. See QNF031 for the native code and QNF073 for the Western mismatch.
+offset.MF229	Quest member resource	quest manager	profile	+0xD480	+0xDC88	+0xDC88	MF229;MF230	Read the current quest manager first. The resource points to the backing member through its own +0x64 field.
+offset.MF231	Quest resource backing pointer	quest resource	profile	+0x64	+0x64	+0x64	MF231	The resource object must exist before the policy follows this pointer to check the member.
+offset.QF358	Temporary Guild Quest prefix	Q22 character owner	profile	+0xCA2E4	+0xCA2E8	+0xCA2E8	QF358;QF360	The three v1.2.8 Q22 adapters add this offset to the value returned by owner(). The stock prefix retains its original capacity.
+offset.QF359	Registered Guild Quest prefix	Q22 character owner	profile	+0xDD00	+0xDD04	+0xDD04	QF359;QF361	The three v1.2.8 Q22 adapters add this offset to the value returned by owner(). The stock prefix retains its original capacity.
+offset.QF362	Native quest identity	GuildQuestRecord	profile	+0x18	+0x18	+0x18	QF362	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF363	Native quest occupancy and level	GuildQuestRecord	profile	+0x129	+0x129	+0x129	QF363	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF364	Native quest rare flag	GuildQuestRecord	profile	+0x12A	+0x12A	+0x12A	QF364	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF365	Descriptor current count	GuildQuestDescriptor	profile	+0x08	+0x08	+0x08	QF365	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF366	Descriptor capacity	GuildQuestDescriptor	profile	+0x0C	+0x0C	+0x0C	QF366	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF367	Descriptor native selection mask 0	GuildQuestDescriptor	profile	+0x10	+0x10	+0x10	QF367	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF368	Descriptor native selection mask 1	GuildQuestDescriptor	profile	+0x14	+0x14	+0x14	QF368	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF369	Descriptor row-array pointer	GuildQuestDescriptor	profile	+0x18	+0x18	+0x18	QF369	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF370	Counter visible row count	GuildQuestCounterMenu	profile	+0x20	+0x20	+0x20	QF370	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF371	Counter native ID array	GuildQuestCounterMenu	profile	+0x22	+0x22	+0x22	QF371	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF372	Counter current page	GuildQuestCounterMenu	profile	+0x34	+0x34	+0x34	QF372	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF373	Counter number of pages	GuildQuestCounterMenu	profile	+0x36	+0x36	+0x36	QF373	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF374	Counter cache record pointers	GuildQuestCounterMenu	profile	+0x164	+0x164	+0x164	QF374	These members occur in the three archived Q22 layouts. The plugin can redirect the descriptor to a larger buffer.
+offset.QF375	Guild Quest journal magic	GuildQuestJournal	plugin	+0x00	+0x00	+0x00	QF375	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.
+offset.QF376	Guild Quest journal revision	GuildQuestJournal	plugin	+0x04	+0x04	+0x04	QF376	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.
+offset.QF377	Guild Quest shared header field	GuildQuestJournal	plugin	+0x08	+0x08	+0x08	QF377	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.
+offset.QF378	Guild Quest character identity payload	GuildQuestJournal	plugin	+0x0C	+0x0C	+0x0C	QF378	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.
+offset.QF379	Guild Quest journal hash	GuildQuestJournal	plugin	+0x24	+0x24	+0x24	QF379	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.
+offset.QF380	Guild Quest journal page state	GuildQuestJournal	plugin	+0x28	+0x28	+0x28	QF380	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.
+offset.QF381	Guild Quest temporary records	GuildQuestJournal	plugin	+0x30	+0x30	+0x30	QF381	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.
+offset.QF382	Guild Quest registered records	GuildQuestJournal	plugin	+0x76F0	+0x76F0	+0x76F0	QF382	Q22 uses this versioned journal on all three profiles. These are private plugin file offsets outside the native save.

@@ -1,0 +1,38 @@
+{
+  "eur": {
+    "dynamic": 67,
+    "held": 97,
+    "linear": 6,
+    "looping": 12,
+    "models": 8950,
+    "named_animation": 65,
+    "neither": 6875,
+    "plain": 1943,
+    "primary": 2010,
+    "updates": 16407
+  },
+  "jpn": {
+    "dynamic": 35,
+    "held": 33,
+    "linear": 6,
+    "looping": 12,
+    "models": 6430,
+    "named_animation": 17,
+    "neither": 4935,
+    "plain": 1443,
+    "primary": 1478,
+    "updates": 12143
+  },
+  "usa": {
+    "dynamic": 67,
+    "held": 97,
+    "linear": 6,
+    "looping": 12,
+    "models": 8950,
+    "named_animation": 65,
+    "neither": 6875,
+    "plain": 1943,
+    "primary": 2010,
+    "updates": 16407
+  }
+}

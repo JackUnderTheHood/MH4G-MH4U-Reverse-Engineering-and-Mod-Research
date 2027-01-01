@@ -1,0 +1,20 @@
+{
+  "dispatch": 3380,
+  "jumps": 15762,
+  "register": 12396,
+  "transfers": {
+    "changed target": 7,
+    "condition": 2,
+    "extra": 1824,
+    "indirect": 22,
+    "no path": 131,
+    "other half": 21,
+    "other mode": 15,
+    "outside": 323,
+    "recovered": 27,
+    "table pattern": 18,
+    "target overlap": 4,
+    "unchanged call": 197293,
+    "unchanged condition": 17313
+  }
+}

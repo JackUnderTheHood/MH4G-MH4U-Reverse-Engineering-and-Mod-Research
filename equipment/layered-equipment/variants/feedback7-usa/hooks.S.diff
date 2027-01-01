@@ -1,0 +1,18 @@
+--- meadow-usa/source/hooks.S
++++ feedback7-usa/source/hooks.S
+@@ -171,6 +171,7 @@
+ .if \weapon
+     mov r5, lr, lsr #16
+     cmp r5, #0x2d
++    cmpne r5, #0x30          @ exact audio callers checked in C++
+     cmpne r5, #0x65
+     cmpne r5, #0x66
+     beq .Lcheck\@
+@@ -203,6 +204,7 @@
+     save_frame
+     mov r0, r1
+     mov r1, lr
++    mov r2, r6
+     bl TransmogWeaponModel
+     cmp r0, #0
+     beq 1f

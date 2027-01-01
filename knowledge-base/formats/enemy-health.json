@@ -1,0 +1,53 @@
+{
+  "eur": {
+    "absent": 34,
+    "disabled_byte": 42,
+    "first_equal_rejected": 159,
+    "gate_calls": 2154,
+    "initial_-1": 9,
+    "initial_100": 5,
+    "initial_150": 62,
+    "relocations": 660,
+    "second_equal_rejected": 177,
+    "sentinel_controls": 42,
+    "status_0": 102,
+    "status_1": 103,
+    "status_2": 101,
+    "status_3": 98,
+    "status_4": 68
+  },
+  "jpn": {
+    "absent": 34,
+    "disabled_byte": 42,
+    "first_equal_rejected": 159,
+    "gate_calls": 2154,
+    "initial_-1": 9,
+    "initial_100": 5,
+    "initial_150": 62,
+    "relocations": 660,
+    "second_equal_rejected": 177,
+    "sentinel_controls": 42,
+    "status_0": 102,
+    "status_1": 103,
+    "status_2": 101,
+    "status_3": 98,
+    "status_4": 68
+  },
+  "usa": {
+    "absent": 34,
+    "disabled_byte": 42,
+    "first_equal_rejected": 159,
+    "gate_calls": 2154,
+    "initial_-1": 9,
+    "initial_100": 5,
+    "initial_150": 62,
+    "relocations": 660,
+    "second_equal_rejected": 177,
+    "sentinel_controls": 42,
+    "status_0": 102,
+    "status_1": 103,
+    "status_2": 101,
+    "status_3": 98,
+    "status_4": 68
+  }
+}

@@ -1,0 +1,63 @@
+--- meadow-jpn/source/q10_combination_success.inc
++++ meadow-usa/source/q10_combination_success.inc
+@@ -6,9 +6,9 @@
+ using Frame = SharedAdapter::ReplayFrame;
+ static_assert(sizeof(Frame) == 68, "original SP follows the replay frame");
+ 
+-constexpr u32 displayReturn = 0x0057fbd4;
+-constexpr u32 rateReturn = 0x0062af94;
+-constexpr u32 recipeBase = 0x00f0bee2;
++constexpr u32 displayReturn = 0x00593884;
++constexpr u32 rateReturn = 0x006419cc;
++constexpr u32 recipeBase = 0x00f2bcd2;
+ Hook displayHook, rateHook;
+ std::atomic<bool> successEnabled{false};
+ 
+@@ -32,7 +32,7 @@
+     const auto* stack = reinterpret_cast<volatile const u32*>(frame + 1);
+     const u32 caller = stack[0x34 / 4];
+     const u32 mode = frame->r[7];
+-    const bool knownSource = (mode == 0 && caller == 0x005d7648) || (mode == 1 && caller == 0x005d7674);
++    const bool knownSource = (mode == 0 && caller == 0x005ee528) || (mode == 1 && caller == 0x005ee554);
+     frame->r[7] = RateForConsumer(frame->r[0], frame->r[5], knownSource);
+     frame->next = rateReturn + 4;
+ }
+@@ -43,22 +43,22 @@
+ namespace {
+ bool AttachRateHooks() {
+     const u32 sites[][2] = {
+-        {0x0057fac8, 0xe92d4fff}, {0x0057facc, 0xe24dd01c}, {0x0057fae0, 0xe5d4800e},
+-        {0x0057fafc, 0xe58d0000}, {0x0057fbd0, 0xeb02aded},
+-        {0x005d7644, 0xeb014e3c}, {0x005d7670, 0xeb014e31},
+-        {0x0062af3c, 0xe92d4fff}, {0x0062af40, 0xe24dd004}, {0x0062af48, 0xe1a0a001},
+-        {0x0062af54, 0xe59d100c}, {0x0062af74, 0xe1a0000a},
+-        {0x0062af68, 0xe1b05000}, {0x0062af78, 0xe8920082}, {0x0062af88, 0x0a000002},
+-        {0x0062af8c, 0xe1a01007}, {0x0062af90, 0xeb000154}, {0x0062afbc, 0x03a07064},
+-        {0x0062b030, 0xe3a07064}, {0x0062b040, 0xebf20bb6}, {0x0062b058, 0xe0800101},
+-        {0x0062b05c, 0xe1500007}, {0x0062b060, 0xa3a00000},
+-        {0x0062b064, 0xa3e07000}, {0x0062b068, 0xaa00000e},
+-        {0x0062b118, 0xe59d0010}, {0x0062b17c, 0xeb14ac08}, {0x0062b18c, 0xeb14ac04},
+-        {0x0062b1b8, 0xeb175765}, {0x0062b1d0, 0xeb17575f}, {0x0062b220, 0xeb1755eb},
+-        {0x0062b23c, 0xeb1766eb}, {0x0062b274, 0xeb1755d6}, {0x0062b290, 0xeb1766d6},
+-        {0x0062b388, recipeBase}, {0x0062b4e8, 0xe92d5ff0},
+-        {0x0062b38c, 0xe92d4010}, {0x0062b3ac, 0xea00004d},
+-        {0x0062b664, 0xe8bd9ff0}, {0x0062b7f0, 0xe8bd9ff0},
++        {0x00593778, 0xe92d4fff}, {0x0059377c, 0xe24dd01c}, {0x00593790, 0xe5d4800e},
++        {0x005937ac, 0xe58d0000}, {0x00593880, 0xeb02b94f},
++        {0x005ee524, 0xeb014d12}, {0x005ee550, 0xeb014d07},
++        {0x00641974, 0xe92d4fff}, {0x00641978, 0xe24dd004}, {0x00641980, 0xe1a0a001},
++        {0x0064198c, 0xe59d100c}, {0x006419ac, 0xe1a0000a},
++        {0x006419a0, 0xe1b05000}, {0x006419b0, 0xe8920082}, {0x006419c0, 0x0a000002},
++        {0x006419c4, 0xe1a01007}, {0x006419c8, 0xeb000154}, {0x006419f4, 0x03a07064},
++        {0x00641a68, 0xe3a07064}, {0x00641a78, 0xebf1cefb}, {0x00641a90, 0xe0800101},
++        {0x00641a94, 0xe1500007}, {0x00641a98, 0xa3a00000},
++        {0x00641a9c, 0xa3e07000}, {0x00641aa0, 0xaa00000e},
++        {0x00641b50, 0xe59d0010}, {0x00641bb4, 0xeb14ae32}, {0x00641bc4, 0xeb14ae2e},
++        {0x00641bf0, 0xeb1767ce}, {0x00641c08, 0xeb1767c8}, {0x00641c58, 0xeb176654},
++        {0x00641c74, 0xeb1777e9}, {0x00641cac, 0xeb17663f}, {0x00641cc8, 0xeb1777d4},
++        {0x00641dc0, recipeBase}, {0x00641f20, 0xe92d5ff0},
++        {0x00641dc4, 0xe92d4010}, {0x00641de4, 0xea00004d},
++        {0x0064209c, 0xe8bd9ff0}, {0x00642228, 0xe8bd9ff0},
+     };
+     for (const auto& site : sites)
+         if (!SharedAdapter::NativeWord(site[0], site[1]))

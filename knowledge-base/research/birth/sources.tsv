@@ -1,0 +1,8 @@
+id	project	label	sha256
+BIS001	stock	JPN monster initialization, placement, references and model changes	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+BIS002	stock	USA monster initialization, placement, references and model changes	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+BIS003	stock	EUR monster initialization, placement, references and model changes	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+BIS004	research	Activation, gauge, remap and lifetime controls	4bc42961d92122bfac708fa8b58b6098b47efa4b472b7b85e2b4ef681ddce6f5
+BIS005	research	Shared bounded entry, stack and memory controls	38c9fed482d3beeefe9429584f8de478b3bf2b8db336be90075fca7099bb2777
+BIS006	research	Initial monster initialization, quantity and timer contracts	d14c000d1e8a3eb93ee1f5f1e864a3628bf9680fb6039c91fca67a67aecb1dc8
+BIS007	research	Initial reference-count and resource lifetime findings	48edc33133399f527ba1ac274059c31c2fe49771877eb6ed60d832d0e6f2bb85

@@ -1,0 +1,131 @@
+--- meadow-usa/source/valor_shield_saw.inc
++++ meadow-eur/source/valor_shield_saw.inc
+@@ -23,10 +23,10 @@
+ u32 EmitSawImpact(const Actor& actor, u32 record, u32 variant, const char* path) {
+     const u32 player = actor.player, manager = Field(0x010572a4);
+     if (!Heap(manager) || !Heap(Field(player + 0x224)) || !Heap(Field(player + 0x228))) return 0;
+-    const u32 joint = Native<0x00b0545c, u32>(player, 1u);
++    const u32 joint = Native<0x00b054ac, u32>(player, 1u);
+     if (!Heap(joint)) return 0;
+     ParticleRequest request{};
+-    Native<0x00c0ca40>(&request);
++    Native<0x00c0ca90>(&request);
+     request.flags = 0x100;
+     request.variant = variant;
+     float d[3];
+@@ -46,8 +46,8 @@
+     float radius;
+     asm("vsqrt.f32 %0, %1" : "=t"(radius) : "t"(radius2));
+     constexpr float rad = 6.2831853071795864769f / 65536.f;
+-    const float angles[] = {Native<0x00568c64, u32>(-d[1], radius) * rad,
+-                            Native<0x00568c64, u32>(d[0], d[2]) * rad, 0.f};
++    const float angles[] = {Native<0x00568c8c, u32>(-d[1], radius) * rad,
++                            Native<0x00568c8c, u32>(d[0], d[2]) * rad, 0.f};
+     __builtin_memcpy(request.transformEnd + 4, angles, sizeof(angles));
+     return SubmitPrivateValorEffect(manager, request, path, true);
+ }
+@@ -59,7 +59,7 @@
+     // At BED3B8 the BED388 frame owns 40 bytes. BEE570 saved r4-r6
+     // and lr immediately below BD98F4's stack-local world request.
+     // No other caller, category or request shape may reach the attack record.
+-    if (u32(frame + 1) + 56 != request || Field(request - 4) != 0x00bf3b9c ||
++    if (u32(frame + 1) + 56 != request || Field(request - 4) != 0x00bf3bec ||
+         Field<u16>(request + 6) != 1 || Field<u16>(request + 8) != 62) return;
+     auto& bits = Field(request + 0x10);
+     const u32 variant = bits & 0xc000u;
+@@ -89,7 +89,7 @@
+     // The unmodified r5 still selects stock sound. Preserve all other visual
+     // bits, including the effect owner returned for mixed elemental contacts.
+     bits &= ~variant;
+-    if (!bits) frame->next = 0x00c07498;
++    if (!bits) frame->next = 0x00c074e8;
+ }
+ 
+ // MHXX A0A55C adds both high bits for HDP 56. PEL 1/3/5 share this
+@@ -154,16 +154,16 @@
+     if (saw.table == next && CommandTable(actor) == next) return;
+     if (saw.table && CommandTable(actor) == saw.table)
+         SwitchGroundCommands(actor, saw.table, next);
+-    else Native<0x00b6afcc>(actor.player, next, 0u);
++    else Native<0x00b6b01c>(actor.player, next, 0u);
+     saw.table = next;
+ }
+ 
+ void EndSaw() {
+     const auto actor = Blade(artPlayback.actor.player);
+     if (SameTransition(actor, artPlayback.actor) && (Field(actor.body + 0x370) & 0xffffff00u) == artCarrier) {
+-        if (saw.guard) Native<0x00b1abc8>(actor.player, stepGuard);
++        if (saw.guard) Native<0x00b1ac18>(actor.player, stepGuard);
+         if (saw.issued) ClearSwing(actor);
+-        if (saw.table && CommandTable(actor) == saw.table) Native<0x00b6afcc>(actor.player, 0u, 0u);
++        if (saw.table && CommandTable(actor) == saw.table) Native<0x00b6b01c>(actor.player, 0u, 0u);
+     }
+     for (auto& cue : saw.lights) StopSheatheCue(cue);
+     saw = {};
+@@ -178,10 +178,10 @@
+     const bool guard = now >= 90.f && now < 160.f;
+     if (guard != saw.guard) {
+         if (guard) {
+-            Native<0x00b6d440>(player, stepGuard);
++            Native<0x00b6d490>(player, stepGuard);
+             ChargeBladeGp::ObserveSharedWindow({player, actor.weapon, Field(actor.body + 0x370)});
+         }
+-        else Native<0x00b1abc8>(player, stepGuard);
++        else Native<0x00b1ac18>(player, stepGuard);
+         saw.guard = guard;
+     }
+     if (saw.issued < 6 && now >= float(94 + saw.issued * 10)) {
+@@ -189,11 +189,11 @@
+         do { ++saw.issued; } while (saw.issued < 6 && now >= float(94 + saw.issued * 10));
+         if (now < 154.f) {
+              saw.contacts = saw.affinities = 0;
+-             Native<0x00b6d09c>(player, actor.weapon + hitSlot, sawProfile, 0u, sawShapes, 7u);
++             Native<0x00b6d0ec>(player, actor.weapon + hitSlot, sawProfile, 0u, sawShapes, 7u);
+          }
+     }
+     if (now >= 180.f && !saw.reload) {
+-        const u32 level = Native<0x00b437b0, u32>(player);
++        const u32 level = Native<0x00b43800, u32>(player);
+         const bool capacity = Field<u8>(actor.weapon + 0x515) > 5;
+         saw.red = level > 1;
+         saw.reload = level < 1 ? 1 : level == 1 ? (capacity ? 5 : 3) : (capacity ? 10 : 5);
+@@ -201,7 +201,7 @@
+     }
+     if (!saw.loaded && now >= 216.f && saw.reload > 1) {
+         saw.loaded = true;
+-        Native<0x00b34514>(player, -100);
++        Native<0x00b34564>(player, -100);
+         const u32 capacity = Field<u8>(actor.weapon + 0x515);
+         auto& count = Field<u8>(actor.weapon + 0x514);
+         const u32 total = count + saw.reload;
+@@ -229,7 +229,7 @@
+     const u32 parent = gear ? actor.body + shieldModel : actor.player;
+     if (gear && (Field(parent) != weaponModelVtable || !Heap(Field(parent + 0xf0)))) return;
+     ParticleRequest request{};
+-    Native<0x00c0cf3c>(&request);
++    Native<0x00c0cf8c>(&request);
+     // Shell 22 takes the authored group motion. BF165C bit 1 keeps the
+     // parent live without forcing the centre model to resample on fractional ticks.
+     request.flags = slot == 2 ? 2u : 1u;
+@@ -257,10 +257,10 @@
+ void SawLoadFlash(u32 player) {
+     const u32 manager = Field(0x010572a4);
+     if (!Heap(manager) || !Heap(Field(player + 0x224)) || !Heap(Field(player + 0x228))) return;
+-    const u32 bone = Native<0x00d028a0, u32>(player, 8u);
++    const u32 bone = Native<0x00d028f0, u32>(player, 8u);
+     if (!Heap(bone)) return;
+     ParticleRequest request{};
+-    Native<0x00c0ca40>(&request);
++    Native<0x00c0ca90>(&request);
+     request.flags = 0x100;
+     request.variant = saw.reload <= 1 ? 0x404u : saw.red ? 0x100402u : 0x100401u;
+     const auto m = reinterpret_cast<const float*>(bone);
+@@ -316,7 +316,7 @@
+                 // Shell 25 stops spawning at 164. Its last arc still follows the
+                 // shield. C2CF0C(0) would freeze its group in the previous pose.
+                 if (!cue.fading && OwnsSheatheCue(cue)) {
+-                    Native<0x00b00114>(cue.effect);
++                    Native<0x00b00164>(cue.effect);
+                     cue.fading = true;
+                 }
+             } else FadeArtLight(cue);

@@ -1,0 +1,20 @@
+--- p7-jpn/source/native123/window_d2.inc
++++ p7-usa/source/native123/window_d2.inc
+@@ -63,7 +63,7 @@
+ struct UpperWindow : PeerWindow {
+     D1::Pass& pass;
+     explicit UpperWindow(D1::Pass& p)
+-        :PeerWindow{Word(Context+0x10),Word(Context+0x9c),Word(Context+0xa0),Word(0x01037c38),0},pass(p) {
++        :PeerWindow{Word(Context+0x10),Word(Context+0x9c),Word(Context+0xa0),Word(0x010572cc),0},pass(p) {
+         clock=poseDriver && driver==poseDriver ? Word(driver+0x6b90) : ~0u;
+     }
+     ~UpperWindow() {
+@@ -82,7 +82,7 @@
+         return true;
+     }
+     bool Stable(u32 start,u32 end,u32 table,u32 count) {
+-        if (Word(0x01037c38)!=driver || Word(driver+0x6b90)!=clock ||
++        if (Word(0x010572cc)!=driver || Word(driver+0x6b90)!=clock ||
+             Word(Context+0x10)!=flags || Word(Context+0x9c)!=selected ||
+             Word(Context+0xa0)!=active || Word(selected+52) ||
+             *reinterpret_cast<const volatile u8*>(selected+0x3d)) return Reject(17);

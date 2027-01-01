@@ -1,0 +1,35 @@
+{
+  "revision": "0.12.2",
+  "replace": [
+    "docs/Guide.md",
+    "src/Archive.cs",
+    "src/AreaFit.cs",
+    "src/AreaLayers.cs",
+    "src/AreaOverlay.cs",
+    "src/AreaPlan.cs",
+    "src/Areas.xaml",
+    "src/AssemblyInfo.cs",
+    "src/BridgeDeck.cs",
+    "src/BridgeProfile.cs",
+    "src/DuneLayers.cs",
+    "src/FieldDetail.cs",
+    "src/FieldLocations.cs",
+    "src/FieldOutput.cs",
+    "src/FieldPanel.cs",
+    "src/FieldPreview.cs",
+    "src/FieldProject.cs",
+    "src/Fields.xaml",
+    "src/FlightExport.cs",
+    "src/LevelCrossing.cs",
+    "src/LevelDesign.cs",
+    "src/Seaway.xaml",
+    "src/SeawayOverlay.cs",
+    "src/TerraceDesign.cs",
+    "src/TerraceEntrances.cs",
+    "src/TerraceValleys.cs"
+  ],
+  "omit": [
+    "src/SteppeFord.cs",
+    "src/SteppeFordSbc.cs"
+  ]
+}

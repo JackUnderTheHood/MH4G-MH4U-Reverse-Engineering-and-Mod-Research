@@ -1,0 +1,11 @@
+packet	queue_id	native_id	address	end	rows	evidence_id	saved_digest	table_digest	review
+candidate_001	mh4.fn.unknown.structural_high_fan_in_001	J12-00173	0x001076CC	0x001076E4	7	EV-PHASE4-CAND-001	matches	matches	XF075
+candidate_002	mh4.fn.unknown.structural_high_fan_in_004	J12-00316	0x0010C064	0x0010C098	14	EV-PHASE4-CAND-002	matches	absent	XF075
+candidate_003	mh4.fn.unknown.structural_high_fan_in_005	J12-04497	0x003003B4	0x003003B4	1	EV-PHASE4-CAND-003	matches	absent	XF075
+candidate_004	mh4.fn.unknown.structural_high_fan_in_008	J12-21153	0x00BC8848	0x00BC8878	13	EV-PHASE4-CAND-004	matches	absent	XF075
+candidate_005	mh4.fn.unknown.structural_high_fan_in_009	J12-19220	0x00AEEBC0	0x00AEEBC0	1	EV-PHASE4-CAND-005	matches	matches	XF075
+candidate_006	mh4.fn.unknown.structural_high_fan_in_010	J12-00318	0x0010C0C8	0x0010C0E4	8	EV-PHASE4-CAND-006	matches	absent	XF075
+candidate_007	mh4.fn.unknown.structural_high_fan_in_002	J12-18947	0x00ACFA2C	0x00ACFAE4	47	EV-PHASE4-CAND-007	matches	absent	XF075
+candidate_008	mh4.fn.unknown.structural_high_fan_in_003	J12-18921	0x00ACE240	0x00ACE370	77	EV-PHASE4-CAND-008	matches	absent	XF075
+candidate_009	mh4.fn.unknown.structural_high_fan_in_006	J12-15862	0x00900014	0x00900224	133	EV-PHASE4-CAND-009	matches	matches	XF075
+candidate_010	mh4.fn.unknown.structural_high_fan_in_007	J12-11470	0x005A3A38	0x005A3B50	71	EV-PHASE4-CAND-010	different	matches	XF074

@@ -1,0 +1,40 @@
+{
+  "accesses": 9080,
+  "categories": {
+    "bound": 240,
+    "claim": 4725,
+    "collision": 613,
+    "context": 386,
+    "contract": 95,
+    "rejected": 7,
+    "write": 33
+  },
+  "claims": 4725,
+  "confirmed": 4606,
+  "confirmed_masks": 469,
+  "confirmed_offsets": 4595,
+  "confirmed_region_rows": 3824,
+  "confirmed_sized": 4584,
+  "confirmed_with_native": 3685,
+  "grades": {
+    "A": 4606,
+    "B": 81,
+    "C": 25,
+    "U": 13
+  },
+  "link_pages": [
+    "fields/registry/links.tsv",
+    "fields/registry/links-02.tsv",
+    "fields/registry/links-03.tsv"
+  ],
+  "link_types": {
+    "access": 47,
+    "format context": 866,
+    "listed reader": 36,
+    "listed writer": 29,
+    "read": 14974,
+    "write": 11000
+  },
+  "links": 26952,
+  "structures": 1422
+}

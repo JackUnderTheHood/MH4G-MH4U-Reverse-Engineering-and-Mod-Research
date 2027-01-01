@@ -1,0 +1,9 @@
+source_line	ev_id	environment	status	verified_scope	limits	evidence_id	confidence
+2	EV419	user_field_capture	completed_selection_stage_capture	D/token/variant,registry,A/T and bounded format roots/resources	no_target_Q_or_consumer_continuity	EV-KB-HUD-EV419-FMT-CAPTURE-041	B/U
+3	EV420	offline_ARM_fixture	completed_isolated_BDC050_mechanism	34_words_reserved,32_words_stored,repeat_cache_silence	L/output/stack/roots_relocated;no_GPU_or_lifetime	EV-KB-HUD-EV420-FMT-MECHANISM-042	B
+4	EV421	user_field_observation	non_target_producer_hit	V_reuse_and_non_target_tuple	must_not_merge_with_EV419_target	EV-KB-HUD-EV421-NONTARGET-043	B
+5	EV422	static_plus_user_observation	selection_timing_corrected	AD1914_BL_5CC304_returns_AD1918;AD1B60_after_return	no_full_invocation_or_lifetime_proof	EV-KB-HUD-EV422-TIMING-CORRECTION-044	A/B
+6	EV423	user_target_producer_snapshot	target_F_Q_V_A_T_pair	Q_dep_slot12_to_A_to_T;producer_fields_match	no_consumer_or_lifetime_proof	EV-KB-HUD-EV423-PRODUCER-045	B
+7	EV424	offline_plus_user_packet_boundary	packet_and_entry_boundary	complete_packet_bytes;pending_final_entry_word	no_downstream_consumer_proof	EV-KB-HUD-EV424-PACKET-046	B/U
+8	EV425	offline_decoder_fixture	fixture_entry_dispatch	30000000_bits24_27_select_case0_BE0ACC	consumer_input_supplied_by_fixture	EV-KB-HUD-EV425-DISPATCH-047	B/U
+9	EV426	user_native_publication_observation	native_published_hierarchy	M6BB4_M6BB8_and_target_matching_child_packet_prefix	no_B_route_join_or_consumer_hit	EV-KB-HUD-EV426-PUBLICATION-048	B/U

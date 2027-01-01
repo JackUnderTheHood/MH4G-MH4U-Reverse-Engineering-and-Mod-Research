@@ -1,0 +1,80 @@
+--- modernized-jpn/source/hunter_edit.hpp
++++ feedback7-jpn/source/hunter_edit.hpp
+@@ -21,6 +21,41 @@
+ };
+ Request request{};
+ 
++// Preserve the full original key for the ownership check. The native
++// keyboard uses a potentially unaligned UTF-16 buffer at editor + 0x4f.
++static void ApplyName(Byte* character,Byte* block,const Byte* raw,unsigned newSex) {
++    Byte clean[nameSize]={};
++    bool visible=false;
++    for (unsigned i=0; i<nameSize; i+=2) {
++        const unsigned u=raw[i] | (unsigned(raw[i+1])<<8);
++        if (!u) break;
++        if (u<0x20 || (u>=0x7f && u<=0x9f) || (u>=0xd800 && u<=0xdfff) || u>=0xfffe) return;
++        visible |= u!=0x20 && u!=0x3000 && u!=0xa0 && u!=0x200b && u!=0xfeff;
++        clean[i]=raw[i];
++        clean[i+1]=raw[i+1];
++    }
++    if (!visible) return;
++    bool different=false;
++    for (unsigned i=0;i<nameSize;i+=2) {
++        if (clean[i]!=block[i] || clean[i+1]!=block[i+1]) { different=true; break; }
++        if (!(clean[i]|clean[i+1])) break;
++    }
++    if (!different) return;
++    // Resolve the existing bank against the pre-edit identity only. The
++    // regular restore path will publish and verify a nonempty bank.
++    auto* p=Wardrobe::Current(character);
++    if (!p) return;
++    __builtin_memcpy(block,clean,nameSize);
++    __builtin_memcpy(p->data.name,clean,nameSize);
++    p->data.sex=newSex;
++    for (const auto& item:p->data.items) if (item.donor) {
++        p->renamed=true;
++        p->verified=false;
++        break;
++    }
++}
++
++
+ bool MatchesHunter(Byte* block, unsigned slot) {
+     return block && slot < 3 && slot == request.slot && request.sex == block[0x18] &&
+            Wardrobe::Equal(block, request.name, nameSize);
+@@ -144,6 +179,10 @@
+ extern "C" bool HunterEditPreview(Byte* editor, Word caller) {
+     using namespace HunterEdit;
+     if (request.phase != Phase::Editing || caller != 0x00b64f34 || !editor) return false;
++    if (!request.editor) {
++        __builtin_memcpy(editor+0x4f,request.name,nameSize);
++        editor[0x67]=editor[0x68]=0;
++    }
+     request.editor = editor;
+     editor[0xae5] = 0;
+     return true;
+@@ -170,6 +209,7 @@
+     if (!MatchesHunter(block, request.slot) || (block[0xcaf3] & 0x80) ||
+         CheckEquipment(block) != Status::Ready) return true;
+     const unsigned sex = params[0x34];
++    ApplyName(character,block,editor+0x4f,sex);
+     Project(block, params);
+     if (sex != request.sex) {
+         for (unsigned i = 0; i < Wardrobe::maxItems; ++i) Convert(Item(block, i), sex);
+@@ -178,3 +218,16 @@
+     UpdateCard(character + 0x85a5c + request.slot * 0x1200, block);
+     return true;
+ }
++
++// Only the two hunter name selections in an owned re-edit can bypass
++// the transfer-only name lock. Palico, original transfers and the final
++// transfer validation still use the native checks.
++extern "C" bool HunterAllowName(Byte* editor) {
++    using namespace HunterEdit;
++    auto* h=request.holder;
++    return request.phase==Phase::Editing && Wardrobe::Enabled() && h &&
++        editor && request.editor==editor && request.slot<3 &&
++        At<Word>(h,selectedSlot)==request.slot &&
++        !h[firstSummaryFlag+24*request.slot] &&
++        MatchesHunter(h+0x30+request.slot*saveSize,request.slot);
++}

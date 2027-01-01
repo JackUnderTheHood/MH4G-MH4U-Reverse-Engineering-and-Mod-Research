@@ -1,0 +1,45 @@
+[hidden]{display:none!important}
+.modes{display:flex;gap:3px 5px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid #becfc5}
+.modes button{padding:8px 14px 11px;border:none;border-radius:6px 6px 0 0;font-weight:600;font-size:15px;color:#3a5852;background:transparent}
+.modes button[aria-pressed=true]{background:var(--ink);color:white}
+.modes button:hover:not([aria-pressed=true]){background:#e0ebe4}
+.ask{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+#lookup{flex:4 1 275px;border:1px solid #bfcfc8;border-radius:7px;padding:0 14px;height:45px}
+.ask select{max-width:100%;flex:1 0 138px;min-width:0}
+#explore .info{flex-wrap:wrap;gap:4px 10px}
+.explorer-grid{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:16px;align-items:start}
+#matches>button{display:block;text-align:left;padding:11px 16px;width:100%;border:0;border-bottom:1px solid #e2eae4;border-radius:0;overflow-wrap:anywhere}
+#matches>button[aria-current=true]{background:#e5f2ec;box-shadow:inset 4px 0 var(--teal);color:#004537}
+#matches .meta{font:12px/1.45 var(--mono);color:#53706a;margin-bottom:2px}
+#matches .heading{font-weight:600;line-height:1.35}
+#matches button:hover{background:#f5f9f6}
+#range{margin-right:auto;font-size:13px}
+#card{background:white;border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2vw,30px);min-width:0;overflow-wrap:anywhere}
+#card:focus:not(:focus-visible){outline:none}
+#card h2{font:27px/1.17 Georgia,serif;letter-spacing:-.35px}
+#card h3{margin:15px 0 4px;color:#146553}
+#card p{max-width:87ch}
+#card .lede{font-size:16px;font-weight:550;color:#173d37}
+#card .boundary{margin:14px 0 6px;padding:11px 14px;background:#faf5e8;border-left:3px solid #b89958;color:#684e1a}
+#card .tokens{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+#card .tokens button,#card .tokens span{font:13px/1.35 var(--mono);text-align:left;padding:5px 7px;max-width:100%;overflow-wrap:anywhere}
+#card .tokens button{color:#075f50;background:#f4f9f6;border-color:#c7ddd1}
+#card .tokens button:hover,#card button.link:hover{text-decoration:underline}
+#card .tokens span{background:#eef2f0;border-radius:6px}
+#card .detail-line button.link{border:0;background:none;padding:0;color:var(--teal);font-weight:650;text-align:left;overflow-wrap:anywhere}
+#card details{padding:10px 13px}
+#card .detail-line{font-size:14px;margin-top:7px;border-top:1px solid #e5ece7;padding-top:7px;line-height:1.5}
+#card .detail-line span{white-space:pre-wrap}
+#card .detail-line button{max-width:100%;margin-right:5px}
+#card .command{margin-top:16px;background:#e7f2ed;color:#155543;font-size:13px}
+#matches .note{padding:24px}
+@media(max-width:820px){
+ .modes{gap:4px}
+ .modes button{padding:7px 10px;font-size:14px;border-radius:5px}
+ .explorer-grid{grid-template-columns:minmax(0,1fr)}
+ #matches{max-height:40vh;overflow:auto}
+ #lookup{min-width:100%}
+ .ask select{padding:0 6px}
+ #card h2{font-size:24px}
+ #explore .page{padding:9px}
+}

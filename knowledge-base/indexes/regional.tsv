@@ -1,0 +1,14 @@
+id	topic	grade	target_id	jpn_v12_alias	usa_v11_alias	eur_v11_alias	evidence_ids
+map.body.helper	rendering	A	mh4.fn.presentation.body_resource_helper	0x00B2ECA4	0x00B45F84	0x00B45FD4	EV-BODY-STATIC-001;EV-PORT-EUR-002;EV-PORT-USA-002
+map.cb.charge_init	charge-blade	A	mh4.fn.weapon.cb.double_charge_slash_gp_hook	0x00B05488	0x00B1C6A0	0x00B1C6F0	EV-BUILD-EUR-001;EV-BUILD-JPN-001;EV-BUILD-USA-001;EV-CB-GP-005;EV-SOL-P0-CAVE-001
+map.cb.fast_contact	charge-blade	A	mh4.fn.weapon.cb.fast_morph_gp_hook	0x00B05538	0x00B1C750	0x00B1C7A0	EV-BUILD-EUR-001;EV-BUILD-JPN-001;EV-BUILD-USA-001;EV-CB-GP-003;EV-SOL-P0-CAVE-001
+map.cb.gp_window	charge-blade	A	mh4.fn.weapon.cb.fast_morph_gp_hook	0x00B56160	0x00B6D440	0x00B6D490	EV-BUILD-EUR-001;EV-BUILD-JPN-001;EV-BUILD-USA-001;EV-CB-GP-003;EV-SOL-P0-CAVE-001
+map.cb.shared_cave	charge-blade	A	mh4.fn.weapon.cb.shared_gp_cave	0x00DCDCE8	0x00DECCE8	0x00DECCE8	EV-BUILD-EUR-001;EV-BUILD-JPN-001;EV-BUILD-USA-001;EV-CB-GP-003;EV-SOL-P0-CAVE-001
+map.life.damage_accumulator	damage-resolution	A	mh4.fn.combat.damage_accumulate	0x00919598	0x0092FD6C	0x0092FDA4	EV-LIFE-DYN-001;EV-PORT-EUR-002;EV-PORT-USA-002;EV-SOL-P1-FINAL-001
+map.life.native_apply	honing-life	A	mh4.fn.honing.native_recovery_apply	0x00BD1C18	0x00BEBC40	0x00BEBC90	EV-LIFE-STATIC-001;EV-PORT-EUR-001;EV-PORT-USA-001
+map.life.native_entry	honing-life	A	mh4.fn.honing.native_life_eligibility	0x00BD1AF0	0x00BEBB18	0x00BEBB68	EV-LIFE-STATIC-002;EV-PORT-EUR-001;EV-PORT-USA-001
+map.life.update_hook	rendering	A	mh4.fn.presentation.life_custom_green	0x00B0134C	0x00B18564	0x00B185B4	EV-BUILD-JPN-001;EV-PORT-EUR-001;EV-PORT-USA-001
+map.presentation.timer_storage	rendering	A	mh4.field.presentation.timer	0x0106CFFC	0x00EC1FFC	0x00EC1FFC	EV-HW-EUR-001;EV-HW-USA-001;EV-LUMA-001
+map.source.type11	native-infrastructure	A	mh4.fn.weapon.gl.shell_submit	0x00E4D158	0x00E6D75C	0x00E6D75C	EV-GL-STATIC-001;EV-PORT-EUR-002;EV-PORT-USA-002
+map.source.type1c	charge-blade	A	mh4.fn.weapon.cb.phial_submit	0x00E4D8C8	0x00E6DECC	0x00E6DECC	EV-PORT-EUR-002;EV-PORT-USA-002
+map.source.type3	charge-blade	A	mh4.fn.weapon.cb.phial_submit	0x00E4CDD8	0x00E6D3DC	0x00E6D3DC	EV-PORT-EUR-002;EV-PORT-USA-002

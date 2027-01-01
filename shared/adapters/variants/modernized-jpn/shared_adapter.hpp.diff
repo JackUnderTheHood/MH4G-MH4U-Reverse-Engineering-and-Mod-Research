@@ -1,0 +1,11 @@
+--- meadow-jpn/source/shared_adapter.hpp
++++ modernized-jpn/source/shared_adapter.hpp
+@@ -32,8 +32,4 @@
+             == CTRPluginFramework::HookResult::Success);
+ }
+ 
+-bool PlayerClockMatches();
+-bool AttachPlayerClock();
+-bool EffectPathMatches();
+-bool AttachEffectPath(uint32_t callback);
+ }  // namespace SharedAdapter

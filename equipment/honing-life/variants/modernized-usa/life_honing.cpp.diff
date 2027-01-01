@@ -1,0 +1,11 @@
+--- meadow-usa/source/life_honing.cpp
++++ modernized-usa/source/life_honing.cpp
+@@ -32,7 +32,7 @@
+ bool Guest(u32 object) { return object >= 0x08000000 && object < 0x0fff8000 && !(object & 3); }
+ bool Local(u32 player) {
+     u32 root = 0;
+-    return Guest(player) && Process::Read32(0x0108bb8c, root) && root == player;
++    return Guest(player) && Process::Read32(0x0108260c, root) && root == player;
+ }
+ constexpr bool Whitelisted(u32 vtable, u8 type, u8 subtype) {
+     return (vtable == 0x00e6d3dc && type == 3 && (subtype == 0xed || subtype == 0xee))

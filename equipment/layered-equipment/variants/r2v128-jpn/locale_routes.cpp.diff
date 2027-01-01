@@ -1,0 +1,14 @@
+--- a/source/locale_routes.cpp
++++ b/source/locale_routes.cpp
+@@ -41,9 +41,9 @@
+ };
+ struct Kit { Resource lobby, quest; };
+ constexpr Kit kits[] = {
+-    {{"data\\tm5_lob_ja", "data/tm5_lob_ja.arc", 3006847, 0xec77b218},
++    {{"data\\tm5_lob_ja", "data/tm5_lob_ja.arc", 3006910, 0xec77b218},
+      {"data\\tm5_qst_ja", "data/tm5_qst_ja.arc", 824664, 0x33399b85}},
+-    {{"data\\tm5_lob_zh", "data/tm5_lob_zh.arc", 2997192, 0xec77b218},
++    {{"data\\tm5_lob_zh", "data/tm5_lob_zh.arc", 2997263, 0xec77b218},
+      {"data\\tm5_qst_zh", "data/tm5_qst_zh.arc", 822981, 0x33399b85}},
+ };
+ 

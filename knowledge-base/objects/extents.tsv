@@ -1,0 +1,241 @@
+id	domain	owner	bytes	authority	fields	scope
+size.equipment	native	EquipmentRecord	28	AF011	AF012;AF013;AF014;AF015;AF016;AF017;AF018;AF071;AF072;AF073;AF074;AF075;AF076;AF077;AF078	Use the equipment category first. Armor pigment and weapon flags can occupy overlapping bytes.
+size.preset	native	NativePreset	86	AF183;AF184	AF185;AF186	One stock equipment set. Forty rows start in the reviewed character block. Decoration data is only partly described.
+size.motion-layer	native	motion layer	304	GF145	GF146;GF147;GF148;GF149;GF155;MCF017;MCF018;MCF019;MCF020;MCF021;MCF022;MCF023;MCF024;MCF025;MCF026;MCF027;MCF028;MCF029;MCF030	First layer at actor +0x240. Three-region CPU controls check stride 0x130. Binding and clock loops have different entries.
+size.camera	native	camera slot	424	DF203	DF204;DF205;DF206	JPN has eight slots. The first slot begins at receiver +0x18. Use the slot base for the three flag offsets.
+size.packet	native	packet	32	TF062	TF070;TF071;TF072;TF073	JPN producer packet in the reviewed branch. Pointers belong to the current graphics context.
+size.glyph	native	glyph_record	80	TF140;TF143	TF147;TF148	JPN observed destination stride. Recheck the loaded stride before using these offsets in another path.
+size.gq-descriptor	native	GuildQuestDescriptor	28	QF351;QF352;QF365;QF369	QF365;QF366;QF367;QF368;QF369	Two seven-word stock descriptors share this layout. The extra Q22 mask words live elsewhere.
+size.gq-row	native	GuildQuestRecord	304	QF384	QF362;QF363;QF364	One native Guild Quest slot in the three title updates. The normalizer uses 302 bytes. Most member meanings are open.
+size.keyboard	interface	SwkbdState	1024	AF285	AF286;AF287	System software keyboard transport. Resolve the game's text destination separately.
+size.bank1	mod	MTG1	45048	AF208	AF209;AF210;AF211;AF212;AF213;AF214;AF215;AF224	One original wardrobe bank with 1500 item witnesses and a trailing check word.
+size.bank2	mod	MTG2	51048	AF216	AF217;AF218;AF219;AF220;AF221;AF222;AF223;AF225;AF226	One later wardrobe bank adds 1500 pigment words before the check word.
+size.witness	mod	WardrobeItem	30	AF215;AF223;AF224;AF225	AF227;AF228;EXF022;EXF024;EXF026;EXF027	The span between +0x2C and +0xAFF4 holds 1500 items. Each preserves a 28-byte witness and a donor halfword.
+size.looks	mod	VLS2	5164	AF229	AF230;AF231;AF232;AF233;AF234;AF235	One of two banks. Each holds forty looks plus separate native preset snapshots and appearance data.
+size.looks-header	mod	BookHeader	40	AF230	AF236;AF237;AF238;AF239;AF240	Header within one VLS2 bank. The checksum field is skipped during hashing.
+size.look	mod	Look	14	AF231;AF232;AF233	AF241;AF242;AF243	Forty entries occupy 560 bytes in each of the two contiguous VLS2 arrays.
+size.outfit	mod	OutfitExtra	80	AF234;AF235	AF244;AF245;AF246;AF247	Forty extensions occupy 3200 bytes between +0x48C and +0x110C.
+size.cro-arena	mod	CopiedArena	16384	DF222	DF223;DF224	Historical native CRO transport arena. Its array occupies 2048 bytes.
+size.cro-record	mod	CopiedRecord	64	DF222;DF227	DF225;DF226;DF227;DF228;DF229;DF230;DF231;DF232;DF233;DF234;DF235;DF236;DF237;DF238	One of 32 copied records. The transport includes tokens that expire with the session.
+size.switch	mod	QoLSwitchRecord	20	QF030	QF031;QF032;QF033;QF034;QF035	One of two alternating QoL records. Look up the bit meanings in the appropriate release.
+size.gq-bank	mod	GuildQuestJournal	39568	QF383;QF384	EXF002;EXF003;EXF004;EXF005;EXF006;EXF007;EXF008;QF375;QF376;QF377;QF378;QF379;QF380;QF381;QF382	One Q22 bank has 48 bytes before 130 records. EXF003 identifies +0x08 as the character slot.
+size.arc	resource	ARC entry	80	BF001;MF001	MF002;MF003;MF004;MF005;MF006	One archive directory entry after the 12-byte file header. Stored length and expanded length are separate.
+size.mod-header	resource	MOD header	128	MF008	MF009;MF010;MF011;MF012	Header of a reviewed E6 model. Check the version before following stream offsets.
+size.mod-draw	resource	MOD draw	48	MF010	MF013;MF014;MF015;MF016;MF017;MF018;MF019	Draw record in the E6 part table. Read the per-draw vertex stride separately.
+size.mod-bounds	resource	MOD bounds	144	MF023	MF023;MF024;MF025	Per-draw E6 bounds include sphere, box and additional vectors.
+size.sbc-header	resource	SBC header	72	MF028	MF029;MF030;MF031;MF032;MF033	Collision file header. Check section counts before computing array locations.
+size.sbc-part	resource	SBC part	72	MF028	MF034;MF035;MF036	Part ranges use local indices and a vertex base.
+size.sbc-link	resource	SBC link	10	MF031	MF038;MF039	Collision links have a different stride from faces and vertices.
+size.sbc-face	resource	SBC face	32	MF032	MF040;MF041;MF042	Face attributes and three vertex indices are relative to one collision face.
+size.emd	resource	EMD area entry	16	MF144	MF145;MF146	The area entry points to positions. The enclosing map directory has eight-byte entries.
+size.lfd	resource	GlyphRecord	20	DF166	DF167;DF168	One decimal glyph record in the two reviewed font files. A page number does not establish texture residency.
+size.transform	reference	compact-transform	304	RF076	RF090;RF091	MHXX 1.4 reference only. Four transforms use this stride. The generator stores a pointer to a selected record.
+size.particle	reference	particle-instance	320	RF086	RF096;RF097	MHXX 1.4 sampled particle slots. MH4G instance data uses a separate base and needs an independent size check.
+size.compact-equipment	native	WeaponDefinition24	24	LYF002	AF036;LYF012;LYF013;LYF014	Stride for the compact equipment definition branch. The rarity and sharpness members have separate consumers.
+size.armor-definition	native	ArmorDefinition	40	LYF003	AF037;AF038	Armor row selected by inventory kind and halfword index. Test both high bits of byte six for the relic path.
+size.sharpness-key	native	SharpnessLookup	6	LYF005;LYF006	LYF016;LYF017	Relic selector stride. The remaining halfword is outside the measured contract.
+size.sharpness-endpoints	native	SharpnessEndpoints	14	LYF005;QF192	LYF018	Seven signed comparisons on the consumer side. Validate the selected row before the first read.
+size.looks-old	mod	VLS1	1164	EXF028;LYF027;LYF028	LYF021;LYF022;LYF023;LYF024;LYF025;LYF026;LYF027;LYF028	Legacy look bank including the 40-byte header. Migrate only after validating identity and revision.
+size.vft-header	mod	VFT1 header	8	EXF030;LYF031;LYF032	LYF031;LYF032	Counted terrain table prefix. The remaining groups have different byte lengths.
+size.vft-record	mod	VFT1 record	28	EXF030;MF220	MF220;MF221;MF222;MF223;MF224	Fixed part before a variable number of VFT1 edit triples.
+size.vft-edit	mod	VFT1 edit	12	EXF030;MF225	LYF033;LYF034;LYF035	One complete typed edit, applied only after the whole selected record passes.
+size.file.arc.header	resource	file.ARC.header	12	FTF598;FTF601	FTF598;FTF599;FTF600;FTF601	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.sbc-ff.bvhc-header	resource	file.SBC-FF.BVHC-header	64	FTF623;FTF624	FTF623;FTF624	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.emd.map-row	resource	file.emd.map-row	8	FTF628	FTF628	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ipl.header	resource	file.IPL.header	36	FTF637;FTF640	FTF637;FTF638;FTF639;FTF640	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ipl.section	resource	file.IPL.section	12	FTF641;FTF643	FTF641;FTF642;FTF643	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ipl.directory-row	resource	file.IPL.directory-row	8	FTF644;FTF645	FTF644;FTF645	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ips.header	resource	file.IPS.header	52	FTF646;FTF654	FTF646;FTF647;FTF648;FTF649;FTF650;FTF651;FTF652;FTF653;FTF654	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ips.directory-row	resource	file.IPS.directory-row	8	FTF655;FTF656	FTF655;FTF656	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.sai.header	resource	file.SAI.header	12	FTF658;FTF659	FTF658;FTF659	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.scd.header	resource	file.SCD.header	40	FTF660;FTF662	FTF660;FTF661;FTF662	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lcm.header	resource	file.LCM.header	1032	FTF667;FTF669	FTF667;FTF668;FTF669	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.mrl.header	resource	file.MRL.header	28	FTF687;FTF692	FTF687;FTF688;FTF689;FTF690;FTF691;FTF692	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.mrl.texture	resource	file.MRL.texture	76	FTF693	FTF693	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.mrl.material	resource	file.MRL.material	60	FTF694;FTF696	FTF694;FTF695;FTF696	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.mfx.header	resource	file.MFX.header	40	FTF697;FTF704	FTF697;FTF698;FTF699;FTF700;FTF701;FTF702;FTF703;FTF704	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.tex.header	resource	file.TEX.header	16	FTF705;FTF710	FTF705;FTF706;FTF707;FTF708;FTF709;FTF710	Measured file section or fixed prefix. Check the revision and variable sections separately. The offset directory follows this fixed prefix.
+size.file.lmt.clip	resource	file.LMT.clip	56	FTF717;FTF722	FTF717;FTF718;FTF719;FTF720;FTF721;FTF722	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lmt.event-group	resource	file.LMT.event-group	72	FTF726;FTF727	FTF726;FTF727	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lmt.event-run	resource	file.LMT.event-run	8	FTF728	FTF728	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.efl.header	resource	file.EFL.header	48	FTF729;FTF733	FTF729;FTF730;FTF731;FTF732;FTF733	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ean.header	resource	file.EAN.header	16	FTF734;FTF736	FTF734;FTF735;FTF736	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ean.row	resource	file.EAN.row	32	FTF737;FTF738	FTF737;FTF738	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.mef.header	resource	file.MEF.header	12	FTF739;FTF740	FTF739;FTF740	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ccl.header	resource	file.CCL.header	16	FTF741;FTF742	FTF741;FTF742	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ctc.header	resource	file.CTC.header	60	FTF743;FTF745	FTF743;FTF744;FTF745	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lmd.header	resource	file.lmd.header	36	FTF746;FTF753	FTF746;FTF747;FTF748;FTF749;FTF750;FTF751;FTF752;FTF753	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lmd.descriptor	resource	file.lmd.descriptor	12	FTF754;FTF756	FTF754;FTF755;FTF756	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lfd.header	resource	file.lfd.header	40	FTF757;FTF760	FTF757;FTF758;FTF759;FTF760	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lyt.header	resource	file.lyt.header	48	FTF762;FTF772	FTF762;FTF763;FTF764;FTF765;FTF766;FTF767;FTF768;FTF769;FTF770;FTF771;FTF772	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.lanl.header	resource	file.lanl.header	12	FTF776;FTF777	FTF776;FTF777	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.sksg.header	resource	file.sksg.header	16	FTF778;FTF780	FTF778;FTF779;FTF780	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.skst.header	resource	file.skst.header	16	FTF781;FTF783	FTF781;FTF782;FTF783	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.skmt.header	resource	file.skmt.header	20	FTF784;FTF787	FTF784;FTF785;FTF786;FTF787	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.skmt.group	resource	file.skmt.group	20	FTF788;FTF792	FTF788;FTF789;FTF790;FTF791;FTF792	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.gmd.header	resource	file.GMD.header	40	FTF793;FTF798	FTF793;FTF794;FTF795;FTF796;FTF797;FTF798	Measured file section or fixed prefix. Check the revision and variable sections separately. Synthetic Western reader test only.
+size.file.madp.header	resource	file.MADP.header	48	FTF802;FTF809	FTF802;FTF803;FTF804;FTF805;FTF806;FTF807;FTF808;FTF809	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.sndb.header	resource	file.SNDB.header	20	FTF810;FTF812	FTF810;FTF811;FTF812	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.sndb.group	resource	file.SNDB.group	12	FTF813;FTF814	FTF813;FTF814	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.sreq.header	resource	file.SREQ.header	16	FTF815;FTF817	FTF815;FTF816;FTF817	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.strq.header	resource	file.STRQ.header	24	FTF818;FTF822	FTF818;FTF819;FTF820;FTF821;FTF822	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.ses.header	resource	file.SES.header	16	FTF823;FTF824	FTF823;FTF824	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.mss.header	resource	file.MSS.header	1040	FTF826;FTF828	FTF826;FTF827;FTF828	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.mss.directory-row	resource	file.MSS.directory-row	8	FTF829;FTF830	FTF829;FTF830	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.cfl.header	resource	file.CFL.header	12	FTF831;FTF832	FTF831;FTF832	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.rev.header	resource	file.REV.header	12	FTF833;FTF834	FTF833;FTF834	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.scst.header	resource	file.SCST.header	16	FTF835;FTF837	FTF835;FTF836;FTF837	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.sdst.header	resource	file.SDST.header	16	FTF838;FTF839	FTF838;FTF839	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.xfs.header	resource	file.XFS.header	24	FTF840;FTF841	FTF840;FTF841	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.evt.header	resource	file.EVT.header	8	FTF842;FTF843	FTF842;FTF843	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.runtime.resource-base	native	runtime.resource-base	100	FTF850;FTF857	FTF850;FTF851;FTF852;FTF853;FTF854;FTF855;FTF856;FTF857	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.buffer	native	runtime.buffer	24	FTF858;FTF863	FTF858;FTF859;FTF860;FTF861;FTF862;FTF863	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.rquestdata	native	runtime.rQuestData	112	FTF864;FTF865	FTF864;FTF865	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.renemycmd	native	runtime.rEnemyCmd	200	FTF866;FTF867	FTF866;FTF867	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.renemydata	native	runtime.rEnemyData	112	FTF868;FTF869	FTF868;FTF869	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.rltsoundsourceadpcm	native	runtime.rLtSoundSourceADPCM	312	FTF870;FTF875	FTF870;FTF871;FTF872;FTF873;FTF874;FTF875	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.renemydtbasepos	native	runtime.rEnemyDtBasePos	152	FTF876;FTF880	FTF876;FTF877;FTF878;FTF879;FTF880	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.rtexture	native	runtime.rTexture	240	FTF881	FTF881	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.rltproceduraltexture	native	runtime.rLtProceduralTexture	240	FTF882	FTF882	Measured runtime span. Follow the current owner and check the construction or reset phase.
+size.runtime.rguimessage	native	runtime.rGUIMessage	160	FTF883;FTF889	FTF883;FTF884;FTF885;FTF886;FTF887;FTF888;FTF889	Measured runtime span. Follow the current owner and check the construction or reset phase. Synthetic Western reader test only.
+size.enemy-resource-slot	native	EnemyResourceSlot	104	EPF002;EPF005	EPF014;EPF015;EPF016	Six-slot search and first-free controls. A slot may be populated with incomplete resources.
+size.file.emc.header	resource	file.EMC.header	384	FTF632;FTF633	EPF033;FTF632;FTF633	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.emc.group	resource	file.EMC.group	16	FTF634;FTF635	EPF034;FTF634;FTF635	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.emc.row	resource	file.EMC.row	16	FTF636	EPF035;EPF036;FTF636	Measured file section or fixed prefix. Check the revision and variable sections separately.
+size.file.emd.scene	resource	file.EMD.scene	8	ECF049;ECF060	ECF049;ECF050	One row in this member. The eight-byte stride does not imply that all padding is known.
+size.file.emd.residence	resource	file.EMD.residence	8	ECF051;ECF060	ECF051;ECF052;ECF053	One row in this member. The eight-byte stride does not imply that all padding is known.
+size.q19-attempt	mod	Q19 attempt	20	XGF050;XGF051;XGF059	XGF051;XGF052;XGF053;XGF054;XGF055;XGF056;XGF057;XGF058;XGF059	Thirty-two rows occupy 640 bytes in the linked policy. The final byte has no assigned meaning.
+size.spawn	native	SpawnRecord	128	IF190;QF293;XGF010	QF338;XGF021;XGF022;XGF023;XGF024;XGF025;XGF026;XGF027;XGF028	Each title has 128 records at this stride. The native search tests the active byte before the key. Revalidate identity on publication.
+size.placement	native	PlacementDescriptor	16	PXF001;PXF002;PXF004	PXF017;PXF018;PXF019;PXF020;PXF021	Manager table stride. Small entries hold a spawn record pointer. The large entry has a different final word lifecycle.
+size.placement-packet	interface	PlacementPacket	32	PXF001;PXF011;PXF012	PXF024;PXF025;PXF026;PXF027	The small packet does not assign byte six on the tested path. Preserve that distinction when comparing memory.
+size.quest	resource	quest row	40	MF139;MF143;PXF033	MF140;MF141;MF142;MF143;PXF038	Ordinary large or small actor record in the reviewed quest members. Resolve the selected group first.
+size.quest-invasion	resource	quest row	44	MF139;MF143;PXF033	MF140;MF141;MF142;MF143;PXF038	Optional invasion row after the list prefix. The final four bytes remain outside the packet check.
+size.emd-default	resource	EMD room default	2	PXF043;PXF049;PXF050	PXF049;PXF050	Each pair maps a room key to a slot in the relevant scene. The room byte is the terminator.
+size.contact-shape	native	cached contact shape	32	CTF001;CTF027;CTF040;CTF041	CTF059;CTF060;CTF061;CTF062	Stride in both shape banks. The temporary outputs instead use a 16-byte or 36-byte view.
+size.contact-body	native	monster body shape row	44	CTF001;CTF004	CTF068;CTF069;CTF070	Body definition step. Resolve the actual slot through the current target bank.
+size.impact-counts	native	monster part counters	6	IMF010;IMF023	IMF042;IMF043;IMF044;IMF045	The next slot starts six bytes later. Eight such records precede the active zone pointers.
+size.impact-zone	native	active zone row	10	IMF004;IMF005;IMF006;IMF035	IMF096;IMF097;IMF098;IMF107;IMF108;IMF109;IMF110;IMF111	Consecutive tuning rows use ten bytes. The last two bytes have no assigned damage column here.
+size.impact-part	resource	file.ETD.part	10	IMF034;IMF039;IMF040;IMF041	IMF039;IMF040;IMF041;IMF170;IMF171	All 880 rows in the default tables per title. Access through the tuning override may change the base.
+size.poison-head	resource	file.ETD.poison	16	AMF023;AMF032;AMF040	AMF020;AMF021;AMF022;AMF037;AMF038;AMF039;AMF040	Minimum verified prefix for the poison controls. Other status types can use a different tail.
+size.blast-record	resource	file.ETD.blast	176	AMF027;AMF031;AMF042	AMF024;AMF025;AMF026;AMF041;AMF042	Checked prefix and eight consecutive twenty-byte records.
+size.blast-attach	resource	file.ETD.blast-attachment	20	AMF042;AMF053	AMF066;AMF067;AMF068	All eight positions within each of 109 effective profiles per title.
+size.joint-pos	native	model joint slot	168	AMF050;AMF059	AMF069;AMF070	The getters use a 168-byte stride. The remaining layout is incomplete.
+size.type22	native	type 22 carrier	656	PJF020;PJF021;PJF022	PJF031;PJF032;PJF033;PJF034;PJF035;PJF036;PJF037;PJF038;PJF039	Allocation for the controlled type 22 path. Other object types have their own requests.
+size.mef-live	native	motion effect resource	136	FTF158;FTF560;MXF003;MXF004	MXF006;MXF007;MXF008;MXF009;MXF010	Verified factory size and row map. The payload rows are independent allocations.
+size.mef-one	native	loaded motion effect row	88	FTF560;MXF001;MXF002	MXF017;MXF018;MXF019	The header and trailing storage sit outside the embedded copy.
+size.effectOwner	native	composite effect owner	680	ORF025;ORF027	ORF060;ORF061;ORF062;ORF063;ORF064;ORF065;ORF066;ORF067;ORF069;ORF070;ORF071;ORF072;ORF073;ORF074;ORF075;ORF076;ORF079;ORF080;ORF081	Concrete manager allocation only. Pointers to base classes have different usable extents.
+size.effectList	native	effect list resource	152	EDF002;FTF122;FTF524	EDF004;EDF005;EDF008;EDF009;EDF010;EDF011;EDF012;EDF013;EDF014;EDF015;EDF016	The class registration and guarded constructor establish 152 bytes in the pinned programs. Payload and dependency rows are allocated separately.
+size.eflLiveRow	native	live EFL dependency row	56	EDF001;EDF003;FTF524	EDF025;EDF026;EDF027;EDF028;EDF029;EDF030;EDF031;EDF032;EDF033	One live row. Two words precede the entire allocation. The final three numeric fields are not handles.
+size.effectTransform	native	effect transform member	304	GNF012;GNF013;GNF014	GNF021;GNF022;GNF023;GNF024;GNF025;GNF026	One member. The aggregate path allocates exactly 304 bytes. The ordinary path uses the same stride before any extra storage.
+size.lfd-page	resource	file.lfd.page	36	GUF002;GUF004	GUF010	The file row includes a name offset. Its relocated in-memory form can contain live resource handles.
+size.hud-region	native	HUD record	80	DPF003;DPF004	DPF012;DPF013;DPF014;DPF015;DPF016	Maximum written interval in this path. Actual destination stride may be larger.
+size.span-packet	native	draw packet	32	DPF021	DPF041;DPF042	A span packet reserves this many bytes. The writer checks a subset of the interval.
+size.cpu-draw-entry	native	draw entry	8	DPF021;DPF070	DPF078;DPF079	CPU array element. Payload is a separate command.
+size.state-vector	native	short state copy	20	COF001;COF002	COF018;COF019	Copied source interval, excluding the twelve-byte tail of the reservation.
+size.state-slots	native	long state copy	132	COF001;COF002	COF020;COF021;COF022;COF030;COF031;COF032;COF033;COF034;COF035	Six twenty-byte stage regions follow twelve common bytes. The command cursor moves by 144.
+size.camera-slot	native	camera slot	424	LVF001;LVF002	LVF008;LVF009;LVF010;LVF011;LVF026;LVF027;LVF028;LVF029	Stride of each camera slot in this manager.
+size.common-group	native	Common output	160	LVF003;LVF042	LVF032;LVF033;LVF034;LVF035;LVF039;LVF041	Forty words in the controlled descriptor. The trailing twelve bytes retain their sentinel.
+size.digits-hit	mod	DamageEvent	32	DRF007;DRF012	DRF020;DRF021;DRF022;DRF023;DRF024;DRF025;DRF026	Version 1.2.8 linked layout. Only occupied entries have current data.
+size.digits-label	mod	Display label	60	DRF007;DRF012	DRF027;DRF028;DRF029;DRF030;DRF031	Version 1.2.8 linked layout. Only occupied entries have current data.
+size.digits-layer	mod	Display layer	5644	DRF007;DRF012	DRF032;DRF033;DRF034;DRF035;DRF036	Version 1.2.8 linked layout. Only occupied entries have current data.
+size.digits-packet	mod	DigitWire frame	2072	DRF007;DRF012	DRF040;DRF041;DRF042;DRF043;DRF044;DRF045	Version 1.2.8 linked layout. Only occupied entries have current data.
+size.digits-number	mod	DigitWire number	32	DRF007;DRF012	DRF046;DRF047;DRF048;DRF049	Version 1.2.8 linked layout. Only occupied entries have current data.
+size.digits-glyph	mod	Digit glyph	36	DRF060;DRF063	DRF050;DRF051;DRF052;DRF053;DRF054	Private renderer layout for one submission.
+size.digits-plan	mod	Upper plan	476	DRF060;DRF063	DRF055;DRF056;DRF057;DRF058	Private renderer layout for one submission.
+size.digits-range	mod	Planned command range	12	DRF060;DRF063	DRF070;DRF071;DRF072	Private renderer layout for one submission.
+size.digits-list	native	Command list record	28	DRF060;DRF063	DRF073;DRF074;DRF075;DRF076	Ordinary list only. Check kind before using the address or length.
+size.combination	native	CombinationRow	8	RCF014	RCF020;RCF021;RCF022;RCF023;RCF024;RCF025	The native resolver and the complete independent pair list agree on all 168 row addresses.
+size.ingredient-group	native	IngredientGroup	4	RCF014	RCF026;RCF027;RCF028	The pair list begins after 68 four-byte groups.
+size.ingredient-pair	native	IngredientPair	4	RCF014	RCF029;RCF030	Two halfwords per list entry with a four-byte stride.
+size.audio-request	native	SoundRequestRow	92	AUF002;AUF003;AUF004;FTF558	AUF035;AUF036;AUF037;AUF038;AUF039;AUF040;AUF041;AUF042;AUF043;AUF044;AUF045;AUF046;AUF047;AUF048;AUF049;CUF026;CUF027;CUF028;CUF029;CUF030;CUF031;CUF032	Loaded SREQ v8. Pointers change after load. Read fields in the owner context.
+size.audio-group	native	SoundBankGroup	12	AUF006;AUF012	AUF057;AUF058;AUF059;AUF060;AUF061	First and last words survive the file to runtime conversion.
+size.audio-sample	native	SoundSample	84	AUF007;AUF008;AUF012	AUF062;AUF063;AUF064;AUF065;AUF066;AUF067;AUF068;AUF069;AUF070;AUF071;AUF072	Loaded bank array. The file size varies with the preceding label.
+size.audio-command	native	SoundCommand	64	AUF014;AUF016	AQF023;AUF088;AUF089;AUF090;AUF091;AUF092;AUF093;AUF094;AUF095;AUF096;AUF097	First ring stride. The second ring uses a different record.
+size.audio-voice	native	SoundVoice	976	AUF018;AUF022;AUF023	AQF028;AQF029;AQF030;AQF032;AQF033;AQF034;AQF035;AQF036;AQF037;AQF038;AQF039;AQF040;AQF041;AQF042;AQF043;AQF044;AQF045;AQF046;AQF047;AQF048;AQF049;AUF098;AUF099;AUF100;AUF101;AUF102;AUF103;AUF104;AUF105;AUF106;AUF107;AUF108;AUF109;AUF110;AUF111;AUF112;AUF113;AUF114	Repeated slot stride from the manager search. The full allocation is larger than one voice.
+size.inventory-slot	native	InventorySlot	4	IVF002;IVF012;IVF013	IVF039;IVF040	Ordinary pouch row stride. Do not extend these capacities to the item box.
+size.pouch-definition	native	ItemPouchDefinition	20	IVF013;IVF014;IVF015	IVF041;IVF042;IVF043	Only the three listed fields are covered. The executable supplies the table.
+size.weighted-item	native	WeightedItem	4	IVF017	IVF060;IVF061	Stride of a complete row. The terminal halfword stands alone.
+size.stored-peer	native	StoredPeer	128	LCF022;PTF016	LCF062;LCF063;PTF047;PTF048	A stored runtime row used both in the key search and in the saved-seat update. Four members have checked offsets.
+size.monster-auxiliary	native	LifecycleAuxiliary	3784	LCF010;LCF027;LCF031	LCF097;LCF098;LCF099;LCF100;LCF101	The initializer, detach loop and reverse iterator agree on the stride of this pair.
+size.action-weight	native	ActionWeightRow	4	RTF012	RTF050;RTF051	The loop advances by four. A terminator only needs the first halfword.
+size.sight-location	native	SightLocation	24	SNF001	SNF033;SNF034;SNF035;SNF036	Eight possible positions. The test accepts slot seven and rejects a ninth synthetic record.
+size.sight-row	native	SightRow	28	SNF001;SNF005	SNF040;SNF041;SNF042;SNF043;SNF044;SNF045;SNF046;SNF047	Seven words per row. The test reads the third row with distinct ordinary and strict controls.
+size.room-scale-rule	native	RoomScaleRule	12	BIF008	BIF053;BIF054;BIF055	The second record is tested independently after skipping the first.
+size.activation-rule	native	ActivationRule	24	BIF016	BIF080;BIF081	Only the key and enable byte were needed. The loop advances six words.
+size.grouped-part-rule	native	GroupedPartRule	44	BIF016;BIF024	BIF087;BIF088;BIF089;BIF090	Three distinctly tagged active rows and an ignored fourth row in the refresh test.
+size.grouped-part-slot	native	GroupedPartSlot	60	BIF023;BIF024	BIF091;BIF092;BIF093	Three slots occupy the range up to the separate header byte.
+size.activation-vector-row	native	ActivationVectorRow	36	BIF025	BIF107;BIF108;BIF109;BIF110	Three rows with distinct values. A null base writes zeros.
+size.initial-gauge-row	native	InitialGaugeRow	4	BIF001	BIF124;BIF125	Synthetic weights one and two with two different signed level inputs.
+size.actor-identity	native	ActorEventIdentity	4	SGF002;SGF003	SGF025;SGF026;SGF027	Each caller gives the start of the inner body.
+size.actor-outer	native	ActorEventHeader	4	SGF012;SGF014	SGF028;SGF029;SGF030;SGF031	The length given to the next service grows by four.
+size.actor-long	native	LongActorEvent	148	SGF004	SGF032;SGF033;SGF034;SGF035;SGF036;SGF037;SGF038;SGF039;SGF040;SGF041;SGF042;SGF043;SGF044;SGF045;SGF046;SGF047;SGF048;SGF049;SGF050;SGF051;SGF052	The callback at slot 0x138 receives the unassigned twenty bytes starting at body offset 124.
+size.actor-compact	native	CompactActorEvent	108	SGF008	SGF055;SGF056;SGF057;SGF058;SGF059;SGF060;SGF061;SGF062;SGF063;SGF064;SGF065;SGF066;SGF067;SGF068;SGF069;SGF070;SGF071;SGF072;SGF073;SGF074;SGF075;SGF076;SGF077;SGF078;SGF079	A 108-byte body and separate four-byte outer header reach the controlled service.
+size.action-gauge-change	native	ActionGaugeChange	4	AEF001	AEF040;AEF041;AEF042	A nonmatching first row, second-row match and terminal marker distinguish this scan from a single pair test.
+size.owner-registration	native	OwnerRegistration	216	AEF004;AEF010	AEF044;AEF045;AEF046;AEF047;AEF048	The index advances by 27 groups of eight bytes.
+size.roster-counter	native	RosterCounter	5	AEF014;AEF015	AEF056;AEF057	Four separately selected species and a missing species control.
+size.roster-quest-entry	native	RosterQuestEntry	16	AEF016;AEF018	AEF067;AEF068	The last valid row was reached on both the fixed-size and counted paths.
+size.conditional-request-rule	native	ConditionalRequestRule	12	AEF019	AEF077;AEF078	Each in-range ID was exercised with both states of the session predicate.
+size.message-index	native	MessageIndex	8	LXF009;LXF010	LXF035;LXF036	Four tagged records and independent one-past tests for both bounds.
+size.message-command	native	MessageCommand	16	LXF009;LXF011;LXF012	LXF042;LXF043	Consecutive controls, two alternatives and a terminator distinguish the row size.
+size.message-segment	native	MessageSegment	12	LXF011;LXF012	LXF044	Four selectors lead to four distinguishable lengths.
+size.tips-item	native	TipsItem	4	NBF003	NBF021;NBF022;NBF023	Distinct input fills yield 150 four-byte records ending immediately before the guide workspace.
+size.notes-species	native	SpeciesNotesRow	8	NBF005;NBF006	NBF024;NBF025;NBF026;NBF027;NBF028	123 distinct selections and two producers using the same table.
+size.size-rules	native	SizeThresholds	16	NBF013	NBF034;NBF035;NBF036;NBF037	124 selections with twelve probes each plus a one-past selection.
+size.hud-group	native	HudGroupRecord	64	TYF012;TYF013	TYF040;TYF041;TYF042;TYF043;TYF044	Three consecutive indices and six control values. The last color lane ends at 64.
+size.layout-text-file	resource	LayoutTextFile	124	HPF028;HPF032	HPF037;HPF038;HPF039	The reader advances 124 bytes from the tag. The two length fields agree on stock members.
+size.hud-pool	native	HudPool	20	HPF001;HPF004	HPF040;HPF041;TYF025;TYF026;TYF027	Eight adjacent 20-byte headers start at manager byte 100.
+size.hud-manager	native	HudManager	408	HPF001;HPF002;HPF007	HPF042;HPF043;HPF044;HPF045;HPF046;HPF047;HPF048;HPF049;HPF050;HPF051;HPF052;HPF053;HPF054;HPF055;HPF056;HPF057;HPF058;HPF059;HPF060;HPF061;HPF062;HPF063	Allocation request and final word agree. The reserve starts at +0x12C after the optional resource.
+size.hud-streams	native	HudStreams	52	HPF001;HPF009	HPF064;HPF065;HPF066;HPF067;HPF068	From the embedded stream state through the stride word, just before the owner pool.
+size.hud-owner	native	HudOwner	80	HPF002;HPF013;HPF024	HPF072;HPF073;HPF074;HPF075;HPF076;HPF077;HPF078;HPF079;HPF080;HPF081;HPF082;HPF083;HPF084;HPF085	The owner bank uses 80-byte items. An output record of equal size belongs to a different array.
+size.hud-node	native	character node	36	HPF002;HPF025	GUF075;GUF076;HPF086;HPF087;HPF088;TYF020;TYF021;TYF022;TYF023;TYF024	Primary and pending links share a slot shape. Interpret byte 18 by role.
+size.hud-rectangle	native	HudRectangle	48	HPF002;HPF029	HPF093;HPF094;HPF095;HPF096;HPF097	A tag 4 loader copies six floats and one mode. The endpoint helper writes the final 16 bytes.
+size.hud-text	native	text_context	128	HPF002;HPF017;HPF028	HPF098;LXF037;TYF014;TYF015;TYF016;TYF017;TYF018;TYF019	The text bank has a 128-byte stride. Align the style interior at byte eight.
+size.hud-animation-link	native	HudAnimationLink	24	PAF017;PAF020	PAF067;PAF068;PAF069;PAF070;PAF071;PAF072	A single layout target may have several tracks.
+size.lanl-program	resource	LanlProgram	32	FTF562;PAF014	PAF073;PAF074;PAF075;PAF076;PAF077;PAF078;PAF079;PAF080	All nonempty slots refer to packed 32-byte records.
+size.hud-animation	native	HudAnimation	48	PAF001;PAF015;PAF018;TMF001	PAF053;PAF054;PAF055;PAF056;PAF057;PAF058;PAF059;PAF060;PAF061;PAF062;PAF063;PAF064;PAF065;PAF066;TMF018;TMF019;TMF020	One controller with two lists, two cursors and packed mode and state bytes.
+size.lanl-range	resource	LanlRange	12	FTF562;TMF008	PAF087;PAF088;PAF089;PAF090	The group and node keys precede two unsigned halfwords.
+size.hud-target-remap	native	HudTargetRemap	24	TMF017	TMF021;TMF022;TMF023	One in-memory instruction. End detection needs only the first word.
+size.lanl-track	resource	LanlTrack	16	FTF562;PAF017;TMF005;TMF010	PAF081;PAF082;PAF083;PAF084;PAF085;TMF024	The count, channel and mode share a word. Preserve the lowest nibble.
+size.lanl-key	resource	LanlKey	16	TMF005;TMF011;TMF012	PAF086;TMF025;TMF026;TMF027	Position, payload and the two cubic inputs.
+size.extended-leaf	native	HudExtendedLeaf	136	HPF002;HPF027;TMF010;TMF015	HPF070;HPF071;TMF031;TMF032;TMF033;TMF034;TMF035;TMF036;TMF037;TMF038;TMF039;TMF040;TMF041;TMF042;TMF043	The loaded kind 4 object and input tag 5 have equal total width but different member positions.
+size.motion-track-cursor	native	MotionTrackCursor	16	MOF001;MOF011	MOF014;MOF015;MOF016;MOF017	The mapped equipment caller provides 16 bytes before the next temporary.
+size.motion-dispatch	native	MotionDispatchRow	12	MOF002;MOF004	MOF025;MOF026;MOF027	The first sixteen rows serve transform codes and the next six serve a scalar path.
+size.attached-part	native	AttachedModelPart	168	APF023;BIF016;MOF011	APF061;APF062;APF063;APF064;BIF075;MOF028;MOF029;MOF030	Check attachment identity, then verify the mapped channel using the last of three tagged nodes.
+size.file.lmt.track	resource	file.LMT.track	36	FTF723;FTF725;MOF011	FTF723;FTF724;FTF725;MOF035;MOF036;MOF037;MOF038;MOF039;MOF040	Count times 36 bounds the descriptor list. Independently validate positions in the key and basis sections.
+size.lmt-basis	resource	LmtCurveBasis	32	MOF005;MOF006;MOF007	MOF041;MOF042	Two four-word vectors. Inspect the code before reading either.
+size.model-coordinate-bank	native	ModelCoordinateBank	32	GCF009;UCF001;UCF002;UCF003;UCF004	UCF030;UCF031;UCF032;UCF033;UCF034	Primary state and optional rows occupy successive 32-byte slots.
+size.effect-scalar-point	resource	EffectScalarPoint	12	UCF008;UCF009	UCF040;UCF041;UCF042	The scalar path passes twelve as the stride to the time search.
+size.camera-overlay	native	CameraOverlay	96	CVF013;CVF014;CVF015	CVF057;CVF058;CVF059;CVF060;CVF061;CVF062;CVF063;CVF064;CVF065;CVF066;CVF067;CVF068;CVF069	The manager requests 96 bytes with 16-byte alignment on first use.
+size.embedded-contact	native	collision event	152	GEF003;PJF028	CTF087;CTF088;CTF089;CTF091;GEF043;GEF044;GEF045;GEF046;GEF047;GEF048;GEF049;GEF050;GEF051;GEF052;GEF053;GEF054	The player array constructor takes two 152-byte steps. This span covers one record, including the returned coordinate fields.
+size.default-slot	native	RegistrationPair	8	DEF004;DEF006	DEF037;DEF038	Initialization and teardown both use the same eight-byte step.
+size.inline-material	native	InlineMaterial	104	DEF004;DEF009;DEF014	DEF045;DEF046;DEF047;DEF048;DEF049;DEF050;DEF051;DEF052;DEF053;DEF054	The selected kind requests 104 bytes. The final byte changes inside this allocation.
+size.kind-five	native	KindFiveBinding	56	DEF010;DEF015	DEF055;DEF056;DEF057;DEF058	Kind five requests this size on the checked route.
+size.kind-six	native	KindSixBinding	48	DEF011;DEF016	DEF059;DEF060	The last tested control fits the 48-byte allocation.
+size.paired-binding	native	PairedBinding	116	DEF012;DEF017	DEF061;DEF062;DEF063;DEF064	Two 32-byte blocks follow the 52-byte prefix.
+size.named-binding	native	NamedBinding	60	DEF013;DEF018	DEF065;DEF066;DEF067;DEF068	The group header has a separate variable allocation for its rows and generated suffix.
+size.command-cache	native	consumer	3496	PPF001;PPF002;PPF005	PPF014;PPF015;PPF016;PPF017;PPF018;PPF019;PPF020;PPF021;PPF022;PPF023;PPF024;PPF044;PPF045;PPF046;PPF047;PPF048;PPF052;PPF053;PPF054;PPF055;PPF056;PPF057	This is the initialized cache size. All tested positions are relative to R1. The command allocation is separate.
+size.texture-resource	native	TextureResource	140	TXF007;TXF014;TXF021;TXF034;TXF038	TXF043;TXF044;TXF045;TXF046;TXF047;TXF048;TXF049;TXF050;TXF051;TXF052;TXF053;TXF054;TXF055;TXF056;TXF057;TXF058;TXF059;TXF060;TXF061;TXF062;TXF063;TXF064;TXF065;TXF066;TXF067;TXF068;TXF069;TXF070;TXF071;TXF072;TXF073	Constructed in a 140-byte allocation. The layer directory, child views and payload bytes have independent storage.
+size.texture-transfer	native	TextureTransfer	48	TXF022;TXF023	TXF083;TXF084;TXF085;TXF086;TXF087;TXF088	One record per queued transfer. The directory can occupy separate memory.
+size.texture-span	native	TextureSpan	12	TXF022;TXF024	TXF089;TXF090;TXF091	The inline case at transfer +0x1C has the same three-word layout.
+size.effect-basis	native	EffectFacingMatrix	64	BAF001;BAF002;BAF003;BAF009	BAF016;BAF017;BAF018;BAF019	A complete four-row matrix. The facing helpers update only the first 48 bytes.
+size.effect-color-key	native	EffectPackedColorKey	12	EKF002;EKF016	EKF041;EKF042;EKF043	Synthetic row consumed by the packed-color reader. The header is outside this stride.
+size.efl-vector-key	resource	EflVectorKey	28	EKF003;EKF004	EKF051;EKF052;EKF053;EKF054;EKF055;EKF056;EKF057	One timed row in an ordinary EFL vector track. The clock and interpolation header precede the array.
+size.effect-rgb-key	native	EffectRgbKey	16	TIF007;TIF008	TIF047;TIF048	Stride in the mode-two owner color table. The last record contains the fallback.
+size.companion-record	native	CompanionRosterEntry	104	CMF005;CMF007	CMF033;CMF034;CMF035;CMF036;CMF037;CMF038;CMF039;CMF040	Stride between two candidate entries. This describes the active roster and does not define a save format.
+size.palico-actor	native	PalicoActor	19072	CMF005;CMF008;CMF009	CMF046;CMF047;CMF048;CMF049;CMF050	The allocator receives this size at alignment 16. The work reset reaches the last word of the allocation.
+size.companion-held	native	CompanionHeldRecord	92	CMF001;CMF005;CMF011;CMF012	CMF066;CMF067;CMF068;CMF069;CMF070;CMF071	Each of two records is explicitly cleared to 92 bytes at manager initialization.
+size.scst-rows	resource	file.SCST.row	8	CUF020;CUF021;CUF023;FTF547	CUF050;CUF051;CUF052;CUF053	First directory stride. Both entry modes access the same ordinal.
+size.scst-prefix	resource	file.SCST.curve	28	CUF022;CUF023	CUF054;CUF055;CUF056;CUF057;CUF058	Only the fixed prefix. Add eight times the sum of the first two counts.
+size.scst-point	resource	file.SCST.point	8	CUF022;CUF023	CUF059;CUF060	Each point has a float coordinate and value. Storage order is significant.
+size.scst-instance	native	SoundCurveSet	128	CUF020;CUF021;FTF145;FTF547	CUF044;CUF045;CUF046;CUF047;CUF048;CUF049	One factory object. The file data and relocated directory have separate backing.
+size.actor-sound-pending	native	StoneRequestRow	36	CUF001;SQF001;SQF017;WPF015	SQF035;SQF036;SQF037;SQF038;WPF053;WPF054;WPF055;WPF056;WPF057;WPF058;WPF059;WPF060	64 slots before the active bank. Mode controls which values are live.
+size.actor-sound-active	native	ActiveCue	16	CUF001;CUF002;SQF018;SQF023	SQF049;SQF050;SQF051;SQF052;SQF053;SQF054	Event deduplication and cleanup use the same stride.
+size.actor-sound-track	native	AudioTrack	20	SQF022;SQF024;SQF025	SQF062;SQF063;SQF064;SQF065;SQF066	Five consecutive tracks. The nine links form a separate table.
+size.actor-sound-compare	native	CueComparison	20	CUF006;CUF007	CUF033;CUF034;CUF035;CUF036;CUF037	A score and candidate tuple at the event service. The payload has a gap before the link.
+size.second-voice	native	SecondSoundVoice	936	AQF010;AQF011;AQF017	AQF031	The secondary array has eight allocated elements. The tested active count can be smaller.
+size.runtime.descriptor	native	runtime.descriptor	32	FTF844;FTF849;IRF006;IRF007	FTF844;FTF845;FTF846;FTF847;FTF848;FTF849;IRF009;IRF010;IRF011;IRF012	Registration cell from the table pointer through the class key. The group and lookup links are checked after all selected initializers return.
+size.type-table-prefix	native	runtime.type_table	12	IRF008;IRF015	IRF013;IRF014;IRF015	The first three observed cells only. No assertion about a longer allocation.
+size.system-dispatch-prefix	native	runtime.system_dispatch	24	SIF018;SIF019;SIF022	SIF022	Minimum readable prefix for the observed method. The table can be longer.
+size.arena-desk	native	ArenaDesk	6496	WCF012;WCF013	WCF057;WCF058;WCF059;WCF060;WCF061;WCF062	The explicit clear starts at town +0x10660. Its size bounds this particular display state.
+size.gather-option	resource	GatherOption	6	WCF022;WCF024	WCF065;WCF066;WCF067;WCF068	Grouped option only. The four-byte selector consumes another type of table.
+size.gather-node	native	GatherNode	148	WCF031;WCF032;WCF034	WCF073;WCF074;WCF075;WCF076;WCF077;WCF078;WCF079;WCF080;WCF081;WCF082;WCF083;WCF084;WCF085;WCF086;WCF087;WCF088	The next candidate starts 148 bytes later. Intrusive links and the right to allocate a slot are distinct.

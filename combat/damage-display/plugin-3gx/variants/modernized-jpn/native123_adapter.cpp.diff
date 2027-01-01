@@ -1,0 +1,29 @@
+--- p7-jpn/source/native123_adapter.cpp
++++ modernized-jpn/source/native123_adapter.cpp
+@@ -1,6 +1,7 @@
+ #include "native123_adapter.hpp"
+ #include "shared_adapter.hpp"
+ 
++extern "C" bool ModernDamageBootFail(unsigned code);
+ namespace SharedAdapter {
+ namespace {
+ constexpr u32 Site = 0x00aed60c;
+@@ -12,12 +13,13 @@
+ 
+ bool AttachNative123Render(u32 callback) {
+     for (const auto &hook : inventory) {
+-        if (hook.site == Site || hook.site == Site + 4) return false;
++        if (hook.site == Site || hook.site == Site + 4) return ModernDamageBootFail(80);
+     }
+-    if (!NativeWord(Site + 4, Next) || !AttachReplay(renderHook, Site, Native, callback))
+-        return false;
+-    return CTRPluginFramework::Process::Read32(Site, installedWord) &&
+-           (installedWord & 0xff000000) == 0xea000000 && Native123RenderCurrent();
++    if (!NativeWord(Site + 4, Next)) return ModernDamageBootFail(81);
++    if (!AttachReplay(renderHook, Site, Native, callback)) return ModernDamageBootFail(82);
++    if (!CTRPluginFramework::Process::Read32(Site, installedWord)) return ModernDamageBootFail(83);
++    if ((installedWord & 0xff000000) != 0xea000000) return ModernDamageBootFail(84);
++    return Native123RenderCurrent() || ModernDamageBootFail(85);
+ }
+ 
+ void RollbackNative123RenderInstall() {

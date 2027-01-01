@@ -1,0 +1,79 @@
+--- meadow-usa/source/feature_settings.inc
++++ meadow-eur/source/feature_settings.inc
+@@ -23,23 +23,23 @@
+             SharedAdapter::NativeWord(hook.site,hook.native)) continue;
+         if (!firstBad) firstBad=hook.site;
+         switch(hook.site) {
+-        case 0xb18564: blocked|=0x8u; break;
+-        case 0xb1c6a0: blocked|=0x20402u; break;
+-        case 0xb27e00: blocked|=0x100u; break;
+-        case 0xb30768: blocked|=0x200u; break;
+-        case 0xb406e4: blocked|=0x200u; break;
+-        case 0xb40770: blocked|=0x100u; break;
+-        case 0xb4f964: blocked|=0x200u; break;
+-        case 0xb4f9d8: blocked|=0x100u; break;
+-        case 0xb5837c: blocked|=0x10u; break;
+-        case 0xb6b894: blocked|=0x200u; break;
+-        case 0xb86948: blocked|=0x20u; break;
+-        case 0xb964e8: blocked|=0x40u; break;
+-        case 0xb997a4: blocked|=0x100u; break;
+-        case 0xb99894: blocked|=0x200u; break;
+-        case 0xb9b3cc: blocked|=0x40u; break;
+-        case 0xba3598: blocked|=0x20u; break;
+-        case 0xbebb18: blocked|=0x8u; break;
++        case 0xb185b4: blocked|=0x8u; break;
++        case 0xb1c6f0: blocked|=0x20402u; break;
++        case 0xb27e50: blocked|=0x100u; break;
++        case 0xb307b8: blocked|=0x200u; break;
++        case 0xb40734: blocked|=0x200u; break;
++        case 0xb407c0: blocked|=0x100u; break;
++        case 0xb4f9b4: blocked|=0x200u; break;
++        case 0xb4fa28: blocked|=0x100u; break;
++        case 0xb583cc: blocked|=0x10u; break;
++        case 0xb6b8e4: blocked|=0x200u; break;
++        case 0xb86998: blocked|=0x20u; break;
++        case 0xb96538: blocked|=0x40u; break;
++        case 0xb997f4: blocked|=0x100u; break;
++        case 0xb998e4: blocked|=0x200u; break;
++        case 0xb9b41c: blocked|=0x40u; break;
++        case 0xba35e8: blocked|=0x20u; break;
++        case 0xbebb68: blocked|=0x8u; break;
+         }
+     }
+ 
+@@ -58,7 +58,7 @@
+     unsigned pos=0;
+     auto text=[&](const char* a){while (*a && pos<sizeof(row)-1) row[pos++]=*a++;};
+     auto hex=[&](u32 x,unsigned n){while(n && pos<sizeof(row)-1) row[pos++]="0123456789ABCDEF"[(x>>(--n*4))&15u];};
+-    text("MH4GMods 1.2.7 USA | R2 accepted, plugin running\nSTART hooks: ");
++    text("MH4GMods 1.2.7 EUR | R2 accepted, plugin running\nSTART hooks: ");
+     text(start?"ready":"unavailable");
+     text("\nAppearance hooks: ");text(appearance?"ready":"unavailable");
+     text("\nValor hooks: ");text(ValorED::Choice(false)!=~0u?"ready":"unavailable");
+@@ -72,7 +72,7 @@
+     text("\nVersion checks stay enabled. Use matching files.\n");
+     row[sizeof(row)-1]='\n';
+     File file;
+-    if (File::Open(file,"/luma/plugins/0004000000126300/MH4GMods-startup.txt",File::RWC|File::SYNC)==File::SUCCESS) {
++    if (File::Open(file,"/luma/plugins/0004000000126100/MH4GMods-startup.txt",File::RWC|File::SYNC)==File::SUCCESS) {
+         if (file.Seek(0,File::SET)==File::SUCCESS) file.Write(row,sizeof(row));
+         file.Close();
+     }
+@@ -87,7 +87,7 @@
+ using namespace CTRPluginFramework;
+ namespace {
+ 
+-constexpr char settingsPath[] = "/luma/plugins/0004000000126300/MH4GMods-switches.bin";
++constexpr char settingsPath[] = "/luma/plugins/0004000000126100/MH4GMods-switches.bin";
+ constexpr u32 format = 0x314c4f51;
+ constexpr unsigned count = static_cast<unsigned>(Id::Count);
+ static_assert(count < 32, "The switch record stores a 32-bit mask");
+@@ -174,7 +174,7 @@
+ }
+ 
+ namespace {
+-constexpr char legacySettingsPath[] = "/luma/plugins/0004000000126300/MH4GMods-v1.1.4-switches.bin";
++constexpr char legacySettingsPath[] = "/luma/plugins/0004000000126100/MH4GMods-v1.1.4-switches.bin";
+ constexpr u32 legacyDamage = 1u << 15;
+ constexpr u32 sharedSettings = legacyDamage - 1;
+ constexpr u32 damage = 1u << static_cast<unsigned>(Id::DamageDisplay);

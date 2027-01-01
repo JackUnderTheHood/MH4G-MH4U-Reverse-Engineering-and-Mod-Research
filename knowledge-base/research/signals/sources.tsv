@@ -1,0 +1,8 @@
+id	project	label	sha256
+SGS001	stock	JPN local monster record assembly and session checks	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+SGS002	stock	USA local monster record assembly and session checks	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+SGS003	stock	EUR local monster record assembly and session checks	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+SGS004	research	Tagged byte and side-effect controls	55d1f5b010b63b5a792b6c9f63f500c8a46a18b563dcb6e4032af1ab5af0a9f7
+SGS005	research	Shared bounded entry, stack and memory controls	38c9fed482d3beeefe9429584f8de478b3bf2b8db336be90075fca7099bb2777
+SGS006	research	Review of six-byte preset operations	a30020783efe291fa15d06f62dc61745f64873d4d7bd297f6d7907dfe483615e
+SGS007	research	Prior actor and roster field definitions	d14c000d1e8a3eb93ee1f5f1e864a3628bf9680fb6039c91fca67a67aecb1dc8

@@ -1,0 +1,203 @@
+[
+  {
+    "cave": "0x00DCDCE8",
+    "cave_sha256": "5c1a13cc3bb8a1747533382c98a034f88b2427e436fffcf65e3b1b6313d57529",
+    "filename": "MH4G_JPN_v1.2_CB_Double_Charge_Slash_GP_v1_Azahar.zip",
+    "hooks": [
+      {
+        "address": "0x00B56160",
+        "original": "0xE2800A0A",
+        "patched": "0xEA09DEE0"
+      },
+      {
+        "address": "0x00B05538",
+        "original": "0xE5C09371",
+        "patched": "0xEA0B2208"
+      },
+      {
+        "address": "0x00B05488",
+        "original": "0xE92D5FF0",
+        "patched": "0xEA0B225C"
+      }
+    ],
+    "ips_sha256": "14304976231981954d45eaabbb87210226981c1c9bdd8fbf7af27497d3bc25dd",
+    "members": {
+      "README_en.md": "a292b8090e901046e7355d04ec41805a79ed6e70d40374a2a7dc81dd369b8797",
+      "README_zh-CN.md": "da1570ec88987e59b9843245f3f04e96805894d1e9ff2813e6a7f2f677dde5cf",
+      "README_zh-CN.txt": "742764ae0a4d83ef6b6d762d8a2739a3322a133e8c96eb80bf412ee484169417",
+      "SHA256SUMS.txt": "b2d9a9fd80e3333e7e91469841a7fe04f2a72347064a51d01ffddf25cc8c1411",
+      "load/mods/000400000011D700/exefs/code.ips": "14304976231981954d45eaabbb87210226981c1c9bdd8fbf7af27497d3bc25dd",
+      "manifest.json": "b3dd71ef7544ed5c47fe021cf05305309478d8cf245be7ffd9c069519a8c13a4"
+    },
+    "region": "jpn",
+    "size": 792,
+    "title": "000400000011D700",
+    "variant": "combined",
+    "zip_sha256": "6b7f39fe35c17d81e806819f0037d3af8c7b29dd8eb90f25640a03587e70693e"
+  },
+  {
+    "cave": "0x00DCDEF8",
+    "cave_sha256": "aaa7112b2cd0acf9573b812c99eea51515f679cd96c09c3ed32991d294bb204d",
+    "filename": "MH4G_JPN_v1.2_CB_Fast_Morph_GP_v4_Azahar.zip",
+    "hooks": [
+      {
+        "address": "0x00B56160",
+        "original": "0xE2800A0A",
+        "patched": "0xEA09DF64"
+      },
+      {
+        "address": "0x00B05538",
+        "original": "0xE5C09371",
+        "patched": "0xEA0B2289"
+      }
+    ],
+    "ips_sha256": "e5d501c0df01e84637b2f3eaa8885f20d02ff7ce28d553bef2b19b18a4e01bbb",
+    "members": {
+      "README_en.md": "abd98923b059a9ec9254d49de27069e78a01d0b18cd4358f4c74b56a7bb433ee",
+      "README_zh-CN.md": "fcfa73a103914d5820d144d08a82284af2be070cacb05e2ff833451d473469e1",
+      "README_zh-CN.txt": "6352defbafd44af6d61a76e4a05f5aa78d288eee27c29aa70d6584e46093ef6b",
+      "SHA256SUMS.txt": "8bd5bd5ef59198376ae94ad48b22aa4283fe0ca8794a6a83f46e23e3886ea1c3",
+      "load/mods/000400000011D700/exefs/code.ips": "e5d501c0df01e84637b2f3eaa8885f20d02ff7ce28d553bef2b19b18a4e01bbb",
+      "manifest.json": "7341aeb9d8a104a57f1152435d932bcbbcb5bfe6c53b484c9698ce9648819c94"
+    },
+    "region": "jpn",
+    "size": 264,
+    "title": "000400000011D700",
+    "variant": "fast",
+    "zip_sha256": "fdeedfc771596a2f38731a504fa06d29ae10598b4c89f20e99a993da63968451"
+  },
+  {
+    "cave": "0x00DECCE8",
+    "cave_sha256": "94b758c77bbdee75ebd878d5603c5df2ac57c24eba258a7c43f642db302675ec",
+    "filename": "MH4U_EUR_v1.1_CB_Double_Charge_Slash_GP_v1_Azahar.zip",
+    "hooks": [
+      {
+        "address": "0x00B6D490",
+        "original": "0xE2800A0A",
+        "patched": "0xEA09FE14"
+      },
+      {
+        "address": "0x00B1C7A0",
+        "original": "0xE5C09371",
+        "patched": "0xEA0B416E"
+      },
+      {
+        "address": "0x00B1C6F0",
+        "original": "0xE92D5FF0",
+        "patched": "0xEA0B41C2"
+      }
+    ],
+    "ips_sha256": "5228fdd244c98f398d3a2f4f2749127bf7901e29fd61eafa2eb4e4dccd4e508f",
+    "members": {
+      "README_en.md": "5c481d647a420ac127afa1da3b0e52e1dd36cfba9dfb8fe8e930bfb10eb5c4c7",
+      "README_zh-CN.md": "7bda28d73e03dbb4800a28d724beca5ff616c3d45ddfe3661b7b232f22fd6052",
+      "README_zh-CN.txt": "0c4fb3808e3d5e5e690fe99b21c73f87227b8a8941bbb5103665e54cbed79f8e",
+      "SHA256SUMS.txt": "69aae5fdf6a61d177d564ca8140cbf57234fd66edeaa20294fd70c909df83068",
+      "load/mods/0004000000126100/exefs/code.ips": "5228fdd244c98f398d3a2f4f2749127bf7901e29fd61eafa2eb4e4dccd4e508f",
+      "manifest.json": "c2fe2cfe5979020c41e295f6d6da415162442efbbd73892e4a1c248d91f4814b"
+    },
+    "region": "eur",
+    "size": 792,
+    "title": "0004000000126100",
+    "variant": "combined",
+    "zip_sha256": "88b45e5cdb0ded33e4f2814eec4ab44cf4268586ffb9802a464133b672968f48"
+  },
+  {
+    "cave": "0x00DECEF8",
+    "cave_sha256": "4e4f629850081a860a04bb900e851003d90dc015e932267638912e6bf04508c6",
+    "filename": "MH4U_EUR_v1.1_CB_Fast_Morph_GP_v4_Azahar.zip",
+    "hooks": [
+      {
+        "address": "0x00B6D490",
+        "original": "0xE2800A0A",
+        "patched": "0xEA09FE98"
+      },
+      {
+        "address": "0x00B1C7A0",
+        "original": "0xE5C09371",
+        "patched": "0xEA0B41EF"
+      }
+    ],
+    "ips_sha256": "9ee2ea36755f2de9da8cd3e9a7ddb1252ae77692e5b6917093407efb6e94ebb8",
+    "members": {
+      "README_en.md": "dc26718c4c4946cd4be3930de5184e5ea180f60b6198604e1df8aed805027517",
+      "README_zh-CN.md": "04106954e9bff73b192ec69ffb0df09c5f7abac4f1abc386fee35ff5b88c9747",
+      "README_zh-CN.txt": "e8ad55a02d3332c08d108179dea32ed7029a3fd4897923186d01b2b5138c22e0",
+      "SHA256SUMS.txt": "81a5cc7f9bb0f9160b63376c898ab4bda2b15724074c33a759bdb63b89aebfa9",
+      "load/mods/0004000000126100/exefs/code.ips": "9ee2ea36755f2de9da8cd3e9a7ddb1252ae77692e5b6917093407efb6e94ebb8",
+      "manifest.json": "1e991ae6b41c6c26f37e468db2d12555eb9b3222967a680341c77b5708d5bddd"
+    },
+    "region": "eur",
+    "size": 264,
+    "title": "0004000000126100",
+    "variant": "fast",
+    "zip_sha256": "45fdabe3fca7ccdce65a2c7598e03350faa935d545ca86b6036625ac2e5bc072"
+  },
+  {
+    "cave": "0x00DECCE8",
+    "cave_sha256": "0ef6754a6a01875c61ecc99a5d81a27a39e297d11e9b6975c13d33a5e66e639f",
+    "filename": "MH4U_USA_v1.1_CB_Double_Charge_Slash_GP_v1_Azahar.zip",
+    "hooks": [
+      {
+        "address": "0x00B6D440",
+        "original": "0xE2800A0A",
+        "patched": "0xEA09FE28"
+      },
+      {
+        "address": "0x00B1C750",
+        "original": "0xE5C09371",
+        "patched": "0xEA0B4182"
+      },
+      {
+        "address": "0x00B1C6A0",
+        "original": "0xE92D5FF0",
+        "patched": "0xEA0B41D6"
+      }
+    ],
+    "ips_sha256": "6be2096f62b39c301948a531fc6f2ffcd0aa1f9017d7a58f018a7504c437b691",
+    "members": {
+      "README_en.md": "710d4997d3fdeec8514d5f21809ad18a42423979f2c921b65b5ebcb7e7197b53",
+      "README_zh-CN.md": "5e9dce481082656ec578ffcd846c9bb51d3d272501736f1547f60c7c425ae35a",
+      "README_zh-CN.txt": "cc9ccd3afd8d26ba30e87a2d4bf5d9c03138b0a3669077aac88736f2c09b50f5",
+      "SHA256SUMS.txt": "7b30d0558e2f8160539b1eca747cdd4082004f002c466dbd4bc0958c6097b68a",
+      "load/mods/0004000000126300/exefs/code.ips": "6be2096f62b39c301948a531fc6f2ffcd0aa1f9017d7a58f018a7504c437b691",
+      "manifest.json": "c46363f0d08815fe9caa7d1daedfccf179f218b6342397081ec3caffe11c6be3"
+    },
+    "region": "usa",
+    "size": 792,
+    "title": "0004000000126300",
+    "variant": "combined",
+    "zip_sha256": "58b0c1cdcc6a5429f20bf1b15cdb5de4c69637e0903818afa1148c3398718856"
+  },
+  {
+    "cave": "0x00DECEF8",
+    "cave_sha256": "14982faae73fe128e45e7eeb5d5062f186c2a98d335a74f770e971f8a21434b4",
+    "filename": "MH4U_USA_v1.1_CB_Fast_Morph_GP_v4_Azahar.zip",
+    "hooks": [
+      {
+        "address": "0x00B6D440",
+        "original": "0xE2800A0A",
+        "patched": "0xEA09FEAC"
+      },
+      {
+        "address": "0x00B1C750",
+        "original": "0xE5C09371",
+        "patched": "0xEA0B4203"
+      }
+    ],
+    "ips_sha256": "8fe5d86027b253d0a22d2caf64bfa1c5d4ad516278058875765b1d3e007d0d53",
+    "members": {
+      "README_en.md": "8cff77455e783508b3f80a322a1efe6b4df179a8de0dbc11e9cb88faa9812442",
+      "README_zh-CN.md": "b8fac6e7ed59fa19fddb0bc31dab855350e82e3bd8f08e884f393c82b3fcf1d8",
+      "README_zh-CN.txt": "8432830614d89e5b806d31cff744a8b85fe470cbb5364f1882b905c2ed1a6563",
+      "SHA256SUMS.txt": "ca533f2f3b047b19c90f204f9994cdb64e993b5d9b5e1b3b86a4ad56e4eb2740",
+      "load/mods/0004000000126300/exefs/code.ips": "8fe5d86027b253d0a22d2caf64bfa1c5d4ad516278058875765b1d3e007d0d53",
+      "manifest.json": "878a0be708299413166cffa0c678f2ec816a3a0b82be7d5d5328b940cfb0f137"
+    },
+    "region": "usa",
+    "size": 264,
+    "title": "0004000000126300",
+    "variant": "fast",
+    "zip_sha256": "00d3dd17dd9367b00d5f690e22c8bf8deae4293ad6551c92727eeb0aa0aa5c9e"
+  }
+]

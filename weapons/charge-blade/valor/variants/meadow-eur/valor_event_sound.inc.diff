@@ -1,0 +1,18 @@
+--- meadow-usa/source/valor_event_sound.inc
++++ meadow-eur/source/valor_event_sound.inc
+@@ -16,7 +16,7 @@
+ bool PlayValorEvent(const Actor& actor, u32 request) {
+     const u32 sound = Field(0x00fccd6c);
+     if (!Heap(sound) || !ValorEventBank(actor)) return false;
+-    Native<0x002fcda0>(sound, 5u, request, actor.player, 0u, 0xffu);
++    Native<0x002fce0c>(sound, 5u, request, actor.player, 0u, 0xffu);
+     return true;
+ }
+ 
+@@ -46,5 +46,5 @@
+     }
+     // A different actor's reverberant take would change the selected voice. Keep the actor's own 05.
+     const auto sound = Field(0x00fccd6c);
+-    if (Heap(sound)) Native<0x002fcda0>(sound, 1u, 2u, actor.player, 0u, 0xffu);
++    if (Heap(sound)) Native<0x002fce0c>(sound, 1u, 2u, actor.player, 0u, 0xffu);
+ }

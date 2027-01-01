@@ -1,0 +1,11 @@
+--- p7-usa/source/hunter_barrels.inc
++++ meadow-usa/source/hunter_barrels.inc
+@@ -17,7 +17,7 @@
+     uint8_t questMode = 0, emitterIndex = 0, localIndex = 0;
+     if (!Process::Read32(0x00fb6b7c, quest) || !WordObject(quest, 0x5a) ||
+         !Process::Read8(quest + 0x5a, questMode) || questMode == 1 ||
+-        !Process::Read32(0x0108260c, local) || !WordObject(local, 0xe30) ||
++        !Process::Read32(0x0108bb8c, local) || !WordObject(local, 0xe30) ||
+         !Process::Read32(local, vtable) || vtable != 0x00e6fefc ||
+         !Process::Read32(local + 0xe30, state) || !WordObject(state, 9) ||
+         !Process::Read8(state + 9, localIndex) || localIndex == 0xff ||

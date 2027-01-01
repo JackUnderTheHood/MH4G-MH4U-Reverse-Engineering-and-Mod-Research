@@ -1,0 +1,33 @@
+--- p7-usa/source/palico_damage.inc
++++ p7-eur/source/palico_damage.inc
+@@ -1,4 +1,4 @@
+-// MH4U USA v1.1. These events use the existing contact and contribution hooks.
++// MH4U EUR v1.1. These events use the existing contact and contribution hooks.
+ enum class PalicoKind : uint8_t { Projectile, Direct, Bomb };
+ struct PalicoContact {
+     uint32_t stack, source, victim, state, cat, catState;
+@@ -18,15 +18,15 @@
+ 
+ bool NativePalicoContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x0097dd80, 0xe3a03004) && NativeWord(0x0097ddb4, 0xe5845068) &&
+-           NativeWord(0x00b70210, 0xe5c47066) && NativeWord(0x009ab120, 0xe5801134) &&
+-           NativeWord(0x009ab124, 0xe5c02138) && NativeWord(0x009a967c, 0x05c43067) &&
+-           NativeWord(0x009a96e8, 0xe5840068) && NativeWord(0x0069a880, 0xe58b9024) &&
+-           NativeWord(0x0069a88c, 0xe5c17025) && NativeWord(0x0069a898, 0xe5c08024) &&
+-           NativeWord(0x0069abe0, 0x00e6598c) && NativeWord(0x0069abe4, 0x00fb8328) &&
+-           NativeWord(0x009a93d0, 0x00e6b358) && NativeWord(0x00af9a7c, 0x15900a98) &&
+-           NativeWord(0x00af9a8c, 0x00fb6b7c) && NativeWord(0x00c59378, 0x00e6d44c) &&
+-           NativeWord(0x00c5d5d0, 0x00e6d52c) && NativeWord(0x00c766c8, 0x00e6dc2c);
++    return NativeWord(0x0097ddb8, 0xe3a03004) && NativeWord(0x0097ddec, 0xe5845068) &&
++           NativeWord(0x00b70260, 0xe5c47066) && NativeWord(0x009ab158, 0xe5801134) &&
++           NativeWord(0x009ab15c, 0xe5c02138) && NativeWord(0x009a96b4, 0x05c43067) &&
++           NativeWord(0x009a9720, 0xe5840068) && NativeWord(0x0069a8b4, 0xe58b9024) &&
++           NativeWord(0x0069a8c0, 0xe5c17025) && NativeWord(0x0069a8cc, 0xe5c08024) &&
++           NativeWord(0x0069ac14, 0x00e6598c) && NativeWord(0x0069ac18, 0x00fb8328) &&
++           NativeWord(0x009a9408, 0x00e6b358) && NativeWord(0x00af9acc, 0x15900a98) &&
++           NativeWord(0x00af9adc, 0x00fb6b7c) && NativeWord(0x00c593c8, 0x00e6d44c) &&
++           NativeWord(0x00c5d620, 0x00e6d52c) && NativeWord(0x00c76718, 0x00e6dc2c);
+ }
+ 
+ uint32_t LocalPalicoState(uint32_t cat) {

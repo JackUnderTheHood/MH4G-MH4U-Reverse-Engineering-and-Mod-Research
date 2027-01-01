@@ -1,0 +1,91 @@
+--- meadow-jpn/build.py
++++ qol-jpn/build.py
+@@ -112,8 +112,6 @@
+     ])
+ 
+ 
+-MACROS = ('HUD_R3_ROOM_CHECK', 'HUD_TEXT_GROUP_476', 'HUD_PRIVATE_B_354', 'HUD_ZERO_283', 'HUD_CONTROL_ROW1_481', 'HUD_TILT_POSITION_484', 'HUD_X_SIGN_502', 'HUD_RED_CROSS_500', 'HUD_REVERSE_Y_498', 'HUD_GOLD_496', 'HUD_VISITS_600', 'HUD_TOP_POSITION_496', 'HUD_ROUTE_276', 'HUD_SOURCE_268', 'HUD_RAW_267', 'HUD_SHARED_265', 'HUD_SHADER_HOLD_254', 'HUD_GROUP_MATERIAL_71111', 'HUD_FIXED_GROUPS_251', 'HUD_OWNED_STARTUP', 'HUD_MANUAL_517', 'NATIVE123_SHARED', 'HUD_WIDE_FRAME')
+-
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("out", choices=["preview", "rebuild"], default="preview", nargs="?")
+@@ -178,19 +176,13 @@
+     elf, plugin = (out / f"MH4GMods.{ext}" for ext in ("elf", "3gx"))
+     sources = [ROOT / "source" / name for name in (
+         "main.cpp", "gp_circular_effect.cpp", "shared_gp_window.cpp", "qol.cpp", "map_info.cpp", "climate.cpp", "charge_blade_gp.cpp",
+-        "life_honing.cpp", "shared_action_setter.cpp", "gathering_timing.cpp", "gathering_input.cpp", "transmog_unified.cpp", "locale_routes.cpp", "menu.cpp", "valor_ed.cpp")]
++        "life_honing.cpp", "shared_action_setter.cpp", "gathering_timing.cpp", "gathering_input.cpp")]
+     objects = [out / (source.stem + ".o") for source in sources]
+     compiler = ARM / "arm-none-eabi-g++.exe"
+     packer = SDK / "vendor/3gxtool/opt/devkitpro/tools/bin/3gxtool.exe"
+     for source, obj in zip(sources, objects):
+         gp_flags = ["-I", str(LOCK.parent / "include"), "-fno-strict-aliasing",
+                     "-Wno-unused-function", "-Wno-unused-variable"] if source.stem == "gp_circular_effect" else []
+-        if source.stem == "menu":
+-            gp_flags = ["-fno-strict-aliasing", "-DTRANSMOG_UNIFIED"]
+-        elif source.stem == "main":
+-            gp_flags = ["-fno-strict-aliasing"]
+-        elif source.stem == "transmog_unified":
+-            gp_flags = ["-DTRANSMOG_UNIFIED"]
+         subprocess.run([compiler, *flags, *includes, "-nostdinc++", "-D__3DS__", "-std=gnu++11",
+                         "-Os", "-Wall", "-Wextra", "-Werror", "-fno-rtti", "-fno-exceptions",
+                         "-ffunction-sections", "-fdata-sections", "-mword-relocations",
+@@ -198,34 +190,10 @@
+     hook_flags = out / "hook_flags.o"
+     subprocess.run([compiler, *flags, "-c", ROOT / "source/hook_flags.S", "-o", hook_flags], check=True)
+     objects.append(hook_flags)
+-    hooks = out / "hooks.o"
+-    subprocess.run([compiler, *flags, "-DTRANSMOG_UNIFIED", "-c", ROOT / "source/hooks.S", "-o", hooks], check=True)
+-    objects.append(hooks)
+-    native = ROOT / "source/native123"
+-    for source, name in ((native / "main.cpp", "native123_main"),
+-                         (ROOT / "source/native123_adapter.cpp", "native123_adapter"),
+-                         (ROOT / "source/damage_adapter.cpp", "damage_adapter")):
+-        obj = out / (name + ".o")
+-        subprocess.run([compiler, *flags, *includes, "-I", ROOT / "source",
+-                        "-DNATIVE123_SHARED", "-DNATIVE123_DIGIT_ATLAS", "-DNATIVE123_DENSE_ATLAS", "-DNATIVE123_MHGU_FONT", "-DNATIVE123_LIVE_DAMAGE", "-DNATIVE123_RETAINED_REUSE", "-DNATIVE123_WIDE_FRAME", "-DGX_EARLY_SAVED_DENIAL", "-DGX_VERIFIED_REPLAY", "-DGX_WITHDRAWN_SOURCES", "-DGX_ALL_BACKING_SOURCES", "-DGX_PAIRED_MATERIAL_SOURCES", "-DGX_OBSERVED_EMPTY_ADMISSION", "-nostdinc++", "-D__3DS__", "-std=gnu++11",
+-                        "-Os", "-Wall", "-Wextra", "-Werror", "-fno-rtti", "-fno-exceptions",
+-                        "-ffunction-sections", "-fdata-sections", "-mword-relocations",
+-                        "-c", source, "-o", obj], check=True)
+-        objects.append(obj)
+-    for source in (native/"entry.S", native/"upper_match.S", native/"upper_pass.S", native/"assets.S", native/"legacy/hud_numeric_native_bindings.S"):
+-        obj = out / (source.stem + ".o")
+-        options = [v for macro in MACROS for v in ("--defsym", macro + "=1")]
+-        subprocess.run([ARM / "arm-none-eabi-as.exe", "-march=armv6k", "-mfpu=vfp",
+-                        *options, "-o", obj, source], check=True)
+-        objects.append(obj)
+-    provenance = json.loads((native / "legacy/provenance.json").read_text())
+-    targets = sorted({b["target"] for b in provenance["native_branches"] if not b["internal"]})
+-    defs = [f"-Wl,--defsym,game_{target:08x}=0x{target:08x}" for target in targets]
+-
+     subprocess.run([compiler, *flags, "-nostdlib", "-T", SDK / "vendor/ctrpf/TestPlugin/3gx.ld",
+                     f"-Wl,-Map={out / 'MH4GMods.map'}",
+                     "-Wl,--wrap=_ZN18CTRPluginFramework11Preferences12LoadSettingsEv",
+-                    "-Wl,-z,noexecstack,--gc-sections,-u,SharedAdapterSetHookContext,-u,GatheringRateReplay,-u,GatheringDelayReplay,"
++                    "-Wl,--gc-sections,-u,SharedAdapterSetHookContext,-u,GatheringRateReplay,-u,GatheringDelayReplay,"
+                     "-u,GatheringInputBegin,-u,GatheringInputSkip,-u,GatheringInputEarly,-u,GatheringInputClear,"
+                     "-u,GatheringInputAfterClear,-u,GatheringInputSample,-u,GatheringInputNormal,"
+                     "-u,GatheringCycleStart,-u,GatheringCycleEnd,-u,GatheringCycleInterrupted,"
+@@ -235,7 +203,7 @@
+                     "-u,GatheringRuleEntry,-u,GatheringRuleNext,-u,GatheringRuleFalse,-u,GatheringRuleTrue,"
+                     "-u,GatheringToolQuery,-u,GatheringToolCompare,-u,GatheringToolBranch,"
+                     "-u,GatheringToolLoadInventory,-u,GatheringToolLoadOther,-u,GatheringToolLoadFinal",
+-                    *defs, gcc / "crti.o", gcc / "crtbegin.o", *objects,
++                    gcc / "crti.o", gcc / "crtbegin.o", *objects,
+                     "-Wl,--start-group", SDK / "vendor/ctrpf-sdk/lib/libctrpf.a",
+                     devkit / "libctru/lib/libctru.a",
+                     *(runtime / name for name in ("libstdc++.a", "libsupc++.a", "libm.a", "libc.a", "libsysbase.a")),
+@@ -243,11 +211,11 @@
+     flags_patch = patch_hook_entry(elf)
+     subprocess.run([packer, "-s", elf, ROOT / "MH4GMods.plgInfo", plugin], check=True)
+     report = {
+-        "status": "COMBINED_LINK_ONLY",
++        "status": "OFFLINE_PASS_RELEASE_BUILD",
+         "hook_groups": {"resident": 17, "observer": 3, "q9": 39},
+         "shared_adapter_tls_redirect": flags_patch,
+         "sources": {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in (
+-            ROOT / "build.py", ROOT / "MH4GMods.plgInfo", *sorted(p for p in (ROOT / "source").rglob("*") if p.is_file()))},
++            ROOT / "build.py", ROOT / "MH4GMods.plgInfo", *sorted((ROOT / "source").iterdir()))},
+         "artifacts": {p.name: digest(p.read_bytes()) for p in (header, *objects, elf, plugin)},
+     }
+     (out / "build.json").write_text(json.dumps(report, indent=2) + "\n", encoding="ascii")

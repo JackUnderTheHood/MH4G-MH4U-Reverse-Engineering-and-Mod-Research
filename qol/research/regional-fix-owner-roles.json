@@ -1,0 +1,156 @@
+{
+  "eur": {
+    "changes": {
+      "source/climate.cpp": {
+        "candidate": "1bdd863abb0d31001b9f64b1543e5dda8cf68299201ba7a1e14c4ef8629d4ed7",
+        "roles": "A",
+        "source": "0aa6823796165b1020d446b42cb12063ed4a42af73068695bdafa8c1e3aaae0d"
+      },
+      "source/gathering_input.cpp": {
+        "candidate": "e9ab38993ab5ca20cf718c2c45a2041b9bd1413ca625f339314283cb8ba2ef92",
+        "roles": "AHA",
+        "source": "497078c8c82b6643abd4b422ef3a7f41b5eeee6fb5e1e3a45b9c69dcdfff1da3"
+      },
+      "source/gathering_timing.cpp": {
+        "candidate": "e366375128b04b2ba6d6e006f4cdd3d047a648bf4497777e51c0c3556ff5f46e",
+        "roles": "A",
+        "source": "9a41e02c77384ad41294504dc3a41a24e7d21b62b2a01df8372c3c7f2141d8a4"
+      },
+      "source/hunter_barrels.inc": {
+        "candidate": "848dd79edfbd1f454b37708aad5ca4921d71d7c50c60e368c13b9b4d3bcfe2b4",
+        "roles": "A",
+        "source": "23f41841b5e7168685714b0a4c0e4d558f0bfb44d81a58550201460e129307b8"
+      },
+      "source/life_honing.cpp": {
+        "candidate": "9f2bbfc782a90792cd3f08c3215b791e1db0c3d062ca76f30817063d755ada6c",
+        "roles": "A",
+        "source": "7ec657817d066d7eaddc8a2349d465e8d8b8360e60de4f96fe71cc9e61398456"
+      },
+      "source/map_info.cpp": {
+        "candidate": "9f894b9b975c621bf3e5e7316e4bdb386b5880d7d603b063708ec8367bf4c259",
+        "roles": "AH",
+        "source": "bca450f3aaf71077ceee81c09f399267817813b45ab530ee19372d30ff6f9c1e"
+      },
+      "source/palico_damage.inc": {
+        "candidate": "398b4abefb7ee9a771e8d730d6991acb65424e44d1802fcb733cd9656de11759",
+        "roles": "A",
+        "source": "4505a8803519ea56f8c63eb483bdd6df31a6b170868d514a74c1aacad2a56efe"
+      },
+      "source/qol.cpp": {
+        "candidate": "704a4ad858cd51152ce882cc25b884f1a171820a7b3490a573c92a5e5b128799",
+        "roles": "A",
+        "source": "126dd655a1baf4c984de313dc35fd46c7e9aec4880cba9718d758e904164f88a"
+      }
+    },
+    "roles": {
+      "source/charge_blade_gp.cpp": "AAA",
+      "source/climate.cpp": "A",
+      "source/gathering_input.cpp": "AHA",
+      "source/gathering_timing.cpp": "A",
+      "source/gp_circular_effect.cpp": "AAAAAAA",
+      "source/hunter_barrels.inc": "A",
+      "source/life_honing.cpp": "A",
+      "source/map_info.cpp": "AH",
+      "source/palico_damage.inc": "A",
+      "source/q11_wystone_drive.inc": "H",
+      "source/q12_whetstone.inc": "H",
+      "source/q15_moving_items.inc": "A",
+      "source/q17_sharpness_feedback.inc": "A",
+      "source/q17_sharpness_hud.inc": "HA",
+      "source/q18_directional_control.inc": "A",
+      "source/q19_small_monster_retreat.inc": "A",
+      "source/q20_q21.inc": "HA",
+      "source/qol.cpp": "A",
+      "source/valor_ed.cpp": "A"
+    }
+  },
+  "jpn": {
+    "changes": {},
+    "roles": {
+      "source/charge_blade_gp.cpp": "AAA",
+      "source/climate.cpp": "A",
+      "source/gathering_input.cpp": "AHA",
+      "source/gathering_timing.cpp": "A",
+      "source/gp_circular_effect.cpp": "AAAAAAA",
+      "source/hunter_barrels.inc": "A",
+      "source/life_honing.cpp": "A",
+      "source/map_info.cpp": "AH",
+      "source/palico_damage.inc": "A",
+      "source/q11_wystone_drive.inc": "H",
+      "source/q12_whetstone.inc": "H",
+      "source/q15_moving_items.inc": "A",
+      "source/q17_sharpness_feedback.inc": "A",
+      "source/q17_sharpness_hud.inc": "HA",
+      "source/q18_directional_control.inc": "A",
+      "source/q19_small_monster_retreat.inc": "A",
+      "source/q20_q21.inc": "HA",
+      "source/qol.cpp": "A",
+      "source/valor_ed.cpp": "A"
+    }
+  },
+  "usa": {
+    "changes": {
+      "source/climate.cpp": {
+        "candidate": "712b53f5a003e983619cc56b967cd4def6d70f80b7387db98f040b1fd4d4f9b7",
+        "roles": "A",
+        "source": "18a0760fa0f9ed793cea8394e596ae9f8322f67e8010d70e4090bb7c54860c79"
+      },
+      "source/gathering_input.cpp": {
+        "candidate": "fd48ae424ff774ae1958749e6d1e8a915b548e3f2263af8cf2d57887405d4694",
+        "roles": "AHA",
+        "source": "ae58662e6a04f8691e6388bdb3246137c60e5fe8784f11b3c13b3f66962b3bfb"
+      },
+      "source/gathering_timing.cpp": {
+        "candidate": "698a3cf7c469261bbc09ef6d947369e18d221ec2fbf9d464002718af2c4b2bd6",
+        "roles": "A",
+        "source": "86c43e804f701c83bc3a3263109128c1e0eaec550c14b10752a1d70176b3b853"
+      },
+      "source/hunter_barrels.inc": {
+        "candidate": "9b1a35d4caac7809f22d967e2ae2ec81896005dccd2cdce7ed2d02dfdb20638c",
+        "roles": "A",
+        "source": "ddc2051a975adc75dc814eadfbc04433883d7f9de0e6644d8abf798eebc659e0"
+      },
+      "source/life_honing.cpp": {
+        "candidate": "c65fbc73c9d415844d4eba5cc02d453d5568aabbb4880f8ebaa276f7b7091c3f",
+        "roles": "A",
+        "source": "ae5d7efdabeade60928184ff41db591a825d1c96cf68945a4397f5157b297041"
+      },
+      "source/map_info.cpp": {
+        "candidate": "3ede947e670aa93bccaabf69d7f2c43a8f4d7ab36108c3e7f81dd5a99a5f4349",
+        "roles": "AH",
+        "source": "c731de07066ac1f45d2f848b236a78a71a75d93b54fb1e0a7ba62e1c0ebdbe01"
+      },
+      "source/palico_damage.inc": {
+        "candidate": "656711a18db83dd0b87ba28bd30ac497701953999cc54f79873adf0e757826ef",
+        "roles": "A",
+        "source": "a113d045d560fe497060ea7a9ed2ca8a3b29587bace0480dee2c8342c7b692d2"
+      },
+      "source/qol.cpp": {
+        "candidate": "99ae0792e9753819f3f06b22d690c4f55d339a4d3ba2fea005ed4b8b5ca781d9",
+        "roles": "A",
+        "source": "3279f2e0415211e99cc8df95f7b62528c0ab699d6e0153b7b52ad7becfce9af0"
+      }
+    },
+    "roles": {
+      "source/charge_blade_gp.cpp": "AAA",
+      "source/climate.cpp": "A",
+      "source/gathering_input.cpp": "AHA",
+      "source/gathering_timing.cpp": "A",
+      "source/gp_circular_effect.cpp": "AAAAAAA",
+      "source/hunter_barrels.inc": "A",
+      "source/life_honing.cpp": "A",
+      "source/map_info.cpp": "AH",
+      "source/palico_damage.inc": "A",
+      "source/q11_wystone_drive.inc": "H",
+      "source/q12_whetstone.inc": "H",
+      "source/q15_moving_items.inc": "A",
+      "source/q17_sharpness_feedback.inc": "A",
+      "source/q17_sharpness_hud.inc": "HA",
+      "source/q18_directional_control.inc": "A",
+      "source/q19_small_monster_retreat.inc": "A",
+      "source/q20_q21.inc": "HA",
+      "source/qol.cpp": "A",
+      "source/valor_ed.cpp": "A"
+    }
+  }
+}

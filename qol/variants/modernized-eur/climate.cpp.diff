@@ -1,0 +1,11 @@
+--- meadow-eur/source/climate.cpp
++++ modernized-eur/source/climate.cpp
+@@ -42,7 +42,7 @@
+     const u32 player = r[playerReg];
+     u32 root = 0, state = 0, flags = 0;
+     if (player < 0x08000000 || player >= 0x3fff0000 || (player & 3)
+-        || !Process::Read32(0x0108bb8c, root) || root != player
++        || !Process::Read32(0x0108260c, root) || root != player
+         || !Process::Read32(player + 0xa29c, state)
+         || state < 0x08000000 || state >= 0x3ffff000 || (state & 3))
+         return false;

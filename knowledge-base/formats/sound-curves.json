@@ -1,0 +1,58 @@
+{
+  "eur": {
+    "at_end": 31,
+    "copies": 5,
+    "curves": 314,
+    "empty": 141,
+    "enabled": 162,
+    "keys": 1939,
+    "repeated_end": 2,
+    "rows": 319,
+    "used": 314
+  },
+  "jpn": {
+    "at_end": 31,
+    "copies": 1,
+    "curves": 314,
+    "empty": 141,
+    "enabled": 162,
+    "keys": 1939,
+    "repeated_end": 2,
+    "rows": 319,
+    "used": 314
+  },
+  "native_calls": {
+    "stock": {
+      "eur": 7095,
+      "jpn": 7095,
+      "usa": 7095
+    },
+    "synthetic": {
+      "eur": 49,
+      "jpn": 49,
+      "usa": 49
+    }
+  },
+  "synthetic": {
+    "at_end": 2,
+    "curves": 2,
+    "empty": 0,
+    "enabled": 1,
+    "keys": 3,
+    "rejected": 18,
+    "repeated_end": 1,
+    "rows": 2,
+    "used": 2
+  },
+  "usa": {
+    "at_end": 31,
+    "copies": 5,
+    "curves": 314,
+    "empty": 141,
+    "enabled": 162,
+    "keys": 1939,
+    "repeated_end": 2,
+    "rows": 319,
+    "used": 314
+  }
+}

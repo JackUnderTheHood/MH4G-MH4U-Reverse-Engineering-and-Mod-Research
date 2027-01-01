@@ -1,0 +1,382 @@
+--- meadow-usa/source/valor_sheathe.inc
++++ meadow-eur/source/valor_sheathe.inc
+@@ -1,13 +1,13 @@
+-constexpr u32 slideSoundSite = 0x0039d6f0, slideSoundWord = 0xebf8093e;
+-constexpr u32 contactProtectSite = 0x00b69e98, contactProtectWord = 0xe92d4010;
+-constexpr u32 contactDropSite = 0x00b21c0c, contactDropWord = 0xe595029c;
++constexpr u32 slideSoundSite = 0x0039d718, slideSoundWord = 0xebf80934;
++constexpr u32 contactProtectSite = 0x00b69ee8, contactProtectWord = 0xe92d4010;
++constexpr u32 contactDropSite = 0x00b21c5c, contactDropWord = 0xe595029c;
+ constexpr float contactDropLimit = 300.0f;
+-constexpr u32 sheatheWalkSite = 0x00b0549c, sheatheWalkWord = 0xe92d47f0;
++constexpr u32 sheatheWalkSite = 0x00b054ec, sheatheWalkWord = 0xe92d47f0;
+ constexpr u32 slideWalkMotion = 0x05d2, swordSlideSettle = 0x05d6, axeSlideSettle = 0x05d7;
+-constexpr u32 incomingSite = 0x00b18670, incomingWord = 0xe1a00004;
+-constexpr u32 mountSite = 0x00350598, mountWord = 0xe12fff31;
++constexpr u32 incomingSite = 0x00b186c0, incomingWord = 0xe1a00004;
++constexpr u32 mountSite = 0x003505bc, mountWord = 0xe12fff31;
+ Hook mountHook;
+-constexpr u32 sheathePartSite = 0x0034ebf0, sheathePartWord = 0xe92d40f0;
++constexpr u32 sheathePartSite = 0x0034ec14, sheathePartWord = 0xe92d40f0;
+ constexpr u32 yButton = 0x200, standingSheathe = 2, movingSheathe = 3;
+ constexpr u32 sheatheAction = standingSheathe << 16;
+ constexpr float holdStaminaRate = -3.0f;
+@@ -129,7 +129,7 @@
+     if (sheathing.phase == SheathePhase::start) return;
+     if (sheathing.phase <= SheathePhase::hold && !HoldingY(actor)) sheathing.released = true;
+     const u32 target = SheatheCommandTable(actor);
+-    if (CommandTable(actor) != target) Native<0x00b6afcc>(actor.player, target, 0u);
++    if (CommandTable(actor) != target) Native<0x00b6b01c>(actor.player, target, 0u);
+ }
+ 
+ bool PendingSwordSheatheAttack(const Actor& actor) {
+@@ -141,7 +141,7 @@
+ bool HasSheatheMotion(const Actor& actor, u16 motion, u32 positions, u32 loopStart = 0xffffffff) {
+     const u32 bank = Field(actor.player + 0xc18);
+     if (!Heap(bank)) return false;
+-    const u32 header = Native<0x00cd7b88, u32>(bank, motion & 0xff);
++    const u32 header = Native<0x00cd7bd8, u32>(bank, motion & 0xff);
+     return Heap(header) && Field(header + 4) == 21 &&
+         Field(header + 8) == positions && Field(header + 12) == loopStart;
+ }
+@@ -157,7 +157,7 @@
+         Field<u16>(actor.player + 0x244) != sheathing.motion) return;
+     const auto& route = sheatheMotions[sheathing.form];
+     if (sheathing.motion == route.exit && CommandTable(actor) == u32(route.releaseCommands))
+-        Native<0x00cc2ae8>(actor.player, 0u);
++        Native<0x00cc2b38>(actor.player, 0u);
+ }
+ 
+ bool BindSheathe(const Actor& actor, bool command) {
+@@ -254,21 +254,21 @@
+ }
+ 
+ bool SheatheWalkInput(u32 player, float clock) {
+-    return InputAvailable() && Native<0x00b41df4, u32>(player, 0u) == 3 &&
+-        Native<0x00b0a3f8, u32>(player, 1u, 0u, clock, 0.0f);
++    return InputAvailable() && Native<0x00b41e44, u32>(player, 0u) == 3 &&
++        Native<0x00b0a448, u32>(player, 1u, 0u, clock, 0.0f);
+ }
+ 
+ bool WalkAfterSheathe(u32 player, const SheatheWalkMotion* motion) {
+     ClearSheathe();
+-    Native<0x00cc2ae8>(player, 0u);
+-    Native<0x00b1c6a0>(player, 1u, 1u, 0u);
++    Native<0x00cc2b38>(player, 0u);
++    Native<0x00b1c6f0>(player, 1u, 1u, 0u);
+     sheatheWalkPlayer = player;
+     sheatheWalkMotion = motion;
+-    Native<0x00b67070>(player);
++    Native<0x00b670c0>(player);
+     sheatheWalkPlayer = 0;
+     sheatheWalkMotion = nullptr;
+     // Seed the heading before the first native turn update.
+-    Native<0x00b3d0d8>(player);
++    Native<0x00b3d128>(player);
+     return true;
+ }
+ 
+@@ -282,54 +282,54 @@
+         return PlaySheatheRecovery(actor, phase, motions.exit, 0, motions.tapRelease);
+     UpdateSheatheCue(player);
+     if (sword && (phase == SheathePhase::release || phase == SheathePhase::spent)) {
+-        const bool done = Native<0x00b08f8c, u32>(player);
++        const bool done = Native<0x00b08fdc, u32>(player);
+         if (!done && Field<float>(player + 0x28c) < swordBackClock) return true;
+-        if (Field<u8>(actor.body + drawnWeapon)) Native<0x00cc2ae8>(player, 0u);
++        if (Field<u8>(actor.body + drawnWeapon)) Native<0x00cc2b38>(player, 0u);
+         StopSheatheLoop();
+         StopSheatheCue(sheathing.cue);
+         if (phase == SheathePhase::spent) {
+             if (!done && Field<float>(player + 0x290) < 126.0f) return true;
+-            Native<0x00b2abdc>(player, 0u, 2.0f);
++            Native<0x00b2ac2c>(player, 0u, 2.0f);
+             return PlaySheatheRecovery(actor, SheathePhase::pant, 0x0015, 20, 0);
+         }
+     } else if ((phase == SheathePhase::release || phase == SheathePhase::spent) && sheathing.motion == motions.exit) {
+-        if (!Native<0x00b08f8c, u32>(player)) return true;
++        if (!Native<0x00b08fdc, u32>(player)) return true;
+         const auto carry = phase == SheathePhase::spent ? SheathePhase::settle : phase;
+         if (!PlaySheatheRecovery(actor, carry, axeSheatheCarry, 0, motions.carryStart)) return false;
+-        Native<0x00b6afcc>(player, 0u, 0u);
+-        Native<0x00cc2ae8>(player, 0u);
++        Native<0x00b6b01c>(player, 0u, 0u);
++        Native<0x00cc2b38>(player, 0u);
+         return true;
+     }
+     if (phase == SheathePhase::release) {
+         if (SheatheWalkInput(player, sword ? 126.0f : 82.0f))
+             return WalkAfterSheathe(player, sword ? &swordReleaseWalk : &axeReleaseWalk);
+-        if (!Native<0x00b08f8c, u32>(player)) return true;
++        if (!Native<0x00b08fdc, u32>(player)) return true;
+         ClearSheathe();
+-        Native<0x00b167bc>(player);
++        Native<0x00b1680c>(player);
+         return true;
+     }
+     if (phase == SheathePhase::settle) {
+-        if (!Native<0x00b0a3f8, u32>(player, 1u, 0u, 82.0f, 0.0f)) return true;
++        if (!Native<0x00b0a448, u32>(player, 1u, 0u, 82.0f, 0.0f)) return true;
+         StopSheatheLoop();
+         StopSheatheCue(sheathing.cue);
+-        Native<0x00b2abdc>(player, 0u, 2.0f);
++        Native<0x00b2ac2c>(player, 0u, 2.0f);
+         return PlaySheatheRecovery(actor, SheathePhase::pant, 0x0015, 20, 0);
+     }
+ 
+-    Native<0x00b2abdc>(player, 0u, 2.0f);
++    Native<0x00b2ac2c>(player, 0u, 2.0f);
+     if (phase == SheathePhase::rest) {
+         sheathing.restClocks -= Field<float>(player + 0x14);
+         if (sheathing.restClocks > 0.0f) return true;
+         return PlaySheatheRecovery(actor, SheathePhase::rise, 0x0006, 4, 0);
+     }
+-    if (!Native<0x00b08f8c, u32>(player)) return true;
++    if (!Native<0x00b08fdc, u32>(player)) return true;
+     if (phase == SheathePhase::pant) {
+         sheathing.restClocks = sword ? 278.0f : 287.0f;
+         return PlaySheatheRecovery(actor, SheathePhase::rest, 0x0005, 4, 144);
+     }
+-    Native<0x00b2abdc>(player, 1u, Field<float>(actor.body + 0x358));
++    Native<0x00b2ac2c>(player, 1u, Field<float>(actor.body + 0x358));
+     ClearSheathe();
+-    Native<0x00b167bc>(player);
++    Native<0x00b1680c>(player);
+     return true;
+ }
+ 
+@@ -343,7 +343,7 @@
+         !Heap(Field(0x00fccd6c))) return;
+ 
+     // Keep the two player cues independent of the transient MSS request cursor.
+-    const bool alternate = Native<0x002f9b9c, u32>(0u, actor.player) == 1;
++    const bool alternate = Native<0x002f9bbc, u32>(0u, actor.player) == 1;
+     do {
+         const auto& cue = cues[next];
+         if (!PlayValorEvent(actor, alternate ? cue.alternate : cue.ordinary) &&
+@@ -373,9 +373,9 @@
+     const bool held = active && !sheathing.released;
+     const auto& motions = sheatheMotions[form];
+     if (phase == SheathePhase::landing && Field<u16>(player + 0x244) == sheathing.motion) {
+-        if (!Native<0x00b08f8c, u32>(player)) return true;
++        if (!Native<0x00b08fdc, u32>(player)) return true;
+         ClearSheathe();
+-        Native<0x00b167bc>(player);
++        Native<0x00b1680c>(player);
+         return true;
+     }
+     if (phase >= SheathePhase::release) {
+@@ -391,24 +391,24 @@
+                     return WalkAfterSheathe(player, earlyMotionReady ? &slideWalk : &lateSlideWalk);
+                 }
+             }
+-            if (!Native<0x00b08f8c, u32>(player)) return true;
++            if (!Native<0x00b08fdc, u32>(player)) return true;
+             // The common 0024 action advances into an airborne continuation.
+             // Keep the neutral contact exit in the grounded recovery instead.
+             const u32 slideSettleMotion = form ? swordSlideSettle : axeSlideSettle;
+             if (HasSheatheMotion(actor, slideSettleMotion, 25)) {
+                 // The original common recovery requests a negative four-clock blend (mode 0x13).
+-                Native<0x00b0c7c0>(player, slideSettleMotion, -4.0f, 0.0f);
++                Native<0x00b0c810>(player, slideSettleMotion, -4.0f, 0.0f);
+                 if (Field<u16>(player + 0x244) == slideSettleMotion) {
+                     EndContactMotion();
+                     sheathing.phase = SheathePhase::landing;
+                     sheathing.motion = slideSettleMotion;
+-                    Native<0x00cc2ae8>(player, 0u);
+-                    Native<0x00b6afcc>(player, 0u, 0u);
++                    Native<0x00cc2b38>(player, 0u);
++                    Native<0x00b6b01c>(player, 0u, 0u);
+                     return true;
+                 }
+             }
+             ClearSheathe();
+-            Native<0x00b1c6a0>(player, 0u, 8u, 0u);
++            Native<0x00b1c6f0>(player, 0u, 8u, 0u);
+             return false;
+         }
+     } else if (active) {
+@@ -417,7 +417,7 @@
+             const MotionRow row{motions.ready, 0x80000000u | blend, 0, 0xffff, 0, 0,
+                                 u32(motions.readyCommands), 0xff, 0, 0};
+             if (Play(actor, row)) {
+-                Native<0x00b226e4>(player, 0u, 0u, 0u);
++                Native<0x00b22734>(player, 0u, 0u, 0u);
+                 Field<u8>(actor.body + 5) = 1;
+                 sheathing.phase = SheathePhase::ready;
+                 sheathing.motion = motions.ready;
+@@ -430,7 +430,7 @@
+             if (phase == SheathePhase::ready) {
+                 const u32 boundary = held ? motions.transition : motions.tapRelease;
+                 if (Field<float>(player + 0x290) < boundary &&
+-                    !Native<0x00b08f8c, u32>(player)) return true;
++                    !Native<0x00b08fdc, u32>(player)) return true;
+                 if (held) {
+                     const u32 blend = form ? 0u : 0x8000000au;
+                     const MotionRow row{motions.hold, blend, 0, 0xffff, 0, 0,
+@@ -446,7 +446,7 @@
+             if (sheathing.phase == SheathePhase::hold) {
+                 const u32 blight = Field(actor.weapon + 0x1f8);
+                 const float rate = blight & 0x80u ? 3.0f : blight & 0x40u ? 2.0f : 1.0f;
+-                Native<0x00b2abdc>(player, 0u, holdStaminaRate * rate);
++                Native<0x00b2ac2c>(player, 0u, holdStaminaRate * rate);
+                 if (Field<float>(actor.body + 0x354) <= 0.0f) {
+                     if (BeginSheatheExit(actor, SheathePhase::spent)) return true;
+                 } else if (held || (form && (Field<float>(player + 0x290) < 30.0f ||
+@@ -457,7 +457,7 @@
+             }
+         }
+     }
+-    Native<0x00b6afcc>(player, 0u, 0u);
++    Native<0x00b6b01c>(player, 0u, 0u);
+     Field<u8>(actor.body + 5) = 0;
+     ClearSheathe();
+     return false;
+@@ -505,7 +505,7 @@
+         const auto packet = frame->r[11];
+         if (packet == artOwner.weapon + incomingHit && Field<u8>(artOwner.weapon + 0x490)) {
+             const auto type = Field<u8>(packet + 2);
+-            if (type != 0x0c && type != 0x0d && type != 0x1e) frame->next = 0x00b1880c;
++            if (type != 0x0c && type != 0x0d && type != 0x1e) frame->next = 0x00b1885c;
+         }
+         return;
+     }
+@@ -516,11 +516,11 @@
+     if (ContactSlideActive(player) && hit == actor.weapon + incomingHit && Field<u8>(actor.weapon + 0x490)) {
+         const auto type = Field<u8>(hit + 2);
+         if (type != 0x0c && type != 0x0d && type != 0x1e) {
+-            frame->next = 0x00b1880c;
++            frame->next = 0x00b1885c;
+             return;
+         }
+     }
+-    if (!CanEvadeHit(actor, hit) || !Native<0x00d04f6c, u32>(player)) return;
++    if (!CanEvadeHit(actor, hit) || !Native<0x00d04fbc, u32>(player)) return;
+     const s32 hp = Field<s16>(actor.body + health);
+     if (hp <= 0) return;
+ 
+@@ -533,8 +533,8 @@
+         const s32 chip = static_cast<s32>(damage * valorChipRate);
+         const s32 loss = chip < hp ? chip : hp - 1;
+         u8 terminalFlag = 0;
+-        if (Native<0x00b1abf0, u32>(player, -loss, &terminalFlag)) {
+-            frame->next = 0x00b1880c;
++        if (Native<0x00b1ac40, u32>(player, -loss, &terminalFlag)) {
++            frame->next = 0x00b1885c;
+             return;
+         }
+     }
+@@ -545,21 +545,21 @@
+     sheathing.phase = SheathePhase::evade;
+     sheathing.motion = motions.slide;
+     sheathing.slideCueIndex = 0;
+-    Native<0x00b6afcc>(player, 0u, 0u);
++    Native<0x00b6b01c>(player, 0u, 0u);
+     StopSheatheCue(sheathing.cue);
+     PlaySheatheBurst(actor);
+     if (Field<u8>(hit + 0x34) == 2) {
+         AddValor(actor, valorEvadePoints);
+         GainArt(actor, 10);
+     }
+-    frame->next = 0x00b1a960; // Acknowledge the hit before normal guard, recoil and status dispatch.
++    frame->next = 0x00b1a9b0; // Acknowledge the hit before normal guard, recoil and status dispatch.
+ }
+ 
+ FRAME_REPLAY(ValorSheatheIncomingReplay, 0, ValorSheatheIncomingPolicy)
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorContactProtectNative() {
+-    asm volatile("push {r4, lr}\nldr pc, =0x00b69e9c\n");
++    asm volatile("push {r4, lr}\nldr pc, =0x00b69eec\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -587,7 +587,7 @@
+     Field<float>(weapon + 0x1c) = -12.0f;
+     Field<float>(weapon + 0x2c) = -0.227272734f;
+     Field<u8>(weapon + 0x6c0) = 1;
+-    frame->next = 0x00b21da8;
++    frame->next = 0x00b21df8;
+ }
+ FRAME_REPLAY(ValorContactDropReplay, 0, ValorContactDropPolicy)
+ 
+@@ -604,13 +604,13 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorMotionStartNative() {
+-    asm volatile("push {r4-r10, lr}\nldr pc, =0x00b054a0\n");
++    asm volatile("push {r4-r10, lr}\nldr pc, =0x00b054f0\n");
+ }
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorSheatheWalkNative() {
+     asm volatile("vldr s0, [ip]\nvldr s1, [ip, #4]\nmov ip, #0x3f800000\nvmov s2, ip\n"
+-                 "push {r4-r10, lr}\nldr pc, =0x00b054a0\n");
++                 "push {r4-r10, lr}\nldr pc, =0x00b054f0\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -677,7 +677,7 @@
+     frame->lr = mountSite + 4;
+     frame->next = frame->r[1];
+     const u32 motion = frame->r[7];
+-    if (frame->r[1] != 0x00b3eb18 || motion < 0x0500) return;
++    if (frame->r[1] != 0x00b3eb68 || motion < 0x0500) return;
+     if (motion == sawMotion) {
+         if (!SawPlaying(frame->r[0])) return;
+     } else if ((motion > 0x05a1 && motion != aerialMorphMotion) ||
+@@ -704,7 +704,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorSheathePartNative(u32, u32, u32) {
+-    asm volatile("push {r4-r7, lr}\nldr pc, =0x0034ebf4\n");
++    asm volatile("push {r4-r7, lr}\nldr pc, =0x0034ec18\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -726,11 +726,11 @@
+         // Only wg14_R_sa_00 has a slot at 151. The sword uses the default reset.
+         const u32 bank = Field(part + 0x27c);
+         if (!mode || !Heap(bank)) return;
+-        const u32 header = Native<0x00cd7b88, u32>(bank, 114u);
++        const u32 header = Native<0x00cd7bd8, u32>(bank, 114u);
+         if (!Heap(header) || Field(header + 4) != 5 || Field(header + 8) != 311) return;
+         ValorSheathePartNative(part, actor.player, kind);
+         const float clock = Field<float>(actor.player + 0x290);
+-        Native<0x003518c4>(part, 114u, mode, clock < 310.f ? (clock > 0.f ? clock : 0.f) : 310.f);
++        Native<0x003518e8>(part, 114u, mode, clock < 310.f ? (clock > 0.f ? clock : 0.f) : 310.f);
+         frame->next = frame->lr;
+         return;
+     }
+@@ -751,13 +751,13 @@
+         }
+         const u32 bank = Field(part + 0x27c);
+         if (!Heap(bank)) return;
+-        const u32 header = Native<0x00cd7b88, u32>(bank, slot);
++        const u32 header = Native<0x00cd7bd8, u32>(bank, slot);
+         if (!Heap(header) || Field(header + 4) != (mode ? 5u : 3u) || Field(header + 8) != selected.clocks) return;
+         // Let the equipment controller maintain its own bookkeeping, then sample the matched channels.
+         ValorSheathePartNative(part, actor.player, kind);
+         const float clock = art ? 0.0f : Field<float>(actor.player + 0x290);
+         const float end = float(selected.clocks - 1);
+-        Native<0x003518c4>(part, slot, mode, clock < end ? clock : end);
++        Native<0x003518e8>(part, slot, mode, clock < end ? clock : end);
+         frame->next = frame->lr;
+         return;
+     }
+@@ -789,13 +789,13 @@
+     }
+     const u32 bank = Field(part + 0x27c);
+     if (!Heap(bank)) return;
+-    const u32 header = Native<0x00cd7b88, u32>(bank, row + mode);
++    const u32 header = Native<0x00cd7bd8, u32>(bank, row + mode);
+     const u32 channels = (mode ? 5u : 3u) + (!slide && !jump);
+     if (!Heap(header) || Field(header + 4) != channels || Field(header + 8) != clocks) return;
+ 
+     // Preserve the target equipment setup and evaluate the imported part at the body clock.
+     ValorSheathePartNative(part, actor.player, kind);
+-    Native<0x003518c4>(part, row + mode, mode, Field<float>(actor.player + 0x290));
++    Native<0x003518e8>(part, row + mode, mode, Field<float>(actor.player + 0x290));
+     frame->next = frame->lr;
+ }
+ 

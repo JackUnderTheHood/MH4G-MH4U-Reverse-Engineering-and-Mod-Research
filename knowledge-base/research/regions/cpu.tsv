@@ -1,0 +1,43 @@
+native_id	finding	case	runs_per_region	scope
+J12-00471	RGF024	retain	6	local
+J12-02481	RGF039	glyph search	38	local
+J12-11722	RGF001	quantity bit	4	local
+J12-12291	RGF025	release routing with stubs	2	service
+J12-12431	RGF026	retain	6	local
+J12-12840	RGF002	appearance request	24	local
+J12-13493	RGF003	spawn retirement	42	local
+J12-16346	RGF004	secondary	10	local
+J12-16347	RGF005	primary with filter stubs	10	service
+J12-16527	RGF006	positive scalar	4	local
+J12-17049	RGF007	linear movement	4	local
+J12-17050	RGF008	accelerated movement	4	local
+J12-17690	RGF027	equipment first use with stubs	4	service
+J12-17920	RGF009	registered ordinal	144	local
+J12-18670	RGF040	appraisal stage	8	local
+J12-18855	RGF028	vertex close with service stubs	8	service
+J12-18947	RGF010	HUD nodes	3	local
+J12-19049	RGF029	toggle	6	local
+J12-19050	RGF030	copy	6	local
+J12-19221	RGF031	action flags	9	local
+J12-19309	RGF032	guard intervals with service stubs	36	service
+J12-19467	RGF011	motion dispatch with sink stubs	48	service
+J12-19634	RGF033	ammunition categories	43	local
+J12-19750	RGF034	duration by slot	16	local
+J12-21232	RGF041	collision manager with allocation stub	2	service
+J12-21356	RGF035	camera restore with transition stub	3	service
+J12-21635	RGF012	reference drop with service stubs	4	service
+J12-21729	RGF013	preset bounds	43	local
+J12-21764	RGF014	preset reset with label stub	40	service
+J12-21790	RGF015	preset occupied	5	local
+J12-21791	RGF016	preset exchange	7	local
+J12-21838	RGF017	preset write	40	local
+J12-21850	RGF042	guild identity with preparation stub	36	service
+J12-21866	RGF018	temporary space	51	local
+J12-21870	RGF019	native registration	15	local
+J12-21942	RGF020	native deletion	20	local
+J12-22001	RGF021	registered space	6	local
+J12-22244	RGF022	effect override	24	local
+J12-22935	RGF036	guard intervals with service stubs	36	service
+J12-24258	RGF037	action flags	9	local
+J12-24317	RGF023	selector membership	63	local
+J12-26136	RGF038	duration byte	14	local

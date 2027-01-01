@@ -1,0 +1,11 @@
+source_line	row_id	record_range	source_or_writer	operation	format_or_command_link	confidence	evidence_ids	fixed123_use	open_gap
+2	RFC1	+0x00..+0x0B	ACFEF8	copy a[0:0x0C]	no direct GPU link	A	EV-KB-FIXED123-HUD-RECORD-FORMAT-075	copy opaque values	semantic components U
+3	RFC2	+0x0C..+0x0F	ACFEF8	copy a[0x44:0x48]	no direct GPU link	A	EV-KB-FIXED123-HUD-RECORD-FORMAT-075	preserve exact bytes	role U
+4	RFC3	+0x10..+0x1F	ACFEF8/AD0210	assembled helper-local fields and products	AD0210 receives record+0x10; helper-local +0/+4 are record[0x10:0x18); later products occupy record[0x18:0x20)	A/B/U	EV-KB-FIXED123-EV473-EV478-CORRECTION-077	protect bounded record; keep helper and product bases separate	first reader U
+5	RFC3A	+0x10..+0x17	AD0210 via AD0024	helper-local first two stores	r0=record+0x10; helper r0+0/r0+4 -> record[0x10:0x18)	A	EV-KB-FIXED123-EV473-EV478-CORRECTION-077	preserve local helper output	semantic role U
+6	RFC3B	+0x18..+0x1F	ACFEF8 AD024C..AD0260	assembled VFP products	fp(a+0x18)*fp(a+0x10) and fp(a+0x1C)*fp(a+0x14) -> record[0x18:0x20)	A/B	EV-KB-FIXED123-EV473-EV478-CORRECTION-077	preserve product slots	semantic size/visibility U
+7	RFC4	+0x20..+0x2F	ACFEF8	copy a[0x30:0x40]	no direct GPU link	A	EV-KB-FIXED123-HUD-RECORD-FORMAT-075	retain values	pointer/value semantics U
+8	RFC5	+0x30..+0x37	ACFEF8	copy a[0x20:0x28]	EV470 80B stride fixture	A/B	EV-KB-FIXED123-HUD-RECORD-FORMAT-075	preserve a+0x20/+0x24; these are g+0x30/+0x34, not g+0x20/+0x24	format meaning U
+9	RFC6	+0x38..+0x3B	ACFEF8	copy a[0x28:0x2C]	separate copied word g+0x38; not multiplier a+0x18/a+0x1C	A	EV-KB-FIXED123-HUD-RECORD-FORMAT-075	do not apply EV473 default-factor diagnosis to this field	semantic meaning U
+10	RFC7	+0x44..+0x47	ACFEF8	copy a[0x2C:0x30]	no direct GPU link	A	EV-KB-FIXED123-HUD-RECORD-FORMAT-075	preserve exact range	role U
+11	RFC8	+0x48..+0x4F	ACFEF8/AD0210	bounded helper/constant fields	no GPU access proven	B/U	EV-KB-FIXED123-HUD-RECORD-FORMAT-075	retain helper outputs	first final reader U

@@ -1,0 +1,55 @@
+--- meadow-jpn/source/valor_axe_light.inc
++++ meadow-usa/source/valor_axe_light.inc
+@@ -88,14 +88,14 @@
+ void RestoreEarlyFlash(const Actor& actor, u32 manager, u32 variant) {
+     if (!variant || !Heap(manager)) return;
+     ParticleRequest stock{};
+-    Native<0x00bf2ed4>(&stock);
++    Native<0x00c0cf3c>(&stock);
+     stock.category = 0x10;
+     stock.index = 0;
+     stock.flags = 1;
+     stock.variant = variant;
+     stock.selector = 0;
+     stock.parent = actor.body + swordModel;
+-    Native<0x00bee820>(manager, &stock);
++    Native<0x00c08888>(manager, &stock);
+ }
+ 
+ void TickAxeLight(u32 player) {
+@@ -171,7 +171,7 @@
+             auto& cue = axeLight.owner;
+             if ((Field(cue.effect + 4) & 7u) != 3u) {
+                 if (!cue.fading) {
+-                    Native<0x00ae8f30>(cue.effect);
++                    Native<0x00b00114>(cue.effect);
+                     cue.fading = true;
+                 }
+                 return;
+@@ -182,7 +182,7 @@
+         CloseAxeLight();
+     }
+     if (!live || !variant) return;
+-    const u32 manager = Field(0x01037c24);
++    const u32 manager = Field(0x010572a4);
+     if (!Heap(manager)) return;
+     // The original scheduler waits for a clock advance on a mid-motion start.
+     if (Field<float>(player + 0x28c) <= Field<float>(player + 0x290)) return;
+@@ -192,7 +192,7 @@
+     earlyFlash = {};
+     axeLight = {actor, {}, epoch, move, motion, variant};
+     ParticleRequest request{};
+-    Native<0x00bf2ed4>(&request);
++    Native<0x00c0cf3c>(&request);
+     request.flags = release ? 2u : 1u;
+     request.variant = wind ? 0x400u : variant;
+     for (auto& axis : request.scale) axis = 1.0f;
+@@ -211,7 +211,7 @@
+     const char* path = wind ? axeLightWind :
+         (release || motion == swingIII) ? axeLightStrong : axeLightNormal;
+     const u32 effect = SubmitPrivateValorEffect(manager, request, path);
+-    if (!Heap(effect) || Field(effect) != 0x00e4cb28) {
++    if (!Heap(effect) || Field(effect) != 0x00e6d12c) {
+         RestoreEarlyFlash(actor, manager, fallback);
+         return;
+     }

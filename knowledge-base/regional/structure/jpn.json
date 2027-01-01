@@ -1,0 +1,32 @@
+{
+  "accepted_heads": 34861,
+  "clean_links": 199151,
+  "conflicts": 2,
+  "direct": 199155,
+  "forms": {
+    "frame": 10957,
+    "frame;linked": 13406,
+    "frame;linked;table": 167,
+    "frame;table": 2165,
+    "linked": 6390,
+    "linked;table": 45,
+    "program": 1,
+    "table": 1730
+  },
+  "heads": 34865,
+  "mode": {
+    "A32": 3121073,
+    "Thumb": 11957
+  },
+  "modes": {
+    "A32": 34542,
+    "Thumb": 319
+  },
+  "pool_overlap": 23,
+  "region": "jpn",
+  "register": 12396,
+  "rows": 34861,
+  "stops": {},
+  "switches": 3380,
+  "tables": 4107
+}

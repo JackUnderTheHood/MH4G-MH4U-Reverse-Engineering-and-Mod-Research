@@ -1,0 +1,79 @@
+# Flattened Terrain 0.12.2 · Regional R2 handoff
+
+21 December 2026 UTC · Private offline build for Azahar
+
+**Use the three standalone ZIPs as the terrain inputs.** They contain the complete edited set for each title. The separate [premerge](PREMERGE-Valor-v1.1.0-Flattened-Terrain-0.12.2-R2-Azahar.zip) checks the union with the original Valor v1.1.0 release. It preserves that plugin and places terrain on ordinary overlay paths. It always supplies the edited data. It has no menu switch and must stay separate from the final v1.2 distribution.
+
+[Loader and cache report](ROUTING.md) · [Native references](loader-points.json) · [141 routes](routes.tsv) · [Receipt](receipt.json) · [Checksums](SHA256SUMS.txt)
+
+## Inputs for the three titles
+
+| Standalone ZIP | Title ID | Update | Files | SHA-256 |
+| --- | --- | --- | ---: | --- |
+| [JPN](Azahar/JPN-Complete-Azahar.zip) | 000400000011D700 | MH4G 1.2 | 47 | `f073abae61cfd23f5d55b4dc7a96d6a9cd3530135cc6d988d4907ca4484b05ec` |
+| [USA](Azahar/USA-Complete-Azahar.zip) | 0004000000126300 | MH4U 1.1 | 47 | `e788b2c0e69079359bc30e0f850367d5ba718439ddc54e12177d69311e6e6ef4` |
+| [EUR](Azahar/EUR-Complete-Azahar.zip) | 0004000000126100 | MH4U 1.1 | 47 | `836cbb1c0227ead363dc0fd9f2a69d99cd6540c8df6805a0dc6d0d01cacd4e86` |
+
+Each destination starts at `load/mods/<title ID>/romfs/`. Japanese files are under `data/`. Western stage, room and quest archives are under `loc/data/`. The three titles all use `data/em_data.arc`. USA and EUR have identical ARC payloads under their own title IDs. Only em_data has the same complete payload as Japan. The three game code images remain distinct.
+
+The standalone archives contain RomFS assets only. They do not include an IPS, plugin, configuration, user save or stock rollback. For a separate standalone installation, back up any matching overlay paths and record absent paths first. Restore the matching backup and remove only newly introduced files to undo it. Keep ordinary terrain overlays out of a future switchable installation. An existing overlay can otherwise keep loading while the menu is off.
+
+## Terrain baseline and ownership
+
+The checked [0.12.2 complete baseline](../Revision-v0.12.2/README.md) was reproduced with one editor assembly from the local regional originals. Each of the new standalone ZIPs is byte-identical to its sealed counterpart. All 37 source geometry fingerprints and all 12,688 placement records match across the three profiles when file offsets are excluded. Japan differs from the western files at 4,667 placement offsets. Each output uses its own source offsets and archive members.
+
+| Map | Edited areas |
+| --- | --- |
+| m01 · Ancestral Steppe | 04, 06, 07, 08, 09 |
+| m02 · Sunken Hollow | 01, 03, 04, 05, 06, 07, 08, 09 |
+| m04 · Frozen Seaway | 03, 09 |
+| m05 · Heaven's Mount | 03, 05 |
+| m15 · Volcanic Hollow | 01 through 09 |
+| m17 · Dunes day | 02, 03, 04, 05, 10 |
+| m18 · Dunes night | 02, 03, 04, 05, 07, 10 |
+
+- **Combined 0.12.2 Azahar-Steppe081** supplies 41 archives covering 32 rooms, six stages and all three shared actor files. Its plan ID is `f3ca8927ce6f66909268211e5349013c50120c9d818c8b3edfa541aa735bcce5`.
+- **Steppe 0.8.2 Native04 Bank Lit04** supplies six additional archives for m01 and its five rooms. The Steppe plan checksum is `bb5dff3e0778f63a1270488af449e8140d702f629c060fa409584d9a04634a4e`. The separate Steppe copy of the shared files must not replace the Combined files. All 1,997 Steppe placement records are represented, including 1,646 adjustments. The total of 10,598 adjustments across the seven maps includes 35 preserved rock-depth records in the placement inventory.
+- The [vine repair](../../reports/v0122/README.md) changes only m05.arc relative to the 0.12.1 and Lit04 predecessor. Per title, 71 w00 and 27 w00-shell records now match their source faces. All other 46 files match the predecessor exactly. The [player confirmation](../../reports/field-mount03-20261221/README.md) covers the previously reported Japanese climbing location. This handoff has no new runtime results.
+
+[Mapping](mapping.json) lists the editor, settings, original layers, file hashes and geometry. [Original comparison](originals.json) checks all 14,311 regional ARC member occurrences against the clean sources. Each region has 729 changed members. All unchanged members retain their original compressed bytes. The audit includes the 28 private EMD arrays and the unmodified daytime m17 area 07 actor controls. Existing placement review flags remain available in the evidence. No extra correction was made.
+
+## Compatibility check
+
+| Object | SHA-256 |
+| --- | --- |
+| Official MH4G-MH4U-Valor-v1.1.0-JPN-USA-EUR-Azahar.zip | `130ec954f291ef60874223f7a34f63206592ff475ebc3b0300e7fd47bbdef719` |
+| Original R2 MH4GMods.3gx | `2a8788c123d8da0c948eabc2d64600691dd0ca96570842c9b2ea862fee6340d5` |
+| Offline PREMERGE ZIP | `ac4d07e1c0afe4eb966f93175947904a95196eb51e8f638039df98955f47bc98` |
+
+The [file inventory](members.json) accounts for 40 unchanged Valor files and 141 terrain files. The 181 entries comprise 168 ARCs, ten DAT files and three identical copies of the one original multi-title R2 binary, one per title folder. No same-path ARC, case-insensitive path conflict or extra plugin was found. Across the two inputs, the five [shared internal keys](shared-members.json) per title are identical sound assets. Removing the terrain entries in memory leaves the exact original 40 Valor payloads. No Valor project file, old release, installed game, debugger or running emulator was changed.
+
+## Reproduction
+
+For a portable copy of just this handoff directory, run `python -B verify_handoff.py` inside it. This verifies the checksums, all four ZIPs, routes, plugin and ten in-memory rejection controls with Python's standard library. It does not need the original game.
+
+For the full project checks, use the existing Terrain Editor test environment and run these commands from the project root. The source audit requires the local clean regional RomFS dumps. The ARM audit requires the pinned local game updates. The Valor input comes from the sibling project's Regional-R2-Valor-v1.1.0 release.
+
+```powershell
+$folder = "exports/Valor-R2-Terrain-0.12.2"
+$work = "local/valor-r2-grip0122"
+python -B tests/verify_grip_release.py
+python -B tests/stage_grip.py --check
+python -B "$folder/r2_terrain.py" --work $work
+python -B "$folder/audit_originals.py" --work $work
+python -B "$folder/loader_evidence.py"
+python -B "$folder/verify_handoff.py"
+```
+
+To repeat the export, use fresh paths for both the work tree and replay output. The existing host's draft mode selects the Azahar Combined build. The final check consumes only Azahar-Steppe081 and requires full byte equality with the sealed release. No staging variant can silently replace it.
+
+```powershell
+$work = "local/r2-terrain-replay"
+$folder = "exports/Valor-R2-Terrain-0.12.2"
+$editor = "dist/0.12.2/TerrainEditor.exe"
+.\tools\build_areas.ps1 -Editor $editor -Mode draft -Output "$work/areas"
+.\tools\build_west_bank.ps1 -Editor $editor -Output "$work/steppe"
+python -B "$folder/r2_terrain.py" --work $work --build --output "$folder/replay"
+```
+
+The premerge is a conflict check against a frozen base. Final version metadata, storage routing, menu behavior and release packaging remain with the Valor project.

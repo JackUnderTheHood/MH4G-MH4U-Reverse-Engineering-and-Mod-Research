@@ -1,0 +1,7 @@
+id	project	label	sha256
+ORS001	stock	JPN effect request, instance and group code	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+ORS002	stock	USA effect request, instance and group code	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+ORS003	stock	EUR effect request, instance and group code	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+ORS004	research	Synthetic owner, attachment and registration checks	1d7d93c39e134599e8ec7722a264c67f0d10d09e028ba499631c7d244566c6a9
+ORS005	research	Original GP ring path for order review	b4343139047f67df80bce6ef9a120a02cb6bf5d8feefe2d2ab7624ae186ddf2e
+ORS006	research	Synthetic carrier registration controls	64f487e193e8edcb6a18f0703ea819e62ecaaa8493098c18fd32210380aa6529

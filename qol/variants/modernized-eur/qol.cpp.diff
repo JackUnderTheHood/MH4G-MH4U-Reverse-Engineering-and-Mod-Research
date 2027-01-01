@@ -1,0 +1,13 @@
+--- modernized-usa/source/qol.cpp
++++ modernized-eur/source/qol.cpp
+@@ -59,8 +59,8 @@
+ 
+ static bool AttachFullSharpness() {
+     return whetstoneHook.IsEnabled() ||
+-           (SharedAdapter::NativeWord(0x00b6b25c, 0xe92d41f0) &&
+-            SharedAdapter::AttachSubroutine(whetstoneHook, 0x00b5837c, 0xeb004bb6,
++           (SharedAdapter::NativeWord(0x00b6b2ac, 0xe92d41f0) &&
++            SharedAdapter::AttachSubroutine(whetstoneHook, 0x00b583cc, 0xeb004bb6,
+                                             reinterpret_cast<u32>(&WhetstoneBefore)));
+ }
+ 

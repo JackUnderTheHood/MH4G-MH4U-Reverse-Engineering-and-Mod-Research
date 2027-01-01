@@ -1,0 +1,615 @@
+{
+  "modules": [
+    {
+      "aliases": [
+        "Fast Morph GP v4",
+        "Fast Morph GP Burst"
+      ],
+      "consumed_by": [
+        "life-v6",
+        "life-v61",
+        "qol-history",
+        "qol-latest",
+        "p7",
+        "modern121",
+        "modern13",
+        "valor-standalone",
+        "valor-regional",
+        "meadow",
+        "feedback7",
+        "r2v128"
+      ],
+      "dependencies": [
+        "cb-gp-shared"
+      ],
+      "directory": "weapons/charge-blade/fast-morph-gp",
+      "evidence": [
+        "gp-public",
+        "gp-rebuild",
+        "gp-branches",
+        "r2v128-build"
+      ],
+      "gap": "Historical Azahar coverage. Ordinary guard, repeat burst and timing require new observations after a change.",
+      "id": "cb-fast-morph-gp",
+      "maintenance": "Preserve v4. Integrated behavior lives in the shared source.",
+      "readme": "weapons/charge-blade/fast-morph-gp/README.md",
+      "recipes": [
+        "tools/gp.py",
+        "tools/stage.py"
+      ],
+      "releases": [
+        "gp-v3",
+        "gp-fast",
+        "gp-combined"
+      ],
+      "source": [
+        "weapons/charge-blade/fast-morph-gp/src/ips"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Fast Morph Slash Guard Point",
+      "toolchain": [
+        "python",
+        "arm"
+      ]
+    },
+    {
+      "aliases": [
+        "Double Charge Slash GP",
+        "Combined v1",
+        "Charged Slash GP"
+      ],
+      "consumed_by": [
+        "life-v6",
+        "life-v61",
+        "qol-history",
+        "qol-latest",
+        "p7",
+        "modern121",
+        "modern13",
+        "valor-standalone",
+        "valor-regional",
+        "meadow",
+        "feedback7",
+        "r2v128"
+      ],
+      "dependencies": [
+        "cb-fast-morph-gp",
+        "cb-gp-shared"
+      ],
+      "directory": "weapons/charge-blade/charged-double-slash-gp",
+      "evidence": [
+        "gp-public",
+        "gp-rebuild",
+        "gp-branches",
+        "r2v128-build"
+      ],
+      "gap": "No standalone patch to stack with Fast Morph. Do not infer chained activation from a release animation.",
+      "id": "cb-charged-double-slash-gp",
+      "maintenance": "Keep original idle-only IPS behavior and separate later action families.",
+      "readme": "weapons/charge-blade/charged-double-slash-gp/README.md",
+      "recipes": [
+        "tools/gp.py",
+        "tools/stage.py"
+      ],
+      "releases": [
+        "gp-combined"
+      ],
+      "source": [
+        "weapons/charge-blade/charged-double-slash-gp/src/ips"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Charged Double Slash Guard Point",
+      "toolchain": [
+        "python",
+        "arm"
+      ]
+    },
+    {
+      "aliases": [
+        "Valor CB",
+        "Regional R2",
+        "Brave style",
+        "R2 v1.2.8"
+      ],
+      "consumed_by": [],
+      "dependencies": [
+        "cb-gp-shared",
+        "shared-adapter"
+      ],
+      "directory": "weapons/charge-blade/valor",
+      "evidence": [
+        "valor-lineage",
+        "bank-owners",
+        "kit-replay",
+        "r2v128-build"
+      ],
+      "gap": "Requires local command tables and resources. Console loading remains unverified here.",
+      "id": "cb-valor",
+      "maintenance": "Use r2v128 for the selected v1.2.8 joint build. Meadow and the feedback candidate remain separate historical profiles.",
+      "readme": "weapons/charge-blade/valor/README.md",
+      "recipes": [
+        "tools/stage.py",
+        "integrations/valor-flattened-terrain/link.py",
+        "weapons/charge-blade/valor/tools/quest_arts.py",
+        "weapons/charge-blade/valor/tools/common_arts.py",
+        "weapons/charge-blade/valor/tools/valor_contexts.py",
+        "tools/prepare128.py",
+        "tools/release128.py"
+      ],
+      "releases": [
+        "valor-standalone",
+        "valor-regional",
+        "meadow",
+        "feedback7",
+        "r2v128"
+      ],
+      "source": [
+        "weapons/charge-blade/valor/src",
+        "weapons/charge-blade/valor/variants",
+        "weapons/charge-blade/valor/prototype",
+        "weapons/charge-blade/valor/tools"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Valor Charge Blade",
+      "toolchain": [
+        "python",
+        "arm"
+      ]
+    },
+    {
+      "aliases": [
+        "Life Honing",
+        "Merged GP v6"
+      ],
+      "consumed_by": [
+        "qol-history",
+        "qol-latest",
+        "p7",
+        "modern121",
+        "valor-standalone",
+        "valor-regional",
+        "feedback7",
+        "r2v128"
+      ],
+      "dependencies": [
+        "shared-adapter"
+      ],
+      "directory": "equipment/honing-life",
+      "evidence": [
+        "life-hardware",
+        "life-rebuild",
+        "actor-fix",
+        "r2v128-build"
+      ],
+      "gap": "Exclude the executable-storage version. The standalone selector experiment is JPN only.",
+      "id": "honing-life",
+      "maintenance": "Maintain current integrated logic and the corrected v6 builder.",
+      "readme": "equipment/honing-life/README.md",
+      "recipes": [
+        "tools/life.py",
+        "tools/stage.py"
+      ],
+      "releases": [
+        "life-v6",
+        "life-v61",
+        "modern13",
+        "meadow"
+      ],
+      "source": [
+        "equipment/honing-life/src",
+        "equipment/honing-life/variants",
+        "equipment/honing-life/standalone"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Weapon Honing — Life Rework",
+      "toolchain": [
+        "python",
+        "arm"
+      ]
+    },
+    {
+      "aliases": [
+        "QoL",
+        "MH4G Mods",
+        "Q1–Q21",
+        "Q22",
+        "Guild Quest capacity",
+        "Q23",
+        "Q24",
+        "Q25",
+        "Hunter boxes",
+        "Equipment sets"
+      ],
+      "consumed_by": [
+        "p7",
+        "modern121",
+        "valor-standalone",
+        "valor-regional"
+      ],
+      "dependencies": [
+        "shared-adapter"
+      ],
+      "directory": "qol",
+      "evidence": [
+        "qol-features",
+        "qol-history",
+        "actor-fix",
+        "qol-feedback",
+        "kit-replay",
+        "r2v128-build",
+        "storage-components"
+      ],
+      "gap": "Version-specific options. Q19 final feedback needs gameplay confirmation. Western 1.1.8 gameplay is not established by 1.1.7.",
+      "id": "qol",
+      "maintenance": "Keep fixes and added features here. Keep player menus and shared callbacks in their integration owners.",
+      "readme": "qol/README.md",
+      "recipes": [
+        "tools/stage.py",
+        "qol/tools/promote.py",
+        "qol/tools/private_tables.py",
+        "qol/tools/q17_feedback_atlas.py",
+        "qol/tools/q19_feedback.py",
+        "qol/tools/route_maps.py",
+        "qol/storage/prepare.py"
+      ],
+      "releases": [
+        "qol-history",
+        "qol-latest",
+        "modern13",
+        "meadow",
+        "feedback7",
+        "r2v128"
+      ],
+      "source": [
+        "qol/src",
+        "qol/variants",
+        "qol/settings",
+        "qol/tools",
+        "qol/features",
+        "qol/storage"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Quality of life and persistent settings",
+      "toolchain": [
+        "python",
+        "arm"
+      ]
+    },
+    {
+      "aliases": [
+        "Transmog",
+        "Layered Equipment",
+        "Wardrobe",
+        "Hunter edit",
+        "Outfits",
+        "Full Pinyin",
+        "Relic glow",
+        "Linked looks"
+      ],
+      "consumed_by": [
+        "valor-standalone",
+        "valor-regional"
+      ],
+      "dependencies": [
+        "shared-adapter"
+      ],
+      "directory": "equipment/layered-equipment",
+      "evidence": [
+        "layered-history",
+        "layered-persistence",
+        "bank-owners",
+        "kit-replay",
+        "r2v128-build",
+        "storage-components"
+      ],
+      "gap": "Catalog, layout and font inputs stay local. Online visibility and save migration have bounded evidence.",
+      "id": "layered-equipment",
+      "maintenance": "Use v1.3 as the Modernized reference and keep later integration deltas.",
+      "readme": "equipment/layered-equipment/README.md",
+      "recipes": [
+        "tools/stage.py",
+        "integrations/modernized/promote.py",
+        "equipment/layered-equipment/tools/reproduce.py",
+        "equipment/layered-equipment/tools/full_pinyin.py",
+        "equipment/layered-equipment/tools/outfit_lobby.py"
+      ],
+      "releases": [
+        "modern121",
+        "modern13",
+        "meadow",
+        "feedback7",
+        "r2v128"
+      ],
+      "source": [
+        "equipment/layered-equipment/src",
+        "equipment/layered-equipment/variants",
+        "equipment/layered-equipment/tools",
+        "equipment/layered-equipment/linked-sets"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Layered armor, weapons and native UI",
+      "toolchain": [
+        "python",
+        "arm"
+      ]
+    },
+    {
+      "aliases": [
+        "MH4T",
+        "PlanExport",
+        "BuildPool"
+      ],
+      "consumed_by": [],
+      "dependencies": [],
+      "directory": "terrain/editor",
+      "evidence": [
+        "editor-format"
+      ],
+      "gap": "Windows desktop compiler required. Standalone editor versioning is independent of map exports.",
+      "id": "terrain-editor",
+      "maintenance": "Keep desktop 0.12.4 and the historical source overlays.",
+      "readme": "terrain/editor/README.md",
+      "recipes": [
+        "terrain/editor/build.ps1",
+        "terrain/editor/export-plan.ps1",
+        "terrain/editor/package.ps1",
+        "terrain/editor/tools/regression.py"
+      ],
+      "releases": [
+        "editor"
+      ],
+      "source": [
+        "terrain/editor/src",
+        "terrain/editor/history",
+        "terrain/editor/tools"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Windows Terrain Editor",
+      "toolchain": [
+        "wpf"
+      ]
+    },
+    {
+      "aliases": [
+        "Flattened Terrain",
+        "VFT",
+        "Meadow"
+      ],
+      "consumed_by": [],
+      "dependencies": [
+        "terrain-editor"
+      ],
+      "directory": "terrain/flattened-terrain",
+      "evidence": [
+        "terrain-history",
+        "terrain-routes",
+        "kit-replay",
+        "r2v128-build"
+      ],
+      "gap": "Requires local map parents and regional quest resources. A routed set requires its matching plugin.",
+      "id": "flattened-terrain",
+      "maintenance": "Preserve each incremental predecessor and the 0.12.8 Meadow route set.",
+      "readme": "terrain/flattened-terrain/README.md",
+      "recipes": [
+        "terrain/flattened-terrain/author.py",
+        "terrain/shared/transfer.py",
+        "tools/stage.py"
+      ],
+      "releases": [
+        "terrain-exports",
+        "meadow",
+        "feedback7",
+        "r2v128"
+      ],
+      "source": [
+        "terrain/flattened-terrain/authoring",
+        "terrain/flattened-terrain/plans",
+        "terrain/flattened-terrain/src",
+        "terrain/flattened-terrain/variants",
+        "terrain/flattened-terrain/recipes"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Flattened Terrain",
+      "toolchain": [
+        "python",
+        "wpf",
+        "arm",
+        "author"
+      ]
+    },
+    {
+      "aliases": [
+        "Damage Numbers",
+        "HUD R3",
+        "Native CRO",
+        "P7"
+      ],
+      "consumed_by": [
+        "valor-standalone",
+        "valor-regional"
+      ],
+      "dependencies": [
+        "shared-adapter"
+      ],
+      "directory": "combat/damage-display",
+      "evidence": [
+        "damage-shared",
+        "damage-cro",
+        "damage-p7",
+        "actor-fix",
+        "kit-replay",
+        "r2v128-build"
+      ],
+      "gap": "CRO source recovery is partial. P7 validation does not establish a result for the old renderer.",
+      "id": "damage-display",
+      "maintenance": "Keep one research entry and two implementation families. Native CRO is paused.",
+      "readme": "combat/damage-display/README.md",
+      "recipes": [
+        "combat/damage-display/shared/tools/verify_sources.py",
+        "tools/stage.py",
+        "combat/damage-display/plugin-3gx/tools/glyph_inputs.py"
+      ],
+      "releases": [
+        "cro-paused",
+        "p7",
+        "modern121",
+        "modern13",
+        "meadow",
+        "feedback7",
+        "r2v128"
+      ],
+      "source": [
+        "combat/damage-display/shared",
+        "combat/damage-display/native-cro",
+        "combat/damage-display/plugin-3gx/src",
+        "combat/damage-display/plugin-3gx/variants",
+        "combat/damage-display/plugin-3gx/tools"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Damage display",
+      "toolchain": [
+        "python",
+        "arm"
+      ]
+    },
+    {
+      "aliases": [
+        "MH4G RE KB",
+        "Research archive",
+        "Reverse Engineering",
+        "Research database",
+        "Regional function map"
+      ],
+      "consumed_by": [],
+      "dependencies": [],
+      "directory": "knowledge-base",
+      "evidence": [
+        "kb-index",
+        "kb-uncertainty",
+        "kb-structure",
+        "kb-studies",
+        "kb-tables",
+        "kb-regional",
+        "kb-phase3"
+      ],
+      "gap": "The structural surveys include region-only candidates. Many roles, private resource dependencies, unpaired starts and runtime effects remain open.",
+      "id": "knowledge-base",
+      "maintenance": "Preserve stable IDs, raw grades, source digests, scoped corrections and independent regional evidence. Regenerate summaries and verify the query database after a change.",
+      "readme": "knowledge-base/README.md",
+      "recipes": [
+        "knowledge-base/query.py",
+        "knowledge-base/tools/native_index.py",
+        "knowledge-base/tools/verify_listing.py",
+        "knowledge-base/tools/review_transfers.py",
+        "knowledge-base/tools/derive.py",
+        "knowledge-base/tools/verify_ports.py",
+        "knowledge-base/tools/verify_queue.py",
+        "knowledge-base/tools/compare_entries.py",
+        "knowledge-base/tools/startup_check.py",
+        "knowledge-base/tools/case_review.py",
+        "knowledge-base/tools/check_vft.py"
+      ],
+      "releases": [
+        "kb-snapshot"
+      ],
+      "source": [
+        "knowledge-base/indexes",
+        "knowledge-base/topics",
+        "knowledge-base/query.py",
+        "knowledge-base/functions",
+        "knowledge-base/objects",
+        "knowledge-base/fields",
+        "knowledge-base/research",
+        "knowledge-base/evidence",
+        "knowledge-base/data-tables",
+        "knowledge-base/regional",
+        "knowledge-base/validation",
+        "knowledge-base/tools",
+        "knowledge-base/formats",
+        "knowledge-base/development"
+      ],
+      "targets": [
+        "jpn",
+        "usa",
+        "eur"
+      ],
+      "title": "Reverse-engineering knowledge base",
+      "toolchain": [
+        "python"
+      ]
+    }
+  ],
+  "support": [
+    {
+      "dependencies": [
+        "shared-adapter"
+      ],
+      "directory": "weapons/charge-blade/shared",
+      "id": "cb-gp-shared",
+      "purpose": "GP predicates, visual consumer and historical packagers"
+    },
+    {
+      "dependencies": [
+        "regional-interfaces",
+        "3gx-build"
+      ],
+      "directory": "shared/adapters",
+      "id": "shared-adapter",
+      "purpose": "One replay callback at each shared site"
+    },
+    {
+      "dependencies": [],
+      "directory": "shared/regions",
+      "id": "regional-interfaces",
+      "purpose": "Checked target and native preimage tables"
+    },
+    {
+      "dependencies": [],
+      "directory": "shared/build",
+      "id": "3gx-build",
+      "purpose": "Compiler, SDK pins and recipes"
+    }
+  ],
+  "toolchains": {
+    "arm": "Windows Arm GNU 15.3.1, devkitARM r66-1 headers and runtime 15.1.0, libctru 2.5.0-2, CTRPF 0.8.0, 3gxtool 1.3-1.",
+    "author": "Private terrain replay with CPython 3.12 and separately installed NumPy, SciPy, Shapely, Pillow, Capstone and Unicorn.",
+    "python": "CPython 3.12. Classic zlib 1.3.2 for archival compression. The JPN standalone QoL ZIP uses CPython 3.14 with zlib-ng.",
+    "wpf": "Windows x64, .NET Framework desktop C# compiler, WPF and Windows PowerShell."
+  }
+}

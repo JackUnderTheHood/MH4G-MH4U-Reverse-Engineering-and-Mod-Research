@@ -1,0 +1,7 @@
+id	project	label	sha256
+COS001	stock	JPN program override and state conversion code	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+COS002	stock	USA program override and state conversion code	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+COS003	stock	EUR program override and state conversion code	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+COS004	research	Controlled pass and selector tests	e9cd7863ff6b4611f27144f1ec8facc83ac16803cbb2ea55227474e36f086c28
+COS005	research	Native draw context and material controls	4444806473646d44eae7f086beb1ffdb5dc865f91b36498ab9df0e2881d86d9b
+COS006	research	Prior partial binding and command evidence	0ea87e999b56840d963dad3d0e63f90818f574847378daf4a31424650cd082e4

@@ -1,0 +1,198 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Field layout   •   Ancestral Steppe" Width="1440" Height="908" MinWidth="1060" MinHeight="665"
+ Background="#10151C" Foreground="#E9EEF6" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" WindowStartupLocation="CenterOwner"
+ TextOptions.TextFormattingMode="Display" InputMethod.IsInputMethodEnabled="False">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="61"/><RowDefinition/><RowDefinition Height="39"/></Grid.RowDefinitions>
+  <Border Background="#1D2530" BorderThickness="0,0,0,1" BorderBrush="#344050" Padding="16,0">
+   <DockPanel LastChildFill="False">
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+     <Button x:Name="FieldBackup" Content="Back up overlays…" Margin="0,12,15,12" ToolTip="Read the active region's overlay files for the checked areas. Save a separate backup."/>
+     <Button x:Name="NewPlan" Content="New" Margin="0,12,6,12"/>
+     <Button x:Name="OpenPlan" Content="Open plan" Margin="0,12,6,12"/>
+     <Button x:Name="SavePlan" Content="Save plan…" Margin="0,12,15,12" ToolTip="Save a portable .mhfield project   Ctrl+S"/>
+     <Button x:Name="Undo" Content="Undo" Margin="0,12,6,12" ToolTip="Ctrl+Z"/>
+     <Button x:Name="Redo" Content="Redo" Margin="0,12,0,12" ToolTip="Ctrl+Y"/>
+    </StackPanel>
+    <TextBlock FontSize="20" FontWeight="SemiBold" Text="Field layout"/>
+    <TextBlock Foreground="#607485" Text=" / " FontSize="21" Margin="7,0"/>
+    <TextBlock Text="Ancestral Steppe" Foreground="#9FCABD" FontSize="16"/>
+    <TextBlock x:Name="Game" FontWeight="SemiBold" Foreground="#A6B4C6" Margin="23,2,0,0"/>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="196"/><ColumnDefinition/><ColumnDefinition Width="261"/></Grid.ColumnDefinitions>
+   <Border Background="#171E27" Padding="13,15">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Bottom">
+      <TextBlock Style="{DynamicResource Section}" Text="EXPORT SELECTION" Margin="0,12,0,6"/>
+      <UniformGrid Columns="2">
+       <Button x:Name="All" Content="All seven" Margin="0,0,3,4"/>
+       <Button x:Name="Only" Content="This area" Margin="3,0,0,4"/>
+      </UniformGrid>
+      <Button x:Name="Pair" Content="Areas 04 + 07" Margin="0,2,0,9"/>
+      <CheckBox x:Name="Monsters" Content="Sync monster heights" Foreground="#F6C278" ToolTip="Follow terrace floors in quest00.arc, quest01.arc and em_data.arc. Excludes custom and downloaded quests. Check for conflicts."/>
+      <CheckBox x:Name="Rest" Content="Seltas wall targets" Foreground="#F6C278" ToolTip="Area 07 only. Adds data/em_data.arc. To omit the archive, turn off both monster options."/>
+      <CheckBox x:Name="Regions" Content="All three regions" ToolTip="Read each selected region's original files independently."/>
+      <CheckBox x:Name="Luma" Content="Luma3DS instead of Azahar" FontSize="11"/>
+      <Button x:Name="Export" Background="#176050" Content="Export patches…" Margin="0,10,0,0" MinHeight="40"/>
+      <TextBlock x:Name="PackLabel" Foreground="#ABBECE" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+     </StackPanel>
+     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel>
+       <TextBlock Style="{DynamicResource Section}" Text="COMBAT AREAS"/>
+       <CheckBox x:Name="Terraces" Content="Terrace designs" IsChecked="True" ToolTip="Use the 0.7 designs on selected supported areas. Turn off for the 0.6 basin and single floor. Undo restores the prior plan."/>
+       <Button x:Name="UpgradeTerraces" Content="Upgrade to 0.8.2" Visibility="Collapsed" Margin="0,6,0,0" ToolTip="Keep your room selection and custom marks. Restore the bank under the tree at the 02 approach and retain the raised bridge in 04. Keep the two bank steps and per-room lighting settings. Undo restores the older plan."/>
+       <TextBlock Text="Select a row to view it. Check the areas to export." FontSize="12" Foreground="#AEBECD" TextWrapping="Wrap" Margin="0,6,0,13"/>
+       <StackPanel x:Name="AreaRows"/>
+       <TextBlock Text="Each ZIP includes one shared m01.arc. Merge areas here before installing." FontSize="12" Foreground="#92A6B8" TextWrapping="Wrap" Margin="0,15,0,0"/>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+   <DockPanel Grid.Column="1">
+    <Border Background="#151C25" Padding="11,8" DockPanel.Dock="Top">
+     <WrapPanel>
+      <ToggleButton x:Name="Original" Content="Original" ToolTip="B   Toggle original and edited terrain" Margin="0,0,4,0"/>
+      <ToggleButton x:Name="Split" Content="Split" ToolTip="X   Drag the divider to compare" Margin="0,0,4,0"/>
+      <ToggleButton x:Name="Slope" Content="Slope" ToolTip="G   Grade colours on the actual collision surface" Margin="0,0,4,0"/>
+      <ToggleButton x:Name="Wire" Content="Wire" Margin="0,0,4,0"/>
+      <ToggleButton x:Name="Floor" Content="Collision" ToolTip="Overlay the ground triangles" Margin="0,0,10,0"/>
+      <Button x:Name="Reset" Content="Frame" Padding="7,3" Margin="0,0,4,0" ToolTip="Home   Reset the camera"/>
+      <Button x:Name="Top" Content="Top" Padding="7,3" ToolTip="T   Top view"/>
+     </WrapPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="#151C25" Padding="13,11">
+     <StackPanel>
+      <TextBlock x:Name="Controls" FontSize="12" Text="Right drag   Orbit     •     Middle drag   Pan     •     Wheel   Zoom     •     WASD / QE   Fly" Foreground="#B7C9D8" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Hint" Margin="0,4,0,0" Foreground="#86DCC1" TextWrapping="Wrap" Text="Left click   Inspect a ground face     •     Double click   Focus"/>
+     </StackPanel>
+    </Border>
+    <Grid x:Name="CanvasHost" ClipToBounds="True" Background="#12202C" Focusable="True">
+     <Image x:Name="After" Stretch="Fill" IsHitTestVisible="False"/>
+     <Image x:Name="Before" Stretch="Fill" IsHitTestVisible="False" Visibility="Collapsed"/>
+     <Canvas x:Name="Overlay" IsHitTestVisible="False" ClipToBounds="True"/>
+     <Border x:Name="TitleCard" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="6" Background="#DF121C25" Margin="14" Padding="12,8" IsHitTestVisible="False">
+      <StackPanel>
+       <TextBlock x:Name="Caption" FontSize="15" FontWeight="SemiBold"/>
+       <TextBlock x:Name="Readout" FontSize="12" Foreground="#B9CDDB" Margin="0,3,0,0"/>
+      </StackPanel>
+     </Border>
+     <Border x:Name="Scale" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="#E0121C25" CornerRadius="6" Padding="10,7" Margin="12" Visibility="Collapsed" IsHitTestVisible="False">
+      <TextBlock FontWeight="SemiBold" FontSize="12"><Run Foreground="#B5F79D">≤3°    </Run><Run Foreground="#55D8AD">3–6°    </Run><Run Foreground="#60C7FF">6–10°    </Run><Run Foreground="#FFBF61">10–22°    </Run><Run Foreground="#FA7872">&gt;22°</Run></TextBlock>
+     </Border>
+    </Grid>
+   </DockPanel>
+   <Border Grid.Column="2" Background="#171E27" Padding="14,14,9,10">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,5,0">
+      <Border x:Name="DesignBlock" Background="#1C3939" CornerRadius="6" Padding="10,9" Margin="0,0,0,12">
+       <StackPanel>
+        <CheckBox x:Name="LevelRoom" Content="Raise basin and 09" FontWeight="SemiBold"/>
+        <TextBlock x:Name="DesignHelp" Foreground="#BFE3D8" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"/>
+       </StackPanel>
+      </Border>
+      <StackPanel x:Name="GradeBlock">
+      <DockPanel><TextBlock Text="GRADING" Style="{DynamicResource Section}"/><TextBlock x:Name="Intensity" Foreground="#8FEECA" FontWeight="SemiBold" FontSize="17" HorizontalAlignment="Right"/></DockPanel>
+      <Slider x:Name="Strength" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,7"/>
+      <TextBlock Text="Blend the native terrain with the graded surface." TextWrapping="Wrap" FontSize="12" Foreground="#A6B4C6"/>
+      <Border x:Name="RouteBlock" CornerRadius="6" Background="#203D3B" Padding="10,7" Margin="0,10,0,0">
+       <StackPanel>
+        <CheckBox x:Name="Approach" FontWeight="SemiBold" Content="One main climb"/>
+        <Button x:Name="Upgrade" Content="Use 0.5.1 slope" Visibility="Collapsed" Margin="0,4,0,5"
+                ToolTip="Keep the area choices, local targets and strength. Undo restores the first slope."/>
+        <TextBlock Text="Permanent slope from 04 to 08. Keep the upper wall to 05. Independent of grading strength." FontSize="12" Foreground="#B4D9D2" TextWrapping="Wrap"/>
+        <CheckBox x:Name="Trace" Content="Show route lines" IsChecked="True"/>
+       </StackPanel>
+      </Border>
+      </StackPanel>
+      <ContentControl x:Name="LightingPanel" Margin="0,6,0,0" HorizontalContentAlignment="Stretch"/>
+      <TextBlock x:Name="FloorTitle" Style="{DynamicResource Section}" Text="NATIVE FLOOR   /   BEFORE → AFTER" Margin="0,17,0,5"/>
+      <TextBlock x:Name="Stats" FontFamily="Consolas" Foreground="#CCDFEA" FontSize="12" LineHeight="19" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Sector" Foreground="#8AE4CA" FontSize="12" Margin="0,5,0,0" Visibility="Collapsed" TextWrapping="Wrap"/>
+      <Button x:Name="Hotspot" Content="Focus a changed slope" Margin="0,8,0,0"/>
+      <StackPanel x:Name="Spans" Margin="0,10,0,4" Visibility="Collapsed" ToolTip="Toggle a span and its collision group in the edited view. The original view and exports always keep both pieces.">
+       <TextBlock Style="{DynamicResource Section}" Text="BRIDGE PREVIEW ONLY" Margin="0,0,0,4"/>
+       <WrapPanel>
+        <CheckBox x:Name="WestUp" Content="West span" Margin="0,0,12,0" IsChecked="True"/>
+        <CheckBox x:Name="EastUp" Content="East span" IsChecked="True"/>
+       </WrapPanel>
+      </StackPanel>
+      <WrapPanel x:Name="Details" Margin="0,6,0,0" Visibility="Collapsed"/>
+      <TextBlock Style="{DynamicResource Section}" Text="ARRIVAL POINTS" Margin="0,18,0,6"/>
+      <CheckBox x:Name="Outward" Content="Look toward the exit" ToolTip="Choose an entrance below for a view of the original passage, with the camera matched to the floor."/>
+      <WrapPanel x:Name="Gates"/>
+      <CheckBox x:Name="Pins" Content="Show entrance markers" IsChecked="True"/>
+      <StackPanel x:Name="ActorPanel" Visibility="Collapsed">
+       <TextBlock Style="{DynamicResource Section}" Text="MONSTER PLACEMENTS" Margin="0,12,0,5"/>
+       <TextBlock x:Name="ActorSummary" Foreground="#B7C9D8" TextWrapping="Wrap" FontSize="12"/>
+       <StackPanel x:Name="ActorTools">
+        <TextBlock x:Name="FlightY" FontSize="12" Foreground="#8AEAC6" Margin="0,5,0,3" TextWrapping="Wrap" ToolTip="Shared high-transfer plane. Changes are exported to a separate optional Flight ZIP."/>
+        <CheckBox x:Name="ActorPins" Content="Show placement markers" ToolTip="Markers include points behind geometry. Shared positions have one marker. Choose any entry below to inspect it."/>
+        <ComboBox x:Name="ActorFilter" Foreground="#152331" FontSize="12" Padding="4,4" Margin="0,2,0,4" ToolTip="Select a type of position"/>
+        <ComboBox x:Name="ActorList" Foreground="#152331" FontSize="12" Padding="4,4" Margin="0,0,0,4" MaxDropDownHeight="235" IsTextSearchEnabled="True" ToolTip="Type a species name or pick a location"/>
+        <UniformGrid Columns="2">
+         <Button x:Name="PrevActor" Content="‹  Previous" Padding="3,4" Margin="0,0,3,0"/>
+         <Button x:Name="NextActor" Content="Next point  ›" Padding="3,4" Margin="3,0,0,0"/>
+        </UniformGrid>
+        <TextBlock x:Name="ActorDetail" Foreground="#EED4AD" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,4"/>
+       </StackPanel>
+      </StackPanel>
+      <StackPanel x:Name="LegacySites" Visibility="Collapsed">
+       <TextBlock Style="{DynamicResource Section}" Text="GATHERING" Margin="0,13,0,6"/>
+       <TextBlock Text="This plan keeps stock item positions. Upgrade all selected areas without changing their terrain." TextWrapping="Wrap" FontSize="12" Foreground="#E4CAA8"/>
+       <Button x:Name="SyncItems" Content="Sync gathering heights" Margin="0,6,0,4" ToolTip="Switch to plan 0.6.0. Only the item heights follow existing terrain. Undo restores the older recipe."/>
+      </StackPanel>
+      <StackPanel x:Name="GatherPanel">
+       <TextBlock Style="{DynamicResource Section}" Text="GATHERING" Margin="0,13,0,6"/>
+       <CheckBox x:Name="ItemPins" Content="Show candidate sites" ToolTip="F   Fixed record    ·    G   Candidate in a group    ·    T   Tutorial"/>
+       <TextBlock x:Name="ItemSummary" Foreground="#B7C9D8" TextWrapping="Wrap" FontSize="12" Margin="0,3,0,5"/>
+       <UniformGrid Columns="2">
+        <Button x:Name="PrevSite" Content="‹  Previous" Padding="3,4" Margin="0,0,3,0"/>
+        <Button x:Name="NextSite" Content="Next site  ›" Padding="3,4" Margin="3,0,0,0"/>
+       </UniformGrid>
+       <WrapPanel x:Name="ReviewSites" Margin="0,5,0,0"/>
+       <TextBlock x:Name="SiteDetail" Foreground="#F3D6A7" TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0"/>
+       <TextBlock x:Name="RangeDetail" Foreground="#A9DBEF" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                  ToolTip="The lower height limit is included. The upper limit is excluded. The display ignores occlusion, quest rules and other records."/>
+      </StackPanel>
+      <TextBlock x:Name="SelectionTitle" Style="{DynamicResource Section}" Text="LOCAL TARGETS" Margin="0,12,0,6"/>
+      <TextBlock x:Name="Selection" TextWrapping="Wrap" Foreground="#BCD0DF" FontSize="12"/>
+      <StackPanel x:Name="MarksBlock">
+      <DockPanel Margin="0,5"><TextBlock Text="Radius"/><TextBlock x:Name="WidthLabel" HorizontalAlignment="Right" Foreground="#8FEECA"/></DockPanel>
+      <Slider x:Name="Radius" Minimum="125" Maximum="3000" Value="1000" TickFrequency="25" IsSnapToTickEnabled="True"/>
+      <DockPanel Margin="0,6">
+       <TextBlock Text="Target Y" Margin="0,0,12,0"/><TextBox x:Name="HeightBox" Text="0" Padding="7,4"/>
+      </DockPanel>
+      <UniformGrid Columns="2">
+       <Button x:Name="Level" Content="Level" ToolTip="Bias the area around the selected face toward Target Y" Margin="0,0,3,0"/>
+       <Button x:Name="Protect" Content="Protect" ToolTip="Lock original vertices near the selected native face" Margin="3,0,0,0"/>
+      </UniformGrid>
+      <Button x:Name="ClearMarks" Margin="0,6,0,0" Content="Clear targets"/>
+      <TextBlock x:Name="MarkHelp" Text="Select native ground to add a target." TextWrapping="Wrap" Foreground="#93ABBE" FontSize="12" Margin="0,7,0,0"/>
+      </StackPanel>
+      <TextBlock Style="{DynamicResource Section}" Text="VIEW LAYERS" Margin="0,18,0,5"/>
+      <CheckBox x:Name="Cutaway" Content="Cutaway view" IsChecked="True"/>
+      <CheckBox x:Name="Local" Content="Local platform preview" IsChecked="True"/>
+      <CheckBox x:Name="Walls" Content="Walls"/>
+      <CheckBox x:Name="RampLayer" Content="Ledge ramps" Visibility="Collapsed" ToolTip="R   Include the extra 0x7B ground path in collision, slope and face picking. The normal view follows the visible step."/>
+      <CheckBox x:Name="Shell" Content="Shell layers"/>
+      <CheckBox x:Name="Camera" Content="Camera mesh"/>
+      <CheckBox x:Name="Tint" Content="Height change colours" ToolTip="H   Orange for raised, blue for lowered, teal for added terrain"/>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+  <Border Grid.Row="2" Background="#111821" Padding="15,0" BorderBrush="#354553" BorderThickness="0,1,0,0">
+   <DockPanel>
+    <TextBlock Text="OFFLINE PREVIEW" DockPanel.Dock="Right" FontSize="11" FontWeight="Bold" Foreground="#78D6B7" Margin="14,0,0,0"/>
+    <TextBlock x:Name="Status" TextTrimming="CharacterEllipsis" Foreground="#C0CDDD"/>
+   </DockPanel>
+  </Border>
+  <Border x:Name="Loading" Grid.RowSpan="3" Visibility="Collapsed" Background="#9B0B121A">
+   <Border Background="#1C2A38" BorderBrush="#3A5A64" BorderThickness="1" CornerRadius="10" Padding="21" Width="370" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <StackPanel><TextBlock x:Name="Progress" FontSize="15" TextWrapping="Wrap" Margin="0,0,0,14"/><ProgressBar Height="4" IsIndeterminate="True" Foreground="#77E2BF"/></StackPanel>
+   </Border>
+  </Border>
+ </Grid>
+</Window>

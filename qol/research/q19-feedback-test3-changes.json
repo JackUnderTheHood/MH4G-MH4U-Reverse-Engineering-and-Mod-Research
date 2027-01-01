@@ -1,0 +1,320 @@
+{
+  "jpn": {
+    "q19_small_monster_retreat.inc": [
+      {
+        "parent": "5d99ce3842761e46ee4e62a62ce32037b10d1e6956c0400666350a6bacb43613",
+        "result": "0fdaba24d0b92c6d07990d336e43eaa7b6f3d8ce0a8bc8575227f7120636f10e",
+        "hunks": [
+          [
+            69,
+            69,
+            "    u8 rejectedExits;\n"
+          ],
+          [
+            219,
+            222,
+            "        // Do not wait for a specific target or AI phase. A live co-resident\n        // large monster suffices. Remote rooms must not retain stale pressure.\n        room.pressure = actor.area == hunterArea;\n"
+          ],
+          [
+            447,
+            448,
+            "    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false, 0};\n"
+          ],
+          [
+            495,
+            496,
+            "    const u8 hunterArea = HunterArea();\n    if (hunterArea != actor.area) return;\n    RefreshQ19Rooms(manager, hunterArea);\n"
+          ],
+          [
+            508,
+            508,
+            "        attempt.rejectedExits = 0;\n"
+          ],
+          [
+            512,
+            512,
+            "        // Preserve species-specific departures and the two terrain recoveries.\n        // Only a rejected terminal command counts. A started action interrupted\n        // by a hit, a pending script and a real area crossing are not failures.\n"
+          ],
+          [
+            513,
+            513,
+            "        if (attempt.progress != ExitProgress::Retry) {\n            attempt.rejectedExits = 0;\n            return;\n        }\n        attempt.retriedAction = action;\n        if (!boundary || !CanStartExit(state) || HasNativeDeparture(state) ||\n            Read<u8>(state, 0x1f1) || Read<u8>(state, 0x1ee) ||\n            Read<u8>(state, 0x278) == 9 || !AtActionBoundary(actor, Read<u16>(state, 0x1ca))) return;\n        // Retries are gated above by the native action boundary and action ID.\n        if (attempt.rejectedExits < 2) ++attempt.rejectedExits;\n        if (attempt.rejectedExits < 2) return;\n        reinterpret_cast<void (*)(u32)>(markRetired)(actor.owner);\n        if (Read<u8>(state, 0x7984) == 2) {\n            attempt.progress = ExitProgress::NativeExit;\n            attempt.rejectedExits = 0;\n        }\n"
+          ],
+          [
+            583,
+            583,
+            "                    attempt.rejectedExits = 0;\n"
+          ],
+          [
+            807,
+            807,
+            "        for (auto& attempt : attempts) attempt.rejectedExits = 0;\n"
+          ]
+        ]
+      },
+      {
+        "parent": "ea3bf5800fe87f28287421cb0f093623e5e3430ba654caef722220b1a93a0f33",
+        "result": "0fdaba24d0b92c6d07990d336e43eaa7b6f3d8ce0a8bc8575227f7120636f10e",
+        "hunks": [
+          [
+            69,
+            69,
+            "    u8 rejectedExits;\n"
+          ],
+          [
+            447,
+            448,
+            "    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false, 0};\n"
+          ],
+          [
+            482,
+            494,
+            ""
+          ],
+          [
+            507,
+            508,
+            "    const u8 hunterArea = HunterArea();\n    if (hunterArea != actor.area) return;\n    RefreshQ19Rooms(manager, hunterArea);\n"
+          ],
+          [
+            520,
+            520,
+            "        attempt.rejectedExits = 0;\n"
+          ],
+          [
+            524,
+            524,
+            "        // Preserve species-specific departures and the two terrain recoveries.\n        // Only a rejected terminal command counts. A started action interrupted\n        // by a hit, a pending script and a real area crossing are not failures.\n"
+          ],
+          [
+            525,
+            525,
+            "        if (attempt.progress != ExitProgress::Retry) {\n            attempt.rejectedExits = 0;\n            return;\n        }\n        attempt.retriedAction = action;\n        if (!boundary || !CanStartExit(state) || HasNativeDeparture(state) ||\n            Read<u8>(state, 0x1f1) || Read<u8>(state, 0x1ee) ||\n            Read<u8>(state, 0x278) == 9 || !AtActionBoundary(actor, Read<u16>(state, 0x1ca))) return;\n        // Retries are gated above by the native action boundary and action ID.\n        if (attempt.rejectedExits < 2) ++attempt.rejectedExits;\n        if (attempt.rejectedExits < 2) return;\n        reinterpret_cast<void (*)(u32)>(markRetired)(actor.owner);\n        if (Read<u8>(state, 0x7984) == 2) {\n            attempt.progress = ExitProgress::NativeExit;\n            attempt.rejectedExits = 0;\n        }\n"
+          ],
+          [
+            595,
+            595,
+            "                    attempt.rejectedExits = 0;\n"
+          ],
+          [
+            819,
+            819,
+            "        for (auto& attempt : attempts) attempt.rejectedExits = 0;\n"
+          ]
+        ]
+      }
+    ]
+  },
+  "usa": {
+    "q19_small_monster_retreat.inc": [
+      {
+        "parent": "4375488db1bff9086c48640281e2a74bfe6023fe0731e3f22eeb94f29287fb4f",
+        "result": "d65e58d134c01e90244d46c69c3b7a5601c1f63fb0347e347b3ca6e063ca80d0",
+        "hunks": [
+          [
+            69,
+            69,
+            "    u8 rejectedExits;\r\n"
+          ],
+          [
+            219,
+            222,
+            "        // Do not wait for a specific target or AI phase. A live co-resident\r\n        // large monster suffices. Remote rooms must not retain stale pressure.\r\n        room.pressure = actor.area == hunterArea;\r\n"
+          ],
+          [
+            447,
+            448,
+            "    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false, 0};\r\n"
+          ],
+          [
+            495,
+            496,
+            "    const u8 hunterArea = HunterArea();\r\n    if (hunterArea != actor.area) return;\r\n    RefreshQ19Rooms(manager, hunterArea);\r\n"
+          ],
+          [
+            508,
+            508,
+            "        attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            512,
+            512,
+            "        // Preserve species-specific departures and the two terrain recoveries.\r\n        // Only a rejected terminal command counts. A started action interrupted\r\n        // by a hit, a pending script and a real area crossing are not failures.\r\n"
+          ],
+          [
+            513,
+            513,
+            "        if (attempt.progress != ExitProgress::Retry) {\r\n            attempt.rejectedExits = 0;\r\n            return;\r\n        }\r\n        attempt.retriedAction = action;\r\n        if (!boundary || !CanStartExit(state) || HasNativeDeparture(state) ||\r\n            Read<u8>(state, 0x1f1) || Read<u8>(state, 0x1ee) ||\r\n            Read<u8>(state, 0x278) == 9 || !AtActionBoundary(actor, Read<u16>(state, 0x1ca))) return;\r\n        // Retries are gated above by the native action boundary and action ID.\r\n        if (attempt.rejectedExits < 2) ++attempt.rejectedExits;\r\n        if (attempt.rejectedExits < 2) return;\r\n        reinterpret_cast<void (*)(u32)>(markRetired)(actor.owner);\r\n        if (Read<u8>(state, 0x7984) == 2) {\r\n            attempt.progress = ExitProgress::NativeExit;\r\n            attempt.rejectedExits = 0;\r\n        }\r\n"
+          ],
+          [
+            583,
+            583,
+            "                    attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            807,
+            807,
+            "        for (auto& attempt : attempts) attempt.rejectedExits = 0;\r\n"
+          ]
+        ]
+      },
+      {
+        "parent": "4fdaa98032e0e3e0b040bfc2ea3b26a6e6722f777ae5311cd56665f372e8a866",
+        "result": "d65e58d134c01e90244d46c69c3b7a5601c1f63fb0347e347b3ca6e063ca80d0",
+        "hunks": [
+          [
+            69,
+            69,
+            "    u8 rejectedExits;\r\n"
+          ],
+          [
+            447,
+            448,
+            "    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false, 0};\r\n"
+          ],
+          [
+            482,
+            494,
+            ""
+          ],
+          [
+            507,
+            508,
+            "    const u8 hunterArea = HunterArea();\r\n    if (hunterArea != actor.area) return;\r\n    RefreshQ19Rooms(manager, hunterArea);\r\n"
+          ],
+          [
+            520,
+            520,
+            "        attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            524,
+            524,
+            "        // Preserve species-specific departures and the two terrain recoveries.\r\n        // Only a rejected terminal command counts. A started action interrupted\r\n        // by a hit, a pending script and a real area crossing are not failures.\r\n"
+          ],
+          [
+            525,
+            525,
+            "        if (attempt.progress != ExitProgress::Retry) {\r\n            attempt.rejectedExits = 0;\r\n            return;\r\n        }\r\n        attempt.retriedAction = action;\r\n        if (!boundary || !CanStartExit(state) || HasNativeDeparture(state) ||\r\n            Read<u8>(state, 0x1f1) || Read<u8>(state, 0x1ee) ||\r\n            Read<u8>(state, 0x278) == 9 || !AtActionBoundary(actor, Read<u16>(state, 0x1ca))) return;\r\n        // Retries are gated above by the native action boundary and action ID.\r\n        if (attempt.rejectedExits < 2) ++attempt.rejectedExits;\r\n        if (attempt.rejectedExits < 2) return;\r\n        reinterpret_cast<void (*)(u32)>(markRetired)(actor.owner);\r\n        if (Read<u8>(state, 0x7984) == 2) {\r\n            attempt.progress = ExitProgress::NativeExit;\r\n            attempt.rejectedExits = 0;\r\n        }\r\n"
+          ],
+          [
+            595,
+            595,
+            "                    attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            819,
+            819,
+            "        for (auto& attempt : attempts) attempt.rejectedExits = 0;\r\n"
+          ]
+        ]
+      }
+    ]
+  },
+  "eur": {
+    "q19_small_monster_retreat.inc": [
+      {
+        "parent": "a793a1a03ae423091a6eccc38d902a7b6f3b750d95c6b905fd37ab5676ec81de",
+        "result": "08c1b5188956499d4aabc0c8e4fa1f05bf82cf0d5ba59fd047fc131857cfabe6",
+        "hunks": [
+          [
+            69,
+            69,
+            "    u8 rejectedExits;\r\n"
+          ],
+          [
+            219,
+            222,
+            "        // Do not wait for a specific target or AI phase. A live co-resident\r\n        // large monster suffices. Remote rooms must not retain stale pressure.\r\n        room.pressure = actor.area == hunterArea;\r\n"
+          ],
+          [
+            447,
+            448,
+            "    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false, 0};\r\n"
+          ],
+          [
+            495,
+            496,
+            "    const u8 hunterArea = HunterArea();\r\n    if (hunterArea != actor.area) return;\r\n    RefreshQ19Rooms(manager, hunterArea);\r\n"
+          ],
+          [
+            508,
+            508,
+            "        attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            512,
+            512,
+            "        // Preserve species-specific departures and the two terrain recoveries.\r\n        // Only a rejected terminal command counts. A started action interrupted\r\n        // by a hit, a pending script and a real area crossing are not failures.\r\n"
+          ],
+          [
+            513,
+            513,
+            "        if (attempt.progress != ExitProgress::Retry) {\r\n            attempt.rejectedExits = 0;\r\n            return;\r\n        }\r\n        attempt.retriedAction = action;\r\n        if (!boundary || !CanStartExit(state) || HasNativeDeparture(state) ||\r\n            Read<u8>(state, 0x1f1) || Read<u8>(state, 0x1ee) ||\r\n            Read<u8>(state, 0x278) == 9 || !AtActionBoundary(actor, Read<u16>(state, 0x1ca))) return;\r\n        // Retries are gated above by the native action boundary and action ID.\r\n        if (attempt.rejectedExits < 2) ++attempt.rejectedExits;\r\n        if (attempt.rejectedExits < 2) return;\r\n        reinterpret_cast<void (*)(u32)>(markRetired)(actor.owner);\r\n        if (Read<u8>(state, 0x7984) == 2) {\r\n            attempt.progress = ExitProgress::NativeExit;\r\n            attempt.rejectedExits = 0;\r\n        }\r\n"
+          ],
+          [
+            583,
+            583,
+            "                    attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            807,
+            807,
+            "        for (auto& attempt : attempts) attempt.rejectedExits = 0;\r\n"
+          ]
+        ]
+      },
+      {
+        "parent": "e171a6dffde7b5f19df35751b7c2c4d071303b54c27d096c166dc06cee18029c",
+        "result": "08c1b5188956499d4aabc0c8e4fa1f05bf82cf0d5ba59fd047fc131857cfabe6",
+        "hunks": [
+          [
+            69,
+            69,
+            "    u8 rejectedExits;\r\n"
+          ],
+          [
+            447,
+            448,
+            "    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false, 0};\r\n"
+          ],
+          [
+            482,
+            494,
+            ""
+          ],
+          [
+            507,
+            508,
+            "    const u8 hunterArea = HunterArea();\r\n    if (hunterArea != actor.area) return;\r\n    RefreshQ19Rooms(manager, hunterArea);\r\n"
+          ],
+          [
+            520,
+            520,
+            "        attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            524,
+            524,
+            "        // Preserve species-specific departures and the two terrain recoveries.\r\n        // Only a rejected terminal command counts. A started action interrupted\r\n        // by a hit, a pending script and a real area crossing are not failures.\r\n"
+          ],
+          [
+            525,
+            525,
+            "        if (attempt.progress != ExitProgress::Retry) {\r\n            attempt.rejectedExits = 0;\r\n            return;\r\n        }\r\n        attempt.retriedAction = action;\r\n        if (!boundary || !CanStartExit(state) || HasNativeDeparture(state) ||\r\n            Read<u8>(state, 0x1f1) || Read<u8>(state, 0x1ee) ||\r\n            Read<u8>(state, 0x278) == 9 || !AtActionBoundary(actor, Read<u16>(state, 0x1ca))) return;\r\n        // Retries are gated above by the native action boundary and action ID.\r\n        if (attempt.rejectedExits < 2) ++attempt.rejectedExits;\r\n        if (attempt.rejectedExits < 2) return;\r\n        reinterpret_cast<void (*)(u32)>(markRetired)(actor.owner);\r\n        if (Read<u8>(state, 0x7984) == 2) {\r\n            attempt.progress = ExitProgress::NativeExit;\r\n            attempt.rejectedExits = 0;\r\n        }\r\n"
+          ],
+          [
+            595,
+            595,
+            "                    attempt.rejectedExits = 0;\r\n"
+          ],
+          [
+            819,
+            819,
+            "        for (auto& attempt : attempts) attempt.rejectedExits = 0;\r\n"
+          ]
+        ]
+      }
+    ]
+  }
+}

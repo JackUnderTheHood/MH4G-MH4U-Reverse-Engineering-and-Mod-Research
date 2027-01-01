@@ -1,0 +1,67 @@
+--- meadow-eur/source/valor_motion_routes.inc
++++ feedback7-eur/source/valor_motion_routes.inc
+@@ -30,6 +30,7 @@
+     u32 cueEpoch;
+     float chargeLight;
+     float handoffClocks;
++    u32 chargeGeneration;
+ };
+ MotionRouteSession motionRoute{};
+ 
+@@ -39,6 +40,8 @@
+     Native<0x00b00164>(cue.effect);
+     cue.stoppedAttackEmitters = true;
+ }
++
++u32 ChargeSetting();
+ 
+ void BindMotionRoute(const Actor& actor, const SharedAdapter::ReplayFrame& frame, bool sheatheAttack,
+                      bool sheatheChargeRelease) {
+@@ -73,7 +76,8 @@
+         ? swordShape || action == 0x06 || action == 0x1b
+         : route == &sheatheAxeX || action == 0x13 || action == 0x25 || action == 0x28);
+     if (!route && !cancel) return;
+-    motionRoute = {actor, action, route, false, {}, 0, 0.0f, 0.0f};
++    motionRoute = {actor, action, route, false, {}, 0, 0.0f, 0.0f, 0};
++    if (route == &sheatheSwordA || route == &thrustToCharge) motionRoute.chargeGeneration = ChargeSetting();
+     if (!cancel) return;
+     PlaySheatheBurst(actor);
+     if (OwnsSheatheCue(sheathing.cue) && Field(sheathing.cue.effect + 0x30) == actor.player &&
+@@ -105,8 +109,8 @@
+ void PlayChargeFlash(u32 player) {
+     if (motionRoute.chargeCueSubmitted) return;
+     motionRoute.chargeCueSubmitted = true;
+-    SubmitSheatheCue(player, valorSheatheChargeCue, 1, 0.0f, 0.8f);
+-    PlayValorEvent(motionRoute.actor, chargeFlashSound);
++    if (player == motionRoute.actor.player && ChargeEnabled(motionRoute.chargeGeneration))
++        ChargeFlash(motionRoute.actor);
+ }
+ 
+ inline __attribute__((always_inline)) void TickSheatheChargeCue(u32 player) {
+@@ -234,7 +238,7 @@
+     frame->lr = sheatheChargeEffectSite + 4;
+     frame->next = frame->lr;
+     const auto player = frame->r[4];
+-    if (IsSheatheCharge(player)) {
++    if (IsSheatheCharge(player) && ChargeEnabled(motionRoute.chargeGeneration)) {
+         frame->r[0] = 0;
+         return;
+     }
+@@ -247,7 +251,6 @@
+         if (owner) {
+             regularCharge.confirm = TrackValorStateCue(owner, player);
+             regularCharge.pre = true;
+-            if (!regularCharge.stockGeneration) PlayValorEvent(regularCharge.actor, chargePreSound);
+             frame->r[0] = owner;
+             return;
+         }
+@@ -297,7 +300,8 @@
+     if ((!afterY && !afterThrust) || !MatchesMotionRoute(player)) {
+         const auto actor = Blade(player);
+         if (actor.player && frame->r[1] < 4 && !Field<u8>(actor.body + 5) &&
+-            Field<u8>(actor.weapon) == 1 && (ValorActive(actor) || StockLightActive())) {
++            Field<u8>(actor.weapon) == 1 && (ChargeSetting() & 1u) &&
++            (!enabled.load(std::memory_order_acquire) || ValorActive(actor))) {
+             frame->next = frame->lr;
+             ValorThrustChargeNative(player, frame->r[1]);
+             if (Field<u8>(actor.body + 5)) BeginChargeLight(actor);

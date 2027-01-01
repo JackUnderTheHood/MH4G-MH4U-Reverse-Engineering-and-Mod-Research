@@ -1,0 +1,2316 @@
+{
+  "card_comparison": {
+    "card_owners": 135,
+    "entry_level_a": 61,
+    "fields": {
+      "A": 90,
+      "B": 43,
+      "C": 24,
+      "U": 2,
+      "X": 0
+    },
+    "function_cards": {
+      "A": 81,
+      "B": 48,
+      "C": 28,
+      "U": 2,
+      "X": 0
+    },
+    "named_with_current_review": 61,
+    "objects": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "U": 27,
+      "X": 0
+    },
+    "partial": 53,
+    "without_a_or_b": 26132
+  },
+  "findings": {
+    "grades": {
+      "A": 10783,
+      "B": 218,
+      "C": 92,
+      "U": 81,
+      "X": 138
+    },
+    "methods": {
+      "AR": 8224,
+      "AZ": 59,
+      "HW": 11,
+      "NF": 9432,
+      "OF": 1069,
+      "RA": 858,
+      "RE": 66,
+      "RO": 493,
+      "SA": 9749,
+      "UR": 120
+    },
+    "studies": 505,
+    "total": 11312
+  },
+  "graph": {
+    "ai_decision_calls": 148,
+    "conditional_different_target": 2,
+    "conditional_match": 17457,
+    "conditional_unknown": 90,
+    "matched_calls": 197424,
+    "paired_calls": 197416,
+    "pairs": 99658,
+    "pending_calls": 203,
+    "references": 726237
+  },
+  "layouts": {
+    "extents": {
+      "interface": 2,
+      "mod": 24,
+      "native": 127,
+      "reference": 2,
+      "resource": 85
+    },
+    "field_associations": {
+      "access": 28,
+      "member": 188,
+      "read": 5197,
+      "write": 3850
+    },
+    "field_claims": 4725,
+    "field_grades": {
+      "A": 4606,
+      "B": 81,
+      "C": 25,
+      "U": 13,
+      "X": 0
+    },
+    "grade_a_with_exact_offset": 4595,
+    "object_grades": {
+      "A": 34,
+      "B": 0,
+      "C": 0,
+      "U": 27,
+      "X": 0
+    }
+  },
+  "native": {
+    "jpn_placements": {
+      "alias/unassigned": 108,
+      "block/inside": 946,
+      "block/start": 32,
+      "data/unassigned": 301,
+      "entry/start": 4352,
+      "entry_in_range/inside": 404,
+      "experiment/unassigned": 1,
+      "function/start": 5,
+      "historical_pointer/unassigned": 1,
+      "hook/inside": 593,
+      "hook/start": 92,
+      "overlay/unassigned": 16,
+      "pointer/unassigned": 37,
+      "read/inside": 17,
+      "read/start": 109,
+      "review/identity_only": 1,
+      "review/inside": 648,
+      "review/start": 989,
+      "unresolved/unassigned": 1,
+      "virtual/inside": 256,
+      "virtual/start": 373,
+      "write/inside": 68,
+      "write/start": 84
+    },
+    "status": {
+      "confirmed": 3399,
+      "partial": 299,
+      "unknown": 22548
+    },
+    "structural_tags": 42190,
+    "total": 26246,
+    "with_nonreview_placements": 3889,
+    "with_placements": 4697
+  },
+  "prior_evidence": {
+    "A": 101,
+    "B": 186,
+    "C": 5,
+    "U": 18,
+    "X": 1
+  },
+  "projects": {
+    "aed": {
+      "finding": 59,
+      "report": 45,
+      "report_candidate": 28,
+      "source": 13,
+      "study": 6
+    },
+    "aggro": {
+      "finding": 47,
+      "report": 134,
+      "report_candidate": 35,
+      "source": 24,
+      "study": 7
+    },
+    "cb-gp": {
+      "finding": 131,
+      "report": 332,
+      "report_candidate": 261,
+      "source": 41,
+      "study": 6
+    },
+    "checkout": {
+      "finding": 1163,
+      "source": 148,
+      "study": 69
+    },
+    "damage-3gx": {
+      "finding": 324,
+      "report": 812,
+      "report_candidate": 381,
+      "source": 164,
+      "study": 13
+    },
+    "damage-cro": {
+      "finding": 331,
+      "report": 5902,
+      "report_candidate": 2773,
+      "source": 138,
+      "study": 17
+    },
+    "eur-image": {
+      "finding": 91,
+      "source": 1,
+      "study": 3
+    },
+    "gp-effects": {
+      "finding": 214,
+      "report": 1278,
+      "report_candidate": 1018,
+      "source": 62,
+      "study": 13
+    },
+    "gp-release": {
+      "finding": 8,
+      "report": 72,
+      "source": 2,
+      "study": 4
+    },
+    "gp-review": {
+      "finding": 39,
+      "report": 5,
+      "report_candidate": 3,
+      "source": 4,
+      "study": 2
+    },
+    "hd": {
+      "finding": 188,
+      "report": 108,
+      "report_candidate": 68,
+      "source": 42,
+      "study": 10
+    },
+    "jpn-image": {
+      "finding": 188,
+      "source": 4,
+      "study": 15
+    },
+    "knowledge": {
+      "finding": 429,
+      "report": 554,
+      "report_candidate": 120,
+      "source": 103,
+      "study": 24
+    },
+    "layered": {
+      "finding": 303,
+      "report": 184,
+      "report_candidate": 46,
+      "source": 59,
+      "study": 12
+    },
+    "life": {
+      "finding": 278,
+      "report": 145,
+      "report_candidate": 127,
+      "source": 66,
+      "study": 18
+    },
+    "qol": {
+      "finding": 552,
+      "report": 263,
+      "report_candidate": 182,
+      "source": 93,
+      "study": 21
+    },
+    "reference": {
+      "finding": 16,
+      "source": 2,
+      "study": 2
+    },
+    "render-review": {
+      "finding": 5,
+      "source": 3,
+      "study": 1
+    },
+    "research": {
+      "finding": 6814,
+      "source": 746,
+      "study": 377
+    },
+    "stock": {
+      "finding": 7650,
+      "source": 298,
+      "study": 381
+    },
+    "terrain": {
+      "finding": 225,
+      "report": 334,
+      "report_candidate": 84,
+      "source": 41,
+      "study": 10
+    },
+    "tools": {
+      "finding": 948,
+      "source": 6,
+      "study": 10
+    },
+    "unified-framework": {
+      "finding": 26,
+      "report": 189,
+      "report_candidate": 77,
+      "source": 18,
+      "study": 4
+    },
+    "usa-image": {
+      "finding": 91,
+      "source": 1,
+      "study": 3
+    },
+    "valor": {
+      "finding": 337,
+      "report": 493,
+      "report_candidate": 207,
+      "source": 171,
+      "study": 38
+    },
+    "verification": {
+      "finding": 1031,
+      "source": 21,
+      "study": 17
+    }
+  },
+  "regional": {
+    "entries": 3398,
+    "entry_sources": 3415,
+    "offset_rows": 70,
+    "three_offset_values": 65
+  },
+  "registry": {
+    "connections": 185,
+    "connections_across_series": 171,
+    "correction_links": 351,
+    "kinds": {
+      "alias": 140,
+      "block": 326,
+      "connection": 185,
+      "correction": 247,
+      "data": 40,
+      "dataset": 118,
+      "entry": 3655,
+      "events": 9,
+      "evidence": 311,
+      "experiment": 736,
+      "extent": 240,
+      "fact": 3298,
+      "field": 4566,
+      "fields": 159,
+      "format": 109,
+      "former": 351,
+      "function": 606,
+      "functions": 159,
+      "group": 119,
+      "guide": 115,
+      "hook": 353,
+      "mechanism": 270,
+      "moves": 14,
+      "object": 34,
+      "objects": 27,
+      "offset_map": 70,
+      "overlay": 8,
+      "pointer": 43,
+      "port": 277,
+      "queue": 10,
+      "regional": 100,
+      "report": 10754,
+      "source": 2271,
+      "stage": 25,
+      "study": 505,
+      "table": 119,
+      "tool": 21,
+      "topics": 8,
+      "unresolved": 72,
+      "virtual": 20
+    },
+    "layout_expressions": 6099,
+    "links": 126672,
+    "object_links": 77,
+    "placements": 18459,
+    "project_evidence": {
+      "insufficient": 37,
+      "overlapping": 18,
+      "same": 36,
+      "separate": 94
+    },
+    "records": 30490
+  },
+  "series": {
+    "actor_audio": {
+      "fields": 39,
+      "findings": 71,
+      "grades": {
+        "A": 71,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 3
+    },
+    "adapter": {
+      "fields": 1,
+      "findings": 64,
+      "grades": {
+        "A": 51,
+        "B": 4,
+        "C": 6,
+        "U": 2,
+        "X": 1
+      },
+      "objects": 1,
+      "sources": 41,
+      "studies": 5
+    },
+    "aftermath": {
+      "fields": 56,
+      "findings": 78,
+      "grades": {
+        "A": 78,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 6
+    },
+    "ailments": {
+      "fields": 37,
+      "findings": 62,
+      "grades": {
+        "A": 62,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 3
+    },
+    "ammo_hud": {
+      "fields": 27,
+      "findings": 45,
+      "grades": {
+        "A": 45,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 17,
+      "studies": 5
+    },
+    "apparel": {
+      "fields": 46,
+      "findings": 72,
+      "grades": {
+        "A": 72,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 4,
+      "studies": 5
+    },
+    "appearance": {
+      "fields": 90,
+      "findings": 320,
+      "grades": {
+        "A": 297,
+        "B": 10,
+        "C": 1,
+        "U": 5,
+        "X": 7
+      },
+      "objects": 6,
+      "sources": 51,
+      "studies": 8
+    },
+    "audio_publish": {
+      "fields": 38,
+      "findings": 56,
+      "grades": {
+        "A": 55,
+        "B": 1,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 4
+    },
+    "basis": {
+      "fields": 48,
+      "findings": 63,
+      "grades": {
+        "A": 63,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 13,
+      "studies": 4
+    },
+    "battle_hud": {
+      "fields": 30,
+      "findings": 41,
+      "grades": {
+        "A": 41,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 18,
+      "studies": 4
+    },
+    "birth": {
+      "fields": 96,
+      "findings": 129,
+      "grades": {
+        "A": 129,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 6
+    },
+    "bursts": {
+      "fields": 63,
+      "findings": 87,
+      "grades": {
+        "A": 87,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 18,
+      "studies": 5
+    },
+    "buttons": {
+      "fields": 39,
+      "findings": 60,
+      "grades": {
+        "A": 60,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 5
+    },
+    "cadence": {
+      "fields": 33,
+      "findings": 47,
+      "grades": {
+        "A": 47,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 12,
+      "studies": 4
+    },
+    "class_factory": {
+      "fields": 0,
+      "findings": 770,
+      "grades": {
+        "A": 770,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 11,
+      "studies": 4
+    },
+    "combiner": {
+      "fields": 25,
+      "findings": 35,
+      "grades": {
+        "A": 35,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 6,
+      "studies": 2
+    },
+    "companions": {
+      "fields": 50,
+      "findings": 71,
+      "grades": {
+        "A": 71,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 4
+    },
+    "contacts": {
+      "fields": 52,
+      "findings": 113,
+      "grades": {
+        "A": 113,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 4
+    },
+    "controls": {
+      "fields": 30,
+      "findings": 56,
+      "grades": {
+        "A": 56,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 24,
+      "studies": 4
+    },
+    "coordinates": {
+      "fields": 44,
+      "findings": 59,
+      "grades": {
+        "A": 59,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 12,
+      "studies": 4
+    },
+    "cue_events": {
+      "fields": 37,
+      "findings": 60,
+      "grades": {
+        "A": 60,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 20,
+      "studies": 4
+    },
+    "curves": {
+      "fields": 29,
+      "findings": 45,
+      "grades": {
+        "A": 45,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 12,
+      "studies": 4
+    },
+    "damage": {
+      "fields": 92,
+      "findings": 299,
+      "grades": {
+        "A": 277,
+        "B": 4,
+        "C": 4,
+        "U": 5,
+        "X": 9
+      },
+      "objects": 8,
+      "sources": 68,
+      "studies": 5
+    },
+    "decisions": {
+      "fields": 48,
+      "findings": 77,
+      "grades": {
+        "A": 77,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 4
+    },
+    "dependencies": {
+      "fields": 26,
+      "findings": 36,
+      "grades": {
+        "A": 36,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 12,
+      "studies": 3
+    },
+    "digits": {
+      "fields": 49,
+      "findings": 73,
+      "grades": {
+        "A": 73,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 47,
+      "studies": 4
+    },
+    "discharge": {
+      "fields": 25,
+      "findings": 45,
+      "grades": {
+        "A": 45,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 17,
+      "studies": 5
+    },
+    "display": {
+      "fields": 41,
+      "findings": 181,
+      "grades": {
+        "A": 159,
+        "B": 1,
+        "C": 7,
+        "U": 4,
+        "X": 10
+      },
+      "objects": 1,
+      "sources": 40,
+      "studies": 7
+    },
+    "drawing": {
+      "fields": 55,
+      "findings": 73,
+      "grades": {
+        "A": 73,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 4
+    },
+    "ecology": {
+      "fields": 37,
+      "findings": 60,
+      "grades": {
+        "A": 60,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 12,
+      "studies": 4
+    },
+    "effects": {
+      "fields": 31,
+      "findings": 57,
+      "grades": {
+        "A": 57,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 23,
+      "studies": 4
+    },
+    "eligibility": {
+      "fields": 52,
+      "findings": 64,
+      "grades": {
+        "A": 64,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 4
+    },
+    "envelopes": {
+      "fields": 50,
+      "findings": 73,
+      "grades": {
+        "A": 73,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 26,
+      "studies": 5
+    },
+    "exits": {
+      "fields": 28,
+      "findings": 57,
+      "grades": {
+        "A": 57,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 18,
+      "studies": 3
+    },
+    "extensions": {
+      "fields": 11,
+      "findings": 34,
+      "grades": {
+        "A": 34,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 27,
+      "studies": 3
+    },
+    "families": {
+      "fields": 9,
+      "findings": 70,
+      "grades": {
+        "A": 70,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 2
+    },
+    "field_checks": {
+      "fields": 41,
+      "findings": 92,
+      "grades": {
+        "A": 92,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 22,
+      "studies": 8
+    },
+    "file-types": {
+      "fields": 292,
+      "findings": 907,
+      "grades": {
+        "A": 907,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 22,
+      "studies": 6
+    },
+    "filters": {
+      "fields": 31,
+      "findings": 60,
+      "grades": {
+        "A": 60,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 5
+    },
+    "frame_dispatch": {
+      "fields": 26,
+      "findings": 36,
+      "grades": {
+        "A": 36,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 21,
+      "studies": 4
+    },
+    "generators": {
+      "fields": 25,
+      "findings": 108,
+      "grades": {
+        "A": 108,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 4
+    },
+    "guard": {
+      "fields": 41,
+      "findings": 188,
+      "grades": {
+        "A": 151,
+        "B": 7,
+        "C": 7,
+        "U": 4,
+        "X": 19
+      },
+      "objects": 4,
+      "sources": 59,
+      "studies": 6
+    },
+    "history": {
+      "fields": 0,
+      "findings": 20,
+      "grades": {
+        "A": 20,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 19,
+      "studies": 4
+    },
+    "honing": {
+      "fields": 23,
+      "findings": 40,
+      "grades": {
+        "A": 40,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 5,
+      "studies": 4
+    },
+    "hudpool": {
+      "fields": 63,
+      "findings": 98,
+      "grades": {
+        "A": 98,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 7
+    },
+    "hunters": {
+      "fields": 46,
+      "findings": 66,
+      "grades": {
+        "A": 66,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 6,
+      "studies": 3
+    },
+    "impacts": {
+      "fields": 81,
+      "findings": 149,
+      "grades": {
+        "A": 149,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 6
+    },
+    "inventory": {
+      "fields": 47,
+      "findings": 74,
+      "grades": {
+        "A": 74,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 4,
+      "studies": 4
+    },
+    "item_bar": {
+      "fields": 3,
+      "findings": 13,
+      "grades": {
+        "A": 13,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 20,
+      "studies": 3
+    },
+    "item_grid": {
+      "fields": 28,
+      "findings": 50,
+      "grades": {
+        "A": 50,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 23,
+      "studies": 5
+    },
+    "keyboard": {
+      "fields": 47,
+      "findings": 59,
+      "grades": {
+        "A": 59,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 4,
+      "studies": 2
+    },
+    "keyframes": {
+      "fields": 36,
+      "findings": 57,
+      "grades": {
+        "A": 57,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 4
+    },
+    "launch": {
+      "fields": 0,
+      "findings": 18,
+      "grades": {
+        "A": 18,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 33,
+      "studies": 3
+    },
+    "layouts": {
+      "fields": 22,
+      "findings": 32,
+      "grades": {
+        "A": 32,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 2
+    },
+    "letters": {
+      "fields": 53,
+      "findings": 69,
+      "grades": {
+        "A": 69,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 3
+    },
+    "lexicon": {
+      "fields": 33,
+      "findings": 50,
+      "grades": {
+        "A": 50,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 4
+    },
+    "life": {
+      "fields": 37,
+      "findings": 190,
+      "grades": {
+        "A": 158,
+        "B": 8,
+        "C": 5,
+        "U": 7,
+        "X": 12
+      },
+      "objects": 1,
+      "sources": 73,
+      "studies": 6
+    },
+    "lifecycle": {
+      "fields": 72,
+      "findings": 110,
+      "grades": {
+        "A": 110,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 4
+    },
+    "lighting": {
+      "fields": 36,
+      "findings": 50,
+      "grades": {
+        "A": 50,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 12,
+      "studies": 4
+    },
+    "maps": {
+      "fields": 93,
+      "findings": 240,
+      "grades": {
+        "A": 221,
+        "B": 9,
+        "C": 5,
+        "U": 2,
+        "X": 3
+      },
+      "objects": 0,
+      "sources": 53,
+      "studies": 6
+    },
+    "methods": {
+      "fields": 7,
+      "findings": 76,
+      "grades": {
+        "A": 56,
+        "B": 5,
+        "C": 1,
+        "U": 4,
+        "X": 10
+      },
+      "objects": 0,
+      "sources": 32,
+      "studies": 5
+    },
+    "monsters": {
+      "fields": 60,
+      "findings": 200,
+      "grades": {
+        "A": 115,
+        "B": 48,
+        "C": 12,
+        "U": 13,
+        "X": 12
+      },
+      "objects": 0,
+      "sources": 39,
+      "studies": 7
+    },
+    "motion": {
+      "fields": 22,
+      "findings": 31,
+      "grades": {
+        "A": 30,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 1
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 1
+    },
+    "mounts": {
+      "fields": 24,
+      "findings": 41,
+      "grades": {
+        "A": 41,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 19,
+      "studies": 4
+    },
+    "movement": {
+      "fields": 36,
+      "findings": 68,
+      "grades": {
+        "A": 68,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 15,
+      "studies": 5
+    },
+    "native": {
+      "fields": 10,
+      "findings": 47,
+      "grades": {
+        "A": 47,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 2
+    },
+    "notebook": {
+      "fields": 27,
+      "findings": 45,
+      "grades": {
+        "A": 45,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 5
+    },
+    "notes": {
+      "fields": 16,
+      "findings": 27,
+      "grades": {
+        "A": 27,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 2
+    },
+    "operations": {
+      "fields": 0,
+      "findings": 32,
+      "grades": {
+        "A": 32,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 6
+    },
+    "optics": {
+      "fields": 15,
+      "findings": 47,
+      "grades": {
+        "A": 47,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 22,
+      "studies": 4
+    },
+    "ordnance": {
+      "fields": 46,
+      "findings": 75,
+      "grades": {
+        "A": 75,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 5
+    },
+    "owners": {
+      "fields": 40,
+      "findings": 80,
+      "grades": {
+        "A": 80,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 6,
+      "studies": 5
+    },
+    "packets": {
+      "fields": 53,
+      "findings": 64,
+      "grades": {
+        "A": 64,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 4
+    },
+    "palico": {
+      "fields": 13,
+      "findings": 24,
+      "grades": {
+        "A": 24,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 11,
+      "studies": 4
+    },
+    "panels": {
+      "fields": 63,
+      "findings": 94,
+      "grades": {
+        "A": 94,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 8
+    },
+    "particles": {
+      "fields": 62,
+      "findings": 81,
+      "grades": {
+        "A": 81,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 15,
+      "studies": 5
+    },
+    "partners": {
+      "fields": 29,
+      "findings": 49,
+      "grades": {
+        "A": 49,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 3
+    },
+    "performance": {
+      "fields": 5,
+      "findings": 125,
+      "grades": {
+        "A": 76,
+        "B": 40,
+        "C": 1,
+        "U": 5,
+        "X": 3
+      },
+      "objects": 0,
+      "sources": 124,
+      "studies": 4
+    },
+    "placements": {
+      "fields": 24,
+      "findings": 47,
+      "grades": {
+        "A": 47,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 13,
+      "studies": 3
+    },
+    "preview": {
+      "fields": 56,
+      "findings": 76,
+      "grades": {
+        "A": 76,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 4
+    },
+    "programs": {
+      "fields": 24,
+      "findings": 45,
+      "grades": {
+        "A": 45,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 3
+    },
+    "projectiles": {
+      "fields": 21,
+      "findings": 52,
+      "grades": {
+        "A": 52,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 23,
+      "studies": 4
+    },
+    "projections": {
+      "fields": 34,
+      "findings": 44,
+      "grades": {
+        "A": 44,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 3
+    },
+    "qol": {
+      "fields": 133,
+      "findings": 665,
+      "grades": {
+        "A": 623,
+        "B": 26,
+        "C": 0,
+        "U": 8,
+        "X": 8
+      },
+      "objects": 5,
+      "sources": 108,
+      "studies": 10
+    },
+    "quests": {
+      "fields": 36,
+      "findings": 67,
+      "grades": {
+        "A": 66,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 1
+      },
+      "objects": 0,
+      "sources": 15,
+      "studies": 3
+    },
+    "recipes": {
+      "fields": 26,
+      "findings": 43,
+      "grades": {
+        "A": 43,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 2
+    },
+    "recovery": {
+      "fields": 22,
+      "findings": 142,
+      "grades": {
+        "A": 78,
+        "B": 3,
+        "C": 32,
+        "U": 4,
+        "X": 25
+      },
+      "objects": 1,
+      "sources": 83,
+      "studies": 7
+    },
+    "regions": {
+      "fields": 0,
+      "findings": 91,
+      "grades": {
+        "A": 90,
+        "B": 0,
+        "C": 0,
+        "U": 1,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 3
+    },
+    "registry": {
+      "fields": 48,
+      "findings": 68,
+      "grades": {
+        "A": 68,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 4
+    },
+    "renderer": {
+      "fields": 70,
+      "findings": 194,
+      "grades": {
+        "A": 155,
+        "B": 32,
+        "C": 2,
+        "U": 3,
+        "X": 2
+      },
+      "objects": 1,
+      "sources": 51,
+      "studies": 6
+    },
+    "resources": {
+      "fields": 9,
+      "findings": 63,
+      "grades": {
+        "A": 63,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 25,
+      "studies": 5
+    },
+    "reviews": {
+      "fields": 0,
+      "findings": 27,
+      "grades": {
+        "A": 26,
+        "B": 1,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 33,
+      "studies": 3
+    },
+    "rewards": {
+      "fields": 30,
+      "findings": 51,
+      "grades": {
+        "A": 51,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 4
+    },
+    "ring": {
+      "fields": 58,
+      "findings": 242,
+      "grades": {
+        "A": 211,
+        "B": 6,
+        "C": 6,
+        "U": 6,
+        "X": 13
+      },
+      "objects": 5,
+      "sources": 62,
+      "studies": 9
+    },
+    "root_motion": {
+      "fields": 35,
+      "findings": 47,
+      "grades": {
+        "A": 47,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 13,
+      "studies": 4
+    },
+    "routing": {
+      "fields": 51,
+      "findings": 70,
+      "grades": {
+        "A": 70,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 6,
+      "studies": 4
+    },
+    "scores": {
+      "fields": 38,
+      "findings": 69,
+      "grades": {
+        "A": 69,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 5
+    },
+    "screens": {
+      "fields": 47,
+      "findings": 96,
+      "grades": {
+        "A": 96,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 4
+    },
+    "selection": {
+      "fields": 21,
+      "findings": 38,
+      "grades": {
+        "A": 37,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 1
+      },
+      "objects": 0,
+      "sources": 6,
+      "studies": 2
+    },
+    "sensing": {
+      "fields": 59,
+      "findings": 76,
+      "grades": {
+        "A": 76,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 4
+    },
+    "sharpness_hud": {
+      "fields": 6,
+      "findings": 14,
+      "grades": {
+        "A": 14,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 19,
+      "studies": 3
+    },
+    "signals": {
+      "fields": 64,
+      "findings": 84,
+      "grades": {
+        "A": 84,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 7,
+      "studies": 5
+    },
+    "sound": {
+      "fields": 85,
+      "findings": 118,
+      "grades": {
+        "A": 118,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 33,
+      "studies": 5
+    },
+    "system_instances": {
+      "fields": 2,
+      "findings": 35,
+      "grades": {
+        "A": 35,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 15,
+      "studies": 5
+    },
+    "textures": {
+      "fields": 113,
+      "findings": 155,
+      "grades": {
+        "A": 155,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 6
+    },
+    "timelines": {
+      "fields": 26,
+      "findings": 45,
+      "grades": {
+        "A": 45,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 12,
+      "studies": 5
+    },
+    "timing": {
+      "fields": 26,
+      "findings": 45,
+      "grades": {
+        "A": 44,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 1
+      },
+      "objects": 0,
+      "sources": 8,
+      "studies": 2
+    },
+    "tints": {
+      "fields": 49,
+      "findings": 66,
+      "grades": {
+        "A": 66,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 5
+    },
+    "tool_awards": {
+      "fields": 12,
+      "findings": 20,
+      "grades": {
+        "A": 20,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 15,
+      "studies": 4
+    },
+    "type_catalog": {
+      "fields": 7,
+      "findings": 465,
+      "grades": {
+        "A": 465,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 10,
+      "studies": 4
+    },
+    "typeset": {
+      "fields": 33,
+      "findings": 46,
+      "grades": {
+        "A": 46,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 11,
+      "studies": 5
+    },
+    "valor": {
+      "fields": 24,
+      "findings": 159,
+      "grades": {
+        "A": 135,
+        "B": 13,
+        "C": 3,
+        "U": 8,
+        "X": 0
+      },
+      "objects": 1,
+      "sources": 33,
+      "studies": 6
+    },
+    "vitality": {
+      "fields": 31,
+      "findings": 54,
+      "grades": {
+        "A": 54,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 9,
+      "studies": 4
+    },
+    "weapon_hud": {
+      "fields": 33,
+      "findings": 48,
+      "grades": {
+        "A": 48,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 14,
+      "studies": 5
+    },
+    "wystone_init": {
+      "fields": 45,
+      "findings": 60,
+      "grades": {
+        "A": 60,
+        "B": 0,
+        "C": 0,
+        "U": 0,
+        "X": 0
+      },
+      "objects": 0,
+      "sources": 20,
+      "studies": 5
+    }
+  },
+  "sources": {
+    "catalog_types": {
+      "chronicle": 1008,
+      "guide": 851,
+      "note": 946,
+      "procedure": 250,
+      "receipt": 796,
+      "reference": 356,
+      "report": 5381,
+      "work order": 1166
+    },
+    "cataloged_documents": 10754,
+    "cited_documents": 694,
+    "source_hashes": 1435,
+    "source_ids": 2271
+  },
+  "systems": {
+    "01": {
+      "findings": 1392,
+      "grades": {
+        "A": 1374,
+        "B": 6,
+        "C": 7,
+        "U": 4,
+        "X": 1
+      },
+      "studies": 34,
+      "title": "Game Architecture"
+    },
+    "02": {
+      "findings": 7005,
+      "grades": {
+        "A": 6904,
+        "B": 53,
+        "C": 10,
+        "U": 11,
+        "X": 27
+      },
+      "studies": 240,
+      "title": "Native Functions"
+    },
+    "03": {
+      "findings": 7651,
+      "grades": {
+        "A": 7500,
+        "B": 80,
+        "C": 21,
+        "U": 17,
+        "X": 33
+      },
+      "studies": 342,
+      "title": "Memory Structures"
+    },
+    "04": {
+      "findings": 1398,
+      "grades": {
+        "A": 1342,
+        "B": 26,
+        "C": 9,
+        "U": 12,
+        "X": 9
+      },
+      "studies": 66,
+      "title": "Player Systems"
+    },
+    "05": {
+      "findings": 1725,
+      "grades": {
+        "A": 1628,
+        "B": 31,
+        "C": 16,
+        "U": 19,
+        "X": 31
+      },
+      "studies": 79,
+      "title": "Weapon Systems"
+    },
+    "06": {
+      "findings": 1818,
+      "grades": {
+        "A": 1735,
+        "B": 28,
+        "C": 11,
+        "U": 16,
+        "X": 28
+      },
+      "studies": 84,
+      "title": "Combat and Damage"
+    },
+    "07": {
+      "findings": 738,
+      "grades": {
+        "A": 678,
+        "B": 13,
+        "C": 12,
+        "U": 7,
+        "X": 28
+      },
+      "studies": 31,
+      "title": "Guard and Evasion"
+    },
+    "08": {
+      "findings": 975,
+      "grades": {
+        "A": 944,
+        "B": 10,
+        "C": 3,
+        "U": 7,
+        "X": 11
+      },
+      "studies": 72,
+      "title": "Motion and Animation"
+    },
+    "09": {
+      "findings": 1606,
+      "grades": {
+        "A": 1564,
+        "B": 8,
+        "C": 8,
+        "U": 4,
+        "X": 22
+      },
+      "studies": 74,
+      "title": "Collision and Hit Detection"
+    },
+    "10": {
+      "findings": 1697,
+      "grades": {
+        "A": 1606,
+        "B": 52,
+        "C": 12,
+        "U": 13,
+        "X": 14
+      },
+      "studies": 99,
+      "title": "Monster AI"
+    },
+    "11": {
+      "findings": 1014,
+      "grades": {
+        "A": 985,
+        "B": 12,
+        "C": 2,
+        "U": 7,
+        "X": 8
+      },
+      "studies": 39,
+      "title": "Equipment and Appearance"
+    },
+    "12": {
+      "findings": 1306,
+      "grades": {
+        "A": 1281,
+        "B": 11,
+        "C": 3,
+        "U": 3,
+        "X": 8
+      },
+      "studies": 58,
+      "title": "Items and Inventory"
+    },
+    "13": {
+      "findings": 773,
+      "grades": {
+        "A": 762,
+        "B": 4,
+        "C": 2,
+        "U": 3,
+        "X": 2
+      },
+      "studies": 50,
+      "title": "Quest Systems"
+    },
+    "14": {
+      "findings": 692,
+      "grades": {
+        "A": 661,
+        "B": 15,
+        "C": 8,
+        "U": 4,
+        "X": 4
+      },
+      "studies": 32,
+      "title": "Terrain and Collision"
+    },
+    "15": {
+      "findings": 2603,
+      "grades": {
+        "A": 2410,
+        "B": 82,
+        "C": 47,
+        "U": 20,
+        "X": 44
+      },
+      "studies": 148,
+      "title": "Rendering and Graphics"
+    },
+    "16": {
+      "findings": 2287,
+      "grades": {
+        "A": 2245,
+        "B": 9,
+        "C": 11,
+        "U": 6,
+        "X": 16
+      },
+      "studies": 124,
+      "title": "Effect Systems"
+    },
+    "17": {
+      "findings": 518,
+      "grades": {
+        "A": 510,
+        "B": 2,
+        "C": 3,
+        "U": 3,
+        "X": 0
+      },
+      "studies": 27,
+      "title": "Audio Systems"
+    },
+    "18": {
+      "findings": 3219,
+      "grades": {
+        "A": 3024,
+        "B": 87,
+        "C": 47,
+        "U": 18,
+        "X": 43
+      },
+      "studies": 169,
+      "title": "HUD and User Interface"
+    },
+    "19": {
+      "findings": 1046,
+      "grades": {
+        "A": 1020,
+        "B": 7,
+        "C": 6,
+        "U": 8,
+        "X": 5
+      },
+      "studies": 33,
+      "title": "Input and Controls"
+    },
+    "20": {
+      "findings": 572,
+      "grades": {
+        "A": 553,
+        "B": 6,
+        "C": 1,
+        "U": 5,
+        "X": 7
+      },
+      "studies": 21,
+      "title": "Save Data and Persistence"
+    },
+    "21": {
+      "findings": 5045,
+      "grades": {
+        "A": 5028,
+        "B": 6,
+        "C": 3,
+        "U": 4,
+        "X": 4
+      },
+      "studies": 93,
+      "title": "Regional Differences"
+    },
+    "22": {
+      "findings": 2055,
+      "grades": {
+        "A": 1903,
+        "B": 58,
+        "C": 45,
+        "U": 15,
+        "X": 34
+      },
+      "studies": 63,
+      "title": "Plugin and Runtime Architecture"
+    },
+    "23": {
+      "findings": 2255,
+      "grades": {
+        "A": 2219,
+        "B": 12,
+        "C": 6,
+        "U": 6,
+        "X": 12
+      },
+      "studies": 88,
+      "title": "File Formats and Resources"
+    },
+    "24": {
+      "findings": 2030,
+      "grades": {
+        "A": 1779,
+        "B": 115,
+        "C": 73,
+        "U": 18,
+        "X": 45
+      },
+      "studies": 89,
+      "title": "Research Tools and Validation"
+    },
+    "25": {
+      "findings": 715,
+      "grades": {
+        "A": 392,
+        "B": 12,
+        "C": 92,
+        "U": 81,
+        "X": 138
+      },
+      "studies": 207,
+      "title": "Open Questions and Disproved Hypotheses"
+    }
+  },
+  "tables": {
+    "fact_grades": {
+      "A": 439,
+      "B": 345,
+      "C": 83,
+      "U": 1903,
+      "X": 23
+    },
+    "presentation": {
+      "aggregate": 2,
+      "facts": 88,
+      "review": 1,
+      "source only": 27
+    },
+    "rows": {
+      "aggregate": 84,
+      "facts": 3214,
+      "review": 15863,
+      "source only": 0
+    }
+  }
+}

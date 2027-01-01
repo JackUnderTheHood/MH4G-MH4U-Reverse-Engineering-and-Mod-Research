@@ -1,0 +1,45 @@
+{
+  "eur": {
+    "links": {
+      "eng_v00a00": 1899,
+      "eng_v05a01": 1899,
+      "fre_v00a00": 1899,
+      "fre_v05a01": 1899,
+      "ger_v00a00": 1899,
+      "ger_v05a01": 1899,
+      "ita_v00a00": 1899,
+      "ita_v05a01": 1899,
+      "spa_v00a00": 1899,
+      "spa_v05a01": 1899
+    },
+    "members": 40,
+    "occurrences": 235,
+    "owners": 330
+  },
+  "jpn": {
+    "links": {
+      "jpn_v00a00": 1891,
+      "jpn_v05a01": 1891
+    },
+    "members": 8,
+    "occurrences": 47,
+    "owners": 66
+  },
+  "usa": {
+    "links": {
+      "eng_v00a00": 1899,
+      "eng_v05a01": 1899,
+      "fre_v00a00": 1899,
+      "fre_v05a01": 1899,
+      "ger_v00a00": 1899,
+      "ger_v05a01": 1899,
+      "ita_v00a00": 1899,
+      "ita_v05a01": 1899,
+      "spa_v00a00": 1899,
+      "spa_v05a01": 1899
+    },
+    "members": 40,
+    "occurrences": 235,
+    "owners": 330
+  }
+}

@@ -1,0 +1,99 @@
+--- meadow-jpn/source/valor_charge_light.inc
++++ feedback7-jpn/source/valor_charge_light.inc
+@@ -5,38 +5,36 @@
+ constexpr char chargeLoopEffect[] = "effect\\efl\\wp\\gaxe\\valor_charge_loop";
+ constexpr char chargePreEffect[] = "effect\\efl\\wp\\gaxe\\valor_charge_pre";
+ 
+-// Bit zero is the session switch. Changing it invalidates an in-flight stock
+-// owner without resetting the Valor gauge, GP state, bindings or saved bits.
++// Setting 48 owns only the imported charge visuals in every style.
++// The game thread checks the revision so an off/on cycle cannot reclaim an old effect.
+ std::atomic<u32> stockLightGeneration{1};
+-bool StockLightActive() {
+-    return installed.load(std::memory_order_acquire) &&
+-           !enabled.load(std::memory_order_acquire) &&
+-           (stockLightGeneration.load(std::memory_order_acquire) & 1u);
++u32 ChargeSetting() {
++    return stockLightGeneration.load(std::memory_order_acquire);
++}
++bool ChargeEnabled(u32 generation) {
++    return (generation & 1u) && installed.load(std::memory_order_acquire) && generation == ChargeSetting();
+ }
+ 
+ struct ChargeLight {
+     Actor actor;
+     SheatheCueOwner cue, confirm;
+-    u32 tag, epoch, stockGeneration;
+-    bool pre, sounding;
++    u32 tag, epoch, generation;
++    bool pre;
+ };
+ ChargeLight regularCharge{};
+ 
+ bool LightStillEnabled() {
+-    const auto stock = regularCharge.stockGeneration;
+-    const bool full = enabled.load(std::memory_order_acquire);
+-    // The generation is captured on entry. Compare the toggle and its
+-    // revision together so OFF -> ON cannot adopt the previous charge.
+-    if (!stock) return full;
+-    return !full && (stock & 1u) && installed.load(std::memory_order_acquire) &&
+-           stock == stockLightGeneration.load(std::memory_order_acquire);
++    return ChargeEnabled(regularCharge.generation);
++}
++
++void ChargeFlash(const Actor& actor) {
++    SubmitSheatheCue(actor.player, valorSheatheChargeCue, 1, 0.0f, 0.8f);
+ }
+ 
+ void CloseChargeLight(bool weak = false) {
+     const auto& charge = regularCharge;
+     if (!charge.actor.player) return;
+     const bool same = Same(charge.actor, Blade(charge.actor.player));
+-    if (charge.sounding && same) PlayValorEvent(charge.actor, chargeStopSound);
+     // XX 5AFDF4 and 5AFE24. Slot 2 ends on either release. Only the weak
+     // slash drops slot 1 through the generator stop and keeps its existing tail.
+     StopSheatheCue(regularCharge.confirm);
+@@ -68,15 +66,14 @@
+     const bool strike = group == 4 && move == 0x22 && ActiveChargeLight(player) &&
+         Field(regularCharge.cue.effect + 0x30) == player &&
+         Field<u16>(player + 0x244) == 0x056a;
++    const Actor actor = regularCharge.actor;
+     CloseChargeLight(group == 4 && move == 0x33);
+-    if (strike) {
+-        // Reuse the finite red list alone. The body light, attack, voice
+-        // and native charge sound sequence are independent of this event.
+-        SubmitSheatheCue(player, valorSheatheChargeCue, 1, 0.0f, 0.8f);
+-    }
++    if (strike) ChargeFlash(actor);
+ }
+ 
+ void BeginChargeLight(const Actor& actor) {
++    const auto generation = ChargeSetting();
++    if (!ChargeEnabled(generation) || !ValorEventBank(actor)) return;
+     const auto tag = Field(actor.body + 0x370) & 0xffffff00u;
+     if (tag != 0x000a0400 && tag != 0x00340400 && tag != 0x00350400 && tag != 0x00380400) return;
+     CloseChargeLight();
+@@ -87,9 +84,7 @@
+         RetireSheatheCue(effect);
+         return;
+     }
+-    const u32 stock = enabled.load(std::memory_order_acquire) ? 0u : stockLightGeneration.load(std::memory_order_acquire);
+-    regularCharge = {actor, owner, {}, tag, valorEpoch.load(std::memory_order_acquire), stock, false,
+-                     !stock && PlayValorEvent(actor, chargeStartSound)};
++    regularCharge = {actor, owner, {}, tag, valorEpoch.load(std::memory_order_acquire), generation, false};
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -97,6 +92,12 @@
+     frame->lr = nativeChargeSites[which] + 4;
+     frame->next = 0x00bedab4;
+     if (frame->r[1] == 0x2d && ActiveChargeLight(frame->r[3])) {
++        // Shell 2D normally submits bank 5 request 72 as it creates the old glow.
++        // Keep its exact actor, joint, variant and priority at the original native gate.
++        // If the replacement is unavailable the untouched shell owns both parts.
++        const u32 sound = Field(0x00fad88c);
++        if (!Heap(sound) || !ValorEventBank(regularCharge.actor)) return;
++        Native<0x002f7f48>(sound, 5u, 0x48u, frame->r[3], 8u, frame->r[2] & 0xffu, -2);
+         frame->r[0] = 0;
+         frame->next = frame->lr;
+     }

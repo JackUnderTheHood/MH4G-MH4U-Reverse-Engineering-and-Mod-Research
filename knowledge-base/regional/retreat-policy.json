@@ -1,0 +1,67 @@
+{
+  "direct": 16,
+  "launches": 11514,
+  "profiles": [
+    {
+      "calls": 1919,
+      "entrances": 188,
+      "interruptions": 544,
+      "platform": "Azahar",
+      "region": "jpn",
+      "retirement": 249,
+      "rosters": 322,
+      "terrain_pairs": 616
+    },
+    {
+      "calls": 1919,
+      "entrances": 188,
+      "interruptions": 544,
+      "platform": "Azahar",
+      "region": "usa",
+      "retirement": 249,
+      "rosters": 322,
+      "terrain_pairs": 616
+    },
+    {
+      "calls": 1919,
+      "entrances": 188,
+      "interruptions": 544,
+      "platform": "Azahar",
+      "region": "eur",
+      "retirement": 249,
+      "rosters": 322,
+      "terrain_pairs": 616
+    },
+    {
+      "calls": 1919,
+      "entrances": 188,
+      "interruptions": 544,
+      "platform": "Luma3DS",
+      "region": "jpn",
+      "retirement": 249,
+      "rosters": 322,
+      "terrain_pairs": 616
+    },
+    {
+      "calls": 1919,
+      "entrances": 188,
+      "interruptions": 544,
+      "platform": "Luma3DS",
+      "region": "usa",
+      "retirement": 249,
+      "rosters": 322,
+      "terrain_pairs": 616
+    },
+    {
+      "calls": 1919,
+      "entrances": 188,
+      "interruptions": 544,
+      "platform": "Luma3DS",
+      "region": "eur",
+      "retirement": 249,
+      "rosters": 322,
+      "terrain_pairs": 616
+    }
+  ],
+  "scripted": 13
+}

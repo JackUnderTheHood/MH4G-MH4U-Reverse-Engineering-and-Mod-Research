@@ -1,0 +1,91 @@
+--- meadow-usa/source/q19_small_monster_retreat.inc
++++ feedback7-usa/source/q19_small_monster_retreat.inc
+@@ -67,6 +67,7 @@
+     u16 retriedAction;
+     u8 terrainRestarts;
+     bool terrainInterrupted;
++    u8 rejectedExits;
+ };
+ static_assert(sizeof(ExitAttempt) == 20, "Q19 attempt layout");
+ 
+@@ -217,9 +218,9 @@
+         Room& room = rooms[actor.area];
+         if (!room.leader) room.leader = actor.species;
+         else if (room.leader != actor.species) room.leader = noRoute;
+-        if (actor.area == hunterArea && Read<u8>(actor.state, 0x34c) == 1 &&
+-            Read<u8>(actor.state, 0x278) == 1 && Read<u8>(actor.state, 0x27e) < 4)
+-            room.pressure = true;
++        // Do not wait for a specific target or AI phase. A live co-resident
++        // large monster suffices. Remote rooms must not retain stale pressure.
++        room.pressure = actor.area == hunterArea;
+     }
+     for (auto& room : rooms) if (!room.leader) room.pressure = false;
+ }
+@@ -445,7 +446,7 @@
+ }
+ 
+ void UpdateRetreat(u32 manager, const Actor& actor, ExitAttempt& attempt) {
+-    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false};
++    if (!SameActor(actor, attempt.actor)) attempt = {actor, ExitProgress::None, noRoute, noAction, 0, false, 0};
+     const ExitRoute* route = FindExitRoute(actor.species);
+     if (!route) return;
+ 
+@@ -493,7 +494,9 @@
+     }
+     if (retry && attempt.retriedAction == action) return;
+ 
+-    RefreshQ19Rooms(manager, actor.area);
++    const u8 hunterArea = HunterArea();
++    if (hunterArea != actor.area) return;
++    RefreshQ19Rooms(manager, hunterArea);
+     if (!RetreatRequired(actor.area, actor.species)) return;
+     if (retry) attempt.retriedAction = action;
+ 
+@@ -506,11 +509,31 @@
+         attempt.progress = keepAreaRoute ? ExitProgress::AreaScriptRequested : ExitProgress::ScriptRequested;
+         attempt.interruptedArea = noRoute;
+         attempt.terrainInterrupted = false;
++        attempt.rejectedExits = 0;
+         outstandingScript.store(true, std::memory_order_release);
+     } else if (keepAreaRoute) {
+         attempt.progress = ExitProgress::AreaRetry;
+     } else {
++        // Preserve species-specific departures and the two terrain recoveries.
++        // Only a rejected terminal command counts. A started action interrupted
++        // by a hit, a pending script and a real area crossing are not failures.
+         attempt.progress = BeginExitAction(actor, *route, finishAfterTerrain);
++        if (attempt.progress != ExitProgress::Retry) {
++            attempt.rejectedExits = 0;
++            return;
++        }
++        attempt.retriedAction = action;
++        if (!boundary || !CanStartExit(state) || HasNativeDeparture(state) ||
++            Read<u8>(state, 0x1f1) || Read<u8>(state, 0x1ee) ||
++            Read<u8>(state, 0x278) == 9 || !AtActionBoundary(actor, Read<u16>(state, 0x1ca))) return;
++        // Retries are gated above by the native action boundary and action ID.
++        if (attempt.rejectedExits < 2) ++attempt.rejectedExits;
++        if (attempt.rejectedExits < 2) return;
++        reinterpret_cast<void (*)(u32)>(markRetired)(actor.owner);
++        if (Read<u8>(state, 0x7984) == 2) {
++            attempt.progress = ExitProgress::NativeExit;
++            attempt.rejectedExits = 0;
++        }
+         if (attempt.progress == ExitProgress::Retry) attempt.retriedAction = action;
+     }
+ }
+@@ -581,6 +604,7 @@
+                 else {
+                     attempt.retriedAction = noAction;
+                     attempt.terrainRestarts = 0;
++                    attempt.rejectedExits = 0;
+                 }
+                 if (IsScriptPending(attempt.progress) &&
+                     (!mayRetreat || !RetreatRequired(actor.area, actor.species)) &&
+@@ -805,6 +829,7 @@
+     if (enable) {
+         if (busy.test_and_set(std::memory_order_acquire)) return;
+         ClearRooms();
++        for (auto& attempt : attempts) attempt.rejectedExits = 0;
+         enabled.store(true, std::memory_order_release);
+         UnlockQ19();
+     } else {

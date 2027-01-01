@@ -1,0 +1,48 @@
+{
+  "native_branches": [
+    {
+      "target": 11321800,
+      "internal": false
+    },
+    {
+      "target": 11324788,
+      "internal": false
+    },
+    {
+      "target": 11327052,
+      "internal": false
+    },
+    {
+      "target": 11333676,
+      "internal": false
+    },
+    {
+      "target": 11336236,
+      "internal": false
+    },
+    {
+      "target": 11338256,
+      "internal": false
+    },
+    {
+      "target": 11338656,
+      "internal": false
+    },
+    {
+      "target": 11344792,
+      "internal": false
+    },
+    {
+      "target": 12336336,
+      "internal": false
+    },
+    {
+      "target": 13354388,
+      "internal": false
+    },
+    {
+      "target": 13525928,
+      "internal": false
+    }
+  ]
+}

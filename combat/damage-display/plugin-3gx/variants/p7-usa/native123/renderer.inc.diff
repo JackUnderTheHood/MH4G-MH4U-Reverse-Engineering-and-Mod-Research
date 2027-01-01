@@ -1,0 +1,67 @@
+--- p7-jpn/source/native123/renderer.inc
++++ p7-usa/source/native123/renderer.inc
+@@ -6,7 +6,7 @@
+ extern "C" u32 hud_alloc_managed_shell(u32,u32);
+ extern "C" u32 svcConvertVAToPA(const void*,bool);
+ constexpr u32 MeshBytes = 101*4*16, DigitTextureBytes=1024*1024/2, TextureBytes=DigitTextureBytes+64*64*4;
+-constexpr u32 Context = 0x010ec750, Cursor = 0x01038e18;
++constexpr u32 Context = 0x0110ceb0, Cursor = 0x01058558;
+ constexpr unsigned Order[]{2,3,4,0,1,5};
+ struct Mesh { u32 wrapper, data, physical, pool, heap, map, length, delta; };
+ Mesh meshes[6]{};
+@@ -28,11 +28,11 @@
+ bool R(u32 a,u32 n) { return a && !(a&3) && Mapped(a,n,MEMPERM_READ); }
+ bool UpperCurrent() {
+     return upperHook.IsEnabled() && (upperInstalledWord>>24)==0xea &&
+-        SharedAdapter::NativeWord(0xbe11d0,upperInstalledWord) &&
+-        SharedAdapter::NativeWord(0xbe11d4,0xe320f000);
++        SharedAdapter::NativeWord(0x00bfb238,upperInstalledWord) &&
++        SharedAdapter::NativeWord(0x00bfb23c,0xe320f000);
+ }
+ bool AttachUpper() {
+-    constexpr u32 site=0xbe11d0;
++    constexpr u32 site=0x00bfb238;
+     if (upperHook.IsEnabled()) return UpperCurrent();
+     for (auto h: SharedAdapter::inventory) if (h.site==site) return false;
+     constexpr struct {u32 address,bytes,hash;} guards[]={
+@@ -53,7 +53,7 @@
+     if (R_FAILED(svcFlushProcessDataCache(Process::GetHandle(),va,TextureBytes))) return false;
+     atlasPhysical=p;
+     if (!SharedAdapter::NativeWord(site+4,0xe320f000) ||
+-        !SharedAdapter::AttachReplay(upperHook,site,0xeb060361,reinterpret_cast<u32>(unified_upper_entry))) return false;
++        !SharedAdapter::AttachReplay(upperHook,site,0xeb0615df,reinterpret_cast<u32>(unified_upper_entry))) return false;
+     if (Process::Read32(site,upperInstalledWord) && UpperCurrent()) return true;
+     upperHook.Disable();
+     return false;
+@@ -69,15 +69,15 @@
+ void WarmOne(u32 renderer,bool quiet) {
+     if (mailbox.test_and_set(std::memory_order_acquire)) return;
+     struct Unlock { ~Unlock(){mailbox.clear(std::memory_order_release);} } unlock;
+-    const u32 pool=Word(0x01037bf0),heap=Word(0x0109cd44);
+-    if (Word(0x01037c38)!=renderer-0xa0 || s32(Word(0x01037bfc))<0 || !R(pool,24) ||
+-        Word(pool)!=0xe5a584 || Word(pool+4)!=heap || !R(heap,0x58) || Word(heap)!=0xe42198) return;
+-    const u32 map=Word(0x010380e8), len=Word(0x010380ec), delta=Word(0x010621b8);
++    const u32 pool=Word(0x010571c8),heap=Word(0x010bdcb4);
++    if (Word(0x010572cc)!=renderer-0xa0 || s32(Word(0x010571d4))<0 || !R(pool,24) ||
++        Word(pool)!=0x00e7af48 || Word(pool+4)!=heap || !R(heap,0x58) || Word(heap)!=0x00e6215c) return;
++    const u32 map=Word(0x01057758), len=Word(0x0105775c), delta=Word(0x010818f0);
+     if (len<MeshBytes || !map || map>UINT32_MAX-len) return;
+     const unsigned slot=Order[warmed++];
+     const u32 shell=hud_alloc_managed_shell(44,16);
+     if (!shell) return;
+-    const u32 wrapper=reinterpret_cast<u32(*)(u32,u32,u32,u32)>(0x617650)(shell,MeshBytes,0,0);
++    const u32 wrapper=reinterpret_cast<u32(*)(u32,u32,u32,u32)>(0x0062e030)(shell,MeshBytes,0,0);
+     if (wrapper!=shell || !R(shell,44)) return;
+     const u32 data=Word(shell+24),physical=data+delta;
+     Mesh m{shell,data,physical,pool,heap,map,len,delta};
+@@ -358,8 +358,8 @@
+         if (BuildCommands(tail,*chosen,glyphs+first,batch[j])!=a.bodyBytes) return;
+         if (trace.id) D1::Log(13,trace.id,poseStamp,j,first,batch[j],a.start,a.sealedBytes);
+         first+=batch[j];
+-        reinterpret_cast<void(*)(const u32*,u32,u32)>(0xd61e7c)(commands,a.bodyBytes,1);
+-        reinterpret_cast<void(*)()>(0xd63a80)();
++        reinterpret_cast<void(*)(const u32*,u32,u32)>(0x00d808dc)(commands,a.bodyBytes,1);
++        reinterpret_cast<void(*)()>(0x00d824e0)();
+         const u32 rec=table+28*(ordinal+j);
+         if (Word(node+32)!=ordinal+j+1 || Word(Cursor)!=a.start+a.sealedBytes ||
+             Word(rec)!=1 || Word(rec+4)!=a.start || Word(rec+8)!=a.sealedBytes || Word(rec+12) ||

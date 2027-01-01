@@ -1,0 +1,13 @@
+--- meadow-jpn/source/valor_menu.inc
++++ feedback7-jpn/source/valor_menu.inc
+@@ -58,8 +58,8 @@
+         return lang == 2 ? u"开启时关闭勇气+4G混合模式。\n首次默认关闭，切换后自动保存。"
+                          : u"オンにすると混合モードを解除。\n初期設定はオフ。変更を保存します。";
+     if (id == StockLightChoice)
+-        return lang == 2 ? u"关闭勇气盾斧时，\n蓄力斩显示红光。"
+-                         : u"ブレイヴ盾斧がオフの時に\n溜めの赤い光を表示します。";
++        return lang == 2 ? u"切换 MHXX 蓄力斩特效。\n始终使用原版蓄力音效。"
++                         : u"MHXXの溜め斬りの光を切替。\n効果音は元のままです。";
+     if (id == SpinChoice)
+         return lang == 2 ? u"盾锯和超解的盾牌旋转特效"
+                          : u"チェインソーサーと超高出力の\n盾の回転エフェクト。";

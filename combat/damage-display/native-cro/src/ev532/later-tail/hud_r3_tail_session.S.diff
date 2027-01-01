@@ -1,0 +1,21 @@
+--- ev532/hud_r3_tail_session.S
++++ later-tail/hud_r3_tail_session.S
+@@ -94,17 +94,11 @@
+     ldr r0,[r4,#12]
+     cmp r0,r3
+     bne rejected
+-    /* Current native copy may be either binary phase after startup.
+-     * Keep the captured qualification and published-session values binary
+-     * and mutually consistent.  These are not the private backing selector. */
+     ldr r0,[r3,#36]
+     cmp r0,#1
+     bhi rejected
+     ldr r1,[r4,#80]
+-    cmp r1,#1
+-    bhi rejected
+-    ldr r2,[r4,#-0x88]
+-    cmp r2,r1
++    cmp r0,r1
+     bne rejected
+     /* Qualified saved frame must be mapped through originalSP+C8. This is
+      * an exact version/frame filter, not an unwinder or mapping probe. */

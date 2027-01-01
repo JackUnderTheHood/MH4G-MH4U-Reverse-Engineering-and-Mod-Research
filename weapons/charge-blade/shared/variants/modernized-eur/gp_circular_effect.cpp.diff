@@ -1,0 +1,206 @@
+--- modernized-usa/source/gp_circular_effect.cpp
++++ modernized-eur/source/gp_circular_effect.cpp
+@@ -555,7 +555,7 @@
+         CommonMountReject(DuplicatePrepare); return false;
+     }
+     commonMountTrace.state=Claimed; commonMountTrace.owner=event.owner;
+-    if(Process::GetTitleID()!=0x0004000000126300ULL) {
++    if(Process::GetTitleID()!=0x0004000000126100ULL) {
+         CommonMountReject(WrongTitle); return false;
+     }
+     if(event.actionGeneration!=commonMountTrace.actionGeneration ||
+@@ -1697,8 +1697,8 @@
+     // V792 additionally pins the helper whose exact semantics justify reading
+     // drawContext+0x420 and aligning the result down to 16 bytes.
+     static constexpr u32 addresses[9]={
+-        0x00625400,0x00625b50,0x00625b64,0x00625b70,0x00625b78,0x00625bc8,
+-        0x005deb5c,0x005deb60,0x005deb64
++        0x00625428,0x00625b78,0x00625b8c,0x00625b98,0x00625ba0,0x00625bf0,
++        0x005deb84,0x005deb88,0x005deb8c
+     };
+     static constexpr u32 expected[9]={
+         0xE92D4FFF,0xE0420000,0xE1A00600,0xE5912070,0xE0800002,0xE58401B8,
+@@ -1842,7 +1842,7 @@
+     } else record.reject|=InvalidIdentity;
+ 
+     // V792 observes the exact static key-builder inputs used by
+-    // 0x00625ac8..0x00625b50.  The original helper reads drawContext+0x420,
++    // 0x00625af0..0x00625b78.  The original helper reads drawContext+0x420,
+     // aligns the pointer down to 16 bytes, and then consumes words at
+     // +0x08/+0x18/+0x28/+0x38 together with the draw-context anchor and the
+     // renderer matrix translation.  This block copies only; it writes no
+@@ -2411,7 +2411,7 @@
+ 
+ bool SustainReadIdentity(u32 generator,u32 context,u32 thread,GpSustainedBasisV820::Identity &id) {
+     const u32 owner=nativeOwner.load(std::memory_order_acquire);
+-    if(!nativePasses.load(std::memory_order_acquire) || parentHoldClosed || !thread || !owner || Process::GetTitleID()!=0x0004000000126300ULL ||
++    if(!nativePasses.load(std::memory_order_acquire) || parentHoldClosed || !thread || !owner || Process::GetTitleID()!=0x0004000000126100ULL ||
+        !ObjectRange(owner,0x1F4) || !ObjectRange(generator,0xE8) || !ObjectRange(context,0x1C0) ||
+        ReadMappedWord(generator)!=ModelDrawVptr || ReadMappedWord(generator+4)!=owner) return false;
+     const u32 resource=ReadMappedWord(owner+0xF4);
+@@ -2482,21 +2482,21 @@
+ bool NativeRoleCamera(u32 context,u32 *facing) {
+     // Ordinary native helpers, not debugger calls; identity checked again before each use.
+     if(!ObjectRange(context,0x424) ||
+-       ReadMappedWord(0x00adc3f0)!=0xE92D4010 || ReadMappedWord(0x00adc3fc)!=0xebec215d ||
+-       ReadMappedWord(0x005e4978)!=0xE5900420 || ReadMappedWord(0x005e497c)!=0xE3C0000F ||
+-       ReadMappedWord(0x005e4980)!=0xE2800040 || ReadMappedWord(0x005e4984)!=0xE12FFF1E) return false;
++       ReadMappedWord(0x00adc444)!=0xE92D4010 || ReadMappedWord(0x00adc450)!=0xebec2152 ||
++       ReadMappedWord(0x005e49a0)!=0xE5900420 || ReadMappedWord(0x005e49a4)!=0xE3C0000F ||
++       ReadMappedWord(0x005e49a8)!=0xE2800040 || ReadMappedWord(0x005e49ac)!=0xE12FFF1E) return false;
+     const u32 view=ReadMappedWord(context+0x420)&~0xFu;
+     const u32 origin=ReadMappedWord(0x0105729c);
+     if(!view || !ObjectRange(view,0x80) || !ObjectRange(origin,0xD8C)) return false;
+-    reinterpret_cast<void(*)(void*,void*)>(0x00adc3f0)(facing,reinterpret_cast<void*>(context));
++    reinterpret_cast<void(*)(void*,void*)>(0x00adc444)(facing,reinterpret_cast<void*>(context));
+     return GpSustainedBasisV820::Affine(facing);
+ }
+ 
+ bool NativeRoleFacing(u32 context,const u32 *position,u32 *facing) {
+-    if(ReadMappedWord(0x00adbcb4)!=0xE2803030 || ReadMappedWord(0x00adbcd4)!=0xE3520009 ||
+-       ReadMappedWord(0x00adbce8)!=0x0A000141 || !NativeRoleCamera(context,facing)) return false;
++    if(ReadMappedWord(0x00adbd08)!=0xE2803030 || ReadMappedWord(0x00adbd28)!=0xE3520009 ||
++       ReadMappedWord(0x00adbd3c)!=0x0A000141 || !NativeRoleCamera(context,facing)) return false;
+     // AC4B68 reads up from row1 and returns matrix+0x20; output remains at the original base.
+-    reinterpret_cast<void*(*)(void*,const void*,u32)>(0x00adbcb4)(facing,position,9);
++    reinterpret_cast<void*(*)(void*,const void*,u32)>(0x00adbd08)(facing,position,9);
+     return GpSustainedBasisV820::Affine(facing);
+ }
+ 
+@@ -2834,8 +2834,8 @@
+         return;
+     }
+     if (!(event.state&ScopeOpen) || (event.state&Command)) return;
+-    const bool first=event.scopeOpenLr==0x00625cb4 && caller==0x00625d94;
+-    const bool second=event.scopeOpenLr==0x006268e8 && caller==0x006269c8;
++    const bool first=event.scopeOpenLr==0x00625cdc && caller==0x00625dbc;
++    const bool second=event.scopeOpenLr==0x00626910 && caller==0x006269f0;
+     if (!first && !second) {
+         fiveRejectedScope.fetch_add(1,std::memory_order_relaxed);
+         return;
+@@ -3327,9 +3327,9 @@
+ GpNative::Snapshot ReadGpNativePreflight(u32 player, bool dispatchCodeAdmitted) {
+     GpNative::Snapshot s;
+     s.codeIdentity = dispatchCodeAdmitted && ReadExpected(GpNative::ResourceAcquireByName, 0xE92D5FFF) &&
+-        ReadExpected(0x00c0d18c, 0xE3A01010) && ReadExpected(0x00b001a0, 0xE92D40F0) &&
+-        ReadExpected(0x00646064, 0xE92D47F0) && ReadExpected(0x00be2718, 0xE1A01000) &&
+-        ReadExpected(0x00c47fbc, 0xE92D4070) && ReadExpected(0x00c49d20, 0xE59F104C);
++        ReadExpected(0x00c0d1dc, 0xE3A01010) && ReadExpected(0x00b001f0, 0xE92D40F0) &&
++        ReadExpected(0x0064608c, 0xE92D47F0) && ReadExpected(0x00be2768, 0xE1A01000) &&
++        ReadExpected(0x00c4800c, 0xE92D4070) && ReadExpected(0x00c49d70, 0xE59F104C);
+     s.managerValid = Process::Read32(0x010572f8, s.manager) && ObjectRange(s.manager, 0xD20);
+     if (s.managerValid) {
+         Process::Read32(s.manager, s.managerVptr);
+@@ -3354,10 +3354,10 @@
+     GpNative::Snapshot s;
+     s.codeIdentity = nativeDispatchReady.load(std::memory_order_acquire) &&
+         ReadMappedWord(GpNative::ResourceAcquireByName)==0xE92D5FFF &&
+-        ReadMappedWord(0x00c0d18c)==0xE3A01010 &&
+-        ReadMappedWord(0x00b001a0)==0xE92D40F0 && ReadMappedWord(0x00646064)==0xE92D47F0 &&
+-        ReadMappedWord(0x00be2718)==0xE1A01000 && ReadMappedWord(0x00c47fbc)==0xE92D4070 &&
+-        ReadMappedWord(0x00c49d20)==0xE59F104C;
++        ReadMappedWord(0x00c0d1dc)==0xE3A01010 &&
++        ReadMappedWord(0x00b001f0)==0xE92D40F0 && ReadMappedWord(0x0064608c)==0xE92D47F0 &&
++        ReadMappedWord(0x00be2768)==0xE1A01000 && ReadMappedWord(0x00c4800c)==0xE92D4070 &&
++        ReadMappedWord(0x00c49d70)==0xE59F104C;
+     s.manager=manager;
+     s.managerValid=ObjectRange(manager,0xD20) && ReadMappedWord(0x010572f8)==manager;
+     if (s.managerValid) {
+@@ -3749,10 +3749,10 @@
+     if(!generation || !ObjectRange(player,0xF0) || ReadMappedWord(player)!=0x00e6fefc ||
+        (ReadMappedWord(player+0x38)&0xFFFF)>=6 || !ObjectRange(owner,0x160) ||
+        ReadMappedWord(owner)!=0x00e6d12c || (ReadMappedWord(owner+0x114)>>28)!=0 ||
+-       ReadMappedWord(0x00d00c70)!=0xE52DE004 || ReadMappedWord(0x00d00d34)!=0xE5911038 ||
+-       ReadMappedWord(0x006d46d4)!=0xE92D47F0 || ReadMappedWord(0x006d46e8)!=0xE5900038 ||
+-       ReadMappedWord(0x006d4a54)!=0xED940A00 || ReadMappedWord(0x0024cc48)!=0xE1510E20 ||
+-       ReadMappedWord(0x0024d2b0)!=0xE1510E20 || ReadMappedWord(0x00b0020c)!=0xE3C0040F)return false;
++       ReadMappedWord(0x00d00cc0)!=0xE52DE004 || ReadMappedWord(0x00d00d84)!=0xE5911038 ||
++       ReadMappedWord(0x006d4708)!=0xE92D47F0 || ReadMappedWord(0x006d471c)!=0xE5900038 ||
++       ReadMappedWord(0x006d4a88)!=0xED940A00 || ReadMappedWord(0x0024cc48)!=0xE1510E20 ||
++       ReadMappedWord(0x0024d2b0)!=0xE1510E20 || ReadMappedWord(0x00b0025c)!=0xE3C0040F)return false;
+     float norm=0;
+     for(u32 i=0;i<4;++i){const float f=GpSustainedBasisV820::Float(ReadMappedWord(player+0x50+i*4));
+         if(!GpSustainedBasisV820::Finite(f))return false;
+@@ -3760,13 +3760,13 @@
+     if(GpSustainedBasisV820::Abs(norm-1.f)>0.001f)return false;
+     u32 actor[16];float angles[4]{},euler[4]{},position[3];
+     DynamicBasisCopy(player+0xB0,actor);
+-    reinterpret_cast<void(*)(float*,const void*)>(0x00d00c70)(angles,reinterpret_cast<void*>(player));
++    reinterpret_cast<void(*)(float*,const void*)>(0x00d00cc0)(angles,reinterpret_cast<void*>(player));
+     if(!GpNativeParentV827::Inputs(actor,angles,euler,position))return false;
+     // User-requested upright-birth experiment; native universal leveling is unproved.
+     euler[0]=0.f;euler[2]=0.f;
+     *reinterpret_cast<volatile u32*>(owner+0x38)=(ReadMappedWord(owner+0x38)&0xFFFF0000u)|4u;
+     if((ReadMappedWord(owner+0x38)&0xFFFF)!=4)return false;
+-    reinterpret_cast<void(*)(void*,const float*)>(0x006d46d4)(reinterpret_cast<void*>(owner),euler);
++    reinterpret_cast<void(*)(void*,const float*)>(0x006d4708)(reinterpret_cast<void*>(owner),euler);
+     u32 q[4];for(u32 i=0;i<4;++i)q[i]=ReadMappedWord(owner+0x50+i*4);
+     if(!GpNativeParentV827::Make(nativeParent,generation,owner,player,q,position))return false;
+     // Mode3 consumes world40; a valid parent skips SetupOwner's offset-to40 copy.
+@@ -3784,7 +3784,7 @@
+ constexpr u32 RequestId = 0x101;
+ constexpr u32 PlayerGlobal = 0x0108260c;
+ constexpr u32 SoundManagerGlobal = 0x010572d4;
+-constexpr u32 EnqueueEntry = 0x00bd8948;
++constexpr u32 EnqueueEntry = 0x00bd8998;
+ constexpr char Common[] = "sound\\se\\pl\\wp\\gaxe\\com\\snd_wp_gaxe_com";
+ constexpr char Sample[] = "sound\\se\\pl\\wp\\gaxe\\com\\wave\\gaxe_fx";
+ 
+@@ -4094,7 +4094,7 @@
+     const u32 generation=sustainGeneration.load(std::memory_order_acquire);
+     const u32 player=nativeParent.player;
+     GpSustainedBasisV820::Identity id;id.owner=owner;id.generation=generation;
+-    if(Process::GetTitleID()!=0x0004000000126300ULL ||
++    if(Process::GetTitleID()!=0x0004000000126100ULL ||
+        !generation || generation!=fiveEventTrace.actionGeneration ||
+        !GpTriggerV829::IsSupportedGpActionTag(fiveEventTrace.actionPackedTag) || fiveEventTrace.actionFlags!=0x2013 ||
+        !thread || thread!=hookThreadId.load(std::memory_order_acquire) ||
+@@ -4195,23 +4195,23 @@
+     }
+ }
+ 
+-constexpr u32 WriterEntryV817R1=0x003ba200;
+-constexpr u32 ComposerEntryV817R1=0x003c08ec;
++constexpr u32 WriterEntryV817R1=0x003ba228;
++constexpr u32 ComposerEntryV817R1=0x003c0914;
+ constexpr u32 WriterEntryWordV817R1=0xE92D4010;
+ constexpr u32 ComposerEntryWordV817R1=0xE92D4FF0;
+-constexpr u32 ModelDrawEntry=0x0040d014;
+-
+-constexpr u32 RenderSubmitEntry=0x0062727c;
+-constexpr u32 ScopeOpenEntry=0x005e5238;
+-constexpr u32 ScopeCloseEntry=0x005e5218;
+-constexpr u32 ConsumerEntry=0x00bfa7ec;
+-constexpr u32 PublicationEntry=0x00bf5a4c;
+-constexpr u32 Tag1StateCallSite=0x00bfaa04;
+-constexpr u32 Tag1StateEntry=0x00bf60b8;
++constexpr u32 ModelDrawEntry=0x0040d03c;
++
++constexpr u32 RenderSubmitEntry=0x006272a4;
++constexpr u32 ScopeOpenEntry=0x005e5260;
++constexpr u32 ScopeCloseEntry=0x005e5240;
++constexpr u32 ConsumerEntry=0x00bfa83c;
++constexpr u32 PublicationEntry=0x00bf5a9c;
++constexpr u32 Tag1StateCallSite=0x00bfaa54;
++constexpr u32 Tag1StateEntry=0x00bf6108;
+ constexpr u32 Tag1HelperWords=34, Tag1DrawWords=26, Tag1StreamWords=60;
+-constexpr u32 NormalizerEntry=0x005e2260;
+-constexpr u32 __attribute__((unused)) BatchCompileEntry=0x005e4500;
+-constexpr u32 __attribute__((unused)) BatchReemitEntry=0x0062c9d8;
++constexpr u32 NormalizerEntry=0x005e2288;
++constexpr u32 __attribute__((unused)) BatchCompileEntry=0x005e4528;
++constexpr u32 __attribute__((unused)) BatchReemitEntry=0x0062ca00;
+ 
+ bool ReadModelDrawIdentity() {
+     return ReadExpected(ModelDrawEntry,0xE92D4FF7) && ReadExpected(ModelDrawEntry+4,0xE1A06002) &&
+@@ -4374,8 +4374,8 @@
+     if (pending && !threadOk) scopeThreadFailures.fetch_add(1,std::memory_order_relaxed);
+     const bool matched=threadOk && pendingThread==threadId;
+     if (matched && !scopeCaptured.load(std::memory_order_relaxed) && ObjectRange(render,0x1E4)) {
+-        const bool first=scopeSnapshot.openLr==0x00625cb4 && caller==0x00625d94;
+-        const bool second=scopeSnapshot.openLr==0x006268e8 && caller==0x006269c8;
++        const bool first=scopeSnapshot.openLr==0x00625cdc && caller==0x00625dbc;
++        const bool second=scopeSnapshot.openLr==0x00626910 && caller==0x006269f0;
+         if (first || second) {
+             scopeSnapshot.pair=first ? 1 : 2;
+             scopeSnapshot.closeLr=caller;

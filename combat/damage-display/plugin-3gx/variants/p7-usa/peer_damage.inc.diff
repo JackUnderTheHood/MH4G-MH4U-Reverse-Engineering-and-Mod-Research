@@ -1,0 +1,57 @@
+--- p7-jpn/source/peer_damage.inc
++++ p7-usa/source/peer_damage.inc
+@@ -5,32 +5,32 @@
+     using SharedAdapter::NativeWord;
+     // Direct record constructor, selector cache, monster-local resolver slot,
+     // attacker/victim flags and the distinct monster accounting branch.
+-    return NativeWord(0x91cb08,0xe3a0b002) && NativeWord(0x91cb0c,0xe88d0803) &&
+-           NativeWord(0x91cb14,0xe1a02005) && NativeWord(0x91cb18,0xe3a01001) &&
+-           NativeWord(0x91cb20,0xeb08f0a8) && NativeWord(0xb58de4,0xe5c41010) &&
+-           NativeWord(0xb58de8,0xe584200c) && NativeWord(0xb58dec,0xe5c41067) &&
+-           NativeWord(0xb58df0,0xe5842068) && NativeWord(0xb58f30,0xe5c47066) &&
+-           NativeWord(0xbcfc5c,0xe58d6048) && NativeWord(0xbcfc80,0xe5d40066) &&
+-           NativeWord(0xbcfc88,0xe58d6054) && NativeWord(0xbcfc98,0xe3500002) &&
+-           NativeWord(0xbcfc9c,0x0a00001d) && NativeWord(0xbcfd18,0xe59d0048) &&
+-           NativeWord(0xbcfd1c,0xe3500001) && NativeWord(0xbcfd20,0x0594000c) &&
+-           NativeWord(0xbcfd24,0x0a000003) && NativeWord(0xbcfd28,0xe5d40067) &&
+-           NativeWord(0xbcfd2c,0xe3500001) && NativeWord(0xbcfd30,0x05940068) &&
+-           NativeWord(0xbcfd34,0x1a00000a) && NativeWord(0xbcfd38,0xe58d0054) &&
+-           NativeWord(0xbd16ac,0xe3500002) && NativeWord(0xbd16b0,0x0a000016) &&
+-           NativeWord(0xbd1724,0xe5970e28) && NativeWord(0xbd1728,0xe59001b4) &&
+-           NativeWord(0xbd1730,0xe59d0054) && NativeWord(0xbd1734,0xe5900e28) &&
+-           NativeWord(0xbd1738,0xe59001b4) && NativeWord(0xbd1808,0xe3a01001) &&
+-           NativeWord(0xbd180c,0xe5d021c2) && NativeWord(0xbd1814,0xebf51f5f) &&
+-           NativeWord(0x90b7b0,0xe1a07003) && NativeWord(0x90b7cc,0xe3570002) &&
+-           NativeWord(0x90b7dc,0xc59f4068);
++    return NativeWord(0x009332dc,0xe3a0b002) && NativeWord(0x009332e0,0xe88d0803) &&
++           NativeWord(0x009332e8,0xe1a02005) && NativeWord(0x009332ec,0xe3a01001) &&
++           NativeWord(0x009332f4,0xeb08f36b) && NativeWord(0x00b700c4,0xe5c41010) &&
++           NativeWord(0x00b700c8,0xe584200c) && NativeWord(0x00b700cc,0xe5c41067) &&
++           NativeWord(0x00b700d0,0xe5842068) && NativeWord(0x00b70210,0xe5c47066) &&
++           NativeWord(0x00be9c84,0xe58d6048) && NativeWord(0x00be9ca8,0xe5d40066) &&
++           NativeWord(0x00be9cb0,0xe58d6054) && NativeWord(0x00be9cc0,0xe3500002) &&
++           NativeWord(0x00be9cc4,0x0a00001d) && NativeWord(0x00be9d40,0xe59d0048) &&
++           NativeWord(0x00be9d44,0xe3500001) && NativeWord(0x00be9d48,0x0594000c) &&
++           NativeWord(0x00be9d4c,0x0a000003) && NativeWord(0x00be9d50,0xe5d40067) &&
++           NativeWord(0x00be9d54,0xe3500001) && NativeWord(0x00be9d58,0x05940068) &&
++           NativeWord(0x00be9d5c,0x1a00000a) && NativeWord(0x00be9d60,0xe58d0054) &&
++           NativeWord(0x00beb6d4,0xe3500002) && NativeWord(0x00beb6d8,0x0a000016) &&
++           NativeWord(0x00beb74c,0xe5970e28) && NativeWord(0x00beb750,0xe59001b4) &&
++           NativeWord(0x00beb758,0xe59d0054) && NativeWord(0x00beb75c,0xe5900e28) &&
++           NativeWord(0x00beb760,0xe59001b4) && NativeWord(0x00beb830,0xe3a01001) &&
++           NativeWord(0x00beb834,0xe5d021c2) && NativeWord(0x00beb83c,0xebf5114a) &&
++           NativeWord(0x00921f4c,0xe1a07003) && NativeWord(0x00921f68,0xe3570002) &&
++           NativeWord(0x00921f78,0xc59f4068);
+ }
+ 
+ bool NativePeerCarrierContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x992d40,0xe5d50138) && NativeWord(0x992d48,0xe3a02001) &&
+-           NativeWord(0x992d64,0xe3500001) && NativeWord(0x992d8c,0xe5950134) &&
+-           NativeWord(0x992d90,0xe5c42067) && NativeWord(0x992d98,0xe5840068);
++    return NativeWord(0x009a9648,0xe5d50138) && NativeWord(0x009a9650,0xe3a02001) &&
++           NativeWord(0x009a966c,0xe3500001) && NativeWord(0x009a9694,0xe5950134) &&
++           NativeWord(0x009a9698,0xe5c42067) && NativeWord(0x009a96a0,0xe5840068);
+ }
+ 
+ // The resolver has already selected the attacker into [sp+54] before

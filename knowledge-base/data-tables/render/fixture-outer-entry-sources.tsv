@@ -1,0 +1,12 @@
+source_line	row_id	location	function_or_fragment	register_or_slot	expression_or_value	role	phase_or_condition	evidence_ids	confidence	notes
+2	outer_001	0x00BE0784	FUN_00BE0784	r0->r9	cpy r9,r0	incoming outer/context root	function entry	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A	Exact register copy; source-level object identity U.
+3	outer_002	0x00BE078C	FUN_00BE0784	r7	r9+0x8A00	local flag base	entry preparation	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A	Used for +0x60/+0x61 tests.
+4	outer_003	0x00BE07A8..0x00BE07B4	FUN_00BE0784	r6	r9+0x6F10	bounded context/list root	entry preparation and case-8	EV-KB-FIXED123-OUTER-PACKET-MAP-021	B	Arithmetic is exact; semantic parent root U.
+5	outer_004	0x00BE07D8	FUN_00BE0784	r11	read_u32(0x010380FC)	second status/global input	before BE0808	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A/U	Value source is exact; service/thread role U.
+6	outer_005	0x00BE07DC	FUN_00BE0784	r10	read_u32(0x00E16F88)	first status/global input	before BE07EC	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A/U	Value source is exact; service/thread role U.
+7	outer_006	0x00BE07E4..0x00BE07EC	FUN_00BE0784	r0,r1	SP; [r10]	first 1091F4 arguments	always on this entry path	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A	Callsite does not itself prove SWI meaning.
+8	outer_007	0x00BE0804..0x00BE0808	FUN_00BE0784	r0,r1	SP+4; [r11]	second 1091F4 arguments	always on this entry path	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A	Callsite does not itself prove SWI meaning.
+9	outer_008	0x00BE07F0/0x00BE080C	FUN_00BE0784	r0 sign bit	copy the sign bit of r0 into r1	select 109910	negative returned status	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A/B	Only local branch selection is claimed.
+10	outer_009	0x00BE0ACC..0x00BE0B24	case-8 fragment	r0-r3	r0=r9, r1=r6, r2=[r4+4]/[r5+10]/[r5+C]/[r5+8]	preparation, BDD248, BDC050 calls	case-8 selected by switch	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A	Internal fragment, not an independent function entry.
+11	outer_010	0x00BE0C70	case-8 tail	PC	B 0x00BE07E4	next outer-loop entry	after tail stores	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A	No LR write; not completion or GPU fence.
+12	outer_011	0x00BE092C..0x00BE0944	FUN_00BE0784	r6/SP slots	[r6+C08]->[r6+C0C]; clear saved byte; restore frame	cleanup/return branch	cleanup condition	EV-KB-FIXED123-OUTER-PACKET-MAP-021	A/B	CPU cleanup is bounded; consumer retirement U.

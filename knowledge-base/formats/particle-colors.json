@@ -1,0 +1,53 @@
+{
+  "eur": {
+    "clock_0": 397,
+    "clock_1": 26,
+    "different_defaults": 337,
+    "dual": 13,
+    "keys": 1273,
+    "loop": 30,
+    "mode_0": 404,
+    "mode_1": 2,
+    "mode_2": 15,
+    "mode_3": 2,
+    "models": 8950,
+    "nonzero_start": 187,
+    "tracks": 423,
+    "unkeyed": 8527,
+    "updates": 21643
+  },
+  "jpn": {
+    "clock_0": 373,
+    "clock_1": 26,
+    "different_defaults": 193,
+    "dual": 13,
+    "keys": 1185,
+    "loop": 18,
+    "mode_0": 392,
+    "mode_1": 2,
+    "mode_2": 3,
+    "mode_3": 2,
+    "models": 6430,
+    "nonzero_start": 187,
+    "tracks": 399,
+    "unkeyed": 6031,
+    "updates": 19099
+  },
+  "usa": {
+    "clock_0": 397,
+    "clock_1": 26,
+    "different_defaults": 337,
+    "dual": 13,
+    "keys": 1273,
+    "loop": 30,
+    "mode_0": 404,
+    "mode_1": 2,
+    "mode_2": 15,
+    "mode_3": 2,
+    "models": 8950,
+    "nonzero_start": 187,
+    "tracks": 423,
+    "unkeyed": 8527,
+    "updates": 21643
+  }
+}

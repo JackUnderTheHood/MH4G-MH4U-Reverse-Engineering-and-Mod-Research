@@ -1,0 +1,131 @@
+field	record	relation	scope
+DF031	IF005	related layout	The damage and AI studies both follow the actor's state pointer at +0xE28.
+DF032	IF102	related layout	Both observations use current HP under the monster state base.
+DF032	IF106	read	The helper reads old HP before applying the signed delta.
+DF032	IF107	write	The initial and conditional clamp stores belong to the delta path.
+DF032	IF108	write	The initial and conditional clamp stores belong to the delta path.
+DF032	IF109	write	The initial and conditional clamp stores belong to the delta path.
+DF032	IF110	write	The initial and conditional clamp stores belong to the delta path.
+DF032	IF112	write	The absolute setter selects a separate terminal store.
+DF032	IF113	write	The absolute setter selects a separate terminal store.
+DF032	IF114	write	The absolute setter selects a separate terminal store.
+DF032	DF040	write	A raw result and a helper result are different points in one HP update.
+DF032	DF041	write	A raw result and a helper result are different points in one HP update.
+DF032	DF042	read	The debugger reads current HP after this helper's last store. Later writers remain possible.
+DF033	IF103	related layout	Maximum HP is a bound and a validity check in separate paths.
+DF038	DF008	write	One store changes the selected contribution halfword.
+DF038	DF046	read	The reconstruction route sums eight halfwords.
+DF038	DF047	write	The reset route clears the contribution entries.
+DF174	DF171	related layout	The instance with this font vtable holds a reference count at +0x48. Texture references are separate.
+DF175	DF173	write	The cleanup path releases metadata and clears its pointer.
+DF182	DF180	read	The last-reference path checks a stamp.
+DF183	DF179	write	Retain and release change the texture's own reference count.
+DF183	DF180	write	Retain and release change the texture's own reference count.
+DF223	DF222	member	These are transport fields in the copied arena.
+DF224	DF222	member	These are transport fields in the copied arena.
+IF002	IF015	write	The factory publishes the owner into a roster slot.
+IF002	IF016	read	The lookup follows a slot under the manager.
+IF002	IF022	write	Removal clears a manager slot.
+IF003	IF024	write	The count changes after removal.
+IF005	IF006	write	The constructor establishes the owner-to-state link.
+IF017	IF020	read	Cleanup checks the active flag and stage.
+IF018	IF020	read	Cleanup checks the active flag and stage.
+IF017	IF021	write	A bounded deactivation clears the flag.
+IF077	QF332	related layout	Both use the current AI script program table under the state base.
+IF078	QF333	related layout	Both describe the normal script cursor.
+IF089	IF088	write	The action request path can publish a deferred tuple.
+IF090	IF088	read	The request logic checks the action mode.
+IF092	IF091	write	The acceptance path publishes the action pair before later dispatch.
+IF093	IF091	write	The acceptance path publishes the action pair before later dispatch.
+IF102	IF106	read	The old value enters the delta calculation.
+IF102	IF107	write	The delta path may store HP several times.
+IF102	IF108	write	The delta path may store HP several times.
+IF102	IF109	write	The delta path may store HP several times.
+IF102	IF110	write	The delta path may store HP several times.
+IF102	IF112	write	The setter branches are mutually exclusive.
+IF102	IF113	write	The setter branches are mutually exclusive.
+IF102	IF114	write	The setter branches are mutually exclusive.
+IF103	IF105	read	Both mutation routes use the HP bound.
+IF103	IF111	read	Both mutation routes use the HP bound.
+IF104	IF105	read	The scale contributes to the lower floor.
+QF005	QF004	member	These offsets use the map background cache base.
+QF006	QF004	member	These offsets use the map background cache base.
+QF007	QF004	member	These offsets use the map background cache base.
+QF008	QF004	member	These offsets use the map background cache base.
+QF009	QF004	member	These offsets use the map background cache base.
+QF010	QF004	member	These offsets use the map background cache base.
+QF047	VF006	related layout	The body pointer has the same owner base in the two local player studies.
+QF048	VF007	related layout	The work pointer has a weapon-specific use in W14. The pointed-to record is feature dependent.
+QF311	IF002	related layout	The roster base is the manager rather than the individual monster.
+QF312	IF005	related layout	QoL validates the same indirection studied by the AI constructor work.
+QF313	IF017	related layout	Current activity is one part of the admission test.
+QF314	IF018	related layout	A lifecycle stage is independent of the activity byte.
+QF315	QF302	write	The qualified path publishes the destination as current area.
+QF316	IF011	related layout	Both address the raw species selector under monster state.
+QF317	IF013	related layout	Compare this slot index against the live manager array.
+QF318	IF014	related layout	Reuse checks depend on the stored key and current roster identity.
+QF319	IF092	related layout	QoL examines the pair while the action study distinguishes the two bytes.
+QF319	IF093	related layout	QoL examines the pair while the action study distinguishes the two bytes.
+QF322	QF294	write	The observed phase byte is qualified by species and path.
+QF323	DF032	related layout	A live-actor check uses current HP, independently of the two HP mutation paths.
+QF323	IF102	related layout	A live-actor check uses current HP, independently of the two HP mutation paths.
+QF330	QF302	read	A qualified transition uses a resolved destination.
+QF330	IF150	access	The route resolver supplies a pending area.
+QF365	QF351	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF365	QF352	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF366	QF351	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF366	QF352	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF367	QF351	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF367	QF352	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF368	QF351	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF368	QF352	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF369	QF351	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+QF369	QF352	related layout	Shared descriptor slots do not imply equal capacities or a common record store.
+AF012	AF011	member	Equipment records contain identity, pigment and decoration data.
+AF013	AF011	member	Equipment records contain identity, pigment and decoration data.
+AF014	AF011	member	Equipment records contain identity, pigment and decoration data.
+AF015	AF011	member	Equipment records contain identity, pigment and decoration data.
+AF016	AF011	member	Equipment records contain identity, pigment and decoration data.
+AF017	AF011	member	Equipment records contain identity, pigment and decoration data.
+AF018	AF011	member	Equipment records contain identity, pigment and decoration data.
+AF184	AF187	access	The native preset accessors address the original preset table.
+AF184	AF188	access	The native preset accessors address the original preset table.
+AF185	AF183	member	Native preset indices and decoration storage have separate offsets.
+AF186	AF183	member	Native preset indices and decoration storage have separate offsets.
+AF284	AF270	write	The editor cursor has its own setter.
+AF283	AF271	access	The native content setter works with the editor's text storage.
+MF048	MF047	access	The collision mask belongs to the registration path.
+MF054	MF056	access	The lookup uses a bounded handle before consulting the table.
+MF055	MF056	access	The lookup uses a bounded handle before consulting the table.
+MF058	MF057	access	The query parameter setter uses the observed context.
+MF119	MF127	access	These fields belong to the loaded placement resource.
+MF120	MF127	access	These fields belong to the loaded placement resource.
+MF121	MF128	access	The fixed accessor reads placement data under its own row base.
+MF122	MF128	access	The fixed accessor reads placement data under its own row base.
+MF123	MF128	access	The fixed accessor reads placement data under its own row base.
+RF028	RF018	access	The request category controls interpretation of the index.
+RF029	RF018	access	The request category controls interpretation of the index.
+RF187	RF186	access	Compare gain conversion with storage in the voice. Later mixing remains separate.
+VF006	VF005	member	These are offsets under the local player. Body and weapon subobjects have different bases.
+VF007	VF005	member	These are offsets under the local player. Body and weapon subobjects have different bases.
+VF008	VF005	member	These are offsets under the local player. Body and weapon subobjects have different bases.
+VF009	VF005	member	These are offsets under the local player. Body and weapon subobjects have different bases.
+VF010	VF005	member	These are offsets under the local player. Body and weapon subobjects have different bases.
+VF013	VF019	access	Compare the admitted command flags with the decoder. A held input is not a fresh edge.
+VF041	VF042	related layout	The selected physical row and published hit record have different bases.
+VF042	DF071	related layout	Compare the physical coefficient in the contact record, before later resolution.
+mh4.field.monster.hp_commit_3e8	DF032	related layout	The legacy card and the new event studies describe the current-HP storage under state.
+mh4.field.monster.hp_commit_3e8	IF102	related layout	The legacy card and the new event studies describe the current-HP storage under state.
+mh4.field.ai.action_group	IF092	related layout	One accepted action group byte under the monster state base.
+mh4.field.ai.action_id	IF093	related layout	The accepted action ID follows the group byte.
+mh4.field.ai.action_mode	IF090	related layout	This byte gates immediate versus deferred action requests.
+mh4.field.ai.active	IF017	related layout	This is the activity flag, separate from the lifecycle stage.
+mh4.field.ai.alternate_cursor	IF079	related layout	The alternate interpreter path uses a distinct cursor.
+DF145	DF144	read	The ordinary getter reads the matrix bank relative to the model.
+DF146	DF144	read	The joint remap selects a bank slot on this model. Check bounds before copying the matrix.
+mh4.field.render.q_pointer_1d0	TF069	write	The producer saves the newly formed Q in V. The packet can reuse an older value if refresh is skipped.
+mh4.field.render.q_pointer_1d0	TF072	related layout	The packet stores the pointer read from the renderer. The offsets are relative to different objects.
+mh4.field.render.command_draw_pointer	TF121	related layout	The nested source P is reached through Q. The packet itself holds Q.
+TF121	TB-9a1591cb2f0d.4	related layout	The selected source is a separate 24-byte record.
+TF072	TB-9a1591cb2f0d.12	related layout	The association depends on a packet update.
+mh4.field.render.registry_reset_44	XF076	write	The paired store starts at +0x40. The second 32-bit word is the partition boundary at +0x44.

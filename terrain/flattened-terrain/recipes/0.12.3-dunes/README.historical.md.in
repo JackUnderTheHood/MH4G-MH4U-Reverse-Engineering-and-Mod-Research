@@ -1,0 +1,15 @@
+# Valor R2 v1.2.3 · Dunes 02 resource handoff
+
+This local payload updates the v1.2.2 Complete45 route set. The base inventory SHA-256 is `bf7784cb8d6303f0ec64d668fb1abeaed85641651931c333c266d0a4339e6cbd`. The bundle owner maps the source RomFS paths into the existing private store. Keep the current routing logic and the single shared plugin. Do not overlay these public-path test ZIPs onto an active Valor profile.
+
+| Title | Day source | Night source |
+| --- | --- | --- |
+| JPN 000400000011D700 | romfs/data/m17.arc | romfs/data/m18.arc |
+| USA 0004000000126300 | romfs/loc/data/m17.arc | romfs/loc/data/m18.arc |
+| EUR 0004000000126100 | romfs/loc/data/m17.arc | romfs/loc/data/m18.arc |
+
+Use the regional **Delta45** ZIP to replace two routes, **Complete45** to rebuild the private store, or **Rollback** to reconstruct the previous two routes. mapping.json contains the original, previous and new digests and the local program evidence. The prefixes in each ZIP are load/mods/&lt;title&gt;/. The other 43 payloads remain identical. Both Hollow Area 05 rooms still use the game's native resources. No added plugin, patch or route.
+
+The only changed member of each archive is the 02 primary wall SBC ending in a02d-a-w00. The editor removed the two separated type 253 bands with 120 and 168 triangles. All 235 other triangles, 387 vertices, properties and retained link bounds were preserved. The grid has 2,385 cells and 1,689 remaining references. Isolated ARM segment tests cover both directions on each removed face. Of 1,152 crest queries, 1,149 old crest hits disappeared, two unrelated wall hits and one existing miss stayed identical. All 940 controls on other walls agree per map. The unchanged floor has support at all 864 probes. Four exact-edge probes select the lower sheet, with the upper sheet returned 0.01 units to either side. No post-fix gameplay or hardware result is claimed.
+
+Run `python -B verify.py` beside the unmodified v1.2.2 handoff to validate hashes and both directions of the overlay. From the Terrain Editor root, run `python -B tests/dune_crests.py --check` with the project data and dependencies to repeat regional native replay. Verify running across both former crests from both sides in a new quest with Flattened Terrain enabled. With it disabled, the original dune behavior should remain.

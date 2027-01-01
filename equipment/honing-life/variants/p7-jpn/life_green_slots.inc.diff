@@ -1,0 +1,40 @@
+--- meadow-jpn/source/life_green_slots.inc
++++ p7-jpn/source/life_green_slots.inc
+@@ -23,9 +23,10 @@
+     glow = {};
+     if (rebuild)
+         Appearance(player, 1);
++    PerfTrace::Record(PerfTrace::GreenReset, player, rebuild);
+ }
+ 
+-bool BindGreenSlots(u32 player, u32 state, u32 body, u32 handle) {
++bool BindGreenSlots(u32 player, u32 state, u32 body, u32 handle, D5LifeSample& event) {
+     glow = {};
+     glow.player = player;
+     glow.state = state;
+@@ -42,6 +43,25 @@
+     }
+     glow.durationBits = 0x42f00000;
+     glow.shown = true;
++    const bool tracing = PerfTrace::Armed();
++    const u64 began = tracing ? svcGetSystemTick() : 0;
++    event.path=2;
++    if (event.run) { D8Pulse(21,event.run); event.appearanceBegin=svcGetSystemTick(); }
+     Appearance(player, 0);
++    if (event.run) { event.appearanceEnd=svcGetSystemTick(); D8Pulse(22,event.run); }
++    if (tracing) {
++        const u64 elapsed = svcGetSystemTick() - began;
++        u32 kept = 0, attachment = 0;
++        for (unsigned i = 0; i < slotCount; ++i) {
++            u32 value = 0;
++            if (Process::Read32(player + offsets[i], value) && value == handle)
++                kept |= 1u << i;
++            value = 0;
++            if (Process::Read32(player + offsets[i] + 4, value) && value)
++                attachment |= 1u << i;
++        }
++        PerfTrace::Record(PerfTrace::GreenBound, player, handle, greenHash, kept, attachment,
++                          elapsed > UINT32_MAX ? UINT32_MAX : static_cast<u32>(elapsed));
++    }
+     return true;
+ }

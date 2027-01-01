@@ -1,0 +1,11 @@
+--- modernized-usa/source/native123/main.cpp
++++ modernized-eur/source/native123/main.cpp
+@@ -247,7 +247,7 @@
+ unsigned FontValue(bool size, int step) { return ModernFontValue(size, step); }
+ 
+ void Patch() {
+-    const bool titleOk = Process::GetTitleID() == 0x0004000000126300ULL;
++    const bool titleOk = Process::GetTitleID() == 0x0004000000126100ULL;
+     baseline = titleOk && SharedAdapter::HasNativePreimages();
+     if (!baseline) ModernDamageBootFail(titleOk ? 3u : 2u);
+     startupGate=InstallOnce();

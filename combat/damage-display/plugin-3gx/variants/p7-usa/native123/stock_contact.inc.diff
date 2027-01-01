@@ -1,0 +1,28 @@
+--- p7-jpn/source/native123/stock_contact.inc
++++ p7-usa/source/native123/stock_contact.inc
+@@ -17,7 +17,7 @@
+         // Stage-owned subtype 8 cannot enter the local-player lookup.
+         // The native ID is a field of this private input only.
+         if (!readSiegeDamage) return 0;
+-        object[0]=0xe4d628;
++        object[0]=0x00e6dc2c;
+         object[0xfc/4]=0x160801;
+         object[0x134/4]=0;
+         object[0x138/4]=0x0303;
+@@ -47,13 +47,13 @@
+     uint8_t kind=0;
+     if (CheckDamageEntry(f,local,kind)!=SharedAdapter::DamageEntry::Eligible ||
+         (readHitzone && HitZone(ptr(local),srcAddr)!=50)) return 0;
+-    object[0]=0xe4d158;
++    object[0]=0x00e6d75c;
+     object[0xfc/4]=0x0b0201;
+     if (ReadExplosion(srcAddr).kind!=ExplosionKind::Shell) return 0;
+-    object[0]=0xe4cdd8;
++    object[0]=0x00e6d3dc;
+     object[0xfc/4]=0x03ed01;
+     if (ReadExplosion(srcAddr).kind!=ExplosionKind::ImpactPhial) return 0;
+-    object[0]=0xe4d628;
++    object[0]=0x00e6dc2c;
+     object[0xfc/4]=0x160901;
+     src[0x3c/4]=0x2001;
+     return !readSiegeDamage || ReadExplosion(srcAddr).kind==ExplosionKind::FixedGold;

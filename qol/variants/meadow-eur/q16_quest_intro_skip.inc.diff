@@ -1,0 +1,13 @@
+--- meadow-usa/source/q16_quest_intro_skip.inc
++++ meadow-eur/source/q16_quest_intro_skip.inc
+@@ -49,8 +49,8 @@
+         {0x001a2d5c, 0xe5902098}, {0x001a2d60, 0xe0411002},
+         {0x001a2d64, 0xe3510046}, {0x001a2d68, 0xa3a01001},
+         {0x001a2d6c, 0xa5c01018}, {0x001a2d70, 0xe12fff1e},
+-        {0x005b84c8, 0xe3100008}, {0x005b84cc, 0x13844008},
+-        {0x005b86f0, 0xe1c42009}, {0x005b86fc, 0xe5872068},
++        {0x005b84f0, 0xe3100008}, {0x005b84f4, 0x13844008},
++        {0x005b8718, 0xe1c42009}, {0x005b8724, 0xe5872068},
+     };
+     for (const auto& preimage : preimages) {
+         if (!SharedAdapter::NativeWord(preimage.address, preimage.word))

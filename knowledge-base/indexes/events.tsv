@@ -1,0 +1,10 @@
+id	topic	grade	label	producer_move_ids	mapping_scope	evidence_ids
+mh4.de.cb.active_phial_type1c	charge-blade	B	Active CB phial type-1C	mh4.move.cb.ed_i;mh4.move.cb.ed_ii;mh4.move.cb.aed	JPN event A; regional vtable A	EV-CB-STATIC-001;EV-LIFE-DYN-001;EV-SOL-P1-PHIAL-001
+mh4.de.cb.active_phial_type3	charge-blade	B	Active CB phial type-3	mh4.move.cb.saed	JPN event A; regional vtable A	EV-CB-STATIC-001;EV-SOL-P1-GP-001;EV-SOL-P1-SAED-001
+mh4.de.cb.gp_counter_phial	charge-blade	A	GP counter phial	mh4.move.cb.gp_phial_burst;mh4.move.cb.fast_morph_gp;mh4.move.cb.double_charge_slash_gp	JPN detailed; regional hooks A	EV-CB-GP-003;EV-CB-GP-004;EV-CB-GP-005;EV-SOL-P1-GP-001
+mh4.de.cb.physical	charge-blade	C	Charge Blade physical hit	mh4.move.cb.normal_sword_attack;mh4.move.cb.normal_axe_attack;mh4.move.cb.ed_i;mh4.move.cb.ed_ii;mh4.move.cb.aed;mh4.move.cb.saed	JPN/USA/EUR mapping open	EV-LIFE-DYN-002
+mh4.de.cb.saed_mixed	charge-blade	B	SAED mixed event sequence	mh4.move.cb.saed	JPN detailed; regional vtable only	EV-LIFE-DYN-002;EV-SOL-P1-GP-001;EV-SOL-P1-SAED-001
+mh4.de.common.final_positive_submission	damage-resolution	B	Final positive damage submission	mh4.move.cb.common_damage_submission;mh4.move.cb.normal_sword_attack	JPN local block known; USA/EUR unresolved	EV-LIFE-DYN-002;EV-LIFE-STATIC-001;EV-SOL-P1-FINAL-001
+mh4.de.common.gunlance_type11_shell	damage-resolution	B	Gunlance type-11 shell		JPN/USA/EUR source mapping open	EV-GL-DYN-001;EV-GL-STATIC-001
+mh4.de.common.lbg_rapid_submission	damage-resolution	B	LBG rapid-fire submission		JPN/USA/EUR source mapping open	EV-LIFE-DYN-001
+mh4.de.unknown.unresolved_ed_producer	damage-resolution	C	Unresolved ED producer	mh4.move.cb.ed_i;mh4.move.cb.ed_ii;mh4.move.cb.aed;mh4.move.cb.saed	JPN/USA/EUR open	EV-CB-STATIC-001;EV-LIFE-DYN-002

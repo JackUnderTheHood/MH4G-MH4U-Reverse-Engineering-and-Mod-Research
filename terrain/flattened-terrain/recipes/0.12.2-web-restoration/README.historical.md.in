@@ -1,0 +1,48 @@
+# R2 1.2.2 original web surfaces
+
+Private terrain inputs for the combined Valor release. The approved routing plan uses **Complete45**. The route owner must remove the old monster contact policy in the single shared plugin. Nothing here installs a plugin, changes an installed title or starts a game. The existing 0.12.2 handoff and film retain their original contents.
+
+## Input for each title
+
+| Title | Complete45 SHA-256 |
+| --- | --- |
+| [JPN 000400000011D700](Azahar/JPN-Complete45-Azahar.zip) | `40fa19b1b3faa6446ea4fedc5234393f90715c6b1b6409699f0072313851a674` |
+| [USA 0004000000126300](Azahar/USA-Complete45-Azahar.zip) | `e41ac585f63510e54bd7aa2cbb144239748ba1e6ffb62ed3acba0239886ac876` |
+| [EUR 0004000000126100](Azahar/EUR-Complete45-Azahar.zip) | `63582045eb9e8d4a2efd1515e1db8a390e9ee7ed5daeea4488617b8bfabded3d` |
+
+1. Use the matching regional original paths in [routes.tsv](routes.tsv). Complete45 contains 35 room archives, seven stage archives and three shared archives. For each title, 37 of the prior 47 payloads stay byte-identical and eight are replaced. Remove both m02a05 and m15a05 routes. Those visual rooms use the original game even when a previous private folder contains stale files. Preserve the m02 and m15 stage archive routes.
+2. Delta45 contains just the eight replacements. Apply it in memory to the matching [original handoff](../Valor-R2-Terrain-0.12.2/README.md), then omit the two dropped routes. Delta contains the same eight plus two private stock controls for 47-file comparisons. Exclude these controls from the final release. Each ZIP uses the normal public RomFS path before the R2 owner translates to the internal path.
+3. The shared em_data path is data/em_data.arc for all titles. The other resource prefix is data for JPN and loc/data for USA and EUR. Japanese quest archives are sourced from the update. All other regional sources are from base RomFS. [Mapping](mapping.json) identifies the original, previous and resulting hashes. To reproduce the predecessor, use its 47 original files and its corresponding plugin together.
+
+## What changed
+
+- Both Hollows 05 used a single sloping web as their room design. The former edit flattened the sheet, reshaped its banks and moved both doorways. The main collision shares 16 nodes with the ground approach and 13 with the rim. Its auxiliary shell shares 13 with each. The restoration uses the original room, its attached banks, five collision files, region information, seven item records per room and original actor offsets together. It avoids a stock web joining a lowered or elevated bank. There was no independent lower combat level in these two edits.
+- Every original web core and reviewed rim in Ancestral Steppe 02 and 09, Sunken Hollow 04 and 06, and Volcanic Hollow 04 already matched in G00 and G00-shell. Both 04 wall shells had five displaced underside nodes each. Their maximum displacement was 0.755859375 game units. Restoring them returns 13 triangles per room to the original planes, flags and bounds. The level floor below stays intact. The 214 Sunken 06 auxiliary records were compared as a multiset after the lower jump insertion.
+- The renderer repair restores normal components at 17 matching web joints in m01a09, five in m02a04 and six in m15a04. It leaves every vertex position, index, UV and colour in those prior room files intact. All 1,004 matching records in changed models across the four edited two-level rooms match the original full vertex records. Direct cloth streams and other complete model controls are checked separately. Each region retains its own materials and textures. Hanging decoration on ordinary non-web floors continues to follow the edited scenery. Only collision-supported web surfaces and their joins are targeted.
+- Per title, 111 quest00 rows, 143 quest01 rows and 66 em_data rows return to stock. This includes one large monster placement. Byte reconstruction permits only these 320 Y changes in shared placement payloads. All other edits, including the Steppe nest, are retained. The terrain editor still uses 28 isolated position arrays. No optional flight code or second plugin is part of the delivery.
+
+## Evidence and limits
+
+[JPN](JPN.json), [USA](USA.json) and [EUR](EUR.json) record per-member changes, native path identities, detailed position rows and repeatable offline checks. Each scan covers 21 stage files and 12 QR files, 127 primary grounds and 139,363 faces. The signature screen identified 13 candidates per title, including the two single sheets. Unedited candidates m03a02, m03a06, m03a07, m05a02, m12a01 and m13a06 retain their original G00. No new route was added for them. Material signatures identify candidates for a separate runtime check.
+
+Two clean builds yielded identical 45-file sets per title. Offline ARM reader replays checked the restored 254 quest coordinates, 66 direct targets and nine fallback reads per region, alongside the wider placement tests. No emulator, hardware or debugger was used. These checks do not establish live hit behavior, visibility, sleep events or transition loading. Verify actual projectile behavior on both sides of a web, lower-floor movement, 05 entrances from 04 and 08, gathering and quest re-entry in a separate manual session.
+
+## Replay
+
+Run `python -B verify.py` here with a standard Python 3.10 or newer. It checks [hashes](SHA256SUMS.txt), route ownership, all nine ZIPs and their ARC contents. For independent source checks use [replay](replay/) in an isolated working copy of Terrain Editor with its local clean regional inputs and Python test dependencies. The two hosts reference the pinned 0.12.2 desktop assembly. Keep the existing exports read-only. Use new staging directories.
+
+```powershell
+python -B tests/verify_grip_release.py
+$w = 'local/stock-webs-122'
+New-Item -ItemType Directory -Path $w
+Copy-Item -Path 'exports/Valor-R2-Net-v1.2.2/replay/*' -Destination $w
+foreach ($n in 1,2) {
+    & "$w/build.ps1"
+    & "$w/TerrainEditor.Tests.exe" "$w/run$n"
+    python -B "$w/inputs.py" "$w/run$n" "$w/repair$n"
+    & "$w/repair.ps1"
+    & "$w/TerrainEditor.Tests.exe" "$w/repair$n"
+}
+python -B "$w/stage.py" "$w/recheck"
+python -B "$w/audit.py" "$w/recheck"
+```

@@ -1,0 +1,78 @@
+source	target	relation	basis	scope
+group.monster-roster	group.monster-actor	holds slots for	IF002;IF016;IF022	The roster stores actor references. Check the key and current active flag after a slot is reused.
+group.monster-actor	group.monster-state	points to	IF005;DF031;QF312	Follow actor +0xE28. A constructor's initial inline storage is not a permanent identity.
+group.monster-state	group.species	uses	IF070;IF071;QF316	The species selector participates in resource lookup. Instances of the same species can be in different states.
+group.monster-state	group.weapon-event	receives results from	DF002;DF008;IF105	A contact can produce a ledger update before one or more later HP writes.
+group.hunter	group.body	points to	VF006;QF047;LF003	Observe the pointer at player +0xE30 before interpreting body health, input or action fields.
+group.hunter	group.work	points to	VF007;QF048;GF025	Read player +0xA29C under a valid actor. The weapon and current action determine the meaning of this work area.
+group.hunter	group.motion	has layers	VF008;GF005;GF144	Motion layer zero starts at player +0x240 in the Japanese setup study. The logical ID is at layer +4.
+group.work	group.effect-request	feeds guard checks for	GF060;RF039;RF041;RF042	The pending burst mask and the observed guard opening belong to different checks. Neither proves a visible ring.
+group.type3	group.weapon-event	can produce	DF100;LF082;LF086	A phial emission and an actual contact have different counts. Use the final source type and subtype.
+group.weapon-event	group.display-copy	contributes to	DF001;DF007;DF233	The copied record preserves selected values for display. Its lifetime is independent of the original event.
+group.character	group.equipment	contains	AF010;AF011	Each record is addressed in the equipment array. Treat a re-sort as a potential identity change.
+group.character	group.preset	contains	AF184;AF187;AF188	The native preset table is part of character data.
+group.appearance-bank	group.equipment	tracks	AF011;AF100;AF208;AF216	Use bank-specific identity rules and retain uncertainty for indistinguishable exchanged records.
+group.outfit	group.preset	compares with	AF183;AF229	Saved looks have their own storage. A native set index is not a universal key for a look.
+group.guild-menu	group.guild	shows a page of	QF351;QF352;QF370;QF400	Changes to one visible page must be reconciled with the full list before switching pages.
+group.arena	group.render	supplies storage to	CF040;TF047;TF052;XF070	Allocation in the manager uses a different base from the active renderer interval.
+group.render	group.entry	appends	TF054;TF062;TF074;TF075	Read the entry array pointer from the context. An entry contains a link to its own packet.
+group.camera	group.render	selects setup for	CF128;CF131;CF132	Slot admission and setup precede access to the Common operand.
+group.text	group.font	looks up	TF008;TF012;HF165	The character lookup may select a fallback row. It leaves exact atlas sampling open.
+group.text	group.glyph	prepares	TF012;TF140	Text expansion and bounded glyph assembly precede device consumption.
+group.glyph	group.entry	can feed	TF061;TF062;TF140	A generated glyph contributes to a packet only when the producer path admits it.
+group.effect-request	group.effect	can activate	RF016;RF017;RF024	A submitted effect request may select an owner. Admission needs the current resource and generation.
+group.effect	group.generator	drives	RF024;RF025;RF075	An active owner can initialize multiple rows. The generator and its particles have separate state.
+group.arc	group.mod	can contain	MF001;MF008	The directory selects the typed model. Vertex references are relative to its own format.
+group.arc	group.sbc	can contain	MF001;MF029	The collision resource has its own parts. A model edit alone cannot establish collision behavior.
+group.arc	group.lmt	can contain	BF001;BF040;GF152	The typed motion archive member has an independent bank and slot directory.
+group.arc	group.lyt	can contain	BF001;BF014	Layout nodes are resolved after member and format checks.
+group.sbc	group.sis	bounds some arrivals	MF113;MF116	Check ground support where required. Some elevated exit volumes legitimately miss a downward floor query.
+group.ips	group.gather	locates	MF127;MF131	A placement row can locate an approach. Native eligibility still depends on current state.
+group.quest	group.ips	selects a variant of	MF218;MF221;MF227	Verify the active quest and map before associating placement changes with a terrain variant.
+group.monster-actor	group.monster-model	uses for attachment	DF144;DF145;DF146	A joint on the current model can supply an effect position. Keep actor and model identities separate.
+group.character-owner	group.character	anchors	AF001;AF002;AF005;AF008;AF009;AF010	The regional owner contains the native save block. Its equipment offsets are relative to that owner, while CharacterSave fields start from the selected block.
+group.guild-prefix	group.guild	anchors native rows for	QF358;QF359;QF360;QF361;QF385;QF388	A valid descriptor must reference its current retail prefix before Q22 rebinding. Journal success precedes copying the original-sized prefixes.
+group.character-owner	group.guild-prefix	compare owner-relative inputs of	AF002;AF005;QF358;QF359;QF360;QF361	Both studies qualify character-owner offsets per region. Follow the actual owner and the separate feature-specific identity guards.
+group.appearance-bank	group.avatar-params	supplies model choices to	AF024;AF025;AF033;AF034;AF215;AF223	The projection is restricted to an eligible current or pending weapon record. Native item identity stays with the equipped record.
+group.armor-definition	group.avatar-params	selected by	AF022;AF023;AF032;AF037;AF038	The current avatar supplies sex eligibility and the original lookup uses the qualified definition.
+group.weapon-definition	group.avatar-params	looked up for	AF024;AF025;AF035;AF036	The requested weapon kind selects its definition row width. Active and pending item identities are separately admitted.
+group.keyboard-game	group.keyboard	qualifies	AF273;AF274;AF275;AF280	Match the shared keyboard pointer and current editor owner before accessing the native editor.
+group.carrier	group.weapon-event	can contain	DF102;DF104;DF115;DF120	Only a qualified carrier source admits its embedded event and owner-family interpretation.
+group.palico-manager	group.palico-actor	locates	DF109;DF110;DF111;DF112;DF113;DF114	Resolve current companion slots, then check hunter and companion indices under the matched actor state.
+group.damage-submission	group.monster-state	contributes to	DF007;DF008;IF117	The observed producer carries an adjusted contribution and neutral slot index into the state ledger. Final HP can differ.
+group.damage-body-frame	group.contribution-frame	preceding resolver inputs for	DF002;DF007;DF081;DF082;DF083;DF084	Resolver and contribution observations have their own frames. Correlation needs the current invocation and native source identity.
+group.copied-arena	group.display-copy	contains	DF222;DF223;DF224;DF225	The historical private arena holds 32 records at the recorded stride and a distinct produced sequence.
+group.font	group.native-texture	can reference	DF176;DF177;DF178;DF179;DF180	The page resource leads to a separately retained texture. Last use and resource release have separate conditions.
+group.body	group.life-resource	supplies handle input to	LF143;LF144;LF145	The primary and secondary body Life handle observations are separate fields. Match the expected resource identity and current epoch.
+group.life-resource	group.life-presentation	supplies checked resource to	LF137;LF145;LF146;LF152;LF180	The qualified Life resource can be bound to body controller slots under current actor identity. Timer expiry and restore follow separate policy.
+group.life-presentation	group.hunter	tracks bindings on	LF146;LF147;LF148;LF149;LF150;LF180	The maintained record tracks the player/controller lifetime. Restore a slot only under the matching handle and owner.
+group.guard-action	group.hunter	forms embedded fields of	GF021;GF022;GF023;GF024	The scoped player action word is formed in its embedded action context from separately committed fields.
+group.target-hud	group.target-context	requests selection in	QF253;QF254;QF255;QF256;QF257;QF272;QF273	The HUD request pair feeds native target processing. Actual camera ID and ordered selection remain native outcomes.
+group.target-context	group.monster-state	tests current eligibility in	IF198;QF258;QF259	Hunter area and current monster eligibility constrain the player-facing target service. This is separate from monster AI target ownership.
+group.camera	group.camera-object	selects	HF062;HF063;HF068;HF069;HF070	The selected slot points to a camera. Its aspect field and slot plane array share a displacement on different bases.
+group.terrain-handles	group.terrain-manager	indexes	MF049;MF050;MF051;MF052;MF053;MF054;MF055;MF056	The stage handle is checked against manager count before addressing the collision record array.
+group.terrain-manager	group.sbc	registers collision resources from	MF045;MF046;MF047;MF048	The five qualified collision suffixes have separate registration masks. Record and file-part flags describe different stages.
+group.sbc	group.mount-contact	can alter	MF038;MF039;MF090;MF091;MF092;MF093	The link property alignment changed a scoped native surface response and grip bit condition. Other actions and walls require their own evidence.
+group.sis-native	group.sis	resolves	MF108;MF109;MF110;MF111;MF112;MF113	The decoded resource and room array supply the qualified room/tag arrival path.
+group.sis-native	group.sis-exit	supplies route context for	MF105;MF106;MF110;MF111;MF114;MF115	The two native exit predicates use the selected room, switch mask and volume. Transition execution is outside the fixture.
+group.ips-resource	group.ips	loads	MF119;MF120;MF127;MF128;MF129;MF130	Backing and area count qualify the fixed or grouped row path.
+group.gather-manager	group.gather	locates	MF131;MF132;MF133;MF134;QF057;QF058	The terrain list and QoL point pool are separate lookup roots. The selected node must satisfy its own eligibility checks.
+group.reward-grid	group.itembox-context	passes eligible items to	QF260;QF263;QF264;QF265;QF266;QF267;QF268;QF276	Use the native capacity and insertion path for the current supported grid. Preserve items that the native transfer cannot accept.
+group.reward-grid	group.quest-world	can use appraisal staging in	QF269;QF270;QF276	The supported flagged-item route checks appraisal queue room before transferring. Ordinary reward and appraisal menu behavior remain separately scoped.
+group.hud-lifecycle	group.hud-owner	manages	TF015;TF016;TF020;TF021	Managed owner IDs can be replaced and torn down. Pool-specific descriptor release and whole-owner release remain distinct.
+group.hud-owner	group.text	prepares	TF002;TF003;TF005;TF006;TF007;TF008	The owner attaches and prepares descriptor pairs through a separate text context. Forwarding and child allocation do not establish visible output.
+group.q-descriptor	group.q-record	supplies dependencies for	TF064;TF065;TF066;TF067;TF069	The Q producer copies selected dependency words into aligned storage using the current descriptor count. Prior-pointer reuse has separate admission.
+group.render	group.q-record	publishes	TF064;TF065;TF069;TF072	The producer saves selected Q and can publish it into the packet. Its retained dependency lifetime remains separate.
+group.entry	group.q-record	references	TF072;TF074;TF075	The entry holds a packet pointer and the packet carries its Q pointer separately.
+group.render-consumer	group.q-record	reads	TF102;TF106;TF107;TF108;TF109;TF117;TF121	BDD248 consumes Q and L as separate roots. Per-unit changed, cache-hit and tail branches have bounded reads.
+group.entry	group.format-input	references	TF071;TF101;TF124;TF125;TF126;TF127;TF128	Packet preparation supplies an independent format root for BDC050. Q and format inputs are separate.
+group.outer-consumer	group.entry	fetches	TF088;TF089;TF100	The level selects a range, and the entry fetch loads its packet pointer. Automatic scheduling remains independently qualified.
+group.outer-consumer	group.render-consumer	reaches	TF100;TF101;TF102;TF103;TF104	Packet dispatch calls the compressed descriptor consumer after qualified preparation. The CPU output cursor is not a completion receipt.
+group.entry	group.geometry-binding	references	TF073;TF101;TF181;TF182;TF183	The separate packet geometry pointer leads to wrapper backing. Cache identity does not detect all payload mutation.
+group.private-scratch	group.entry	publishes vertex range to	TF062;TF186;TF187;TF188;TF189	Append copies pending start and count into packet fields, advances start and clears count.
+group.effect-file	group.effect-model-descriptor	supplies source rows for	RF050;RF051;RF052;RF053;RF054;RF055	The MHXX loader reads the selected EFL payload and resolves model descriptors by payload-relative references.
+group.effect-transform	group.generator	multiplies inputs for	RF090;RF091;RF092;RF093;RF094	The compact axis and scalar factors enter separate calculations under the MHXX mode gate.
+group.effect-orientation	group.effect	supplies parent inputs to	RF114;RF115;RF116;RF117;RF132;RF133	The MHXX parent callback combines authored angles with Euler angles derived from the committed actor quaternion and order.
+group.effect-request	group.tied-sound	selects entries in	RF161;RF162;RF163;RF164;RF165	The tied sound path uses a separate list and checks kind and unique effect ID before selecting the request key and event code.
+group.monster-actor	group.seltas-work	can point to	PTF021	Read P+0x50 only after the family check. P is separate from the common state pointer at +0xE28.
+group.monster-actor	group.queen-work	can point to	PTF022	Read P+0x00 only after the family check. P is separate from the common state pointer at +0xE28.

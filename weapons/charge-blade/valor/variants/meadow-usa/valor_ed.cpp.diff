@@ -1,0 +1,559 @@
+--- meadow-jpn/source/valor_ed.cpp
++++ meadow-usa/source/valor_ed.cpp
+@@ -19,13 +19,13 @@
+ static std::atomic<u8> installed{0}, rejectedKit{0};
+ static_assert(sizeof(installed) == 1, "One byte per Valor switch");
+ namespace {
+-constexpr u32 commandSite = 0x00afd720, commandNext = 0x00afd724;
+-constexpr u32 updateSite = 0x00caa490;
++constexpr u32 commandSite = 0x00b1491c, commandNext = 0x00b14920;
++constexpr u32 updateSite = 0x00cc5538;
+ constexpr u32 updatePrologue = 0xe92d4ff0;
+-constexpr u32 rowSite = 0x00caa4bc, stockRow = 0x0102b494;
+-constexpr u32 localPlayer = 0x0106c3f4;
+-constexpr u32 nativeCommandReturn = 0x00af9570;
+-constexpr u32 nativeResultReturn = 0x00b0ca48;
++constexpr u32 rowSite = 0x00cc5564, stockRow = 0x0104aa6c;
++constexpr u32 localPlayer = 0x0108bb8c;
++constexpr u32 nativeCommandReturn = 0x00b1076c;
++constexpr u32 nativeResultReturn = 0x00b23c60;
+ constexpr u32 plainA = 2, resolvedB = 0x10;
+ constexpr u32 heldBits = 0x3a0;
+ constexpr u32 pendingBurst = 0xace0;
+@@ -35,12 +35,12 @@
+ constexpr u16 recoveryIII = 0x05df, openingReturnII = 0x05bd;
+ constexpr u16 slamReady = 0x0590;
+ 
+-constexpr u32 aerialMorphSite = 0x00cabed8, aerialMorphWord = 0xe59fa2d8;
++constexpr u32 aerialMorphSite = 0x00cc6f80, aerialMorphWord = 0xe59fa2d8;
+ constexpr u16 aerialMorphMotion = 0x05da;
+ constexpr bool AerialSwordMorph(u32 action) {
+     return action == 0x00320400u || action == 0x004d0400u;
+ }
+-constexpr u32 landingSite = 0x00cac07c, landingWord = 0xe3a01e5a;
++constexpr u32 landingSite = 0x00cc7124, landingWord = 0xe3a01e5a;
+ Hook commandHook, updateHook, rowHook, aerialMorphHook, landingHook;
+ std::atomic<u8> enabled{0}, redMode{0};
+ std::atomic<u32> phialLightGeneration{1};
+@@ -86,7 +86,7 @@
+ }
+ 
+ Actor Blade(u32 player) {
+-    if (!Heap(player) || Field(localPlayer) != player || Field(player) != 0x00e4f8f8)
++    if (!Heap(player) || Field(localPlayer) != player || Field(player) != 0x00e6fefc)
+         return {};
+     const auto body = Field(player + 0xe30), weapon = Field(player + 0xa29c);
+     if (!Heap(body) || !Heap(weapon) || Field<u8>(body + 0x31) != chargeBlade)
+@@ -99,11 +99,11 @@
+     const auto body = Field(player + 0xe30), weapon = Field(player + 0xa29c);
+     if (!Heap(body) || !Heap(weapon)) return {};
+     const u32 id = Field<u8>(body + 0x31);
+-    if (id == chargeBlade) return Field(player) == 0x00e4f8f8 ? Actor{player, body, weapon} : Actor{};
++    if (id == chargeBlade) return Field(player) == 0x00e6fefc ? Actor{player, body, weapon} : Actor{};
+     // Match the local equipment category and the exact regional Q15 player constructor.
+     static constexpr u32 hunterTypes[] = {
+-        0x00e4e7b8, 0x00e4e928, 0x00e4ea98, 0x00e4ec08, 0x00e4ed78, 0x00e4ed78, 0x00e4eee8,
+-        0x00e4f058, 0x00e4f1c8, 0x00e4f338, 0x00e4f4a8, 0x00e4f618, 0x00e4f788, 0x00e4f8f8,
++        0x00e6edbc, 0x00e6ef2c, 0x00e6f09c, 0x00e6f20c, 0x00e6f37c, 0x00e6f37c, 0x00e6f4ec,
++        0x00e6f65c, 0x00e6f7cc, 0x00e6f93c, 0x00e6faac, 0x00e6fc1c, 0x00e6fd8c, 0x00e6fefc,
+     };
+     const u32 category = u32(Field<u8>(body + 0x1c0)) - 7u;
+     if (id > 15u || category >= 13u || Field(player) != hunterTypes[category]) return {};
+@@ -148,7 +148,7 @@
+ void Finish(const Actor& actor) {
+     ClearSwing(actor);
+     session = {};
+-    Native<0x00aff5a4>(actor.player); // Stock end-of-action route, including axe idle.
++    Native<0x00b167bc>(actor.player); // Stock end-of-action route, including axe idle.
+ }
+ 
+ struct MotionRow {
+@@ -157,18 +157,18 @@
+     s16 effect;
+ };
+ static_assert(sizeof(MotionRow) == 32, "MH4G native motion row");
+-constexpr MotionRow returnRow{openingReturnII, 0, 0, normalSwing, 0, 12, 0x0102bf86, 1, 1, 0};
+-constexpr MotionRow sheatheDischargeRow{0x05bc, 0x8000000au, 0, normalSwing, 0, 48, 0x0102bf86, 1, 1, 0};
++constexpr MotionRow returnRow{openingReturnII, 0, 0, normalSwing, 0, 12, 0x0104b55e, 1, 1, 0};
++constexpr MotionRow sheatheDischargeRow{0x05bc, 0x8000000au, 0, normalSwing, 0, 48, 0x0104b55e, 1, 1, 0};
+ constexpr MotionRow sheatheDischargeReady{0x058d, 0, 18, 0xffff, 0, 0, 0, 0xff, 0xff, 0};
+ constexpr MotionRow openRow{openingIII, 0, 0, 0xffff, 0, 0, 0, 0xff, 0xff, 0};
+ constexpr MotionRow swingRow{swingIII, 0, 16, 0xffff, 0, 0, 0, 0xff, 0xff, 0};
+ constexpr MotionRow recoverRow{recoveryIII, 0, 148, 0xffff, 0, 0, 0, 0xff, 0xff, 0};
+ constexpr MotionRow slamOpeningRow{openingReturnII, 0x8000000a, 0, 0xffff, 0, 0, 0, 0xff, 0xff, 0};
+ constexpr MotionRow slamReadyRow{slamReady, 0x80000008, 8, 0xffff, 0, 0, 0, 0xff, 0xff, 0};
+-constexpr MotionRow slamImpactRow{0xffff, 0, 0, 0x0585, 4, 24, 0x0102bed6, 1, 1, 8};
++constexpr MotionRow slamImpactRow{0xffff, 0, 0, 0x0585, 4, 24, 0x0104b4ae, 1, 1, 8};
+ 
+ bool Play(const Actor& actor, const MotionRow& row) {
+-    Native<0x00b0cfd0>(actor.player, &row, 0u, 0u);
++    Native<0x00b241e8>(actor.player, &row, 0u, 0u);
+     return Field<u16>(actor.player + 0x244) == row.first;
+ }
+ 
+@@ -176,7 +176,7 @@
+     const u32 bank = Field(player + 0xc18); // Bank 5 used by native motion setter 0x941334.
+     if (!Heap(bank)) return false;
+     for (const auto& clip : {openRow, swingRow, recoverRow, returnRow}) {
+-        const u32 header = Native<0x00cbc69c, u32>(bank, clip.first & 0xff);
++        const u32 header = Native<0x00cd7b88, u32>(bank, clip.first & 0xff);
+         if (!Heap(header) || Field(header + 4) != 21 || Field(header + 8) <= clip.start0)
+             return false;
+     }
+@@ -184,8 +184,8 @@
+ }
+ 
+ inline __attribute__((always_inline)) bool InputAvailable() {
+-    const u32 input = Field(0x00f9fb1c);
+-    return input && !Native<0x0069d624, u32>(input, 5u) && !Native<0x0069d2c8, u32>(input);
++    const u32 input = Field(0x00fbeffc);
++    return input && !Native<0x006b3fe0, u32>(input, 5u) && !Native<0x006b3c84, u32>(input);
+ }
+ 
+ u32 Step(const Actor& actor, Event event, const InputSample* input = nullptr) {
+@@ -332,8 +332,8 @@
+     return (map & 255u) && ArtsOn() && (ActiveArts(map, ArtActor(player)) & 255u);
+ }
+ 
+-constexpr u32 artPadSite = 0x00b05d80, artPadWord = 0xe3a05000;
+-constexpr u32 artTouchSite = 0x00b72d28, artTouchWord = 0xe92d4070;
++constexpr u32 artPadSite = 0x00b1cf98, artPadWord = 0xe3a05000;
++constexpr u32 artTouchSite = 0x00b88efc, artTouchWord = 0xe92d4070;
+ Hook artPadHook, artTouchHook;
+ struct DirectionPress { u32 player, body, revision, key; };
+ DirectionPress artPress{}; // Produced and consumed only on the player update thread.
+@@ -346,7 +346,7 @@
+ u32 ArtShoulderAlias(bool right, u32 physical) {
+     // Reconstruct 67E3A0/67E3C4 from this game's input settings. Keep
+     // genuine L/R and D-pad presses even when both buttons share an alias.
+-    const u32 config = Field(0x00f976b8);
++    const u32 config = Field(0x00fb6b7c);
+     const u32 mode = Heap(config) && Field<u8>(config + 0x7d) ? Field<u8>(config + 0x7e) : 0xff;
+     static constexpr u16 logical[][2] = {{8, 0x80}, {0x800, 0x400}, {0x2000, 0x1000}, {4, 16}};
+     static constexpr u16 direct[][2] = {{0x100, 0x200}, {0x80, 0x20}, {0x10, 0x40}, {0, 0}};
+@@ -368,7 +368,7 @@
+         mask = directionMask;
+     } else {
+         constexpr u32 zl = 0x400, zr = 0x800, r = 0x80, a = 0x20, b = 0x40, x = 0x100;
+-        const u32 input = Field(0x01037c4c);
++        const u32 input = Field(0x010572e0);
+         if (!Heap(input)) return;
+         // 59EA38/48 retain extra shoulders before the Circle Pad Pro
+         // aliases. Reading them never clears the game's global input.
+@@ -430,7 +430,7 @@
+ FRAME_REPLAY(ValorArtPadReplay, 0, ValorArtPadPolicy)
+ 
+ extern "C" __attribute__((naked, used)) void ValorArtTouchNative() {
+-    asm volatile("push {r4,r5,r6,lr}\nldr pc, =0x00b72d2c\n");
++    asm volatile("push {r4,r5,r6,lr}\nldr pc, =0x00b88f00\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -454,9 +454,9 @@
+ #include "valor_motion_routes.inc"
+ #include "valor_hunter_arts.inc"
+ 
+-constexpr u32 fastMorphSite = 0x00cac540, fastMorphWord = 0xe3550000;
+-constexpr u32 guardStrengthSite = 0x00b280e0, guardStrengthWord = 0xe59000f0;
+-constexpr u32 guardSharpnessSite = 0x00b01da0, guardSharpnessWord = 0xeb014875;
++constexpr u32 fastMorphSite = 0x00cc75e8, fastMorphWord = 0xe3550000;
++constexpr u32 guardStrengthSite = 0x00b3f30c, guardStrengthWord = 0xe59000f0;
++constexpr u32 guardSharpnessSite = 0x00b18fb8, guardSharpnessWord = 0xeb0148a7;
+ constexpr u32 guardStrengthFlag = 0x2000;
+ constexpr u16 fastMorphMotion = 0x0583;
+ constexpr float fastMorphGuardEnd = 28.0f;
+@@ -470,7 +470,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorFastMorphNative() {
+-    asm volatile("cmp r5, #0\nldr pc, =0x00cac544\n");
++    asm volatile("cmp r5, #0\nldr pc, =0x00cc75ec\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -494,10 +494,10 @@
+         } else if (!ValorActive(actor)) return;
+     }
+     if ((!full && !hybrid) || Field<float>(actor.player + 0x290) >= fastMorphGuardEnd) {
+-        Native<0x00b039b0>(actor.player, GpCircularEffectPolicy::WindowMask);
++        Native<0x00b1abc8>(actor.player, GpCircularEffectPolicy::WindowMask);
+         phase = 2;
+     } else if (!phase) {
+-        Native<0x00b56160>(actor.player, GpCircularEffectPolicy::WindowMask);
++        Native<0x00b6d440>(actor.player, GpCircularEffectPolicy::WindowMask);
+         phase = 1;
+     }
+ }
+@@ -540,7 +540,7 @@
+     frame->next = guardSharpnessSite + 4;
+     if (!ValorActive(Blade(frame->r[0]))) {
+         frame->lr = frame->next;
+-        frame->next = 0x00b53f7c;
++        frame->next = 0x00b6b25c;
+     }
+ }
+ 
+@@ -562,8 +562,8 @@
+     // SwitchGroundCommands drops a pending 4:4C before the next evaluation.
+     if (stepping.direction && SwordStepGuard(actor)) stepping.blocked = true;
+     // Skipping recoil moves the guard stamina debit and sword charge credit to contact.
+-    Native<0x00b23b48>(actor.player);
+-    Native<0x00b1d2e8>(actor.player, ExtraRoutes(actor) ? 4 : 3);
++    Native<0x00b3ad74>(actor.player);
++    Native<0x00b34514>(actor.player, ExtraRoutes(actor) ? 4 : 3);
+     frame.next = frame.lr;
+     return true;
+ }
+@@ -574,7 +574,7 @@
+     if (SameTransition(sheatheDischarge, actor) && InAxeII(actor)) {
+         if (!Field<u8>(actor.body + 5)) return false; // Run the native entry and its phial debit.
+         if (Field<u16>(player + 0x244) == sheatheDischargeRow.first) {
+-            if (!Native<0x00af1d90, u32>(player)) return true;
++            if (!Native<0x00b08f8c, u32>(player)) return true;
+             sheatheDischarge = {};
+             return Play(actor, sheatheDischargeReady);
+         }
+@@ -583,10 +583,10 @@
+     return false;
+ }
+ 
+-constexpr u32 guardSite = 0x00ca84a0, guardWord = 0xe5d11005;
++constexpr u32 guardSite = 0x00cc3548, guardWord = 0xe5d11005;
+ constexpr u32 firstGuardCommand = 0xb9, weakReturnVariant = 3;
+-constexpr MotionRow weakReturnSlash{0xffff, 0, 0, 0x056c, 6, 4, 0x0102c5a0, 1, 1, 25};
+-constexpr MotionRow weakLandingSlash{0xffff, 0, 0, 0x056c, 14, 0, 0x0102c5a0, 1, 1, 25};
++constexpr MotionRow weakReturnSlash{0xffff, 0, 0, 0x056c, 6, 4, 0x0104bb78, 1, 1, 25};
++constexpr MotionRow weakLandingSlash{0xffff, 0, 0, 0x056c, 14, 0, 0x0104bb78, 1, 1, 25};
+ constexpr MotionRow guardOpenings[] = {
+     {0x056a, 4, 0, 0xffff, 0, 0, 0, 0xff, 0xff, 0},
+     {0x0570, 4, 10, 0xffff, 0, 0, 0, 0xff, 0xff, 0},
+@@ -602,8 +602,8 @@
+ GuardSequence guardSequence{};
+ 
+ bool PlayTimedWeakSlash(const Actor& actor, const MotionRow& row) {
+-    Native<0x00b0b4cc>(actor.player, 0u, 1u, 0u);
+-    Field<u8>(actor.body + 5) = Native<0x00b0cfd0, u32>(actor.player, &row, 0u, 0u);
++    Native<0x00b226e4>(actor.player, 0u, 1u, 0u);
++    Field<u8>(actor.body + 5) = Native<0x00b241e8, u32>(actor.player, &row, 0u, 0u);
+     guardSequence = {};
+     return true;
+ }
+@@ -620,7 +620,7 @@
+     if (guardSequence.variant == weakReturnVariant) return PlayTimedWeakSlash(actor, weakReturnSlash);
+     const auto& row = guardOpenings[guardSequence.variant];
+     if (!guardSequence.started) {
+-        Native<0x00b0b4cc>(player, 0u, 1u, 0u);
++        Native<0x00b226e4>(player, 0u, 1u, 0u);
+         if (Play(actor, row)) {
+             guardSequence.started = true;
+             Field<u8>(actor.body + 5) = guardSequence.variant == 1 ? 1 : 2;
+@@ -628,7 +628,7 @@
+         }
+     } else if (Field<u16>(player + 0x244) == row.first) {
+         const bool ready = guardSequence.variant == 1
+-            ? Native<0x00af31fc, u32>(player, 1u, 0u, 12.0f, 0.0f)
++            ? Native<0x00b0a3f8, u32>(player, 1u, 0u, 12.0f, 0.0f)
+             : guardSequence.elapsed > 10.0f;
+         if (!ready) {
+             guardSequence.elapsed += Field<float>(player + 0x14);
+@@ -645,7 +645,7 @@
+ extern "C" __attribute__((used, noinline))
+ void ValorGuardPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     if (UpdateGuardSequence(frame->r[0])) {
+-        frame->next = 0x00ca84d0; // The W14 dispatcher has already saved its registers.
++        frame->next = 0x00cc3578; // The W14 dispatcher has already saved its registers.
+     } else {
+         frame->r[1] = Field<u8>(frame->r[1] + 5);
+         frame->next = guardSite + 4;
+@@ -655,29 +655,29 @@
+ 
+ void UpdateAxeEffects(const Actor& actor) {
+     if (!session.chain.spent) return;
+-    const u32 particles = Field(0x01037c24), sound = Field(0x00fad88c);
++    const u32 particles = Field(0x010572a4), sound = Field(0x00fccd6c);
+     const bool draw = Heap(particles), play = Heap(sound);
+     if (!draw && !play) return;
+     for (u32 slot = 0; slot < 2; ++slot) {
+         const u8 bit = 1u << slot;
+         const float frame = hitProfiles[slot][0] | (u32(hitProfiles[slot][1]) << 8);
+         if ((session.axeEffects & bit) ||
+-            !Native<0x00af31fc, u32>(actor.player, 0u, 0u, frame, 0.0f)) continue;
++            !Native<0x00b0a3f8, u32>(actor.player, 0u, 0u, frame, 0.0f)) continue;
+ 
+         if (draw) {
+             ParticleRequest request{};
+-            Native<0x00bf2ed4>(&request);
++            Native<0x00c0cf3c>(&request);
+             request.category = 0x10;
+             request.index = 0;
+             request.flags = 1;
+             request.variant = Field<u8>(actor.weapon + 0x16c) == 1 ? 2 : 1;
+             request.selector = 0;
+             request.parent = actor.body + 0x5bf8;
+-            Native<0x00bee820>(particles, &request);
++            Native<0x00c08888>(particles, &request);
+         }
+         // Stock charged ED II pairs gaxe_001 with request 0x47 in the weapon sound bank.
+         if (play)
+-            Native<0x002f7f48>(sound, 5u, 0x47u, actor.player, 8u, u32(Field<u8>(actor.body + 9)), -2);
++            Native<0x002fcda0>(sound, 5u, 0x47u, actor.player, 8u, u32(Field<u8>(actor.body + 9)), -2);
+         session.axeEffects |= bit;
+     }
+ }
+@@ -693,7 +693,7 @@
+     session.axeEffects = 0;
+     ClearSwing(actor);
+     Field(actor.weapon + 0xe8) &= ~0x20u;
+-    Native<0x00b53cec>(player, 0u, 0u);
++    Native<0x00b6afcc>(player, 0u, 0u);
+     Field<u8>(actor.body + 6) = session.chain.spent;
+     Field<u8>(player + pendingBurst) = session.chain.spent;
+     return true;
+@@ -702,14 +702,14 @@
+ bool BeginSlam(const Actor& actor) {
+     if (!Play(actor, slamOpeningRow)) return false;
+     ClearSwing(actor);
+-    Native<0x00b53cec>(actor.player, 0u, 0u);
++    Native<0x00b6afcc>(actor.player, 0u, 0u);
+     session.slamMotion = openingReturnII;
+     return true;
+ }
+ 
+ void AdvanceSlam(const Actor& actor) {
+     const u32 player = actor.player;
+-    if (!Native<0x00af1d90, u32>(player)) return;
++    if (!Native<0x00b08f8c, u32>(player)) return;
+     if (session.slamMotion == openingReturnII) {
+         if (!Play(actor, slamReadyRow)) {
+             Finish(actor);
+@@ -722,11 +722,11 @@
+ 
+     // The two Valor lead-ins replace the opening of the native 4:1F slash.
+     session = {};
+-    Native<0x00b05488>(player, 4u, 0x1fu, 0u);
+-    Native<0x00b0b4cc>(player, 0u, 1u, 0u);
+-    Native<0x00ca7a40>(player, 1u);
+-    Native<0x00b039b0>(player, 0x10u);
+-    Native<0x00b0cfd0>(player, &slamImpactRow, 1u, 0u);
++    Native<0x00b1c6a0>(player, 4u, 0x1fu, 0u);
++    Native<0x00b226e4>(player, 0u, 1u, 0u);
++    Native<0x00cc2ae8>(player, 1u);
++    Native<0x00b1abc8>(player, 0x10u);
++    Native<0x00b241e8>(player, &slamImpactRow, 1u, 0u);
+     Field<u8>(actor.body + 5) = 2;
+ }
+ 
+@@ -754,15 +754,15 @@
+     const u32 table = CommandTable(actor);
+     const u32 stock = NativeTable(table);
+     const float clock = Field<float>(player + 0x290);
+-    const bool emptySwing = ordinary ? stock == 0x0102bf86 : !session.chain.spent;
++    const bool emptySwing = ordinary ? stock == 0x0104b55e : !session.chain.spent;
+     if (emptySwing && clock >= edIIEmptySteps[0][8] && !Field<u8>(actor.weapon + 0x48a)) {
+-        const u32 grade = Native<0x00b0889c, u32>(player);
++        const u32 grade = Native<0x00b1fab4, u32>(player);
+         if (grade <= 1 || grade == 5) return false;
+     }
+ 
+     const auto& highOutputCommand = ordinary ? edIIEmptySteps[1] : edIIIEmptySteps[1];
+     if (clock >= highOutputCommand[8] && clock <= highOutputCommand[9]) {
+-        const bool scopedCache = ordinary ? table != stock && (stock == 0x0102bf86 || stock == 0x01029cb4)
++        const bool scopedCache = ordinary ? table != stock && (stock == 0x0104b55e || stock == 0x0104928c)
+                                           : table == ThirdSwingTable(true) || table == ThirdSwingTable(false);
+         const u32 highSlot = ordinary || emptySwing ? 1u : 0u;
+         const bool bufferedHighOutput = scopedCache && Field<u8>(actor.weapon + 0x10a + highSlot) == 1;
+@@ -782,7 +782,7 @@
+     if (result == startIII) return BeginIII(actor);
+     if (result == requestII) {
+         ClearSwing(actor);
+-        Native<0x00b05488>(player, 4u, 0x13u, 0u); // Shared Q9, GP, then native setter.
++        Native<0x00b1c6a0>(player, 4u, 0x13u, 0u); // Shared Q9, GP, then native setter.
+         session.actor = actor;
+         session.returning = true;
+         return true;
+@@ -815,14 +815,14 @@
+ 
+     if (session.chain.stage == swing) {
+         UpdateAxeEffects(actor);
+-        Native<0x00ca875c>(player, 0u);
+-        if (Native<0x00af31fc, u32>(player, 0u, 0u, 70.0f, 0.0f) &&
++        Native<0x00cc3804>(player, 0u);
++        if (Native<0x00b0a3f8, u32>(player, 0u, 0u, 70.0f, 0.0f) &&
+             Step(actor, secondBurstWindow) == rearmBurst) {
+             ClearContact(actor);
+             Field<u8>(player + pendingBurst) = 1;
+         }
+     }
+-    if (!Native<0x00af1d90, u32>(player)) return true;
++    if (!Native<0x00b08f8c, u32>(player)) return true;
+     switch (Step(actor, motionEnd)) {
+         case startSwing:
+             if (!Play(actor, swingRow)) {
+@@ -830,7 +830,7 @@
+                 break;
+             }
+             for (u32 slot = 0; slot < 2; ++slot) {
+-                Native<0x00b55dbc>(player, actor.weapon + hitSlot + hitStride * slot, &hitProfiles[0],
++                Native<0x00b6d09c>(player, actor.weapon + hitSlot + hitStride * slot, &hitProfiles[0],
+                                   slot, &hitShapes[0], session.chain.spent ? 0x87u : 7u);
+             }
+             break;
+@@ -877,7 +877,7 @@
+         // With player input locked, the evaluator can still deliver an automatic reaction from a stock table.
+         const auto actor = Blade(player);
+         const u32 table = actor.player ? CommandTable(actor) : 0;
+-        if (table == 0x0102c25c || table == 0x01029cb4) {
++        if (table == 0x0104b834 || table == 0x0104928c) {
+             frame.next = frame.lr;
+             return true;
+         }
+@@ -936,7 +936,7 @@
+     }
+     if (stepCommand && frame.r[2] == 6 && actor.player && MatchesSheathe(actor) &&
+         CommandTable(actor) == u32(sheatheContactRoll))
+-        Native<0x00ca7a40>(player, 0u);
++        Native<0x00cc2ae8>(player, 0u);
+     const bool sheatheAttack = fromCommand && frame.r[1] == 4 && MatchesSheathe(actor) &&
+         CommandTable(actor) && CommandTable(actor) == SheatheCommandTable(actor);
+     if (swordChargeCommand && actor.player && Field<u8>(actor.weapon) == 1 &&
+@@ -949,7 +949,7 @@
+     // Let the native load table resolve priority and buffer A. Decide at commit,
+     // before the setter switches to axe. Never redirect another source of ED I.
+     if (hybridLoad && actor.player && !enabled.load(std::memory_order_acquire) &&
+-        Field<u8>(actor.weapon) == 1 && CommandTable(actor) == 0x0102c808 &&
++        Field<u8>(actor.weapon) == 1 && CommandTable(actor) == 0x0104bde0 &&
+         Field<u16>(player + 0x244) == 0x0573 && NativeRed(actor) && InputAvailable() &&
+         (Field<u16>(actor.body + 0x372) == 3 || Field<u16>(actor.body + 0x372) == 0x23)) {
+         constexpr auto& row = overlay102c808[2];
+@@ -983,7 +983,7 @@
+             const auto buttons = Field<u16>(actor.body + 0x454) & ~resolvedB;
+             const bool fromA = buttons ? buttons == plainA :
+                 SameTransition(session.actor, actor) && session.chain.stage == native && session.chain.buffered;
+-            if ((table == 0x0102bf86 || table == 0x01029cb4) && fromA &&
++            if ((table == 0x0104b55e || table == 0x0104928c) && fromA &&
+                 InputAvailable() && HasValorMotions(player)) {
+                 Bind(actor);
+                 // A native submission shares the same ROMFS-derived timing as the primary route.
+@@ -1008,13 +1008,13 @@
+ extern "C" __attribute__((used, noinline))
+ void ValorCommandPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     frame->next = commandNext;
+-    if (!(frame->cpsr & (1u << 30))) return; // Original BLEQ at 0xAFD720.
++    if (!(frame->cpsr & (1u << 30))) return; // Original BLEQ at 0x00b1491c.
+     frame->lr = commandNext;
+     if (!TryArt(frame->r[0])) {
+         const auto actor = Blade(frame->r[0]);
+         if (artPlayback.motion == sawMotion && actor.player && SawPlaying(actor.player) && OwnsArt(actor)) {
+             PrepareSawCommands(actor);
+-            frame->next = 0x00af6538;
++            frame->next = 0x00b0d734;
+             return;
+         }
+         if (TryChain(actor)) return;
+@@ -1023,7 +1023,7 @@
+         } else {
+             PrepareStepCommands(actor);
+         }
+-        frame->next = 0x00af6538;
++        frame->next = 0x00b0d734;
+     }
+ }
+ 
+@@ -1034,7 +1034,7 @@
+     if (!enabled.load(std::memory_order_acquire) || !Blade(frame->r[0]).player) return;
+ 
+     // This shared launch uses the same delayed command table in either weapon form.
+-    Native<0x00b53cec>(frame->r[0], u32(commonAirLaunch), 10u);
++    Native<0x00b6afcc>(frame->r[0], u32(commonAirLaunch), 10u);
+     frame->next = frame->lr;
+ }
+ 
+@@ -1057,7 +1057,7 @@
+     // The stowed draw is available before activation. Drawn R still needs blue shield.
+     if (!enabled.load(std::memory_order_acquire) || (!StowedAirMorph(actor) && !ValorActive(actor))) return;
+     const u32 bank = Field(actor.player + 0xc18);
+-    const u32 header = Heap(bank) ? Native<0x00cbc69c, u32>(bank, aerialMorphMotion & 0xff) : 0u;
++    const u32 header = Heap(bank) ? Native<0x00cd7b88, u32>(bank, aerialMorphMotion & 0xff) : 0u;
+     if (Heap(header) && Field(header + 4) == 21 && Field(header + 8) == 13)
+         frame->r[10] = aerialMorphMotion;
+ }
+@@ -1075,24 +1075,24 @@
+     const auto motion = Field<u16>(actor.player + 0x244);
+     if ((Field(actor.body + 0x370) & 0xffffff00u) != actions[variant] ||
+         motion != (variant ? aerialMorphMotion : 0x05a2)) return;
+-    if (Native<0x00b2a3f4, u32>(actor.player, 0u, 0.0f)) {
+-        frame->next = 0x00cac0d8;  // Native touch-down, registration and table 25.
++    if (Native<0x00b41620, u32>(actor.player, 0u, 0.0f)) {
++        frame->next = 0x00cc7180;  // Native touch-down, registration and table 25.
+         return;
+     }
+     // Reproduce the native fall start once and continue after the already evaluated floor test.
+-    Native<0x00af54b4>(actor.player, 0x05a0u, 0.0f, 0.0f);
++    Native<0x00b0c6b0>(actor.player, 0x05a0u, 0.0f, 0.0f);
+     if (variant == 2) Field<float>(actor.weapon + 0x1c) = -14.0f;
+-    Native<0x00b066dc>(actor.player, variant == 2 ? 0x21u : 0x10u, 3u, 0u);
++    Native<0x00b1d8f4>(actor.player, variant == 2 ? 0x21u : 0x10u, 3u, 0u);
+     Field<u8>(actor.body + 6) = 1;
+     Field<u8>(actor.body + 7) = 1;
+-    frame->next = 0x00cac21c;
++    frame->next = 0x00cc72c4;
+ }
+ FRAME_REPLAY(ValorLandingReplay, 0, ValorLandingPolicy)
+ 
+ extern "C" __attribute__((used, noinline))
+ void ValorImpactAirSetupPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+     frame->lr = impactAirSetupSite + 4;
+-    frame->next = 0x00b233a8;
++    frame->next = 0x00b3a5d4;
+     if (!enabled.load(std::memory_order_acquire)) return;
+     const auto actor = Blade(frame->r[0]);
+     if (!actor.player || !IsLongImpactFlight(actor) || Field<s16>(actor.body + 0x34c) <= 0) return;
+@@ -1104,9 +1104,9 @@
+         // Keep native yaw, horizontal speed and flag setup, skipping only the 60-clock assignment.
+         Field<float>(actor.weapon + 0x1c) = Field<float>(actor.weapon + 0x2c) * 0.25f;
+         Field<float>(actor.weapon + 0x38) = 15.0f;
+-        frame->lr = 0x00b32464;
+-    }
+-    Native<0x00b53cec>(actor.player, ImpactAirTable(actor), 10u);
++        frame->lr = 0x00b49744;
++    }
++    Native<0x00b6afcc>(actor.player, ImpactAirTable(actor), 10u);
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -1121,7 +1121,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorStepNativeUpdate() {
+-    asm volatile("push {r4, r5, lr}\nldr pc, =0x00afb588\n");
++    asm volatile("push {r4, r5, lr}\nldr pc, =0x00b12784\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -1132,7 +1132,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorNativeUpdate(u32, u32) {
+-    asm volatile("push {r4-r11, lr}\nldr pc, =0x00caa494\n");
++    asm volatile("push {r4-r11, lr}\nldr pc, =0x00cc553c\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -1153,7 +1153,7 @@
+     // A committed load keeps its first hit at 48 if red expires during 0577.
+     if ((!enabled.load(std::memory_order_acquire) && !(RedModeOn() && (fromLoad || fromThird))) ||
+         (!fromLoad && !fromThird && ready != sheatheDischargeReady.first && ready != slamReady) ||
+-        !Native<0x00af1d90, u32>(player)) {
++        !Native<0x00b08f8c, u32>(player)) {
+         frame->next = reinterpret_cast<u32>(&ValorNativeUpdate);
+         return;
+     }
+@@ -1179,7 +1179,7 @@
+ 
+ extern "C" __attribute__((naked, used))
+ void ValorDescriptorNative() {
+-    asm volatile("str r1, [sp]\nldr pc, =0x00caa4c0\n");
++    asm volatile("str r1, [sp]\nldr pc, =0x00cc5568\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))

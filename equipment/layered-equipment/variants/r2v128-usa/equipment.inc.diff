@@ -1,0 +1,10 @@
+--- a/source/equipment.inc
++++ b/source/equipment.inc
+@@ -73,6 +73,7 @@
+ 
+ extern "C" void ReleaseTransmogPage(Byte* layout) {
+     if (!equipmentOwner || equipmentOwner + equipmentLayout != layout) return;
++    if(Fitting::edit.selecting){Fitting::clearTrial(equipmentLobby,equipmentOwner);Fitting::edit={};}
+     CloseCatalog();
+     SetTextVisible(equipmentTitle, false);
+     if (nativeTitle) SetTextFlags(nativeTitle, nativeTitleText, nativeTitleSprite);

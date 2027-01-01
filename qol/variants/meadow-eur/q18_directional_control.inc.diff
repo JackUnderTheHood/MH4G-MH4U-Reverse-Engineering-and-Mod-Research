@@ -1,0 +1,28 @@
+--- meadow-usa/source/q18_directional_control.inc
++++ meadow-eur/source/q18_directional_control.inc
+@@ -3,9 +3,9 @@
+ namespace QoL {
+ using namespace CTRPluginFramework;
+ namespace {
+-constexpr u32 cancelDirectionCall = 0x00b25058;
+-constexpr u32 orientedStickSector = 0x00b2b1cc;
+-constexpr u32 screenStickSector = 0x00b3b350;
++constexpr u32 cancelDirectionCall = 0x00b250a8;
++constexpr u32 orientedStickSector = 0x00b2b21c;
++constexpr u32 screenStickSector = 0x00b3b3a0;
+ constexpr u32 cancelRows[] = {
+     0x01049d60, 0x01049da2, 0x01049de4, 0x01049e26, 0x01049e94, 0x01049f02,
+ };
+@@ -44,9 +44,9 @@
+ namespace {
+ bool AttachDirectionalControl() {
+     constexpr struct { u32 address, word; } guards[] = {
+-        {0x00b24a58, 0x00b25028}, {0x00b25030, 0xeb001892}, {0x00b2503c, 0x0a000017},
+-        {0x00b2505c, 0xe3500000}, {0x00b2b1cc, 0xe92d41f0},
+-        {0x00b3b350, 0xe5900e30}, {0x00b3b360, 0xe35c0032}, {0x00b3b384, 0xe1500001},
++        {0x00b24aa8, 0x00b25078}, {0x00b25080, 0xeb001892}, {0x00b2508c, 0x0a000017},
++        {0x00b250ac, 0xe3500000}, {0x00b2b21c, 0xe92d41f0},
++        {0x00b3b3a0, 0xe5900e30}, {0x00b3b3b0, 0xe35c0032}, {0x00b3b3d4, 0xe1500001},
+     };
+     for (const auto& guard : guards) {
+         if (!SharedAdapter::NativeWord(guard.address, guard.word)) return false;

@@ -1,0 +1,105 @@
+--- modernized-usa/source/life_honing.cpp
++++ p7-usa/source/life_honing.cpp
+@@ -1,8 +1,10 @@
++#include "guest_perf_trace.hpp"
+ #include "feature_settings.hpp"
+ #include "life_honing.hpp"
+ #include "replay_frame.hpp"
+ #include "shared_adapter.hpp"
+ #include <atomic>
++#include "native123/d5_life.hpp"
+ 
+ namespace LifeHoning {
+ using namespace CTRPluginFramework;
+@@ -15,6 +17,7 @@
+ constexpr u32 lifeHoning = 3, greenHash = 0x97974513;
+ constexpr u32 offsets[] = {0xd80, 0x22b8, 0x30e0, 0x3f08, 0x4d30};
+ std::atomic<bool> lifeEnabled{false};
++
+ std::atomic_flag ownerBusy = ATOMIC_FLAG_INIT;
+ Hook hooks[Count];
+ 
+@@ -64,27 +67,38 @@
+ 
+ #include "life_green_slots.inc"
+ 
+-bool ApplyGreen(u32 player) {
++bool ApplyGreen(u32 player, u32& reason, u32& handle, u32& hash, D5LifeSample& event) {
+     OwnerLock lock;
+-    if (!lock.held)
+-        return false;
+-    u32 state = 0, body = 0, weapon = 0, handle = 0, hash = 0;
+-    if (!CurrentObjects(player, state, body)
+-        || !Process::Read32(player + 0x1008, weapon) || (weapon >> 30) != lifeHoning
+-        // Resource allocations can live above the actor heap (observed at 0x323CB330).
+-        || !Process::Read32(body + 0x6978, handle) || !handle || (handle & 3)
+-        || handle > UINT32_MAX - 0x5b
+-        || !Process::Read32(handle + 0x58, hash) || hash != greenHash)
+-        return false;
++    if (!lock.held) { reason = PerfTrace::Busy; return false; }
++    u32 state = 0, body = 0, weapon = 0;
++    if (!CurrentObjects(player, state, body)) { reason = PerfTrace::Actor; return false; }
++    if (!Process::Read32(player + 0x1008, weapon) || (weapon >> 30) != lifeHoning) {
++        reason = PerfTrace::Honing;
++        return false;
++    }
++    if (!Process::Read32(body + 0x6978, handle) || !handle || (handle & 3) || handle > UINT32_MAX - 0x5b) {
++        reason = PerfTrace::Handle;
++        return false;
++    }
++    if (!Process::Read32(handle + 0x58, hash) || hash != greenHash) {
++        reason = PerfTrace::Hash;
++        return false;
++    }
+     if (glow.player == player && glow.state == state && glow.body == body
+         && glow.handle == handle && glow.durationBits) {
+         glow.durationBits = 0x42f00000;
++        event.path=1;
++        PerfTrace::Record(PerfTrace::GreenRefresh, player, handle, hash, glow.boundSlots);
+         return true;
+     }
+-    if (glow.player == player && glow.state == state && glow.body == body)
+-        return false;
+-
+-    return BindGreenSlots(player, state, body, handle);
++    if (glow.player == player && glow.state == state && glow.body == body) {
++        reason = PerfTrace::ExistingOwner;
++        return false;
++    }
++
++    if (BindGreenSlots(player, state, body, handle, event)) return true;
++    reason = PerfTrace::Bind;
++    return false;
+ }
+ 
+ void UpdateGreen(u32 player) {
+@@ -96,6 +110,7 @@
+         return;
+     if (glow.player != player || glow.state != state || glow.body != body) {
+         glow = {};
++        PerfTrace::Record(PerfTrace::GreenReset, player, 2);
+         return;
+     }
+     if (glow.durationBits && lifeEnabled.load(std::memory_order_acquire))
+@@ -164,11 +179,19 @@
+             f->next = 0x00bebc30;
+             return;
+         }
+-        case Apply:
+-            f->next = enabled && ApplyGreen(r[0]) ? 0x00bebc44 : pc(LifeNativeApply);
++        case Apply: {
++            u32 reason = PerfTrace::Disabled, handle = 0, hash = 0;
++            D5LifeSample event{D5Recording(),0,0,0,0};
++            if (event.run) { D8Pulse(20,event.run); event.start=svcGetSystemTick(); }
++            const bool green = enabled && ApplyGreen(r[0], reason, handle, hash, event);
++            if (event.run) { D5RecordLife(&event,svcGetSystemTick(),reason); D8Pulse(23,event.run); }
++            if (!green)
++                PerfTrace::Record(PerfTrace::NativeGlow, r[0], reason, handle, hash);
++            f->next = green ? 0x00bebc44 : pc(LifeNativeApply);
+             if (f->next == 0x00bebc44)
+                 f->lr = f->next;
+             return;
++        }
+         case Cooldown:
+             f->next = enabled && Local(r[6]) ? pc(LifeShortCooldown) : pc(LifeNativeCooldown);
+             return;

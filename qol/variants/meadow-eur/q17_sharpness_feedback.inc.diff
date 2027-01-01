@@ -1,0 +1,22 @@
+--- meadow-usa/source/q17_sharpness_feedback.inc
++++ meadow-eur/source/q17_sharpness_feedback.inc
+@@ -2,8 +2,8 @@
+ #include "q17_feedback_keys.inc"
+ 
+ namespace Feedback {
+-constexpr u32 notice = 0x00b0b598;
+-constexpr u32 sites[] = {0x00b6b3ec, 0x00b6b428, 0x00b6b450};
++constexpr u32 notice = 0x00b0b5e8;
++constexpr u32 sites[] = {0x00b6b43c, 0x00b6b478, 0x00b6b4a0};
+ constexpr u32 words[] = {0xebfe8069, 0xebfe805a, 0xeafe8050};
+ Hook noticeHooks[3];
+ std::atomic<u32> readyState{0}, readyLayout{0}, pending{0};
+@@ -82,7 +82,7 @@
+ 
+ // Everything here runs on the existing action / HUD game thread. A blade
+ // packet is scoped to one local attempt. Never retain the native stack.
+-constexpr u32 packetCtor = 0x00c0cf3c, submitPacket = 0x00c08888;
++constexpr u32 packetCtor = 0x00c0cf8c, submitPacket = 0x00c088d8;
+ constexpr u32 locations = 0x010ba248, managerSlot = 0x010572a4;
+ 
+ void CancelCue() {

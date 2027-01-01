@@ -1,0 +1,242 @@
+--- a/source/hooks.S
++++ b/source/hooks.S
+@@ -36,20 +36,6 @@
+     ldr pc, =0xa465cc
+ 
+ entry CountAppearanceHook
+-    save_frame
+-    cmp r9, #6
+-    bne 1f
+-    ldrb r0, [r4, #11]
+-    cmp r0, #5
+-    bne 1f
+-    mov r0, r4
+-    bl HasTransmogRow
+-    cmp r0, #0
+-    movne r0, #8
+-    strbne r0, [r4, #11]
+-    strne r0, [sp, #76]    @ Match the live count in r1.
+-1:
+-    restore_frame
+     mov r0, #1
+     strb r0, [r4, #9]
+     ldr pc, =0xa46738
+@@ -58,6 +44,7 @@
+     save_frame
+     mov r1, r0
+     mov r0, r4
++    mov r2, r5
+     bl HunterArtInput
+     cmp r0, #0
+     beq 3f
+@@ -164,6 +151,12 @@
+ .macro model_gate weapon, native
+     push {r4, r5}
+     mrs r4, cpsr
++.if \weapon
++    @ A directly equipped Eldaora hammer also needs its native sound alias.
++    ldr r5, =0x30d2d4
++    cmp lr, r5
++    beq .Lcheck\@
++.endif
+     ldr r5, =transmogEnabled
+     ldrb r5, [r5]
+     cmp r5, #0
+@@ -174,6 +167,11 @@
+     cmpne r5, #0x30          @ exact audio callers checked in C++
+     cmpne r5, #0x65
+     cmpne r5, #0x66
++    beq .Lcheck\@
++.else
++    @ Allow this one head/voice query from player parameters.
++    ldr r5, =0xbc07dc
++    cmp lr, r5
+     beq .Lcheck\@
+ .endif
+     ldr r5, =0x00fb6b7c
+@@ -205,6 +203,11 @@
+     mov r0, r1
+     mov r1, lr
+     mov r2, r6
++    @ The Western localized bank formatter holds the actor in r9.
++    @ Its selector 1 is the weapon bank. Leave shared sounds untouched.
++    cmp r7, #1
++    moveq r3, r9
++    movne r3, #0
+     bl TransmogWeaponModel
+     cmp r0, #0
+     beq 1f
+@@ -222,6 +225,13 @@
+     save_frame
+     mov r0, r4
+     bl ShiftAppearanceIndex
++    cmp r0, #2
++    bne 9f
++    @ The last virtual slot is not the title's restricted native row 4.
++    restore_frame
++    mov r0, #0
++    ldr pc, =0xa46940
++9:
+     cmp r0, #0
+     beq 1f
+     restore_frame
+@@ -446,6 +456,12 @@
+     mov r0, r6
+     mov r1, r4
+     mov r2, r7
++    @ Parent saved R4 points to the exact native preset. Verify its caller.
++    ldr r3, [sp, #156]
++    ldr r12, =0xa8c9ac
++    cmp r3, r12
++    ldreq r3, [sp, #128]
++    movne r3, #0
+     bl TransmogPreset
+     restore_frame
+     ldrb r1, [r4, #0x18]
+@@ -480,29 +496,23 @@
+     ldr r1, =0x00f57750
+     ldr pc, =0x2f8708
+ 
+-@ Only the two pigment UI routines need an adjusted default swatch.
+-@ Skip the full frame on the actor and material paths.
++@ Known swatch consumers can request a projected mode as well as RGB565.
+ entry PigmentSwatchHook
+     ldrh r0, [r3, #4]
+-    push {r1, ip}
+-    mrs ip, cpsr
+-    ldr r1, [sp, #12]
+-    lsr r1, r1, #16
+-    cmp r1, #0x22
+-    cmpne r1, #0xaa
+-    bne .LnativeSwatch
+-    msr cpsr_f, ip
+-    pop {r1, ip}
+-    save_frame
+-    ldr r1, [sp, #84]     @ Original R3, before save_frame reads FPSCR.
++    save_frame
++    ldr r1, [sp, #84]
+     ldr r2, [sp, #132]
+     bl TransmogPigmentSwatch
+     str r0, [sp, #72]
+-    restore_frame
+-    b .LwriteSwatch
++    cmp r0, #0x10000
++    blo .LnativeSwatch
++    restore_frame
++    strh r0, [r2]
++    mov r0, r0, lsr #16
++    and r0, r0, #3
++    pop {r4, pc}
+ .LnativeSwatch:
+-    msr cpsr_f, ip
+-    pop {r1, ip}
++    restore_frame
+ .LwriteSwatch:
+     strh r0, [r2]
+     ldr pc, =0x2f1780
+@@ -639,7 +649,7 @@
+ .align 2
+ .LexpandedLobby:
+     @ UI406 adds two top backgrounds and nine text/transform pairs.
+-    .word 1546,7414,18507,0,5090,1257,2048,700,16,16
++    .word 1546,7415,18509,0,5091,1257,2048,700,16,16
+ 
+ @ r5 is the action queue, r6 the exact set returned by the native getter.
+ @ The original epilogue returns directly to the Item Box dispatcher.
+@@ -652,3 +662,96 @@
+     add sp, sp, #0x374
+     pop {r4-r11, pc}
+ .ltorg
++
++.text
++.arm
++entry OutfitWriteHook
++    save_frame
++    mov r0, #0
++    mov r1, r6
++    mov r2, #0
++    bl OutfitEvent
++    restore_frame
++    ldr r3, [r4, #0x40]
++    add r0, r4, #0x18
++    ldr pc, =0xa865b8
++.ltorg
++
++.text
++.arm
++entry OutfitClearHook
++    save_frame
++    mov r0, #1
++    mov r1, r5
++    mov r2, #0
++    bl OutfitEvent
++    restore_frame
++    ldr r3, [r4, #0x40]
++    add r0, r4, #0x18
++    ldr pc, =0xa85fc0
++.ltorg
++
++.text
++.arm
++entry OutfitMoveHook
++    save_frame
++    mov r0, #2
++    mov r1, r5
++    ldrb r2, [r4, #9]
++    bl OutfitEvent
++    restore_frame
++    ldr r3, [r4, #0x40]
++    add r0, r4, #0x18
++    ldr pc, =0xa86c84
++.ltorg
++
++/* @Q22:entry.S@ */.text
++.arm
++.ltorg
++entry FittingHook
++    save_frame
++    bl OutfitPageInput
++    cmn r0, #1
++    beq .LstockEquipmentSet
++    str r0, [sp, #72]
++    restore_frame
++    bx lr
++.LstockEquipmentSet:
++    restore_frame
++    push {r4-r10, lr}
++    ldr pc, =0xa7414c
++.ltorg
++
++entry OutfitInkHook
++    save_frame
++    ldr r3, [sp, #84]
++    ldr r4, [sp, #128]
++    push {r4,lr}
++    bl OutfitPaint
++    add sp, sp, #8
++    cmp r0,#0
++    beq .LstockArmorColor
++    restore_frame
++    bx lr
++.LstockArmorColor:
++    restore_frame
++    push {r0-r11, lr}
++    ldr pc, =0x9f772c
++.ltorg
++
++entry EditPollHook5
++    save_frame
++    bl EditPoll5
++    restore_frame
++    mov r4,r0
++    ldr pc, =0x2b58d0
++.ltorg
++
++entry KeyPadHook6
++    save_frame
++    mov r0,r4
++    bl KeyPad6
++    restore_frame
++    ldr r0,[r4,#0x508]
++    ldr pc, =0x3ae3f4
++.ltorg

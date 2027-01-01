@@ -1,0 +1,74 @@
+record	methods	scope
+AF122	AZ;UR	The USA voice observation names Azahar. The later hammer report leaves the platform open.
+AF179	HW;UR	A player confirmed Japanese house entry on a New 3DS in Modernized test.2. The resource change also has separate offline evidence.
+DF185	AZ;UR	The EV262 shared CRO result combines stopped reads with an Azahar operator regression.
+DF221	AZ;UR	The player compared the same Azahar trial at 5x and 1x. The underlying cache behavior remains open.
+DF271	AZ;RO	The four P7 schedules come from saved Azahar work measurements paired with guest traces.
+DF272	AZ;RO	The submission and parking comparison uses the same archived P7 trace set as DF271.
+DF277	HW;UR	This is the same New 3DS observation recorded in SF051.
+EV-HW-001	HW	The family report summarizes the three standalone builds.
+EV-HW-EUR-001	HW	The EUR report covers the corrected mutable timer.
+EV-HW-USA-001	HW	The USA report covers the corrected mutable timer.
+EV-LUMA-001	HW	The Japanese crash and subsequent storage change were recorded separately.
+GF117	AZ	The original combined Azahar tests cover the two shield states and three recoil grades. They leave multi-hit cases open.
+GF136	AZ;UR	Regional feature tests refer to the original standalone and combined patches.
+HF050	AZ;RO	The earlier Japanese test in the Azahar series had one stopped observation. Its missed input cannot be reconstructed.
+LF154	HW;AZ;UR	The console fault and earlier successful emulator write concern different permission behavior.
+LF157	HW;UR	This Japanese smoke test used the corrected standalone timer location.
+LF158	HW;UR	This USA smoke test used the corrected standalone timer location.
+LF159	HW;UR	This EUR smoke test used the corrected standalone timer location.
+LF160	HW;UR	Separate the first observed recovery effect from later ones.
+LF172	AZ	Only the cold start with the Japanese standalone release is claimed here.
+PF001	AZ	The counter interval follows the twelve recorded numbers.
+PF007	AZ	The terminal field sample and linked follow-up cover different versions.
+PF017	AZ	The saved native CSV gives phase estimates on the Japanese build.
+PF018	AZ	The ON and OFF attacks are separate runs.
+PF020	AZ	The cold test still showed a cluster at first draw.
+PF022	AZ	The timing join uses a guest stage and an estimated host frame interval.
+PF023	AZ	Present timing and sampled stacks come from the emulator host.
+PF025	AZ	These final counters are specific to r5.
+PF030	AZ	The r9 report ends before process exit.
+PF032	AZ	The accepted same-build diagnostic uses a fixed camera.
+PF033	AZ	The volley comparison belongs to the selected r11 diagnostic.
+PF035	AZ	The measurement window and terminal report cover different intervals.
+PF044	AZ	The saved d40 field case covers one Impact SAED.
+PF051	AZ	The retained queue report captures only an initial section of the list.
+PF059	AZ	The depth-seven result describes a recorded refusal.
+PF066	AZ;RO	The QD11 Azahar capture records the resource table at one stage. Later reuse is a separate question.
+PF074	AZ	The identity comparison applies to one captured append.
+PF078	AZ	A saved publication identifies the selected write outside the earlier prefix.
+PF093	AZ	The ON and OFF boot sessions were separate.
+PF094	AZ	The host build recorded nested compilation during one admission.
+PF095	AZ	The later measured admission followed a specific warmup.
+PF099	AZ	The paired traces use the revised diagnostic host.
+PF106	AZ	The later field sessions combine recorded windows and saved archive checks.
+PF107	AZ	The sampled host waits also occurred with the feature off.
+PF110	AZ;RO	The Ship capture links the archived guest observations to the Azahar host schedule during one window.
+PF111	AZ;RO	The instrumented Azahar build supplied the six-member Gore draw and binding comparison.
+PF112	AZ;RO	The study compares two cold scenes in the first-hit Azahar investigation. These times cannot be assigned to the physical console.
+PF120	AZ;RO	The Azahar recordings distinguish two refusals at backing five. Each belongs to its own generation.
+PF121	HW;UR	The first visible color difference has no synchronized trace. See LF160 for the regional reports.
+QF017	AZ;UR	Only the reported behavior and installed files were observed.
+QF023	AZ;UR	The retained play reports cover the stated healing regression cases.
+QF090	AZ;UR	The recorded reward sequence ends before a second independent batch.
+QF133	AZ;UR	The Japanese Q11 player report covers Drive duration and reuse. No other region or platform is inferred.
+QF209	AZ;UR	The saved data and visual report apply to the specified sharpening test.
+QF210	AZ;UR	The recorded numerical change and exit concern the same test family.
+QF400	AZ;UR	The earlier Japanese guild test reached 80 temporary entries and a title return.
+QF401	AZ;UR	The earlier Japanese board test checked page two and the eleventh registration.
+RF194	AZ;RO	The MHXX Vulkan run in Azahar captured five effect layers. This observation does not measure an MH4G build.
+RF195	AZ;RO	The guest presentation source in the same MHXX run used RGB565. This format belongs to that stage.
+RF197	AZ;RO	The host attachment and presentation comparison covers the identified MHXX chain only.
+SF028	AZ	Azahar 2126 reported a missing service operation.
+SF029	AZ	The saved loader probe covers the tested emulator service.
+SF030	AZ	Repeated initialization and shutdown verified the corrected descriptor.
+SF031	AZ;RO;UR	The operator recorded one bounded load, call and cleanup sequence.
+SF032	AZ;RO	The isolated K2 capacity test reached all 34 calls.
+SF034	AZ;UR	The early native framework passed the listed gameplay checks and exit.
+SF035	AZ;UR	A reported soak and two snapshots describe this build only.
+SF038	AZ;UR	The migrated framework reported readiness and gameplay observations.
+SF043	AZ;RO;UR	The repaired R3 build has a paused Azahar site check and operator feedback. The earlier failed build is a distinct case.
+SF049	HW;UR	A JPN New 3DS report distinguished page readability from reported execute permission.
+SF051	HW;UR	The JPN test.4 device showed the corrected damage route.
+SF063	HW;UR	A difference on the first Life effect was reported across three regions.
+VF125	AZ;RO	The bounded test.108 Azahar observation covers the shoulder samples and eight Y actions. The reader did not capture rendered pixels or sound.

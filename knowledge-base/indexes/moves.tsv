@@ -1,0 +1,15 @@
+id	topic	grade	label	mode	mv_grade	mapping_scope	evidence_ids
+mh4.move.cb.aed	charge-blade	B	Amped Element Discharge	axe	U	JPN event family A; USA/EUR vtable only	EV-CB-STATIC-001;EV-LIFE-DYN-001;EV-SOL-P1-ACTION-001;EV-SOL-P1-PHIAL-001
+mh4.move.cb.charged_slash	charge-blade	C	Charged slash	sword	C	JPN/USA/EUR not independently mapped	EV-LIFE-DYN-002
+mh4.move.cb.common_damage_submission	charge-blade	C	Common CB damage submission	common	C	JPN/USA/EUR mapping open	EV-CB-STATIC-001
+mh4.move.cb.double_charge_slash_gp	charge-blade	B	Double Charge Slash GP	morph	U	JPN/USA/EUR hook mappings separate	EV-CB-GP-004;EV-CB-GP-005
+mh4.move.cb.ed_i	charge-blade	B	Element Discharge I	axe	U	JPN event family A; USA/EUR vtable only	EV-CB-STATIC-001;EV-SOL-P1-ACTION-001;EV-SOL-P1-PHIAL-001
+mh4.move.cb.ed_ii	charge-blade	B	Element Discharge II	axe	U	JPN event family A; USA/EUR vtable only	EV-CB-STATIC-001;EV-SOL-P1-ACTION-001;EV-SOL-P1-PHIAL-001
+mh4.move.cb.element_phial_explosion	charge-blade	B	Element phial explosion	phial	B	JPN/USA/EUR event mapping open	EV-CB-GP-003;EV-LIFE-DYN-002
+mh4.move.cb.fast_morph_gp	charge-blade	B	Fast Morph GP	morph	U	JPN/USA/EUR hook mappings separate	EV-CB-GP-001;EV-CB-GP-002;EV-CB-GP-003
+mh4.move.cb.gp_phial_burst	charge-blade	B	GP counter phial burst	phial	B	JPN/USA/EUR hook mappings separate	EV-CB-GP-003;EV-CB-GP-004;EV-CB-GP-005
+mh4.move.cb.impact_phial_explosion	charge-blade	B	Impact phial explosion	phial	B	JPN/USA/EUR event mapping open	EV-CB-GP-003;EV-LIFE-DYN-002
+mh4.move.cb.normal_axe_attack	charge-blade	C	Normal axe attack	axe	C	JPN/USA/EUR not independently mapped	EV-LIFE-DYN-002
+mh4.move.cb.normal_sword_attack	charge-blade	C	Normal sword attack	sword	C	JPN/USA/EUR not independently mapped	EV-LIFE-DYN-002
+mh4.move.cb.physical_downslam	charge-blade	C	Physical downslam	axe	C	JPN/USA/EUR not independently mapped	EV-LIFE-DYN-002
+mh4.move.cb.saed	charge-blade	B	Super Amped Element Discharge	axe	U	JPN event family A; USA/EUR vtable only	EV-CB-STATIC-001;EV-SOL-P1-ACTION-001;EV-SOL-P1-GP-001;EV-SOL-P1-SAED-001

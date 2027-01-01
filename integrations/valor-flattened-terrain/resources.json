@@ -1,0 +1,97 @@
+{
+  "baseline": "Common Art input before the v1.2.4 HUD regrouping",
+  "compilation": {
+    "art_jpn": "07039455c3940d036c242a15c2428f189c20280e3e14007c82a0a9dfc69cc0d5",
+    "art_west": "436104ce92f75575c1c5ddc35020800bc26d482c58eecc89119c0a3a10252bf6",
+    "atlas": "02ff49956a790401826e8fd98a45a1c426ea22321c61480f32ac6318269f2c81",
+    "commands": "a48f2c388ea9e0b46df75e69eee4d5df031f550030a9b63e49300c63de5cbf8c",
+    "common": "0cdf3fee22513017ac8b793acef6929e6cc88974d78a63063e2d0cd1b9034cce",
+    "samples": "670ac99ce1e14414e7191a9aeb88aff1bc47f35ecfc2c8bb56526836c67ac39b",
+    "timing": "59462db0ed8349be8993cfa2ef147d71f551683ca369016bc37002b96d85a5be",
+    "w14": "ada8ce0bbc215539692aaf33b2dee74b7e319d6ff68d6a22c57d74e942025f57",
+    "xx_cro": "6583d13c711bed610c17cdcfd7f0ef8f6763c6da69092a69b5b74ce494f302cc",
+    "xx_rodata": "951a864644625eeaef68f9db7473a3e57d76186f7acf8da0251ddd33cd254c92",
+    "xx_text": "f344603e5a91c78b4a84f8485e9b9adfb7db7266d157f5d38929a477d9b67da7"
+  },
+  "regions": {
+    "eur": {
+      "donors": {
+        "data/pl_w14.arc": "a2d3d150b372ad4399e2994c9c694e2a15af490c55243a770ef8f6e7c2215e75",
+        "eng/data/core_quest.arc": "0f1949ac2673d00029f0faad79e847b9a54342fd967a2ad08517fd666e52a2f8",
+        "fre/data/core_quest.arc": "701d79fd203595d7e2ac49bc1ab288e7e387315cf1931f7865df4b63acab1cea",
+        "ger/data/core_quest.arc": "8d9dffbf5938af1ccabf6c75f1c7266ecd7ea5cc93e6bb3b5c3e50f51f3e81c2",
+        "ita/data/core_quest.arc": "b9dddf0704936c044f0b3dceb91059f88265102fd789014ecfba2efa6ebdd46c",
+        "spa/data/core_quest.arc": "7d59fdf1bf2224c6ed66d0f70bbe02c7931dd998f66e94c1ff270b44c9baa9ac"
+      },
+      "stock": {
+        "data/pl_w00.arc": "e9d20c72fe3352f48e56e8a80f1badece561f311cc1aa488eb3ffea3672dda48",
+        "data/pl_w01.arc": "ba85bea8c9430d7dfad2c6ad93563e5f759ce09abc04b9529767ebb9895c5aab",
+        "data/pl_w02.arc": "229ac293956999d37ef0ebac0f94b3272327b75c018e71144ddb92da44df645e",
+        "data/pl_w03.arc": "551870a8ea9193e4a52a558570b5efee6c59662c2e277bbf9d37f5572180009f",
+        "data/pl_w04.arc": "1f7bcf5de627208949eed5ba5a1a10ca0a5bedd63c598af8b0b3da5200688804",
+        "data/pl_w05.arc": "aed1ca13b6dd211203b6643441dd56f13cc94f142a9a32b648256fb627ae7e64",
+        "data/pl_w06.arc": "be26c29eca4baa6cbdab30755052db6a3be011ef05a77b70859e48465534d73a",
+        "data/pl_w07.arc": "2a1693a83371055de66fca9ea90b356de1f38854af9be6f7768c62a1ce85549e",
+        "data/pl_w08.arc": "518496521c7928b079842ab07ce604ba4d4f7e442467bb36cd6464fc02bb5aec",
+        "data/pl_w09.arc": "90fb70912b1b471eb785ef6e58f23dab9832d526d05489e5061f90279c64b60d",
+        "data/pl_w10.arc": "944183e533dd0ca98643aba23a424471c5938d539f2e3211c802d2a2533b78df",
+        "data/pl_w11.arc": "99a0e098a2d73eb35dddbc2436f250e8162ecc8f8b7b492ec5b4547802f0de73",
+        "data/pl_w12.arc": "ef08b7bfeffd418fcb9b82028fba37db52b341688281ae5c2f73383714a25354",
+        "data/pl_w13.arc": "ae64e4fbb6f7d4fd7ee06e4d11592ae87480f0e896d775a5175594d933a10a2a",
+        "data/pl_w15.arc": "1f7bcf5de627208949eed5ba5a1a10ca0a5bedd63c598af8b0b3da5200688804"
+      }
+    },
+    "jpn": {
+      "donors": {
+        "data/pl_w14.arc": "eed13a87a8e956219f64e0fee33a0c21897d52b94e2bec1d1a7d7455d88505a1",
+        "data/tm5_qst_ja.arc": "252851cd2d58dcfb6c828e99b5e77ee9620fc322a175c43575f2619c79b5f978",
+        "data/tm5_qst_zh.arc": "8eb2bc81978cca4b459227731514db44f9bb28555e11b103d887540720a9b9e1"
+      },
+      "stock": {
+        "data/pl_w00.arc": "c489547509cb22a8b1d88b8b92eaddb944d468be5a99d22ef0e2aa9a36552269",
+        "data/pl_w01.arc": "5771219a42b9b2a5aa1ae2e1381af17f8989068d1ceb42e24a5481591e5adc27",
+        "data/pl_w02.arc": "905749bed0c29379b028f805cf806e6b8a0ccb9ebdb01ae3bb16ae3f094537ac",
+        "data/pl_w03.arc": "401c10892c6cf6aed58797d02a5950ee44b497ba682eff28203d7499bc4675c1",
+        "data/pl_w04.arc": "c0b00db920609269c2c6e54904f4f590529d90a23476472504636faf1bbf725c",
+        "data/pl_w05.arc": "7eb39e5da59a0a56c17469fc3bfccbbb7796405df3b016bc08d7de5a92c0983e",
+        "data/pl_w06.arc": "0902ad3db41ed9e824ac18e4d41ed674d33fcbd3d6fe6288ec104ef8806acf14",
+        "data/pl_w07.arc": "fcc70156a8b2600dafeb01d28ebe3d20cd1c7cb9b567b986d384eaf9e6fff480",
+        "data/pl_w08.arc": "dac081671e80ef485ac25bca746fd87b060cc7b2f6c208fa451bb99a038b3109",
+        "data/pl_w09.arc": "8be715865a885255f1799f8b97628816c998c18cb2140514229177a927fa89a2",
+        "data/pl_w10.arc": "d4f7d40c6384059b054df46a318dc3405273918181d0299369cf7aaa9bf95c91",
+        "data/pl_w11.arc": "9080b5eb26f5a751bbcd8823c83a4e5a184b6c5d138f195b304adb5511025b59",
+        "data/pl_w12.arc": "cc115464d03eabd17a6fc6c9a76d268342ee13084fc4f1c122e97e2ab08c63d7",
+        "data/pl_w13.arc": "a5d753f2fed444f63829059b65fcae13c62e759048c29822b67d73ee2d620353",
+        "data/pl_w15.arc": "c0b00db920609269c2c6e54904f4f590529d90a23476472504636faf1bbf725c"
+      }
+    },
+    "usa": {
+      "donors": {
+        "data/pl_w14.arc": "a2d3d150b372ad4399e2994c9c694e2a15af490c55243a770ef8f6e7c2215e75",
+        "eng/data/core_quest.arc": "0f1949ac2673d00029f0faad79e847b9a54342fd967a2ad08517fd666e52a2f8",
+        "fre/data/core_quest.arc": "701d79fd203595d7e2ac49bc1ab288e7e387315cf1931f7865df4b63acab1cea",
+        "ger/data/core_quest.arc": "8d9dffbf5938af1ccabf6c75f1c7266ecd7ea5cc93e6bb3b5c3e50f51f3e81c2",
+        "ita/data/core_quest.arc": "b9dddf0704936c044f0b3dceb91059f88265102fd789014ecfba2efa6ebdd46c",
+        "spa/data/core_quest.arc": "7d59fdf1bf2224c6ed66d0f70bbe02c7931dd998f66e94c1ff270b44c9baa9ac"
+      },
+      "stock": {
+        "data/pl_w00.arc": "e9d20c72fe3352f48e56e8a80f1badece561f311cc1aa488eb3ffea3672dda48",
+        "data/pl_w01.arc": "ba85bea8c9430d7dfad2c6ad93563e5f759ce09abc04b9529767ebb9895c5aab",
+        "data/pl_w02.arc": "229ac293956999d37ef0ebac0f94b3272327b75c018e71144ddb92da44df645e",
+        "data/pl_w03.arc": "551870a8ea9193e4a52a558570b5efee6c59662c2e277bbf9d37f5572180009f",
+        "data/pl_w04.arc": "1f7bcf5de627208949eed5ba5a1a10ca0a5bedd63c598af8b0b3da5200688804",
+        "data/pl_w05.arc": "aed1ca13b6dd211203b6643441dd56f13cc94f142a9a32b648256fb627ae7e64",
+        "data/pl_w06.arc": "be26c29eca4baa6cbdab30755052db6a3be011ef05a77b70859e48465534d73a",
+        "data/pl_w07.arc": "2a1693a83371055de66fca9ea90b356de1f38854af9be6f7768c62a1ce85549e",
+        "data/pl_w08.arc": "518496521c7928b079842ab07ce604ba4d4f7e442467bb36cd6464fc02bb5aec",
+        "data/pl_w09.arc": "90fb70912b1b471eb785ef6e58f23dab9832d526d05489e5061f90279c64b60d",
+        "data/pl_w10.arc": "944183e533dd0ca98643aba23a424471c5938d539f2e3211c802d2a2533b78df",
+        "data/pl_w11.arc": "99a0e098a2d73eb35dddbc2436f250e8162ecc8f8b7b492ec5b4547802f0de73",
+        "data/pl_w12.arc": "ef08b7bfeffd418fcb9b82028fba37db52b341688281ae5c2f73383714a25354",
+        "data/pl_w13.arc": "ae64e4fbb6f7d4fd7ee06e4d11592ae87480f0e896d775a5175594d933a10a2a",
+        "data/pl_w15.arc": "1f7bcf5de627208949eed5ba5a1a10ca0a5bedd63c598af8b0b3da5200688804"
+      }
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,11 @@
+--- p7-usa/source/native123/independent_camera.inc
++++ p7-eur/source/native123/independent_camera.inc
+@@ -40,7 +40,7 @@
+         return ImpactView::Mapping;
+ 
+     const u32 table = Word(camera);
+-    if ((table != 0x00e6b6d0 && table != 0x00e6cb28) || Word(table + 0x28) != 0x00aee5d4)
++    if ((table != 0x00e6b6d0 && table != 0x00e6cb28) || Word(table + 0x28) != 0x00aee624)
+         return ImpactView::Frame;
+     if (!(Word(record + 0x10) & 255) || (Word(record + 0x10) & 0xff0000) ||
+         (Word(record + 0x14) & 0xff0000) ||

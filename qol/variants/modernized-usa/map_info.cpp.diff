@@ -1,0 +1,59 @@
+--- modernized-jpn/source/map_info.cpp
++++ modernized-usa/source/map_info.cpp
+@@ -8,7 +8,7 @@
+ 
+ namespace {
+ constexpr unsigned selectors[] = {0xd9, 0xbd, 0xbf};
+-constexpr u32 playerRoot = 0x0106c3f4;
++constexpr u32 playerRoot = 0x0108260c;
+ static std::atomic<unsigned> enabled{0};
+ static Hook hooks[4];
+ 
+@@ -41,7 +41,7 @@
+     extern "C" __attribute__((naked, used)) void name() {                     \
+         asm volatile(                                                       \
+             "push {r0, r1}\n"                                               \
+-            "ldr ip, =0x00ce782c\n"                                         \
++            "ldr ip, =0x00d04f08\n"                                         \
+             "blx ip\n"                                                      \
+             "push {r1-r4, ip, lr}\n"                                        \
+             "mrs r4, cpsr\n"                                                \
+@@ -57,10 +57,10 @@
+             "ldr lr, =" #continuation "\n"                                  \
+             "bx lr\n");                                                     \
+     }
+-MAP_REPLAY(MapDrawReplay, 0, 0x00b70778)
+-MAP_REPLAY(MapUvReplay, 0, 0x00b8d370)
+-MAP_REPLAY(MapTrackingReplay, 1, 0x00b802c0)
+-MAP_REPLAY(MapCaptureReplay, 2, 0x00b851a4)
++MAP_REPLAY(MapDrawReplay, 0, 0x00b8694c)
++MAP_REPLAY(MapUvReplay, 0, 0x00ba359c)
++MAP_REPLAY(MapTrackingReplay, 1, 0x00b964ec)
++MAP_REPLAY(MapCaptureReplay, 2, 0x00b9b3d0)
+ #undef MAP_REPLAY
+ 
+ namespace {
+@@ -69,10 +69,10 @@
+     void (*callback)();
+ };
+ const Site sites[] = {
+-    {0x00b70774, 0xeb05dc2c, MapDrawReplay},
+-    {0x00b8d36c, 0xeb05692e, MapUvReplay},
+-    {0x00b802bc, 0xeb059d5a, MapTrackingReplay},
+-    {0x00b851a0, 0xeb0589a1, MapCaptureReplay},
++    {0x00b86948, 0xeb05f96e, MapDrawReplay},
++    {0x00ba3598, 0xeb05865a, MapUvReplay},
++    {0x00b964e8, 0xeb05ba86, MapTrackingReplay},
++    {0x00b9b3cc, 0xeb05a6cd, MapCaptureReplay},
+ };
+ struct Feature {
+     const char *name;
+@@ -90,7 +90,7 @@
+     const unsigned previous = enabled.load(std::memory_order_relaxed);
+     const bool turnOn = !(previous & bits);
+     if (turnOn) {
+-        bool ready = SharedAdapter::NativeWord(0x00ce782c, 0xe1a00000);
++        bool ready = SharedAdapter::NativeWord(0x00d04f08, 0xe1a00000);
+         for (unsigned i = feature.first; ready && i < feature.first + feature.count; ++i) {
+             const auto& site = sites[i];
+             ready = SharedAdapter::AttachReplay(hooks[i], site.address, site.native,

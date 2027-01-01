@@ -1,0 +1,80 @@
+--- meadow-jpn/source/map_info.cpp
++++ modernized-jpn/source/map_info.cpp
+@@ -10,7 +10,7 @@
+ constexpr unsigned selectors[] = {0xd9, 0xbd, 0xbf};
+ constexpr u32 playerRoot = 0x0106c3f4;
+ static std::atomic<unsigned> enabled{0};
+-static Hook hooks[5];
++static Hook hooks[4];
+ 
+ constexpr u32 Override(u32 native, u32 selector, unsigned family, unsigned mask,
+                        bool currentPlayer) {
+@@ -31,11 +31,6 @@
+     const unsigned mask = enabled.load(std::memory_order_acquire);
+     if (native != 0 || family >= 3 || !(mask & (1u << family)))
+         return native;
+-    // Both map calls get their actor from the first word of this HUD.
+-    // Do not consult the gameplay mirror or the CTRPF range cache during load.
+-    if (family == 0)
+-        return Override(native, selector, family, mask,
+-                        player && *reinterpret_cast<volatile const u32*>(0x01062ed4u) == player);
+     u32 root = 0;
+     return Override(native, selector, family, mask,
+                     player != 0 && Process::Read32(playerRoot, root) && root == player);
+@@ -67,41 +62,6 @@
+ MAP_REPLAY(MapTrackingReplay, 1, 0x00b802c0)
+ MAP_REPLAY(MapCaptureReplay, 2, 0x00b851a4)
+ #undef MAP_REPLAY
+-
+-extern "C" __attribute__((used, noinline))
+-u32 MapBoundKey(u32 cache, u32 table) {
+-    const auto* slots = reinterpret_cast<volatile const u32*>(cache);
+-    const u32 key = slots[0x1a0 / 4];
+-    if (cache != 0x10655ccu || key != table || !(enabled.load(std::memory_order_acquire) & 1u))
+-        return key;
+-    const u32 layout = slots[0];
+-    if (!layout) return key;  // The game retries its layout lookup before this test.
+-    // Native tables pair the partial and full background before the actor icons.
+-    // Missing pairs and pairs retained from a replaced layout need a native retry.
+-    if (slots[0x60 / 4] != layout || !slots[0x64 / 4] ||
+-        slots[0x68 / 4] != layout || !slots[0x6c / 4])
+-        return 0;
+-    return key;
+-}
+-
+-// Replay CMP r6,#0 and the conditional key load. Leave CMPNE, BEQ, lookups,
+-// stores, draw order and all rendering in the original resolver.
+-extern "C" __attribute__((naked, used)) void MapCacheReplay() {
+-    asm volatile(
+-        "cmp r6, #0\n"
+-        "beq 1f\n"
+-        "push {r1-r4, ip, lr}\n"
+-        "vpush {d0-d7}\n"
+-        "mov r0, r5\n"
+-        "mov r1, r6\n"
+-        "bl MapBoundKey\n"
+-        "vpop {d0-d7}\n"
+-        "pop {r1-r4, ip, lr}\n"
+-        "cmp r6, #0\n"
+-        "1: ldr pc, =0x58f6e4\n");
+-}
+-
+-
+ 
+ namespace {
+ struct Site {
+@@ -141,14 +101,6 @@
+             return;
+         }
+     }
+-    // Keep the existing map, tracking and other features independent of a
+-    // preimage refusal at the optional cache repair site.
+-    if (turnOn && bits == 1u && !hooks[4].IsEnabled() &&
+-        SharedAdapter::NativeWord(0x58f6e0, 0x159501a0) &&
+-        SharedAdapter::NativeWord(0x58f6e4, 0x11500006) &&
+-        SharedAdapter::NativeWord(0x58f6e8, 0x0a00002a))
+-        SharedAdapter::AttachReplay(hooks[4], 0x58f6dc, 0xe3560000,
+-                                    reinterpret_cast<u32>(&MapCacheReplay));
+     enabled.store(previous ^ bits, std::memory_order_release);
+     entry->Name() = std::string(feature.name) + (turnOn ? " [ON]" : " [OFF]");
+     FeatureSettings::Changed(entry, turnOn);

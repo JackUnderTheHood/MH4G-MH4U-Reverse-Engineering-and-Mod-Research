@@ -1,0 +1,426 @@
+--- modernized-usa/source/hooks.S
++++ modernized-eur/source/hooks.S
+@@ -33,7 +33,7 @@
+     restore_frame
+     mov r3, #1
+     mov r1, #0
+-    ldr pc, =0xa465cc
++    ldr pc, =0xa46604
+ 
+ entry CountAppearanceHook
+     save_frame
+@@ -52,7 +52,7 @@
+     restore_frame
+     mov r0, #1
+     strb r0, [r4, #9]
+-    ldr pc, =0xa46738
++    ldr pc, =0xa46770
+ 
+ entry SelectAppearanceHook
+     cmp r0, #1
+@@ -64,11 +64,11 @@
+     cmp r0, #0
+     beq 1f
+     restore_frame
+-    ldr pc, =0x9ca2e4
++    ldr pc, =0x9ca31c
+ 1:
+     restore_frame          @ Restore the confirmation flags for the native BEQ.
+ 2:
+-    ldr pc, =0x9ca05c
++    ldr pc, =0x9ca094
+ 
+ entry ReleaseAppearanceHook
+     add r0, r1, #0x1400
+@@ -76,7 +76,7 @@
+     save_frame
+     bl ReleaseAppearance
+     restore_frame
+-    ldr pc, =0xa559e0
++    ldr pc, =0xa55a18
+ 
+ @ Before the native view shortcut, after the stock hunter rotation update.
+ entry CatalogInputHook
+@@ -93,15 +93,15 @@
+     restore_frame
+     ldr r0, [sp, #0xc]
+     mov r2, #1
+-    ldr pc, =0xa1f724
++    ldr pc, =0xa1f75c
+ 2:
+     restore_frame
+-    ldr pc, =0xa1fda4
++    ldr pc, =0xa1fddc
+ #ifdef TRANSMOG_UNIFIED
+ 3:
+     restore_frame
+     ldr r9, =0xfccd6c     @ Original audio owner literal at 0x00a090c0.
+-    ldr pc, =0xa1f9f8
++    ldr pc, =0xa1fa30
+ #endif
+ 
+ entry EquipmentInputHook
+@@ -118,19 +118,19 @@
+     cmp r0, #0
+     beq 1f
+     restore_frame
+-    ldr pc, =0xa1f97c
++    ldr pc, =0xa1f9b4
+ 1:
+     restore_frame
+     ldr r0, [sp, #0xc]
+     mov r1, #0x10
+-    ldr pc, =0xa1f798
++    ldr pc, =0xa1f7d0
+ 2:
+     restore_frame
+-    ldr pc, =0xa1fda4
++    ldr pc, =0xa1fddc
+ #ifdef TRANSMOG_UNIFIED
+ 3:
+     restore_frame
+-    ldr pc, =0xa1f9f8
++    ldr pc, =0xa1fa30
+ #endif
+ 
+ entry ReleaseEquipmentHook
+@@ -139,7 +139,7 @@
+     restore_frame
+     push {r4-r12, lr}
+     mov r5, r0
+-    ldr pc, =0x587bd4
++    ldr pc, =0x587bfc
+ 
+ entry AvatarModelHook
+     and r2, r1, #1
+@@ -147,7 +147,7 @@
+     push {r4, lr}
+     bl TransmogAvatarModel
+     pop {r4, lr}
+-    ldr pc, =0xb0abd4
++    ldr pc, =0xb0ac24
+ 
+ @ Reject non-local records before the large VFP/CPU spill. The selector
+ @ still validates exact LR, snapshot, equipment, identity and enable state.
+@@ -204,7 +204,7 @@
+ .LstockWeapon:
+     mov r2, r1
+     str lr, [sp, #-4]!
+-    ldr pc, =0x2f0fbc
++    ldr pc, =0x2f0fdc
+ 
+ entry AppearanceGuardHook
+     save_frame
+@@ -216,12 +216,12 @@
+     ldrsb r0, [r4, #9]
+     ldrb r0, [r0, r7]
+     sub r0, r0, #3
+-    ldr pc, =0xa46940
++    ldr pc, =0xa46978
+ 1:
+     restore_frame
+     ldrsb r0, [r4, #9]
+     ldrb r0, [r0, r7]
+-    ldr pc, =0xa46940
++    ldr pc, =0xa46978
+ 
+ entry AppearanceHelpHook
+     save_frame
+@@ -232,16 +232,16 @@
+     cmp r0, #0
+     beq 1f
+     restore_frame
+-    ldr pc, =0xa920bc
++    ldr pc, =0xa92110
+ 1:
+     restore_frame
+     cmp r4, #4
+-    ldr pc, =0xa92298
++    ldr pc, =0xa922ec
+ 2:
+     restore_frame
+     sub r4, r4, #3
+     cmp r4, #4
+-    ldr pc, =0xa92298
++    ldr pc, =0xa922ec
+ 
+ 
+ .ltorg
+@@ -254,31 +254,31 @@
+     bne 1f
+     restore_frame
+     tst r5, #0x20
+-    ldr pc, =0x5f6cf0
+-1:
+-    restore_frame
+-    ldr pc, =0x5f75f4
++    ldr pc, =0x5f6d18
++1:
++    restore_frame
++    ldr pc, =0x5f761c
+ 
+ entry StartModCountHook
+     save_frame
+     bl StartModCount
+     str r0, [sp, #80]
+     restore_frame
+-    ldr pc, =0x608014
++    ldr pc, =0x60803c
+ 
+ entry StartModOpenHook
+     save_frame
+     bl StartModReset
+     restore_frame
+     push {r4-r8, lr}
+-    ldr pc, =0x5e7a00
++    ldr pc, =0x5e7a28
+ 
+ entry StartModReleaseHook
+     save_frame
+     bl StartModRelease
+     restore_frame
+     push {r4-r8, lr}
+-    ldr pc, =0x58e490
++    ldr pc, =0x58e4b8
+ .ltorg
+ 
+ entry TransmogEqualName
+@@ -307,7 +307,7 @@
+     restore_frame
+     ldrb r0, [r4]
+     mov r2, #0x1a
+-    ldr pc, =0xbdfda8
++    ldr pc, =0xbdfdf8
+ 
+ entry LocalAvatarHook
+     save_frame
+@@ -317,7 +317,7 @@
+     restore_frame
+     push {r4-r8, lr}
+     mov r5, r1
+-    ldr pc, =0xb09964
++    ldr pc, =0xb099b4
+ 
+ entry FieldArmorHook
+     model_gate 0, .LstockArmor
+@@ -330,7 +330,7 @@
+ .LstockArmor:
+     push {r4-r7, lr}
+     mov r5, r1
+-    ldr pc, =0x2f4240
++    ldr pc, =0x2f4260
+ 
+ 
+ .ltorg
+@@ -340,7 +340,7 @@
+     mov r5, r0
+     vpush {d8-d12}
+     mov r0, r1
+-    ldr pc, =0xc039a8
++    ldr pc, =0xc039f8
+ 
+ entry HallBoxLayoutHook
+     save_frame
+@@ -349,7 +349,7 @@
+     restore_frame
+     push {r4-r8, lr}
+     cmp r1, #8
+-    ldr pc, =0x5883f4
++    ldr pc, =0x58841c
+ 
+ 
+ .ltorg
+@@ -362,7 +362,7 @@
+     restore_frame
+     ldrh r0, [r5, #2]
+     cmp r0, #0
+-    ldr pc, =0x5e7e20
++    ldr pc, =0x5e7e48
+ 
+ entry EquipmentClockHook
+     @ The displaced load and compare own r0 and NZCV. A closed menu with
+@@ -373,7 +373,7 @@
+     ldr r0, =TransmogDisplayPage
+     ldr r0, [r0]
+     cmp r0, #0
+-    ldreq pc, =0x5e7b3c
++    ldreq pc, =0x5e7b64
+ 1:
+     save_frame
+     mov r0, r4
+@@ -381,7 +381,7 @@
+     restore_frame
+     ldrb r0, [r4]
+     cmp r0, #0
+-    ldr pc, =0x5e7b3c
++    ldr pc, =0x5e7b64
+ 
+ entry EquipmentStatusHook
+     save_frame
+@@ -393,7 +393,7 @@
+     restore_frame
+     cmp r4, #0
+     nop
+-    ldr pc, =0x594138
++    ldr pc, =0x594160
+ 
+ entry EquipmentHeaderHook
+     save_frame
+@@ -417,7 +417,7 @@
+     restore_frame
+     ldr r0, [r10, #0xc]
+     ldr r2, [sp, #0x50]
+-    ldr pc, =0x5872b4
++    ldr pc, =0x5872dc
+ 
+ entry EquipmentBoxNameHook
+     save_frame
+@@ -427,7 +427,7 @@
+     restore_frame
+     ldrh r1, [r6, #0xb4]
+     tst r1, #6
+-    ldr pc, =0x58760c
++    ldr pc, =0x587634
+ 
+ entry PresetRestoreHook
+     save_frame
+@@ -438,7 +438,7 @@
+     restore_frame
+     ldrb r1, [r4, #0x18]
+     mov r0, r7
+-    ldr pc, =0xc1de78
++    ldr pc, =0xc1dec8
+ 
+ @ Native 0x2EE204 has pushed R4, R5 and LR. Keep the conditional
+ @ male/female loads together with the original flags at the continuation.
+@@ -453,7 +453,7 @@
+     add sp, sp, #4
+     cmp r4, #0
+     ldrheq r0, [r0]
+-    ldr pc, =0x2f3014
++    ldr pc, =0x2f3034
+ 
+ @ Armor-only branch of the native default-color resolver. R2 still
+ @ points at the record. The saved LR distinguishes rendering from writes.
+@@ -466,7 +466,7 @@
+     restore_frame
+     ldrb r0, [r0, #0x13]
+     ldr r1, =0x00f57750
+-    ldr pc, =0x2f8708
++    ldr pc, =0x2f8728
+ 
+ @ Only the two pigment UI routines need an adjusted default swatch.
+ @ Skip the full frame on the actor and material paths.
+@@ -493,7 +493,7 @@
+     pop {r1, ip}
+ .LwriteSwatch:
+     strh r0, [r2]
+-    ldr pc, =0x2f1780
++    ldr pc, =0x2f17a0
+ 
+ 
+ .ltorg
+@@ -510,11 +510,11 @@
+     cmp r0, #0
+     beq 1f
+     restore_frame
+-    ldr pc, =0xbe0f44
+-1:
+-    restore_frame
+-    cmp r0, #0
+-    ldr pc, =0xbe0a54
++    ldr pc, =0xbe0f94
++1:
++    restore_frame
++    cmp r0, #0
++    ldr pc, =0xbe0aa4
+ 
+ entry HunterEditRouteHook
+     save_frame
+@@ -526,11 +526,11 @@
+     restore_frame
+     ldr r1, [r4, #4]
+     mov r7, #0
+-    ldr pc, =0xb7790c
++    ldr pc, =0xb7795c
+ 1:
+     restore_frame
+     mvn r7, #1
+-    ldr pc, =0xb78020
++    ldr pc, =0xb78070
+ 
+ entry HunterEditCommitHook
+     str r1, [r0, #0x50]
+@@ -540,7 +540,7 @@
+     mov r1, r6
+     bl HunterEditCommit
+     restore_frame
+-    ldr pc, =0xb77f80
++    ldr pc, =0xb77fd0
+     .ltorg
+ 
+     .text
+@@ -553,7 +553,7 @@
+     restore_frame
+     ldr r0, =0x0109d8c4
+     strh sl, [r4, #0x34]
+-    ldr pc, =0xb78464
++    ldr pc, =0xb784b4
+ 
+ entry HunterColorsHook
+     save_frame
+@@ -562,7 +562,7 @@
+     restore_frame
+     ldr r1, [r7]
+     mov r0, sp
+-    ldr pc, =0xb7b2f4
++    ldr pc, =0xb7b344
+ 
+ entry HunterConfirmHook
+     save_frame
+@@ -575,13 +575,13 @@
+     restore_frame
+     ldr r0, [r4, #4]
+     vmov.f32 s0, s19
+-    ldr pc, =0xb7b5d0
+-1:
+-    restore_frame
+-    ldr pc, =0xb7b72c
++    ldr pc, =0xb7b620
++1:
++    restore_frame
++    ldr pc, =0xb7b77c
+ 2:
+     restore_frame
+-    ldr pc, =0xb7b608
++    ldr pc, =0xb7b658
+     .ltorg
+ 
+     .text
+@@ -599,7 +599,7 @@
+     restore_frame
+     uxth r0, r6
+     strh r0, [r8, #0x3e]
+-    ldr pc, =0xc10d90
++    ldr pc, =0xc10de0
+     .ltorg
+ 
+ entry HallPaletteHook
+@@ -611,7 +611,7 @@
+     restore_frame
+     ldr pc, [pc, #0]
+     nop
+-    .word 0x5976a0
++    .word 0x5976c8
+     .ltorg
+ 
+ .text
+@@ -622,7 +622,7 @@
+     ldr r0, =.LexpandedLobby
+     vldmia r0, {s0-s9}
+     add r0, sp, #8
+-    ldr pc, =0xc10538
++    ldr pc, =0xc10588
+ .ltorg
+ .align 2
+ .LexpandedLobby:

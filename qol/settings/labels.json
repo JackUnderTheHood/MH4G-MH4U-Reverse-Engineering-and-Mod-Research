@@ -1,0 +1,407 @@
+{
+  "modernized_bits": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "valor_added_bits": [
+    23,
+    24
+  ],
+  "labels": {
+    "3": {
+      "jpn": {
+        "ja": "極限強化・生命",
+        "zh": "极限强化生命"
+      },
+      "usa": {
+        "en": "Weapon Honing: Life",
+        "fr": "Perfectionnement : vie",
+        "es": "Perfeccionamiento: salud",
+        "de": "Perfektionierung: Heilkraft",
+        "it": "Perfezionamento: salute"
+      },
+      "eur": {
+        "en": "Weapon Honing: Life",
+        "fr": "Perfectionnement : vie",
+        "es": "Perfeccionamiento: salud",
+        "de": "Perfektionierung: Heilkraft",
+        "it": "Perfezionamento: salute"
+      }
+    },
+    "4": {
+      "jpn": {
+        "ja": "斬れ味全回復と∞砥石",
+        "zh": "磨刀满锋利度和∞磨刀石"
+      },
+      "usa": {
+        "en": "Full sharpness + ∞ Whetstone",
+        "fr": "Tranchant max + Aiguisoir ∞",
+        "es": "Filo máximo + Piedra de afilar ∞",
+        "de": "Volle Schärfe + Wetzstein ∞",
+        "it": "Acutezza massima + Cote ∞"
+      },
+      "eur": {
+        "en": "Full sharpness + ∞ Whetstone",
+        "fr": "Tranchant max + Aiguisoir ∞",
+        "es": "Filo máximo + Piedra de afilar ∞",
+        "de": "Volle Schärfe + Wetzstein ∞",
+        "it": "Acutezza massima + Cote ∞"
+      }
+    },
+    "5": {
+      "jpn": {
+        "ja": "地図常時表示",
+        "zh": "常驻地图"
+      },
+      "usa": {
+        "en": "Always show map",
+        "fr": "Carte toujours visible",
+        "es": "Mapa siempre visible",
+        "de": "Karte immer anzeigen",
+        "it": "Mappa sempre visibile"
+      },
+      "eur": {
+        "en": "Always show map",
+        "fr": "Carte toujours visible",
+        "es": "Mapa siempre visible",
+        "de": "Karte immer anzeigen",
+        "it": "Mappa sempre visibile"
+      }
+    },
+    "6": {
+      "jpn": {
+        "ja": "千里眼と観察眼",
+        "zh": "千里眼加观察眼"
+      },
+      "usa": {
+        "en": "Autotracker + Capture Guru",
+        "fr": "Psychique + Gourou",
+        "es": "Autorrastreador + Gurú de captura",
+        "de": "Auto-Aufspürer + Fang-Guru",
+        "it": "Autotracciamento + Guru cattura"
+      },
+      "eur": {
+        "en": "Autotracker + Capture Guru",
+        "fr": "Psychique + Gourou",
+        "es": "Autorrastreador + Gurú de captura",
+        "de": "Auto-Aufspürer + Fang-Guru",
+        "it": "Autotracciamento + Guru cattura"
+      }
+    },
+    "8": {
+      "jpn": {
+        "ja": "寒さ無効",
+        "zh": "耐寒"
+      },
+      "usa": {
+        "en": "Cold protection",
+        "fr": "Résistance au froid",
+        "es": "Resistir frío",
+        "de": "Kälteschutz",
+        "it": "Resistenza al gelo"
+      },
+      "eur": {
+        "en": "Cold protection",
+        "fr": "Protection contre le froid",
+        "es": "Protección contra el frío",
+        "de": "Schutz vor Kälte",
+        "it": "Protezione dal freddo"
+      }
+    },
+    "9": {
+      "jpn": {
+        "ja": "暑さ無効",
+        "zh": "耐暑"
+      },
+      "usa": {
+        "en": "Heat protection",
+        "fr": "Résistance à la chaleur",
+        "es": "Resistir calor",
+        "de": "Hitzeschutz",
+        "it": "Resistenza al caldo"
+      },
+      "eur": {
+        "en": "Heat protection",
+        "fr": "Protection contre la chaleur",
+        "es": "Protección contra el calor",
+        "de": "Schutz vor Hitze",
+        "it": "Protezione dal caldo"
+      }
+    },
+    "10": {
+      "jpn": {
+        "ja": "連続採取",
+        "zh": "连续采集"
+      },
+      "usa": {
+        "en": "Hold A to gather without tools",
+        "fr": "Collecte en maintenant A",
+        "es": "Recoger manteniendo A",
+        "de": "A halten zum Sammeln",
+        "it": "Tieni premuto A per raccogliere"
+      },
+      "eur": {
+        "en": "Hold A to gather without tools",
+        "fr": "Récolte sans outil (maintenir A)",
+        "es": "Mantén A: recoge sin pico ni red",
+        "de": "A halten: Sammeln ohne Werkzeug",
+        "it": "Raccolta senza attrezzi (tieni A)"
+      }
+    },
+    "11": {
+      "jpn": {
+        "ja": "調合成功率100%",
+        "zh": "调合成功率100%"
+      },
+      "usa": {
+        "en": "Combination success 100%",
+        "fr": "Combinaisons réussies à 100 %",
+        "es": "Combinación al 100 %",
+        "de": "Kombinieren mit 100 % Erfolg",
+        "it": "Combinazioni al 100%"
+      },
+      "eur": {
+        "en": "Combination success 100%",
+        "fr": "Combinaisons réussies à 100 %",
+        "es": "Combinación al 100 %",
+        "de": "Kombinieren mit 100 % Erfolg",
+        "it": "Combinazioni al 100%"
+      }
+    },
+    "12": {
+      "jpn": {
+        "ja": "抗竜石・心撃5分",
+        "zh": "抗龙石心击5分钟"
+      },
+      "usa": {
+        "en": "Wystone: Drive Duration 5 min",
+        "fr": "Wyvpierre Zèle : 5 min",
+        "es": "Wypiedra de impulso: 5 min",
+        "de": "Wystein Antrieb: 5 Min.",
+        "it": "Wypietra slancio: 5 min"
+      },
+      "eur": {
+        "en": "Wystone: Drive Duration 5 min",
+        "fr": "Wyvpierre Zèle : durée de 5 min",
+        "es": "Wypiedra de impulso: dura 5 min",
+        "de": "Wystein Antrieb: Dauer 5 Min.",
+        "it": "Wypietra slancio: durata 5 min"
+      }
+    },
+    "14": {
+      "jpn": {
+        "ja": "回避で研ぎを中断",
+        "zh": "翻滚取消磨刀"
+      },
+      "usa": {
+        "en": "Roll to cancel sharpening",
+        "fr": "Roulade pour arrêter l'aiguisage",
+        "es": "Rodar para dejar de afilar",
+        "de": "Schleifen per Rolle abbrechen",
+        "it": "Rotola per smettere di affilare"
+      },
+      "eur": {
+        "en": "Roll to cancel sharpening",
+        "fr": "Roulade pour arrêter l'aiguisage",
+        "es": "Rodar para dejar de afilar",
+        "de": "Schleifen per Rolle abbrechen",
+        "it": "Rotola per smettere di affilare"
+      }
+    },
+    "15": {
+      "jpn": {
+        "ja": "高難度クエスト常時表示",
+        "zh": "常驻高难度任务"
+      },
+      "usa": {
+        "en": "Advanced quests always listed",
+        "fr": "Quêtes Avancé toujours visibles",
+        "es": "Misiones de reto siempre visibles",
+        "de": "Fortgeschrittene Quests anzeigen",
+        "it": "Missioni avanzate sempre visibili"
+      },
+      "eur": {
+        "en": "Advanced quests always listed",
+        "fr": "Quêtes Avancé toujours visibles",
+        "es": "Misiones de reto siempre visibles",
+        "de": "Fortgeschrittene Quests anzeigen",
+        "it": "Missioni avanzate sempre visibili"
+      }
+    },
+    "16": {
+      "jpn": {
+        "ja": "開始演出スキップ",
+        "zh": "跳过任务开场"
+      },
+      "usa": {
+        "en": "START skips quest intro video",
+        "fr": "Passer les intros avec START",
+        "es": "Saltar escenas con START",
+        "de": "Quest-Intros mit START überspringen",
+        "it": "Salta le intro con START"
+      },
+      "eur": {
+        "en": "START skips quest intro video",
+        "fr": "START : passer l'intro de quête",
+        "es": "START salta la intro de la misión",
+        "de": "START: Quest-Intro überspringen",
+        "it": "START salta l'intro della missione"
+      }
+    },
+    "17": {
+      "jpn": {
+        "ja": "移動中のアイテム使用",
+        "zh": "移动使用道具"
+      },
+      "usa": {
+        "en": "Use items while moving",
+        "fr": "Utiliser des objets en marchant",
+        "es": "Usar objetos en movimiento",
+        "de": "Objekte im Gehen benutzen",
+        "it": "Usa oggetti in movimento"
+      },
+      "eur": {
+        "en": "Use items while moving",
+        "fr": "Utiliser des objets en marchant",
+        "es": "Usar objetos en movimiento",
+        "de": "Objekte im Gehen benutzen",
+        "it": "Usa oggetti in movimento"
+      }
+    },
+    "18": {
+      "jpn": {
+        "ja": "ライズ風斬れ味ゲージ",
+        "zh": "崛起斩味条"
+      },
+      "usa": {
+        "en": "Rise sharpness gauge",
+        "fr": "Jauge de tranchant style Rise",
+        "es": "Indicador de afilado estilo Rise",
+        "de": "Schärfeanzeige wie in Rise",
+        "it": "Barra acutezza stile Rise"
+      },
+      "eur": {
+        "en": "Rise sharpness gauge",
+        "fr": "Jauge de tranchant style Rise",
+        "es": "Indicador de afilado estilo Rise",
+        "de": "Schärfeanzeige wie in Rise",
+        "it": "Barra acutezza stile Rise"
+      }
+    },
+    "19": {
+      "jpn": {
+        "ja": "超出力→高出力",
+        "zh": "超解取消成大解"
+      },
+      "usa": {
+        "en": "SAED to AED (Down + X)",
+        "fr": "Super décharge en décharge",
+        "es": "De superdescarga a descarga",
+        "de": "Superentladung zu Entladung",
+        "it": "Da superscarica a scarica"
+      },
+      "eur": {
+        "en": "SAED to AED (Down + X)",
+        "fr": "Super décharge en décharge",
+        "es": "De superdescarga a descarga",
+        "de": "Superentladung zu Entladung",
+        "it": "Da superscarica a scarica"
+      }
+    },
+    "20": {
+      "jpn": {
+        "ja": "小型モンスターの退避",
+        "zh": "小型怪物撤离"
+      },
+      "usa": {
+        "en": "Small monsters retreat",
+        "fr": "Fuite des petits monstres",
+        "es": "Huida de monstruos pequeños",
+        "de": "Kleine Monster fliehen",
+        "it": "Fuga dei mostri piccoli"
+      },
+      "eur": {
+        "en": "Small monsters retreat",
+        "fr": "Fuite des petits monstres",
+        "es": "Huida de monstruos pequeños",
+        "de": "Kleine Monster fliehen",
+        "it": "Fuga dei mostri piccoli"
+      }
+    },
+    "23": {
+      "jpn": {
+        "ja": "R3でターゲット切替",
+        "zh": "R3切换锁定目标"
+      },
+      "usa": {
+        "en": "R3 Target Cycle",
+        "fr": "Cible avec R3",
+        "es": "Fijar con R3",
+        "de": "Zielwechsel mit R3",
+        "it": "Bersaglio con R3"
+      },
+      "eur": {
+        "en": "R3 Target Cycle",
+        "fr": "Cible avec R3",
+        "es": "Fijar con R3",
+        "de": "Zielwechsel mit R3",
+        "it": "Bersaglio con R3"
+      }
+    },
+    "24": {
+      "jpn": {
+        "zh": "全部送至道具箱",
+        "ja": "全てアイテムBOXへ"
+      },
+      "usa": {
+        "en": "Send All to Item Box",
+        "fr": "Tout au coffre à objets",
+        "es": "Todo al baúl de objetos",
+        "de": "Alles in die Objektbox",
+        "it": "Tutto nella cassa oggetti"
+      },
+      "eur": {
+        "en": "Send All to Item Box",
+        "fr": "Tout au coffre à objets",
+        "es": "Todo al baúl de objetos",
+        "de": "Alles in die Objektbox",
+        "it": "Tutto nella cassa oggetti"
+      }
+    }
+  },
+  "early_valor_test3_bit24": {
+    "jpn": {
+      "ja": "報酬をまとめて送る",
+      "zh": "报酬全部送去道具箱"
+    },
+    "usa": {
+      "en": "Send All to Box",
+      "fr": "Tout envoyer au coffre",
+      "es": "Enviar todo al baúl",
+      "de": "Alles in die Box",
+      "it": "Invia tutto al box"
+    },
+    "eur": {
+      "en": "Send All to Box",
+      "fr": "Tout envoyer au coffre",
+      "es": "Enviar todo al baúl",
+      "de": "Alles in die Box",
+      "it": "Invia tutto al box"
+    }
+  },
+  "scope": "Original Modernized captions for 3 to 20. The 23 and 24 entries follow Meadow v1.2.7 and Feedback test.7."
+}

@@ -1,0 +1,80 @@
+--- meadow-usa/source/valor_state.inc
++++ meadow-eur/source/valor_state.inc
+@@ -1,9 +1,9 @@
+-constexpr u32 valorHitSite = 0x00bebb04, valorHitWord = 0xe5d40066;
+-constexpr u32 valorAttackSite = 0x00b6d0e8, valorAttackWord = 0xe59f018c;
+-constexpr u32 valorInitSite = 0x00cc8fd8, valorInitWord = 0xe5802000;
+-constexpr u32 valorPowerGateSite = 0x00cc2efc, valorPowerGateWord = 0xe1d126fe;
+-constexpr u32 valorPowerTierSite = 0x00cc2fb4, valorPowerTierWord = 0xe1d006fe;
+-constexpr u32 shieldChargeSite = 0x00cc5f7c, shieldChargeWord = 0xe5940e30;
++constexpr u32 valorHitSite = 0x00bebb54, valorHitWord = 0xe5d40066;
++constexpr u32 valorAttackSite = 0x00b6d138, valorAttackWord = 0xe59f018c;
++constexpr u32 valorInitSite = 0x00cc9028, valorInitWord = 0xe5802000;
++constexpr u32 valorPowerGateSite = 0x00cc2f4c, valorPowerGateWord = 0xe1d126fe;
++constexpr u32 valorPowerTierSite = 0x00cc3004, valorPowerTierWord = 0xe1d006fe;
++constexpr u32 shieldChargeSite = 0x00cc5fcc, shieldChargeWord = 0xe5940e30;
+ constexpr u32 stockW14Profiles = 0x0104a2b8;
+ constexpr u32 drawnWeapon = 0x6f9, health = 0x34c;
+ Hook valorHitHook, valorAttackHook, valorInitHook;
+@@ -122,7 +122,7 @@
+ void ClearNativeShield(const Actor& actor) {
+     if (Field<s16>(actor.body + 0x36e) || Field<float>(actor.weapon + 0x60) != 0.0f) {
+         Field<float>(actor.weapon + 0x60) = 0.0f;
+-        Native<0x00cc4598>(actor.player, 0u);
++        Native<0x00cc45e8>(actor.player, 0u);
+     }
+ }
+ 
+@@ -133,7 +133,7 @@
+     if (!Heap(sound) || !Field(actor.player + 0xdf4)) return false;
+     // Blade already identifies the local actor. Use the native unfiltered
+     // selector when the controller's listener slot changes.
+-    Native<0x002fcda0>(sound, 0u, request, actor.player, attachment, 0xffu);
++    Native<0x002fce0c>(sound, 0u, request, actor.player, attachment, 0xffu);
+     return true;
+ }
+ 
+@@ -169,13 +169,13 @@
+         if (h.warningRef && Field(surface + 0x6c) == h.warningRef) return;
+         const auto red = Field(model + 0xd84);
+         if (!Heap(red) || Field(red) != 0x00e6c9b8 || !Heap(Field(red + 0x68)) ||
+-            !Heap(Field(red + 0x64)) || Native<0x00be6f94, u32>(red) != 1) return;
+-        const auto material = Native<0x00be6f88, u32>(red, 0u);
++            !Heap(Field(red + 0x64)) || Native<0x00be6fe4, u32>(red) != 1) return;
++        const auto material = Native<0x00be6fd8, u32>(red, 0u);
+         if (!Heap(material)) return;
+         const auto ref = Field(material + 0x6c);
+         if (!ref) return;
+         if (Field(surface + 0x6c) != ref)
+-            Native<0x00b07358>(model, 1u, 9u);
++            Native<0x00b073a8>(model, 1u, 9u);
+         if (Field(surface + 0x6c) == ref) h.warningRef = ref;
+     }
+ }
+@@ -292,7 +292,7 @@
+         const auto actor = Blade(player);
+         if (actor.player) {
+             ClearNativeShield(actor);
+-            frame->next = 0x00cc61e8;
++            frame->next = 0x00cc6238;
+             return;
+         }
+     }
+@@ -374,7 +374,7 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void ValorAttackPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {
+-    frame->r[0] = Field(0x00b6d27c);
++    frame->r[0] = Field(0x00b6d2cc);
+     frame->next = valorAttackSite + 4;
+     const auto actor = ArtActor(frame->r[5]);
+     const u32 record = frame->r[4];
+@@ -480,7 +480,7 @@
+ 
+ // Capture stun at the same time as the native phial calculation. Leave
+ // HP damage, exhaust, shield timers and delayed detonation ownership alone.
+-constexpr u32 blueImpactSite = 0xc7bb60;
++constexpr u32 blueImpactSite = 0xc7bbb0;
+ Hook blueImpactHook;
+ extern "C" __attribute__((used, noinline))
+ void ValorImpactKOPolicy(SharedAdapter::ReplayFrame* frame, unsigned) {

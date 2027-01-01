@@ -1,0 +1,11 @@
+--- p7-jpn/source/native123/prime_hit.inc
++++ p7-usa/source/native123/prime_hit.inc
+@@ -2,7 +2,7 @@
+ // readers are scratch. No policy entry, queue mutation, generation or hook.
+ if (part==2) {
+     static uint32_t stack[0x100/4]{};
+-    object[0]=0xe4cd68;
++    object[0]=0x00e6d36c;
+     object[0xfc/4]=0x3f020401;
+     src[0x30/4]=1;
+     src[0x4c/4]=2;

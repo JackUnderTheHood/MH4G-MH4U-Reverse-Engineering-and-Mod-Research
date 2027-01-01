@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MH4G / MH4U · Function cross-reference</title>
+<style>
+:root{--ink:#173636;--muted:#506664;--line:#d5dfda;--teal:#006959;--page:#f1f4f0;--mono:Consolas,"SFMono-Regular",ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:1px solid var(--line);background:white;border-radius:7px;padding:.45em .8em}
+button:hover:enabled,select:hover{border-color:var(--teal);color:var(--teal)}
+button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #d18c24;outline-offset:2px}
+a{color:var(--teal);text-underline-offset:.2em}
+.wrap{width:min(1580px,95%);margin:auto}
+header{background:#102f30;color:white;border-bottom:4px solid #b89958}
+header .wrap{display:flex;align-items:center;gap:22px;padding:23px 0}
+header svg{height:68px;flex:none;color:#d6ba7c}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(25px,2.65vw,39px)/1.17 Georgia,serif;letter-spacing:-.65px}
+.kicker{font-weight:650;letter-spacing:.15em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+header .kicker{color:#d6ba7c;margin-bottom:4px}
+header p:last-child{margin-left:auto;text-align:right;color:#c9dfda;font-size:13px}
+header strong{color:white}
+main{padding:20px 0 26px}
+.grades{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grades button{display:flex;align-items:center;gap:10px;text-align:left;padding:13px 16px;font-size:14px;font-weight:500;flex-wrap:wrap}
+.grades b{font-size:21px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-left:auto}
+.grades [aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#e0f2ea;color:#114c40}
+.badge{font:bold 13px/1 var(--mono);display:inline-grid;place-items:center;height:23px;min-width:23px;border-radius:5px}
+.A{color:#00523c;background:#c5eddb}
+.B{color:#254c81;background:#dbe9fb}
+.C{color:#784b04;background:#f8e6bd}
+.U{color:#4f5860;background:#e6eaeb}
+#filters{display:flex;align-items:center;gap:12px;margin:17px 0 11px}
+.search{flex:1;position:relative}
+.search svg{width:19px;position:absolute;left:15px;top:13px;pointer-events:none;color:#59706a}
+#q,select,#reset{height:45px;border:1px solid #bfcfc8;background:white;border-radius:7px;padding:0 14px}
+#q{width:100%;padding-left:44px}
+#q::placeholder{color:#60746e}
+label{user-select:none}
+label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}
+.info{display:flex;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:0 1px 13px}
+.info strong{color:var(--ink)}
+.info select{height:33px;font-size:13px;padding:0 8px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(288px,25%);gap:16px;align-items:start}
+.results,aside,details{border:1px solid var(--line);border-radius:10px;background:white;overflow:hidden}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th{background:#e4ebe6;font-size:12px;color:#34524b;letter-spacing:.04em;white-space:nowrap}
+th,td{padding:11px 12px;border-bottom:1px solid #e4ebe8}
+td{cursor:pointer}
+tbody tr:hover{background:#f3f8f5}
+tr.active{background:#e8f5ee;box-shadow:inset 4px 0 var(--teal)}
+code,.number,.lookup{font:14px var(--mono);font-variant-numeric:tabular-nums}
+.number{white-space:nowrap}
+.lookup{background:transparent;padding:3px 0;border:0;color:#006653;font-weight:bold;white-space:nowrap}
+.role{min-width:158px}
+.unnamed{color:#6a7b76;font:13px var(--mono)}
+.page{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:13px;font-size:14px}
+#pages{margin-right:auto;color:var(--muted)}
+#empty{padding:50px 20px;text-align:center;color:var(--muted)}
+aside{position:sticky;top:12px}
+#detail{padding:19px 20px;overflow-wrap:anywhere}
+h2{font-size:20px;line-height:1.28;letter-spacing:-.45px;margin:6px 0 12px}
+h3{font-size:14px;margin:15px 0 5px}
+.note{color:var(--muted);font-size:13px}
+#detail .badge{margin-right:8px}
+#detail p+p{margin-top:7px}
+.location{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eeea;padding:6px 0;gap:5px}
+.location button{padding:5px 9px;font:14px var(--mono)}
+.location button::after{content:"  ⧉";color:#537b72}
+#detail a{font-size:13px;display:block;margin-top:5px}
+#detail .copy{display:block;width:100%;margin-top:15px;background:var(--ink);border:1px solid var(--ink);color:#fff}
+#detail .copy:hover{background:var(--teal);color:white}
+details{margin-top:14px;padding:13px 17px;font-size:14px}
+summary{font-weight:600}
+details p{max-width:100ch;margin-top:10px}
+footer{padding:15px 0;color:var(--muted);font-size:13px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#102f30;color:white;border-radius:8px;z-index:5}
+#toast:empty{display:none}
+@media(max-width:1260px){
+ .grades button{gap:6px;padding:11px 10px;font-size:13px}.grades b{font-size:19px}
+ th,td{padding:10px 8px}.number,.lookup{font-size:13px}
+ .work{grid-template-columns:minmax(0,1fr) 286px;gap:12px}
+ #detail{padding:15px}
+}
+@media(max-width:1030px){
+ .work{grid-template-columns:1fr}
+ header p:last-child{display:none}
+ .grades button{display:grid;grid-template-columns:auto 1fr}
+ .grades b{grid-column:1/-1;margin:0}
+ .grades button:first-child span{grid-column:1/-1}
+ #filters{flex-wrap:wrap}.search{flex-basis:100%}
+ aside{position:static}
+}
+@media(max-width:750px){
+ table,tbody{display:block}
+ thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;padding:11px 12px;border-bottom:1px solid #e4ebe8}
+ tbody td{border:0;padding:0;align-self:center}
+ tbody td:first-child{grid-column:1/3;grid-row:1}
+ tbody td.role{grid-column:1/-1;grid-row:2;font-size:14px;overflow-wrap:anywhere}
+ tbody td:last-child{grid-column:3;grid-row:1;text-align:right}
+ tbody td.number{grid-row:3;font-size:clamp(11px,3.1vw,13px)}
+ tbody td.number::before{content:attr(data-region);display:block;color:var(--muted);font:600 10px/1.6 "Segoe UI",sans-serif;letter-spacing:.055em}
+}
+@media(max-width:650px){
+ header .wrap{gap:12px;padding:18px 0}
+ header svg{height:43px}
+ .grades{gap:5px}
+ .grades button{display:flex;justify-content:center;flex-direction:column;align-items:center;padding:8px 1px;gap:3px}
+ .grades button:first-child span{line-height:23px}
+ .grades .label{display:none}
+ .grades b{font-size:15px}
+ .wrap{width:94%}
+ .kicker{font-size:10px}
+ .info{font-size:12px;gap:6px;flex-wrap:wrap}
+ #filters{gap:7px;font-size:14px}
+ #filters select,#reset{padding:0 7px;height:39px}
+ label:has(input[type=checkbox]){font-size:13px;gap:3px;flex:1}
+ #q{font-size:14px;padding-right:7px}
+ table{font-size:13px}
+ th,td{padding:10px 8px}
+ .role{min-width:135px}
+ .page{font-size:13px}
+}
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+   <path d="M36 3 64 19 64 53 36 69 8 53 8 19Z M36 11 57 23 57 49 36 61 15 49 15 23Z"/>
+   <path fill="currentColor" stroke="none" d="M36 9 41 31 58 36 41 41 36 63 31 41 14 36 31 31Z"/>
+   <path d="M20 20 30 30 M42 42 52 52 M52 20 42 30 M20 52 30 42"/>
+   <circle cx="36" cy="36" r="5" fill="#102f30"/>
+  </svg>
+  <div><p class="kicker">MH4G / MH4U &nbsp; · &nbsp; Research index</p><h1>Function cross-reference</h1></div>
+  <p><strong>Offline edition</strong><br>MH4G Japan &nbsp; / &nbsp; MH4U USA and Europe</p>
+ </div>
+</header>
+<main class="wrap">
+@@PANEL@@
+<section id="legacy" aria-label="Function grades">
+ <nav class="grades" aria-label="Mapping confidence" id="grades"></nav>
+ <div id="filters">
+  <div class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input type="search" id="q" aria-label="Find a function" autocomplete="off" placeholder="Address, J12 ID, role or evidence">
+  </div>
+  <select id="region" aria-label="Address region">
+   <option value="all">All regions</option><option value="jpn">Japan</option><option value="usa">USA</option><option value="eur">Europe</option>
+  </select>
+  <label><input type="checkbox" id="named">Named only</label>
+  <button id="reset">Reset</button>
+ </div>
+ <div class="info">
+  <div><strong id="total" role="status"></strong> &nbsp; Grades describe the mapping. Roles refer to Japan.</div>
+  <select id="sort" aria-label="Sort entries">
+   <option value="role">Named entries first</option><option value="jpn">Japanese address</option><option value="usa">US address</option><option value="eur">European address</option>
+  </select>
+ </div>
+ <div class="work">
+  <section class="results" aria-label="Matching entries">
+   <div class="scroll">
+    <table>
+     <thead><tr><th>Entry ID</th><th>Japanese role or alias</th><th>JPN</th><th>USA</th><th>EUR</th><th>Grade</th></tr></thead>
+     <tbody id="hits"></tbody>
+    </table>
+   </div>
+   <p id="empty" hidden>No entry matched. Check the region and grade, or search for the function start. An address inside a function may be a hook or a separate operation.</p>
+   <div class="page"><span id="pages"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+  </section>
+  <aside aria-label="Selected entry" tabindex="-1"><div id="detail" aria-live="polite"></div></aside>
+ </div>
+ <details>
+  <summary>How to read these entries</summary>
+  <p>Search by a complete address such as <code>0x00919598</code>, an alias, a Japanese ID, words in a role or a witness such as <code>xref-663039</code>. Select a row to view its evidence. Select an address in the detail panel to copy it.</p>
+  <p>The table starts from the MH4G JPN v1.2 inventory. The project calls both Western builds v1.1. Their program hashes match the MH4UltimateDC USA v1.3.0 and EUR v1.1.0 profiles. A blank Western slot leaves a question open. Some Western entries have no Japanese counterpart in this index.</p>
+  <p>A reviewed entry has a separate study record. B and C are static leads. Check the target build, entry, arguments and operation before using one. Never transfer a hook or an object's field by adding an entry difference.</p>
+  <p>The normalized start is the number of consecutive bytes that agree after masking branch displacements, up to 512 bytes. The viewer runs locally. Opening a reference link visits GitHub. It loads no scripts, fonts or data from the network.</p>
+ </details>
+</section>
+ <footer>JackUnderTheHood &nbsp; / &nbsp; MH4G and MH4U research &nbsp; · &nbsp; Cross-checked with <a id="project" target="_blank" rel="noopener noreferrer">CompaLarios18/MH4UltimateDC</a></footer>
+</main>
+<div id="toast" role="status"></div>
+<script type="application/json" id="data">@@ENTRY_DATA@@</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const node = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const info = JSON.parse(el("data").textContent);
+const labels = {all:"All", A:"Reviewed", B:"Strong inference", C:"Candidate", U:"Open"};
+const regions = {jpn:"Japan", usa:"USA", eur:"Europe"};
+const reasons = {
+  prefix:"Unique start in both comparisons",
+  context:"Unique code around a call",
+  caller:"Call from a matched entry",
+  callee:"Call to a matched entry",
+  sequence:"Several matching call targets in order",
+  jump:"Matching branch between entries",
+  slot:"Matching neighbors in a read-only pointer table",
+  "no-pair":"Incomplete evidence for a three-way match",
+  conflict:"The methods disagree", collision:"Another entry claims the same address",
+  "dc-conflict":"The regional interval disagrees", order:"The entry order changed",
+  "outside-text":"Outside the initialized Japanese code", reversed:"The recorded range is reversed"
+};
+const entries = info.rows.map(values => {
+  const r = Object.fromEntries(info.columns.map((key,i) => [key,values[i]]));
+  r.search = [r.id,r.alias,r.role,r.authority,info.evidence[r.id],r.basis,
+              r.incoming_xref,r.outgoing_xref,r.jump_xref,r.jpn_slot].join(" ").toLowerCase();
+  return r;
+});
+const fmt = n => n.toLocaleString("en-US");
+const size = 12;
+let grade = "all", hits = [], page = 0, active, timer;
+const badge = g => node("span",g,"badge "+g);
+function copyButton(text, value, cls) {
+  const b = node("button",text,cls);
+  b.title = cls ? value : "Copy "+value;
+  b.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      el("toast").textContent = cls ? "Lookup command copied" : "Copied "+text;
+      clearTimeout(timer);
+      timer = setTimeout(() => {el("toast").textContent = "";},2100);
+    } catch {
+      window.prompt("Select and copy this text",value);
+    }
+  };
+  return b;
+}
+function details(r) {
+  const box = el("detail");
+  box.replaceChildren();
+  if (!r) {
+    box.append(node("h2","No entry selected"),node("p","Change the search or clear the filters.","note"));
+    return;
+  }
+  box.append(node("div",r.id+"  /  "+r.alias,"kicker"),node("h2",r.role || "Role unknown"));
+  const tag = node("p");
+  tag.append(badge(r.grade),node("strong",labels[r.grade]));
+  box.append(tag);
+  const note = text => box.append(node("p",text,"note"));
+  if (r.authority) note("Mapping records · "+r.authority.replaceAll(";",", "));
+  if (info.evidence[r.id]) note("Japanese role · "+info.evidence[r.id].replaceAll(";",", "));
+  box.append(node("h3","Entry addresses"));
+  for (const [key,name] of Object.entries(regions)) {
+    const line = node("div",undefined,"location");
+    line.append(node("span",name),r[key]?copyButton(r[key],r[key]):node("span","Open","note"));
+    box.append(line);
+  }
+  box.append(node("h3",r.grade==="U"?"Why it stays open":"Comparison evidence"));
+  note(r.basis.split("+").map(k => reasons[k] || k).join(" · "));
+  if (r.grade !== "U") {
+    note("Normalized start in bytes · USA "+r.prefix_usa+" / EUR "+r.prefix_eur);
+    const refs = [["incoming_xref","Incoming call"],["outgoing_xref","Outgoing call"],["jump_xref","Jump"],["jpn_slot","Pointer slot"]]
+      .filter(([k]) => r[k]).map(([k,name])=>name+" "+r[k]);
+    if (refs.length) note(refs.join(" · "));
+    box.append(node("h3","MH4UltimateDC"));
+    const link = (file,line,label) => {
+      const a = node("a",label+" · line "+line+" ↗");
+      a.href = info.base+info.files[file]+"#L"+line;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      box.append(a);
+    };
+    if (r.dc_line) link(r.dc_table,r.dc_line,(r.dc_table==="main"?"USA entry":"Extra USA entry")+" ("+r.dc_mode+")");
+    else note("No exact start in either US list.");
+    if (r.dc_eur_line) link("eur",r.dc_eur_line,"USA to Europe interval");
+    else note("The interval list leaves a gap here.");
+    if (r.dc_symbol_line) link("symbol",r.dc_symbol_line,"Symbol reference");
+  }
+  const open = node("button","Explore calls and evidence","command");
+  open.onclick = () => openNative(r.id);
+  box.append(open);
+  box.append(copyButton("Copy lookup command","python -B knowledge-base/query.py --cross-reference --id "+r.id+" --details","copy"));
+}
+function choose(r, tr) {
+  active = r;
+  for (const row of el("hits").children) {
+    row.classList.toggle("active",row===tr);
+    row.querySelector("button").setAttribute("aria-pressed",String(row===tr));
+  }
+  details(r);
+  if (matchMedia("(max-width:1030px)").matches) {
+    document.querySelector("aside").focus({preventScroll:true});
+    document.querySelector("aside").scrollIntoView({block:"start"});
+  }
+}
+function render() {
+  const start = page*size;
+  const rows = hits.slice(start,start+size);
+  active = rows[0];
+  el("hits").replaceChildren();
+  for (const r of rows) {
+    const tr = node("tr");
+    const first = node("td");
+    const b = node("button",r.id,"lookup");
+    b.setAttribute("aria-pressed",String(active===r));
+    first.append(b);
+    tr.append(first,node("td",r.role||r.alias,r.role?"role":"role unnamed"));
+    for (const key in regions) {
+      const cell = node("td",r[key]||"—","number");
+      cell.dataset.region = key.toUpperCase();
+      tr.append(cell);
+    }
+    const last = node("td");
+    last.append(badge(r.grade));
+    tr.append(last);
+    tr.classList.toggle("active",active===r);
+    tr.onclick = ()=>choose(r,tr);
+    el("hits").append(tr);
+  }
+  el("total").textContent = fmt(hits.length)+(hits.length===1?" entry":" entries");
+  el("empty").hidden = hits.length!==0;
+  el("pages").textContent = hits.length?fmt(start+1)+"–"+fmt(start+rows.length)+" of "+fmt(hits.length):"0 entries";
+  el("prev").disabled = page===0;
+  el("next").disabled = start+size>=hits.length;
+  details(active);
+}
+function filter() {
+  const region = el("region").value, named = el("named").checked, key = el("sort").value;
+  const search = el("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(word=>{
+    if (/^xref-\d+$/.test(word)) return r => [r.incoming_xref,r.outgoing_xref,r.jump_xref].includes(word.slice(5));
+    const address = /^(?:0x[0-9a-f]{1,8}|[0-9a-f]{6,8})$/.test(word);
+    if (address) {
+      const value = "0x"+word.replace(/^0x/,"").toUpperCase().padStart(8,"0");
+      return r => region==="all"?[r.jpn,r.usa,r.eur].includes(value):r[region]===value;
+    }
+    return r => r.search.includes(word);
+  });
+  const subset = entries.filter(r=>(!named||r.role) && (region==="all"||r[region]) && search.every(match=>match(r)));
+  const totals = {all:subset.length,A:0,B:0,C:0,U:0};
+  for (const r of subset) totals[r.grade]++;
+  for (const b of el("grades").children) {
+    const g = b.dataset.grade;
+    b.querySelector("b").textContent = fmt(totals[g]);
+    b.setAttribute("aria-label",labels[g]+" "+fmt(totals[g]));
+    b.setAttribute("aria-pressed",String(g===grade));
+  }
+  hits = grade==="all"?subset:subset.filter(r=>r.grade===grade);
+  const cmp = (a,b) => a<b?-1:a>b?1:0;
+  hits.sort((a,b) => key==="role"?
+    Number(!a.role)-Number(!b.role)||cmp(a.grade,b.grade)||cmp(a.id,b.id):
+    cmp(a[key]||"~",b[key]||"~")||cmp(a.id,b.id));
+  page=0;
+  render();
+}
+for (const [g,label] of Object.entries(labels)) {
+  const b = node("button");
+  b.dataset.grade = g;
+  b.title = label;
+  if (g!=="all") b.append(badge(g));
+  b.append(node("span",label,g==="all"?"":"label"),node("b"));
+  b.onclick = ()=>{grade=g;filter();};
+  el("grades").append(b);
+}
+el("project").href = info.base.replace("/blob/","/tree/").slice(0,-1);
+el("prev").onclick = ()=>{page--;render();};
+el("next").onclick = ()=>{page++;render();};
+el("q").oninput = filter;
+for (const id of ["region","sort","named"]) el(id).onchange = filter;
+el("reset").onclick = ()=>{
+  el("q").value="";
+  el("region").value="all";
+  el("sort").value="role";
+  el("named").checked=false;
+  grade="all";
+  filter();
+  el("q").focus();
+};
+filter();
+</script>
+@@EXPLORER@@
+</body>
+</html>

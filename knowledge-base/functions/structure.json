@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "branch_if": 17549,
+    "entry_targets": 197458,
+    "exchange": 1965,
+    "interior_targets": 160,
+    "jump": 267318,
+    "link": 188806,
+    "link_if": 6856,
+    "link_rows": 197627,
+    "no_source": 9,
+    "outside_targets": 1,
+    "raw_calls": 215176,
+    "reference": 243743,
+    "resolved_pairs": 99817,
+    "source_pairs": 106210,
+    "xrefs": 726237
+  },
+  "functions": 26246,
+  "region": "JPN",
+  "sources": {
+    "database": {
+      "bytes": 828284928,
+      "sha256": "8fffefbef078e94e7a8d916c193602ab5e762ccb1321c9f6c53cc826ec15126a"
+    },
+    "historical": {
+      "bytes": 12496896,
+      "sha256": "6b93065da7f10fc73ce6a2c240b0b9c352a97f12ee90a3a3bd75b125c248db1e"
+    },
+    "listing": {
+      "bytes": 362548233,
+      "sha256": "bcc563bc15632a88991ac1b8d6864835a3b942c7ce9b3100f8874ed99c6d3ee8"
+    },
+    "tsv": {
+      "bytes": 3119864,
+      "sha256": "5f078bbd7e0b5d1f0c34d6dd170a37316b88d6abcc72d59962cbe73a753be8c9"
+    }
+  },
+  "tag_rows": 42190,
+  "title": "MH4G",
+  "version": "1.2"
+}

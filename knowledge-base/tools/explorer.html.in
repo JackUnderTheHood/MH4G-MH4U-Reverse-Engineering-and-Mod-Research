@@ -1,0 +1,34 @@
+<nav class="modes" aria-label="Research tables" id="modes">
+ <button data-table="entries" aria-pressed="true">Functions</button>
+ <button data-table="graph" aria-pressed="false">Call paths</button>
+ <button data-table="cases" aria-pressed="false">Cases</button>
+ <button data-table="fields" aria-pressed="false">Fields</button>
+ <button data-table="locations" aria-pressed="false">Hooks</button>
+ <button data-table="resources" aria-pressed="false">Resources</button>
+ <button data-table="types" aria-pressed="false">Native types</button>
+ <button data-table="slots" aria-pressed="false">Startup slots</button>
+ <button data-table="extensions" aria-pressed="false">Extensions</button>
+ <button data-table="starts" aria-pressed="false">Regional starts</button>
+ <button data-table="issues" aria-pressed="false">Corrections</button>
+ <button data-table="records" aria-pressed="false">Evidence</button>
+</nav>
+<section hidden id="explore" aria-label="Development research">
+ <div class="ask">
+  <input type="search" id="lookup" autocomplete="off" aria-label="Search current table">
+  <select id="domain" aria-label="Build">
+   <option value="">All builds</option><option value="jpn">JPN v1.2</option>
+   <option value="usa">USA v1.1</option><option value="eur">EUR v1.1</option>
+  </select>
+  <select id="facet" aria-label="Filter results"></select>
+  <button id="clear-search">Clear</button>
+  <button id="back" disabled>Back</button>
+ </div>
+ <div class="info"><strong id="result-count" role="status"></strong><span id="tip"></span></div>
+ <div class="explorer-grid">
+  <div class="results">
+   <div id="matches" aria-label="Search results"></div>
+   <div class="page"><span id="range"></span><button id="previous">Previous</button><button id="more">Next</button></div>
+  </div>
+  <article id="card" tabindex="-1" aria-label="Selected research result"></article>
+ </div>
+</section>

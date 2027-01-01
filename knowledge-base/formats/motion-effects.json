@@ -1,0 +1,77 @@
+{
+  "eur": {
+    "requests": {
+      "1002": 110,
+      "1003": 110,
+      "1004": 110,
+      "1006": 109,
+      "1011": 2
+    },
+    "totals": {
+      "archive_ids_outside_pair_set": 7,
+      "empty": 1,
+      "lookup_calls": 8495,
+      "map_words": 732321,
+      "members": 405,
+      "named_members": 45,
+      "named_unique": 5,
+      "pair_ids_outside_archive_set": 7,
+      "poison_archives": 110,
+      "poison_joint_keys": 10,
+      "poison_nonzero_offset": 110,
+      "poison_unique_bodies": 68,
+      "rows": 8090,
+      "unique_poison_file_rows": 3220
+    }
+  },
+  "jpn": {
+    "requests": {
+      "1002": 110,
+      "1003": 110,
+      "1004": 110,
+      "1006": 109,
+      "1011": 2
+    },
+    "totals": {
+      "archive_ids_outside_pair_set": 7,
+      "empty": 1,
+      "lookup_calls": 7927,
+      "map_words": 713177,
+      "members": 365,
+      "named_members": 9,
+      "named_unique": 5,
+      "pair_ids_outside_archive_set": 7,
+      "poison_archives": 110,
+      "poison_joint_keys": 10,
+      "poison_nonzero_offset": 110,
+      "poison_unique_bodies": 68,
+      "rows": 7562,
+      "unique_poison_file_rows": 3220
+    }
+  },
+  "usa": {
+    "requests": {
+      "1002": 110,
+      "1003": 110,
+      "1004": 110,
+      "1006": 109,
+      "1011": 2
+    },
+    "totals": {
+      "archive_ids_outside_pair_set": 7,
+      "empty": 1,
+      "lookup_calls": 8495,
+      "map_words": 732321,
+      "members": 405,
+      "named_members": 45,
+      "named_unique": 5,
+      "pair_ids_outside_archive_set": 7,
+      "poison_archives": 110,
+      "poison_joint_keys": 10,
+      "poison_nonzero_offset": 110,
+      "poison_unique_bodies": 68,
+      "rows": 8090,
+      "unique_poison_file_rows": 3220
+    }
+  }
+}

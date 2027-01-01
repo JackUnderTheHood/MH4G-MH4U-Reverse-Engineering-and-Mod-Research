@@ -1,0 +1,888 @@
+--- a/source/box.hpp
++++ b/source/box.hpp
+@@ -42,6 +42,544 @@
+ }
+ 
+ #include "wardrobe.hpp"
++
++// Only called on the native equipment/menu thread. Never access the equipment
++// scratch buffer during an active appearance commit.
++extern "C" int CabinetFile(unsigned,unsigned,void*,unsigned,bool);
++extern "C" unsigned cabinetReady;
++namespace Cabinet {
++using Half=std::uint16_t;
++constexpr unsigned base=0x5c;
++constexpr unsigned list=base+0x12602;
++constexpr unsigned inventory=base+0x173e;
++constexpr Word lookTag=0x31534c56, questTag=0x31514756;
++struct Header {
++    Word tag,revision,slot;
++    Byte name[24];
++    Word hash;
++};
++struct Look {
++    Half donor[6];
++    Byte kind,used;
++};
++struct Book {
++    Header h;
++    Look looks[40], equipment[40];
++    Word initialized;
++    struct Additions {
++        Half weapon[14],mask,pad;
++        Word tone[5];
++        char16_t name[14];
++    } extra[40];
++    Word presetTone[40][5];
++};
++static_assert(__builtin_offsetof(Book,extra)==1164 && sizeof(Book)==5164,"Outfit file bounds");
++static constexpr Word styleTag=0x32534c56;
++static Byte* editingOwner;
++static Book cache{};
++static unsigned bank;
++static bool active=false;
++static Byte* owner() {
++    Byte* c=*reinterpret_cast<Byte**>(characterOwner);
++    auto* game=*reinterpret_cast<Byte**>(0xfb6b7c);
++    if(c && editingOwner==c && Wardrobe::Enabled() && At<Half>(c,base) && At<Word>(c,0x50)<3)
++        return c;
++    if (!Wardrobe::Enabled() || !c || !game || !At<Half>(c,base) ||
++        game[0xa4]>=3 || game[0xa4]!=At<Word>(c,0x50)) return nullptr;
++    return c;
++}
++static Byte* preset(Byte* c,unsigned i) {return c+list+i*0x56;}
++static Half slot(Byte* p,unsigned part) {
++    return At<Half>(p,part==5 ? 0 : 2*partTypes[part]);
++}
++static Word hashData(const Header* h,unsigned bytes) {
++    Word v=2166136261u;
++    const Byte* data=reinterpret_cast<const Byte*>(h);
++    for(unsigned i=0;i<bytes;++i)
++        if(i<36 || i>=40) v=(v^data[i])*16777619u;
++    return v;
++}
++static bool nameMatches(Header* h,Byte* c) {
++    return h->slot==At<Word>(c,0x50) && Wardrobe::Equal(h->name,c+base,24);
++}
++static bool readPage(Header* h,Byte* c,unsigned bytes,bool quests,unsigned& which,Byte* previous=nullptr) {
++    const bool extended=!quests && bytes==sizeof(Book);
++    const unsigned code=quests?2:extended?4:0;
++    const auto tag=quests?questTag:extended?styleTag:lookTag;
++    const auto id=At<Word>(c,0x50);
++    bool found=false,missing=true;
++    Word recent=0;
++    which=1;
++    for(unsigned k=0;k<2;++k) {
++        int status=CabinetFile(id,code+k,h,bytes,false);
++        if (status!=0) missing=false;
++        if (status!=1 || h->tag!=tag || h->slot!=id || !h->revision || hashData(h,bytes)!=h->hash) continue;
++        if (!nameMatches(h,c) && (!previous || !Wardrobe::Equal(h->name,previous,24)))continue;
++        if (!found || int(h->revision-recent)>0) { recent=h->revision;which=k;found=true; }
++    }
++    if (!found) {
++        if (!missing) return false;
++        __builtin_memset(reinterpret_cast<Byte*>(h),0,bytes);
++        h->tag=tag;h->slot=id;__builtin_memcpy(h->name,c+base,24);
++        return true;
++    }
++    if(CabinetFile(id,code+which,h,bytes,false)!=1 || h->tag!=tag ||
++       h->revision!=recent || hashData(h,bytes)!=h->hash) return false;
++    if (!nameMatches(h,c)) {
++        if(!previous || h->slot!=id || !Wardrobe::Equal(h->name,previous,24))return false;
++        __builtin_memcpy(h->name,c+base,24);
++    }
++    return true;
++}
++static bool writePage(Header* h,Byte* c,unsigned bytes,bool quests,unsigned& which) {
++    if (!nameMatches(h,c) || owner()!=c) return false;
++    const auto id=h->slot;
++    const auto next=(which^1u)+(quests?2:4);
++    if (!++h->revision) ++h->revision;
++    const Word checksum=h->hash=hashData(h,bytes);
++    if (CabinetFile(id,next,h,bytes,true)!=1)return false;
++    h->hash=~checksum;
++    if (CabinetFile(id,next,h,bytes,false)!=1 ||
++        checksum!=h->hash || hashData(h,bytes)!=checksum || !nameMatches(h,c)) return false;
++    which^=1;
++    return true;
++}
++static bool persist(Byte* c) {
++    active=false;
++    if (!writePage(&cache.h,c,sizeof(cache),false,bank)) return false;
++    return active=true;
++}
++static void remember(Book::Additions& a,const Look& l) {
++    if(l.used!=1 || l.kind<7 || l.kind>20)return;
++    unsigned index=l.kind-7;
++    a.mask|=1u<<index;
++    a.weapon[index]=l.donor[5];
++}
++static bool readStyles(Byte* c,Byte* previous=nullptr) {
++    if(!readPage(&cache.h,c,sizeof(cache),false,bank,previous))return false;
++    if(cache.h.revision)return true;
++    // An absent v2 file is the only invitation to read the old pair.
++    if(!readPage(&cache.h,c,1164,false,bank,previous))return false;
++    cache.h.tag=styleTag;bank=1;
++    for(unsigned i=0;i<40;++i)remember(cache.extra[i],cache.looks[i]);
++    return true;
++}
++static bool adaptSex(unsigned sex) {
++    bool changed=false;
++    for(unsigned i=0;i<80;++i){
++        auto& l=i<40?cache.looks[i]:cache.equipment[i-40];
++        if(l.used!=1)continue;
++        for(unsigned p=0;p<5;++p) {
++            unsigned to=Wardrobe::Mapped(p,l.donor[p],sex);
++            if(l.donor[p]!=to){l.donor[p]=to;changed=true;}
++        }
++    }
++    return changed;
++}
++static unsigned currentKind(Byte* c,unsigned n) {
++    const unsigned i=EquippedSlot(c,weaponPart);
++    if(i>=n || i>=Wardrobe::maxItems)return 0;
++    auto* r=c+inventory+i*28;
++    return *r>=7 && *r<=20 && At<Half>(r,2)?*r:0;
++}
++static bool project(Look& look,const Book::Additions& a,unsigned kind) {
++    if(kind<7 || kind>20)return false;
++    look.kind=kind;
++    const bool known=a.mask & (1u<<(kind-7));
++    look.donor[5]=known?a.weapon[kind-7]:0;
++    return known;
++}
++static Word colorAt(const Wardrobe::Profile& p,unsigned i) {
++    if(i>=Wardrobe::maxItems || !p.data.items[i].donor)return 0;
++    const auto t=p.data.tones[i];
++    return (t>>16)>=1 && (t>>16)<=4?t:0;
++}
++static void capture(Byte* c,Wardrobe::Profile* p,Byte* slots,Look& l,unsigned limit,Word* tones) {
++    if(tones)__builtin_memset(tones,0,5*sizeof(Word));
++    l={};
++    if (At<Half>(slots,0)>=limit) return;
++    for(unsigned part=0;part<6;++part) {
++        unsigned i=slot(slots,part);
++        if(i>=limit) continue;
++        auto* item=c+inventory+28*i;
++        if(part==5) {
++            if(item[0]<7 || item[0]>20) return;
++            l.kind=item[0];
++        } else if (item[0]!=partTypes[part]) continue;
++        l.donor[part]=Wardrobe::Lookup(*p,i,item,c[base+0x18]&1);
++        if(part<5 && tones && l.donor[part])tones[part]=colorAt(*p,i);
++    }
++    l.used=1;
++}
++static Wardrobe::Profile* prepare(Byte* c,unsigned& limit,bool* seeded=nullptr) {
++    if(!c || !cabinetReady) return nullptr;
++    limit=Capacity(c);
++    auto* p=Wardrobe::Current(c);
++    if(!p || !limit || limit>Wardrobe::maxItems || !Wardrobe::Reconcile(p,c,limit)) return nullptr;
++    if(!active || !nameMatches(&cache.h,c)) {
++        active=false;
++        if(!readStyles(c))return nullptr;
++        if(cache.initialized && adaptSex(c[base+0x18]&1) && !persist(c))return nullptr;
++        active=true;
++    }
++    if(!cache.initialized) {
++        if(seeded)*seeded=true;
++        for(unsigned i=0;i<40;++i)capture(c,p,preset(c,i),cache.equipment[i],limit,cache.presetTone[i]);
++        cache.initialized=1;
++        if (!persist(c))return nullptr;
++    }
++    return p;
++}
++extern "C" __attribute__((noinline)) void OutfitEvent(unsigned action,unsigned i,unsigned other) {
++    if (action>2 || i>=40 || (action==2 && other>=40))return;
++    auto* c=owner();unsigned limit=0;
++    if (!c || !cabinetReady) return;
++    bool seeded=false;
++    auto* p=prepare(c,limit,&seeded);
++    if (!p) return;
++    if(action==0)capture(c,p,preset(c,i),cache.equipment[i],limit,cache.presetTone[i]);
++    else if(action==1){cache.equipment[i]={};__builtin_memset(cache.presetTone[i],0,20);}
++    else {
++        if(seeded)return;
++        auto temp=cache.equipment[i];
++        cache.equipment[i]=cache.equipment[other];
++        cache.equipment[other]=temp;
++        for(unsigned k=0;k<5;++k){
++            auto tmp=cache.presetTone[other][k];
++            cache.presetTone[other][k]=cache.presetTone[i][k];
++            cache.presetTone[i][k]=tmp;
++        }
++    }
++    persist(c);
++}
++static bool apply(Byte* c,Wardrobe::Profile* p,const Look& l,unsigned limit,const Word* tones,bool weapon=true,Byte* check=nullptr) {
++    if(l.used!=1 || l.kind<7 || l.kind>20 || !p)return false;
++    const unsigned sex=c[base+0x18]&1;
++    auto& scratch=Wardrobe::scratch;
++    scratch=p->data;
++    bool changed=false;
++    for(unsigned part=0;part<6;++part) {
++        const auto i=EquippedSlot(c,part);
++        if(check && i!=slot(check,part))return false;
++        if(i==0xffff)continue;
++        if(i>=limit)return false;
++        Byte* record=c+inventory+i*28;
++        const unsigned kind=record[0];
++        if(part==5 && (!weapon || kind!=l.kind)) {
++            if(check)return false;
++            continue;
++        }
++        if(part<5 && kind!=partTypes[part])return false;
++        if(!At<Half>(record,2))return false;
++        unsigned d=l.donor[part];
++        if(d && !Wardrobe::Allowed(kind,d,sex)) {
++            if(part==5 || d>=armorCounts[part])return false;
++            d=Wardrobe::Counterpart(part,d,sex);
++            if(!d)continue;
++            if(!Wardrobe::Allowed(kind,d,sex))return false;
++        }
++        auto& item=scratch.items[i];
++        const Word tone=(part<5 && d && tones)?tones[part]:0;
++        if((tone && !(tone>>16)) || (tone>>16)>4)return false;
++        if(scratch.tones[i]==tone && item.donor==d && (!d || Wardrobe::SameRecord(item,record)))continue;
++        for(unsigned k=0;k<28;++k)item.original[k]=d?record[k]:0;
++        item.donor=d;
++        scratch.tones[i]=tone;
++        changed=true;
++    }
++    if(!changed)return true;
++    scratch.sex=sex;
++    Wardrobe::MarkIdentity(scratch,c+base,limit);
++    return Wardrobe::PublishBank(p);
++}
++extern "C" __attribute__((noinline)) bool OutfitRecall(Byte* c, Byte* slots) {
++    if(!c || !slots || !cabinetReady || c!=owner())return false;
++    Word off=Word(slots)-Word(c+list);
++    if(off>=40*0x56 || off%0x56)return false;
++    unsigned limit=0;
++    auto* p=prepare(c,limit);
++    return p && apply(c,p,cache.equipment[off/0x56],limit,cache.presetTone[off/0x56],true,slots);
++}
++extern "C" __attribute__((noinline)) bool OutfitAction(unsigned action,unsigned i,Byte* avatar) {
++    if (action>2 || i>=40 || preview.donor)return false;
++    auto* c=owner();unsigned limit=0;
++    auto* p=prepare(c,limit);
++    if(!p)return false;
++    auto& l=cache.looks[i];
++    auto& extra=cache.extra[i];
++    if(action==2){l={};extra={};return persist(c);}
++    if(action==1){
++        Look next{};
++        capture(c,p,c+base+0x104,next,limit,extra.tone);
++        if(!next.used)return false;
++        l=next;remember(extra,l);
++        return persist(c);
++    }
++    if(!avatar || avatar!=Wardrobe::boundAvatar || !Wardrobe::boundParams ||
++       At<Byte*>(avatar,avatarParameters)!=Wardrobe::boundParams)return false;
++    Look resolved=l;
++    const bool known=project(resolved,extra,currentKind(c,limit));
++    if(!apply(c,p,resolved,limit,extra.tone,known))return false;
++    Wardrobe::Restore(avatar);
++    return true;
++}
++}
++
++/* @Q22:guild.inc@ */// A draft is never published through Wardrobe. The editor owns a copy of
++// one appearance-only slot and has no authority over native equipment sets.
++void QueueAvatarPart(Byte*,Byte*);
++extern "C" unsigned fittingReady,paintReady;
++namespace Fitting {
++struct Draft {
++    Cabinet::Look look;
++    Cabinet::Book::Additions extra;
++    bool registered;
++    Byte* character;
++    Byte* menu;
++    Word revision;
++    Byte sex,index,row,browseKind;
++    bool selecting,returning,fromWear,changed;
++};
++static Draft edit{};
++static bool valid() {
++    auto* c=edit.character;
++    return c && c==Cabinet::owner() && Cabinet::active && cabinetReady &&
++           Cabinet::nameMatches(&Cabinet::cache.h,c) && edit.index<40 &&
++           edit.revision==Cabinet::cache.h.revision && (c[Cabinet::base+0x18]&1)==edit.sex;
++}
++// The saved class only describes the saved donor. Resolve the live base
++// independently and never interpret the old donor under another class.
++static unsigned wornKind() {
++    auto* c=edit.character;
++    const auto slot=EquippedSlot(c,weaponPart);
++    if(slot>=Capacity(c) || slot>=Wardrobe::maxItems)return 0;
++    auto* item=c+Cabinet::inventory+28*slot;
++    unsigned kind=*item,id=At<std::uint16_t>(item,2);
++    if(kind<7 || kind>20 || !id || id>=weaponCounts[kind-7])return 0;
++    return kind;
++}
++static const char16_t* name(unsigned part, unsigned id,unsigned k) {
++    if(!id || part>=6)return nullptr;
++    if(part==5 && (k<7 || k>20))return nullptr;
++    if(part<5 && id>=armorCounts[part])return nullptr;
++    if(language<1 || language>5)return nullptr;
++    if(part==5) {
++        for(unsigned i=Western::firstWeapon[k-7];i<Western::firstWeapon[k-6];++i)
++            if(Western::weapons[i].id==id)return Western::weapons[i].label.text[language-1];
++    } else for(const auto& a:Western::sets)if(a.ids[part]==id)return Western::pieceNames[part][id].text[language-1];
++    return nullptr;
++}
++static bool begin(Byte* m,unsigned index,bool create) {
++    edit={};
++    if(!m || index>=40 || preview.donor)return false;
++    auto* c=Cabinet::owner();
++    unsigned n=0;
++    auto* p=Cabinet::prepare(c,n);
++    if(!p)return false;
++    if(!Western::LoadEquipmentNames(language))return false;
++    edit.character=c;edit.menu=m;edit.revision=Cabinet::cache.h.revision;
++    edit.index=index;edit.sex=c[Cabinet::base+0x18]&1;
++    const unsigned kind=wornKind();
++    if(!kind)return false;
++    edit.look=Cabinet::cache.looks[index];
++    edit.extra=Cabinet::cache.extra[index];
++    if(!edit.look.used && create){
++        auto initial=edit.extra;
++        edit.extra={};
++        __builtin_memcpy(edit.extra.name,initial.name,sizeof(edit.extra.name));
++        Cabinet::capture(c,p,c+Cabinet::base+0x104,edit.look,n,edit.extra.tone);
++        Cabinet::remember(edit.extra,edit.look);
++    }
++    if(edit.look.used!=1)return false;
++    edit.registered=Cabinet::project(edit.look,edit.extra,kind);
++    if(!edit.registered && create) {
++        // The first registration for this class starts with the actual look.
++        const unsigned slot=EquippedSlot(c,weaponPart);
++        edit.look.donor[5]=Wardrobe::Lookup(*p,slot,c+Cabinet::inventory+28*slot,edit.sex);
++        // Armor-only edits must not start resetting this weapon type.
++        if(edit.look.donor[5]){Cabinet::remember(edit.extra,edit.look);edit.registered=true;}
++    }
++    if(edit.look.donor[5] && !Wardrobe::Allowed(kind,edit.look.donor[5],edit.sex))return false;
++    return true;
++}
++extern "C" __attribute__((noinline)) bool LookPick(unsigned part,unsigned id) {
++    if(part>=6 || id>65535 || !valid())return false;
++    auto& v=edit.look;
++    const unsigned type=part==weaponPart?wornKind():partTypes[part];
++    if(!type || (part==weaponPart && edit.selecting && type!=edit.browseKind))return false;
++    if(id && !Wardrobe::Allowed(type,id,edit.sex))return false;
++    auto* label=name(part,id,type);
++    if(id && !label)return false;
++    edit.changed=true;
++    if(part==weaponPart)v.kind=type;
++    if(part<5 && v.donor[part]!=id)edit.extra.tone[part]=0;
++    v.donor[part]=id;
++    if(part==weaponPart){Cabinet::remember(edit.extra,v);edit.registered=true;}
++    edit.row=part==5?0:part+1;
++    return true;
++}
++extern "C" __attribute__((noinline)) bool LookSave(unsigned index) {
++    if(!valid() || edit.selecting || edit.index!=index || preview.donor)return false;
++    const auto old=Cabinet::cache.looks[index];
++    const auto before=Cabinet::cache.extra[index];
++    Cabinet::cache.looks[index]=edit.look;
++    Cabinet::cache.extra[index]=edit.extra;
++    if(Cabinet::persist(edit.character))return true;
++    Cabinet::cache.looks[index]=old;
++    Cabinet::cache.extra[index]=before;
++    return false;
++}
++static bool launchCatalog(Byte*,Byte*,bool);
++static bool launchPart(Byte* lobby,Byte* m);
++}
++
++// Only the local fitting model can borrow these bindings. They never
++// participate in inventory, sound, slot markers, equipment or saved looks.
++namespace Fitting {
++struct Projection {
++    Byte *menu,*avatar,*params,*character,*lobby;
++    Appearance piece[6];
++    Word tones[5];
++    unsigned mask;
++};
++static Projection trial;
++static bool current(){
++    auto& t=trial;
++    return t.menu && t.character==Cabinet::owner() &&
++           ((t.menu[activePage]==0x12 && t.menu[0x140b]==0xb9) || (edit.selecting && t.menu[activePage]==equipmentPage)) &&
++           t.avatar && At<Byte*>(t.menu,0x10)==t.avatar &&
++           At<Byte*>(t.avatar,avatarParameters)==t.params;
++}
++static const Appearance& visible(unsigned p){
++    return (trial.mask&(1u<<p)) && current()?trial.piece[p]:applied[p];
++}
++static void refresh(Byte* lobby,Byte* a,unsigned mask){
++    auto* c=Cabinet::owner();
++    if(!lobby || !a || !c || !mask)return;
++    auto n=Capacity(c);
++    for(unsigned k=0;k<6;++k)if(mask&(1u<<k)){
++        const unsigned slot=EquippedSlot(c,k);
++        if(slot>=n || slot>=Wardrobe::maxItems)continue;
++        Byte* rec=c+Cabinet::inventory+28*slot;
++        if(!(k==5?*rec>=7 && *rec<=20:*rec==partTypes[k]) || !Wardrobe::Half(rec,2))continue;
++        QueueAvatarPart(a,rec);
++    }
++    reinterpret_cast<void(*)(Byte*)>(requestLobbyRefresh)(lobby);
++}
++static void clearTrial(Byte* lobby,Byte* m,bool redraw=true){
++    auto* a=trial.avatar;
++    unsigned mask=trial.mask;
++    bool known=mask && m==trial.menu && a && At<Byte*>(m,0x10)==a &&
++        trial.character==Cabinet::owner() && trial.params==At<Byte*>(a,avatarParameters);
++    trial={};
++    if(redraw && known)refresh(lobby,a,mask);
++}
++static void showTrial(Byte* lobby,Byte* m,const Cabinet::Look& look,
++                      const Cabinet::Book::Additions& e,bool useWeapon) {
++    auto* a=At<Byte*>(m,0x10);
++    auto* c=Cabinet::owner();
++    if(!a || !c || !look.used || a!=Wardrobe::boundAvatar ||
++       !Wardrobe::boundParams || Wardrobe::boundParams!=At<Byte*>(a,avatarParameters)){
++        clearTrial(lobby,m);return;
++    }
++    Projection t{};
++    t.menu=m;t.lobby=lobby;t.avatar=a;t.params=Wardrobe::boundParams;t.character=c;
++    const unsigned sex=c[Cabinet::base+0x18]&1, n=Capacity(c);
++    for(unsigned k=0;k<6;++k){
++        if(k==5 && !useWeapon)continue;
++        auto i=EquippedSlot(c,k);
++        if(i>=n || i>=Wardrobe::maxItems)continue;
++        auto* r=c+Cabinet::inventory+28*i;
++        if(*r!=(k==5?look.kind:partTypes[k]) || !Wardrobe::Half(r,2))continue;
++        auto id=look.donor[k];
++        if(id && !Wardrobe::Allowed(*r,id,sex))continue;
++        t.mask|=1u<<k;
++        t.piece[k]={{c,i,std::uint16_t(Wardrobe::Half(r,2)),*r,k},a,id,t.params};
++        if(k<5 && id)t.tones[k]=e.tone[k];
++    }
++    unsigned dirty=t.mask|trial.mask;
++    if(trial.avatar==a && trial.params==t.params && trial.character==c)
++        for(unsigned k=0;k<6;++k)if((trial.mask&t.mask)&(1u<<k)){
++            auto& before=trial.piece[k];auto& after=t.piece[k];
++            if(before.base.slot==after.base.slot && before.base.id==after.base.id &&
++               before.donor==after.donor && (k==5 || trial.tones[k]==t.tones[k]))dirty&=~(1u<<k);
++        }
++    trial=t;
++    if(dirty)refresh(lobby,a,dirty);
++}
++}
++namespace Wardrobe {
++static bool IsTrial(const Appearance& b){
++    return b.base.part<6 && &b==&Fitting::trial.piece[b.base.part] &&
++           (Fitting::trial.mask&(1u<<b.base.part)) && Fitting::current();
++}
++}
++
++// The swatch keeps the low sixteen bits of the game's RGB565. The upper
++// half is private. Modes 1..3 are native, 4 forces the donor default.
++namespace Fitting {
++static Word standard(const Byte* def){
++    auto* rgb=reinterpret_cast<const Byte*>(0xf57750+3*def[0x13]);
++    return ((rgb[0]>>3)<<11)|((rgb[1]>>2)<<5)|(rgb[2]>>3);
++}
++static void tint(Byte* dst,Word color){
++    unsigned mode=color>>16;
++    if(!mode || mode>4)return;
++    constexpr Byte flags[]={0,0x40,0x20,0x80,0};
++    dst[19]=(dst[19]&31)|flags[mode];
++    At<std::uint16_t>(dst,4)=mode==4?
++        standard(reinterpret_cast<const Byte*>(armorTables[Column(dst[0])]+40*Wardrobe::Half(dst,2))):color;
++}
++struct Ink {
++    Byte *menu,*lobby,*character,*avatar,*params;
++    unsigned mask,dirty,revision;
++    unsigned slot[5],donor[5],tone[5];
++};
++static Ink colors;
++static Word shade(const Appearance& b){
++    if(&b==&preview || !b.donor || b.base.part>4)return 0;
++    const auto k=b.base.part;
++    if(Wardrobe::IsTrial(b))return trial.tones[k];
++    const auto& d=colors;
++    if((d.mask&(1u<<k)) && d.character==b.base.character && b.params==d.params &&
++       d.slot[k]==b.base.slot && d.donor[k]==b.donor && d.avatar==b.avatar)
++        return d.tone[k];
++    auto n=At<Word>(b.base.character,0x50);
++    if(n>=3 || !Wardrobe::resident.loaded || Wardrobe::resident.data.slot!=n)return 0;
++    return Cabinet::colorAt(Wardrobe::resident,b.base.slot);
++}
++static void fieldShade(Byte* r,unsigned part){
++    auto* c=*reinterpret_cast<Byte**>(characterOwner);
++    if(!c || part>=5)return;
++    auto n=At<Word>(c,0x50);
++    if(n>=3 || !Wardrobe::resident.loaded || Wardrobe::resident.data.slot!=n)return;
++    tint(r,Cabinet::colorAt(Wardrobe::resident,EquippedSlot(c,part)));
++}
++// Non-owned palettes still use the actual item's color, even when a
++// projection is active. Preview and palette state are strictly local.
++static Word swatch(Byte* r,Word caller) {
++    const unsigned kind=r?r[0]:0;
++    if(kind<1 || kind>5 || !Wardrobe::Enabled())return 0;
++    switch(caller) {
++        case 0x22c33c: case 0xa929f0: case 0xa92a38: case 0xaa6050: case 0xaa6120: case 0xaa620c:
++            if(!colors.menu)return 0;
++            break;
++        case 0xb088f0: case 0xb0a994: case 0xb45fc0: case 0xb460f8:
++            break;
++        default:return 0;
++    }
++    const auto part=Column(kind);
++    auto& piece=visible(part);
++    if((preview.donor && preview.base.part==part && preview.params==piece.params) ||
++        !piece.donor || !piece.params || piece.base.kind!=kind ||
++        piece.params+0x70+28*(kind-1)!=r || Wardrobe::Half(r,2)!=piece.base.id ||
++        !Wardrobe::Active(piece))return 0;
++    auto v=shade(piece);
++    if((v>>16)==4)return 0x40000u|standard(reinterpret_cast<const Byte*>(armorTables[part]+40*piece.donor));
++    return (v>>16)<=3?v:0;
++}
++}
++
+ #include "hunter_edit.hpp"
+ 
+ extern "C" void TransmogSlotPreview(unsigned, Byte*, Byte*);
+@@ -71,12 +609,13 @@
+ 
+ // The native equipment preset finishes copying the real slots before it
+ // queues avatar models. Rebind the six choices here, including empty slots.
+-extern "C" void TransmogPreset(Byte* character, Byte* block, Byte* avatar) {
++extern "C" void TransmogPreset(Byte* character, Byte* block, Byte* avatar, Byte* registered) {
+     if (!Wardrobe::Enabled() || !character || !avatar ||
+         character != *reinterpret_cast<Byte**>(characterOwner) || block != character + 0x5c)
+         return;
+     auto* game = *reinterpret_cast<Byte**>(0xfb6b7cu);
+     if (!game || game[0xa4] >= Wardrobe::slots || game[0xa4] != At<Word>(character, 0x50)) return;
++    if (registered) Cabinet::OutfitRecall(character,registered);
+     Wardrobe::Restore(avatar);
+ }
+ 
+@@ -96,7 +635,7 @@
+     const unsigned part = kind == 5 ? 0 : kind;
+     const unsigned offset = 0x70 + 28 * (kind - 1);
+     const auto& binding = preview.donor && preview.base.part == part &&
+-        preview.params && preview.params + offset == record ? preview : applied[part];
++        preview.params && preview.params + offset == record ? preview : Fitting::visible(part);
+     const unsigned id = binding.donor;
+     if (!id || id >= armorCounts[part]) return original;
+     const auto* donor = reinterpret_cast<const Byte*>(armorTables[part] + 40 * id);
+@@ -132,6 +671,7 @@
+ }
+ 
+ extern "C" unsigned TransmogPigmentSwatch(unsigned color, Byte* record, Word caller) {
++    if(const Word t=Fitting::swatch(record,caller))return t;
+     switch (caller) {
+         case 0x22c33c: case 0xaa6050: case 0xaa6120: case 0xaa620c: break;
+         default: return color;
+@@ -236,6 +776,9 @@
+     }
+ }
+ 
++
++/* @Q22:counter.inc@ */
++
+ void PaintIcon(Node icon) {
+     if (!icon) return;
+     auto* sprite = At<Byte*>(icon.entry, 8);
+@@ -435,6 +978,7 @@
+ 
+ extern "C" Byte* TransmogFieldArmor(Byte* record, Word caller) {
+     if (!record || !Wardrobe::Enabled()) return record;
++    if (caller == 0xbc07dc) return Wardrobe::HeadSoundRecord(record);
+     for (auto lr : fieldArmorCalls) {
+         if (caller != lr) continue;
+         unsigned kind = record[0];
+@@ -444,6 +988,7 @@
+         if (!donor) break;
+         auto* visual = Wardrobe::fieldModels[part];
+         Wardrobe::VisualRecord(visual,record,donor,true);
++        Fitting::fieldShade(visual,part);
+         return visual;
+     }
+     return record;
+@@ -489,9 +1034,8 @@
+            menu[0] == appearanceState && menu[6] == appearanceCategory;
+ }
+ extern "C" bool HasTransmogRow(Byte* menu) { return BoundMenu(menu); }
+-extern "C" bool ShiftAppearanceIndex(Byte* menu) {
+-    if (InHunterArts(menu)) return true;
+-    return BoundMenu(menu) && menu[9] == 1 && menu[0xb] == 5 + customRows;
++extern "C" unsigned ShiftAppearanceIndex(Byte* menu) {
++    return InHunterArts(menu)?2:0;
+ }
+ 
+ extern "C" void StartHallHunterCamera(Byte* camera, Byte* local);
+@@ -643,22 +1187,10 @@
+     }
+     language = locale;
+     next.cursorOrigin = At<float>(layout, 0xfc);
+-    if (menu[6] == appearanceCategory && menu[9] == 1 && menu[0xb] == 5 && menu[7] < 5) {
+-        menu[7] += customRows;
+-        menu[0xb] += customRows;
+-    }
+-    At<float>(layout, 0xfc) += 54.f;
+-    for (auto n : next.frame) {
+-        auto* sprite = At<Byte*>(n.entry, 8);
+-        At<float>(sprite, 0x14) += 54.f;
+-        At<float>(sprite, 0x24) = 150.f;
+-        Refresh(n, n.entry);
+-    }
+-    DrawText(next.label, Message(Msg::pageTitle));
+-    DrawText(next.weaponLabel, Message(Msg::weaponTitle));
+-    DrawText(next.editorLabel, Message(HunterEdit::Pending(*reinterpret_cast<Byte**>(characterOwner))
+-                                        ? Msg::editReady : Msg::editTitle));
+-    for (auto n : next.backgrounds) SetSpriteVisible(n, true);
++    SetTextVisible(next.label,false);
++    SetTextVisible(next.weaponLabel,false);
++    SetTextVisible(next.editorLabel,false);
++    for(auto n:next.backgrounds)SetSpriteVisible(n,false);
+     appearance = next;
+     if (menu[2] == 1 && menu[0xa] == 4) {
+         auto* game = *reinterpret_cast<Byte**>(0xfb6b7cu);
+@@ -679,12 +1211,6 @@
+     if (!appearance.menu || appearance.menu + appearanceLayout != layout) return;
+     if (appearance.menu[2] == 1 && appearance.menu[0xa] == 7) appearance.menu[0xa] = 4;
+     At<float>(layout, 0xfc) = appearance.cursorOrigin;
+-    for (auto n : appearance.frame) {
+-        auto* sprite = At<Byte*>(n.entry, 8);
+-        At<float>(sprite, 0x14) -= 54.f;
+-        At<float>(sprite, 0x24) = 96.f;
+-        Refresh(n, n.entry);
+-    }
+     SetTextVisible(appearance.label, false);
+     SetTextVisible(appearance.weaponLabel, false);
+     SetTextVisible(appearance.editorLabel, false);
+@@ -693,49 +1219,22 @@
+ }
+ 
+ extern "C" unsigned ShowTransmogHelp(Byte* menu) {
+-    if (InHunterArts(menu)) { PaintBoxArts(); return 1; }
+-    if (!ShiftAppearanceIndex(menu)) return 0;
+-    if (menu[7] >= customRows) return 2;
+-    auto* help = reinterpret_cast<Byte*>(helpOwner);
+-    for (unsigned i = 0; i < 2; ++i) {
+-        auto* group = At<Byte*>(help, 0x10 + 4*i);
+-        if (!group || !(At<Word>(group, 0x44) & 0x400)) continue;
+-        auto node = At<Node>(help, 0x40 + 8*i);
+-        if (node.group == group && IsText(node) && At<Word>(node.entry, 0) == (i ? 0x8034e5f4 : 0xf733d562))
+-            SetText(node, Message(menu[7] == 2
+-                ? (HunterEdit::Pending(*reinterpret_cast<Byte**>(characterOwner)) ? Msg::editNext : Msg::editHelp)
+-                : menu[7] ? Msg::weaponTitle : Msg::pageTitle));
+-        break;
+-    }
++    if (!InHunterArts(menu))return 0;
++    PaintBoxArts();
+     return 1;
+ }
+ 
+-extern "C" bool OpenTransmogPage(Byte* lobby, Byte* menu) {
+-    if (!ShiftAppearanceIndex(menu)) return false;
+-    if (menu[7] >= customRows) {
+-        menu[7] -= customRows;
+-        menu[0xb] = 5;
+-        return false;
+-    }
+-    if (WesternLanguage(REGION_TITLE) != language || equipmentOwner) return true;
+-    if (menu[7] == 2) {
+-        using Status = HunterEdit::Status;
+-        auto state = HunterEdit::Toggle(*reinterpret_cast<Byte**>(characterOwner));
+-        DrawText(appearance.editorLabel, Message(state == Status::Ready ? Msg::editReady :
+-                 state == Status::Cancelled ? Msg::editTitle : state == Status::Blocked ? Msg::editBlocked : Msg::editWait));
+-        ShowTransmogHelp(menu);
+-        return true;
+-    }
+-    // Keep the native appearance menu intact when the optional files are missing.
+-    if (!Western::LoadEquipmentNames(language)) {
+-        DrawText(menu[7] ? appearance.weaponLabel : appearance.label, Western::CatalogError(language));
+-        return true;
+-    }
+-    DrawText(appearance.label, Message(Msg::pageTitle));
+-    DrawText(appearance.weaponLabel, Message(Msg::weaponTitle));
+-    const unsigned row = menu[7];
++extern "C" bool OpenTransmogPage(Byte*,Byte*) {
++    // Grooming has exactly its original actions.
++    return false;
++}
++namespace Fitting {
++static bool launchCatalog(Byte* lobby,Byte* menu,bool weapon){
++    if(!lobby || !menu || !Wardrobe::Enabled() || equipmentOwner)return false;
++    if(WesternLanguage(REGION_TITLE)!=language || !Western::LoadEquipmentNames(language))return false;
+     Open(closeNativePage, lobby, menu);
+-    if (menu[activePage]) return true;
++    if (menu[activePage]) return false;
++    Fitting::ready(menu);
+     Open(openEquipmentPage, lobby, menu);
+     menu[1] = 0;
+     if (menu[activePage] == equipmentPage) {
+@@ -749,20 +1248,23 @@
+             nativeTitleText = At<Word>(data, 0x5c) & 0x10000000;
+             nativeTitleSprite = At<Word>(At<Byte*>(data, 0), 0x24) & 1;
+             SetTextVisible(stock, false);
+-            weaponPage = row == 1;
++            weaponPage = weapon;
+             // Inherit the stock title geometry until the page controls are hidden.
+             DrawText(label, PageTitle());
+             equipmentTitle = label;
+             equipmentOwner = menu;
+             equipmentLobby = lobby;
++            Open(0xa993dc,lobby,menu);
+             return true;
+         }
+         Open(closeNativePage, lobby, menu);
+     }
+     menu[0] = appearanceState;
+     Open(openAppearanceMenu, lobby, menu);
+-    return true;
+-}
++    return false;
++}
++}
++
+ 
+ Western::Browser browser{};
+ // Keep the canonical names intact for filtering and details.
+@@ -929,6 +1431,10 @@
+                                    weaponPage ? Msg::guideWeapon : Msg::guideBrowse));
+     if (search.query[0]) SetCatalogTitle(Message(browser.count ? Msg::searchTitle : Msg::searchEmpty));
+     DrawText(catalog.confirm, Message(search.query[0] ? Msg::guideResults : parts ? Msg::guidePreview : Msg::guideBack));
++    if(Fitting::edit.selecting && catalog.stage==Stage::Parts){
++        DrawText(catalog.guide,ExtraText(44));
++        DrawText(catalog.confirm,ExtraText(45));
++    }
+ }
+ 
+ void PollSearchKeyboard() {
+@@ -977,7 +1483,17 @@
+             CancelPreview();
+             StageText();
+         } else {
+-            if (!Wardrobe::Commit(base,preview.donor)) {
++            if(Fitting::edit.selecting){
++            if(Fitting::LookPick(part,preview.donor)){
++                preview={};
++                CloseCatalog();
++                return;
++            }
++            CancelPreview();
++            DrawCatalog();
++            return;
++        }
++        if (!Wardrobe::Commit(base,preview.donor)) {
+                 CancelPreview();
+                 Rows();
+                 SetCatalogTitle(Message(Msg::saveFailed));
+@@ -1022,6 +1538,14 @@
+             DrawCatalog();
+         }
+     } else if (accept || input(lobby, 0x4000)) {
++        if(Fitting::edit.selecting && (!accept || !CurrentAvatar(base,ValidateBase(base)))){
++            unsigned id=accept?(Donor(catalog.index,part)):0;
++            if(!accept || id){
++                if(Fitting::LookPick(part,id)){CloseCatalog();return;}
++            }
++            DrawText(catalog.status,Message(Msg::noPiece));
++            return;
++        }
+         auto* record = ValidateBase(base);
+         auto* avatar = CurrentAvatar(base, record);
+         if (!avatar) {
+@@ -1068,6 +1592,53 @@
+     Selection();
+ }
+ 
++
++
++namespace Fitting {
++static bool launchPart(Byte* lobby,Byte* m) {
++    if(!valid() || !lobby || edit.menu!=m || edit.row>=6 || catalog.active)return false;
++    edit.browseKind=edit.row?edit.look.kind:wornKind();
++    if(!edit.browseKind)return false;
++    edit.selecting=true;
++    if(launchCatalog(lobby,m,!edit.row))return true;
++    edit.selecting=false;
++    if(artBox.owner==m){edit.returning=true;ResumeLook(m);}
++    return false;
++}
++// Enter ui400 at the requested part, bypassing the inventory selection only
++// for this draft. No inventory slot is required for an armor appearance.
++static unsigned openPart(Byte* m) {
++    if(!valid() || edit.menu!=m || edit.row>=6 || weaponPage!=(edit.row==0)){
++        edit={};return 3;
++    }
++    if(weaponPage && wornKind()!=edit.browseKind){
++        edit.selecting=false;edit.returning=true;return 3;
++    }
++    auto* c=edit.character;
++    auto part=edit.row?unsigned(edit.row-1):5u;
++    catalog={};
++    catalog.part=part;
++    catalog.sex=edit.sex;
++    unsigned n=Capacity(c);
++    for(unsigned i=0;i<6;++i) {
++        unsigned k=i==5?edit.browseKind:partTypes[i];
++        unsigned j=EquippedSlot(c,i);
++        auto* a=j<n?c+Cabinet::inventory+28*j:nullptr;
++        catalog.bases[i]={c,j,std::uint16_t(a && *a==k?At<std::uint16_t>(a,2):0),std::uint16_t(k),i};
++    }
++    
++    if(OpenCatalog())return 2;
++    catalog={};
++    edit.selecting=false;edit.returning=true;
++    return 3;
++}
++static unsigned afterPick(){
++    if(!edit.selecting || catalog.active)return 2;
++    edit.selecting=false;edit.returning=true;
++    return 3;
++}
++}
++
+ extern "C" unsigned HandleCatalogInput(Byte* lobby, Byte* menu) {
+     if (!catalog.active || !menu || menu != equipmentOwner || lobby != equipmentLobby ||
+         menu[activePage] != equipmentPage || menu[0] != equipmentState) return 0;
+@@ -1079,7 +1650,7 @@
+         return 0;
+     }
+     Update(lobby);
+-    return 2;
++    return Fitting::afterPick();
+ }
+ 
+ extern "C" unsigned HandleTransmogEquipment(Byte* lobby, Byte* menu) {
+@@ -1087,11 +1658,12 @@
+         menu[activePage] != equipmentPage || menu[0] != equipmentState) return 0;
+     if (catalog.active) return HandleCatalogInput(lobby, menu);
+     if (nativeTitle) SetTextVisible(nativeTitle, false);
++    if(Fitting::edit.selecting)return Fitting::openPart(menu);
+ #include "equipment.inc"
+ 
+ const Appearance* Binding(unsigned part) {
+     if (part > weaponPart) return nullptr;
+-    const auto& b = preview.donor && preview.base.part == part ? preview : applied[part];
++    const auto& b = preview.donor && preview.base.part == part ? preview : Fitting::visible(part);
+     if (!b.donor || !b.avatar || !b.params || b.base.part != part ||
+         !Wardrobe::Active(b)) return nullptr;
+     if (equipmentOwner && CurrentAvatar(b.base,ValidateBase(b.base)) != b.avatar) return nullptr;
+@@ -1110,12 +1682,16 @@
+     At<uint16_t>(visual, 2) = b->donor;
+     At<uint16_t>(visual, 4) = At<uint16_t>(equipped, 4);
+     visual[19] = equipped[19];
++    Fitting::tint(visual,Fitting::shade(*b));
+     return original(context, visual, sex, defaults);
+ }
+ 
+-extern "C" unsigned TransmogWeaponModel(Byte* record, Word caller, Byte* soundActor) {
+-    if (!record || !Wardrobe::Enabled()) return 0;
+-    if (caller == 0x30d2d4 || caller == 0x30d394) return Wardrobe::SoundModel(record,soundActor);
++extern "C" unsigned TransmogWeaponModel(Byte* record, Word caller, Byte* soundActor, Byte* pathActor) {
++    if (!record) return 0;
++    if (caller == 0x30d2d4) return Wardrobe::SoundModel(record,soundActor,true);
++    if (!Wardrobe::Enabled()) return 0;
++    if (caller == 0x30d394) return Wardrobe::SoundModel(record,soundActor);
++    if (caller == 0x30c6c0) return Wardrobe::SoundModel(record,pathActor);
+     for (auto lr : fieldWeaponCalls)
+         if (caller == lr) return Wardrobe::FieldAppearance<true>(record, record[0], weaponPart);
+     if (caller != weaponCallers[0] && caller != weaponCallers[1] &&

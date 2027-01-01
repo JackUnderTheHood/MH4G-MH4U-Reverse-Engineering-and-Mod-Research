@@ -1,0 +1,392 @@
+--- modernized-jpn/source/gp_circular_effect.cpp
++++ qol-jpn/source/gp_circular_effect.cpp
+@@ -34,6 +34,7 @@
+ #include "gp_five_event_partial_v062.hpp"
+ #include "gp_five_scope_batch_v064.hpp"
+ #include "gp_five_scope_close_v065.hpp"
++#include "gp_lifecycle_v796.hpp"
+ #include "gp_b_native_list.hpp"
+ 
+ namespace CTRPluginFramework {
+@@ -41,11 +42,19 @@
+ ProbeDiag::Record diag;
+ GpTriggerV829::Controller gpDetector;
+ 
+-std::atomic<u32> lifecycleGeneration{0};
++GpLifecycleV796::FileHeader lifecycleHeader;
++GpLifecycleV796::UpdateRecord lifecycleUpdates[GpLifecycleV796::MaxUpdates];
++std::atomic<u32> lifecycleGeneration{0},lifecycleUpdateCount{0};
+ // Runtime action identity must advance even after the first recorder closes.
+ std::atomic<u32> sustainGeneration{0};
+-void LifecycleBegin(u32 generation);
+-Hook managerHook, drawHook, submitHook, scopeOpenHook, scopeCloseHook, publicationHook, tag1Hook;
++std::atomic<u32> lifecycleFlushedUpdates{0},lifecycleOverflowUpdates{0};
++std::atomic<u32> lifecycleFileError{0},lifecycleSnapshotSequence{0};
++std::atomic<u32> lifecycleClosed{0};
++File lifecycleFile;
++bool lifecycleTraceOpen=false;
++void LifecycleBegin(u32 generation,u32 packedTag,u32 flags);
++void LifecycleCaptureUpdate(u32 manager);
++Hook managerHook, drawHook, submitHook, scopeOpenHook, scopeCloseHook, publicationHook, consumerHook, tag1Hook, batchCompileHook;
+ Hook writerObserverHook, composerObserverHook;
+ Hook privateEflPreloadHook;
+ std::atomic<u32> hookCallbacks{0}, hookManager{0}, hookThreadId{0};
+@@ -2606,7 +2615,7 @@
+ 
+ bool ResetFiveEventTrace(u32 generation, u32 packedTag, u32 flags) {
+     if(!SustainReset()) return false;
+-    LifecycleBegin(generation);
++    LifecycleBegin(generation,packedTag,flags);
+     PerAgeReset(generation,packedTag,flags);
+     while (fiveTraceSnapshotBusy.test_and_set(std::memory_order_acquire)) {}
+     // Odd means reset/publication is in progress; even means stable.
+@@ -3399,10 +3408,112 @@
+     return false;
+ }
+ 
+-void LifecycleBegin(u32 generation) {
++void LifecycleBegin(u32 generation,u32 packedTag,u32 flags) {
+     u32 expected=0;
+-    lifecycleGeneration.compare_exchange_strong(expected,generation,std::memory_order_acq_rel);
+-}
++    if(!lifecycleGeneration.compare_exchange_strong(expected,generation,std::memory_order_acq_rel)) return;
++    const u64 tick=svcGetSystemTick();
++    lifecycleHeader.actionGeneration=generation;
++    lifecycleHeader.actionPackedTag=packedTag;
++    lifecycleHeader.actionFlags=flags;
++    lifecycleHeader.startTickLow=u32(tick);
++    lifecycleHeader.startTickHigh=u32(tick>>32);
++}
++
++bool LifecycleCopyWords(u32 address,u32 *output,u32 bytes) {
++    if(!ObjectRange(address,bytes) || !output || (bytes&3u)) return false;
++    for(u32 i=0;i<bytes/4;++i) output[i]=ReadMappedWord(address+i*4);
++    return true;
++}
++
++void LifecycleCaptureUpdate(u32 manager) {
++    using namespace GpLifecycleV796;
++    const u32 generation=lifecycleGeneration.load(std::memory_order_acquire);
++    if(!generation || sustainGeneration.load(std::memory_order_acquire)!=generation ||
++       lifecycleClosed.load(std::memory_order_relaxed) ||
++       !nativePasses.load(std::memory_order_acquire)) return;
++    const u32 index=lifecycleUpdateCount.load(std::memory_order_relaxed);
++    if(index>=MaxUpdates) {
++        lifecycleOverflowUpdates.fetch_add(1,std::memory_order_relaxed);
++        return;
++    }
++    UpdateRecord &record=lifecycleUpdates[index];
++    const u64 tick=svcGetSystemTick();
++    u32 thread=0;
++    record.sequence=index+1;
++    record.tickLow=u32(tick);
++    record.tickHigh=u32(tick>>32);
++    record.threadId=svcGetThreadId(&thread,CUR_THREAD_HANDLE) ? 0 : thread;
++    record.actionGeneration=generation;
++    record.manager=manager;
++    record.owner=nativeOwner.load(std::memory_order_relaxed);
++    record.linked=ObjectRange(record.owner,OwnerBytes) && NativeOwnerLinked(manager,record.owner);
++    lifecycleHeader.manager=manager;
++    lifecycleHeader.player=hookGpPlayer.load(std::memory_order_relaxed);
++    lifecycleHeader.animation=hookGpAnimation.load(std::memory_order_relaxed);
++    lifecycleHeader.resource=nativeResource.load(std::memory_order_relaxed);
++    lifecycleHeader.owner=record.owner;
++    if(!ObjectRange(record.owner,OwnerBytes)) {
++        record.rejectBits|=RejectOwnerRange;
++    } else if(!record.linked) {
++        record.rejectBits|=RejectOwnerUnlinked;
++    } else {
++        record.ownerState=ReadMappedWord(record.owner+4);
++        record.ownerStep=ReadMappedWord(record.owner+0x10C);
++        record.ownerFlags=ReadMappedWord(record.owner+0xF0);
++        record.ownerMode=ReadMappedWord(record.owner+0x118);
++        record.ownerResource=ReadMappedWord(record.owner+0xF4);
++        record.ownerCopyOk=LifecycleCopyWords(record.owner,record.ownerWords,OwnerBytes);
++        if(!ObjectRange(record.ownerResource,0x78)) record.rejectBits|=RejectResource;
++        const u32 descriptorBase=ObjectRange(record.ownerResource,0x78) ?
++            ReadMappedWord(record.ownerResource+0x68) : 0;
++        const u32 recordBase=ObjectRange(record.ownerResource,0x78) ?
++            ReadMappedWord(record.ownerResource+0x70) : 0;
++        const u32 rowCount=ObjectRange(record.ownerResource,0x78) ?
++            (ReadMappedWord(record.ownerResource+0x74)&0xFFFF) : 0;
++        u32 generator=ReadMappedWord(record.owner+0x1F0),seenRows=0;
++        u32 seenPointers[LayerCount]{};
++        for(u32 ordinal=0;ordinal<LayerCount && generator;++ordinal) {
++            bool cycle=false;
++            for(u32 j=0;j<ordinal;++j) cycle|=seenPointers[j]==generator;
++            if(cycle) { record.rejectBits|=RejectGeneratorCycle; break; }
++            seenPointers[ordinal]=generator;
++            if(!ObjectRange(generator,GeneratorBytes)) {
++                record.rejectBits|=RejectGeneratorRange;
++                break;
++            }
++            const GpFiveEventV061::RowIdentity identity=GpFiveEventV061::DecodeRowIdentity(
++                record.ownerResource,descriptorBase,recordBase,rowCount,ReadMappedWord(generator+0x24));
++            const u32 slot=identity.valid ? identity.operationalRow : ordinal;
++            if(!identity.valid || slot>=LayerCount || (seenRows&(1u<<slot))) {
++                record.rejectBits|=RejectRowIdentity;
++                break;
++            }
++            LayerSnapshot &layer=record.layers[slot];
++            layer.operationalRow=identity.operationalRow;
++            layer.sourceRoleCandidate=identity.sourceRoleCandidate;
++            layer.identityFlags=identity.flags;
++            layer.generator=generator;
++            layer.transform=ReadMappedWord(generator+0x14);
++            layer.instance=ReadMappedWord(generator+0xA8);
++            if(LifecycleCopyWords(generator,layer.generatorWords,GeneratorBytes)) layer.copyMask|=CopyGenerator;
++            if(LifecycleCopyWords(layer.transform,layer.transformWords,TransformBytes)) layer.copyMask|=CopyTransform;
++            else record.rejectBits|=RejectTransformRange;
++            if(layer.instance) {
++                record.instanceMask|=1u<<slot;
++                if(LifecycleCopyWords(layer.instance,layer.instanceWords,InstanceBytes)) layer.copyMask|=CopyInstance;
++                else record.rejectBits|=RejectInstanceRange;
++            }
++            record.generatorMask|=1u<<slot;
++            seenRows|=1u<<slot;
++            generator=ReadMappedWord(generator+8);
++        }
++        if(generator || seenRows!=0x1F) record.rejectBits|=RejectGeneratorCount;
++    }
++    lifecycleUpdateCount.store(index+1,std::memory_order_release);
++    if(!record.linked) lifecycleClosed.store(1,std::memory_order_release);
++}
++
++
+ 
+ void FollowNativeOwner(u32 manager) {
+     if (!nativePasses.load(std::memory_order_acquire) || nativeFollowClosed.load(std::memory_order_relaxed)) return;
+@@ -4195,6 +4306,7 @@
+     context.OriginalFunction<void>(manager);
+     if (!nested) {
+         NativeParentHoldAfterUpdate(managerValue,threadId);
++        LifecycleCaptureUpdate(managerValue);
+         FollowNativeOwner(managerValue);
+         hookBusy.clear(std::memory_order_release);
+     }
+@@ -4450,6 +4562,162 @@
+         }
+     }
+     if (!nested) normalizerHookBusy.clear(std::memory_order_release);
++}
++
++u32 FiveBatchCompileObserve(void *renderContext, void *argument) {
++    const u32 caller=u32(__builtin_return_address(0));
++    HookContext &context=HookContext::GetCurrent();
++    const u32 callback=batchCompileCallbacks.fetch_add(1,std::memory_order_relaxed)+1;
++    const bool nested=batchCompileHookBusy.test_and_set(std::memory_order_acquire);
++    if (nested) batchCompileReentries.fetch_add(1,std::memory_order_relaxed);
++    u32 slot=GpFiveScopeBatchV064::Capacity;
++    GpFiveScopeBatchV064::CompileRecord &record=fiveBatchWorking;
++    u32 actionEpoch=0, entryCommandMask=0;
++    if (!nested) {
++        fiveBatchWorking=GpFiveScopeBatchV064::CompileRecord();
++        record.callback=callback;
++        record.lr=caller;
++        record.context=u32(renderContext);
++        actionEpoch=fiveTraceEpoch.load(std::memory_order_acquire);
++        record.entryActionEpoch=actionEpoch;
++        record.actionGeneration=fiveEventTrace.actionGeneration;
++        record.actionPackedTag=fiveEventTrace.actionPackedTag;
++        entryCommandMask=fivePartialCommandMask.load(std::memory_order_acquire);
++        record.entryCommandSnapshotMask=entryCommandMask;
++        fiveBatchEntryCommandSnapshotMask.fetch_or(entryCommandMask,std::memory_order_relaxed);
++    }
++    const bool generationStable=!nested &&
++        record.actionGeneration==fiveBatchTrace.actionGeneration &&
++        record.actionPackedTag==fiveBatchTrace.actionPackedTag &&
++        record.actionGeneration==fivePartialTrace.actionGeneration &&
++        record.actionPackedTag==fivePartialTrace.actionPackedTag;
++    if (!nested && !(actionEpoch&1u) && generationStable && ObjectRange(record.context,0xF4)) {
++        if (svcGetThreadId(&record.thread,CUR_THREAD_HANDLE))
++            batchCompileThreadFailures.fetch_add(1,std::memory_order_relaxed);
++        else {
++            record.listBase=ReadMappedWord(record.context+0x34);
++            record.currentCount=ReadMappedWord(record.context+0x38);
++            record.baseline=ReadMappedWord(record.context+0xF0);
++            record.suffixCount=record.currentCount>=record.baseline ?
++                record.currentCount-record.baseline : 0xFFFFFFFF;
++            record.suffixStart=record.listBase+record.baseline*8;
++            record.suffixValid=record.currentCount>=record.baseline &&
++                record.currentCount<=4096 && record.baseline<=4096 &&
++                record.suffixStart>=record.listBase &&
++                (!record.suffixCount ||
++                 (ObjectRange(record.suffixStart,record.suffixCount*8) &&
++                  ObjectRange(record.listBase,record.currentCount*8)));
++            if (!record.suffixValid)
++                fiveBatchInvalidSuffixes.fetch_add(1,std::memory_order_relaxed);
++            else {
++                for (u32 row=0;row<GpFiveScopeBatchV064::ScopeRows;++row) {
++                    const u32 bit=1u<<row;
++                    const u32 rowState=fiveEventStates[row].load(std::memory_order_acquire);
++                    if (!(rowState&GpFiveEventV061::ScopeOpen)) continue;
++                    record.entryScopeOpenMask|=bit;
++                    if (!(rowState&GpFiveEventV061::Command) && !(entryCommandMask&bit))
++                        record.entryPreCommandMask|=bit;
++                    const GpFiveEventV061::Event &event=fiveEventTrace.events[row];
++                    if (!(record.entryPreCommandMask&bit)) continue;
++                    if (event.thread!=record.thread) {
++                        batchCompileThreadMismatches.fetch_add(1,std::memory_order_relaxed);
++                        continue;
++                    }
++                    if (event.drawContext!=record.context || event.scopeListBase!=record.listBase) {
++                        batchCompileContextMismatches.fetch_add(1,std::memory_order_relaxed);
++                        continue;
++                    }
++                    if (event.scopeOpenBaseline<record.baseline ||
++                        event.scopeOpenBaseline>=record.currentCount) continue;
++                    record.candidateRowsMask|=bit;
++                    GpFiveScopeBatchV064::ScopeOpenRow &scope=record.scopeRows[row];
++                    scope.state=rowState;
++                    scope.thread=event.thread;
++                    scope.context=event.drawContext;
++                    scope.listBase=event.scopeListBase;
++                    scope.scopeIndex=event.scopeOpenBaseline;
++                    scope.listEntry=record.listBase+event.scopeOpenBaseline*8;
++                    if (ObjectRange(scope.listEntry,8)) {
++                        scope.pairReadable=1;
++                        scope.word0=ReadMappedWord(scope.listEntry);
++                        scope.command=ReadMappedWord(scope.listEntry+4);
++                    }
++                    if (ObjectRange(scope.command,GpFiveScopeBatchV064::CommandWords*4)) {
++                        scope.commandReadable=1;
++                        for (u32 i=0;i<GpFiveScopeBatchV064::CommandWords;++i)
++                            scope.commandWords[i]=ReadMappedWord(scope.command+i*4);
++                    }
++                }
++                if (record.entryScopeOpenMask)
++                    fiveBatchEntryScopeOpenMask.fetch_or(record.entryScopeOpenMask,std::memory_order_relaxed);
++                if (record.entryPreCommandMask)
++                    fiveBatchEntryPreCommandMask.fetch_or(record.entryPreCommandMask,std::memory_order_relaxed);
++                if (record.candidateRowsMask) {
++                    fiveBatchTargetCallbacks.fetch_add(1,std::memory_order_relaxed);
++                    slot=fiveBatchReservedSlots.fetch_add(1,std::memory_order_acq_rel);
++                    if (slot>=GpFiveScopeBatchV064::Capacity)
++                        fiveBatchOverflow.fetch_add(1,std::memory_order_relaxed);
++                    else {
++                        record.state|=GpFiveScopeBatchV064::Reserved;
++                        record.inputStoredCount=record.suffixCount<GpFiveScopeBatchV064::MaxEntries ?
++                            record.suffixCount : GpFiveScopeBatchV064::MaxEntries;
++                        record.inputTruncated=record.suffixCount>GpFiveScopeBatchV064::MaxEntries;
++                        for (u32 i=0;i<record.inputStoredCount;++i)
++                            record.input[i]=ScopeBatchCopyEntry(record.suffixStart+i*8);
++                        record.state|=GpFiveScopeBatchV064::InputCopied;
++                        ScopeBatchMeasureEntry(fiveBatchWorking,fiveBatchWorking);
++                        fiveBatchCandidateRowsMask.fetch_or(record.candidateRowsMask,std::memory_order_relaxed);
++                        fiveBatchEntryExactRowsMask.fetch_or(record.entryExactRowsMask,std::memory_order_relaxed);
++                        fiveBatchAmbiguousRowsMask.fetch_or(
++                            record.inputPairAmbiguousRowsMask|record.inputExactAmbiguousRowsMask,
++                            std::memory_order_relaxed);
++                    }
++                }
++            }
++        }
++    }
++    const u32 result=context.OriginalFunction<u32>(renderContext,argument);
++    if (slot<GpFiveScopeBatchV064::Capacity) {
++        record.returned=1;
++        record.batch=result;
++        record.state|=GpFiveScopeBatchV064::OriginalReturned;
++        if (ObjectRange(result,0x1AC)) {
++            record.batchValid=1;
++            for (u32 i=0;i<GpFiveScopeBatchV064::BatchWords;++i)
++                record.batchWords[i]=ReadMappedWord(result+i*4);
++            record.state|=GpFiveScopeBatchV064::BatchCopied;
++            record.outputBase=record.batchWords[0x20/4];
++            record.outputCount=(record.batchWords[0x1A4/4]>>19)&0xFFF;
++            record.outputValid=record.outputCount<=4096 &&
++                (!record.outputCount || ObjectRange(record.outputBase,record.outputCount*8));
++            if (record.outputValid) {
++                record.outputStoredCount=record.outputCount<GpFiveScopeBatchV064::MaxEntries ?
++                    record.outputCount : GpFiveScopeBatchV064::MaxEntries;
++                record.outputTruncated=record.outputCount>GpFiveScopeBatchV064::MaxEntries;
++                for (u32 i=0;i<record.outputStoredCount;++i)
++                    record.output[i]=ScopeBatchCopyEntry(record.outputBase+i*8);
++                record.state|=GpFiveScopeBatchV064::OutputCopied;
++            }
++        }
++        const u32 publishEpoch=fiveTraceEpoch.load(std::memory_order_acquire);
++        record.publishActionEpoch=publishEpoch;
++        if (fiveBatchPublishBusy.test_and_set(std::memory_order_acquire))
++            fiveBatchPublishContentions.fetch_add(1,std::memory_order_relaxed);
++        else {
++            if (publishEpoch!=actionEpoch || (publishEpoch&1u) ||
++                fiveBatchTrace.actionGeneration!=record.actionGeneration ||
++                fiveEventTrace.actionGeneration!=record.actionGeneration ||
++                fivePartialTrace.actionGeneration!=record.actionGeneration)
++                fiveBatchEpochMismatches.fetch_add(1,std::memory_order_relaxed);
++            else {
++                fiveBatchTrace.records[slot]=record;
++                fiveBatchCapturedSlotsMask.fetch_or(1u<<slot,std::memory_order_release);
++            }
++            fiveBatchPublishBusy.clear(std::memory_order_release);
++        }
++    }
++    if (!nested) batchCompileHookBusy.clear(std::memory_order_release);
++    return result;
+ }
+ 
+ u32 __attribute__((unused)) BatchCompileObserve(void *renderContext, void *argument) {
+@@ -4629,6 +4897,10 @@
+         "bx lr\n");
+ }
+ 
++void ConsumerHook(void *manager) {
++    HookContext::GetCurrent().OriginalFunction<void>(manager);
++}
++
+ void WriterObserverV817R1(void *generator) {
+     using namespace GpPerAgeDrawV817R1;
+     HookContext &context=HookContext::GetCurrent();
+@@ -4890,6 +5162,12 @@
+     diag.publication_hook_enabled=GpHookPolicy::Resolve(true,true,diag.publication_hook_enable_result)==
+         GpHookPolicy::State::EnabledProcessLifetime;
+     if (!diag.publication_hook_enabled) return;
++    diag.consumer_hook_enable_attempted=1;
++    result=consumerHook.InitializeForMitm(ConsumerEntry,u32(ConsumerHook)).Enable();
++    diag.consumer_hook_enable_result=uint32_t(result);
++    diag.consumer_hook_enabled=GpHookPolicy::Resolve(true,true,diag.consumer_hook_enable_result)==
++        GpHookPolicy::State::EnabledProcessLifetime;
++    if (!diag.consumer_hook_enabled) return;
+     diag.normalizer_hook_enable_attempted=1;
+     result=tag1Hook.InitializeForSubWrap(
+         Tag1StateCallSite,u32(Tag1BeforeWrapper),u32(Tag1AfterWrapper)).Enable();
+@@ -4935,7 +5213,13 @@
+     diag.hook_enabled=GpHookPolicy::Resolve(true,true,diag.hook_enable_result)==
+         GpHookPolicy::State::EnabledProcessLifetime;
+     if (!diag.hook_enabled) return;
+-    // Keep the native batch compiler entry so the owner registers reach cache construction.
++    fiveBatchHookEnableAttempted.store(1,std::memory_order_relaxed);
++    result=batchCompileHook.InitializeForMitm(BatchCompileEntry,u32(FiveBatchCompileObserve)).Enable();
++    fiveBatchHookEnableResult.store(uint32_t(result),std::memory_order_relaxed);
++    const bool batchEnabled=GpHookPolicy::Resolve(true,true,uint32_t(result))==
++        GpHookPolicy::State::EnabledProcessLifetime;
++    fiveBatchHookEnabled.store(batchEnabled ? 1u : 0u,std::memory_order_release);
++    if (!batchEnabled) return;
+     nativeDispatchReady.store(GpHookPolicy::RuntimeCodeIdentity(diag.early_hook_code_ok,diag.early_hook_enabled) &&
+         GpHookPolicy::RuntimeCodeIdentity(diag.hook_code_ok,diag.hook_enabled) &&
+         GpHookPolicy::RuntimeCodeIdentity(diag.draw_hook_code_ok,diag.draw_hook_enabled) &&
+@@ -4943,7 +5227,7 @@
+         GpHookPolicy::RuntimeCodeIdentity(diag.scope_open_hook_code_ok,diag.scope_open_hook_enabled) &&
+         GpHookPolicy::RuntimeCodeIdentity(diag.scope_close_hook_code_ok,diag.scope_close_hook_enabled) &&
+         GpHookPolicy::RuntimeCodeIdentity(diag.publication_hook_code_ok,diag.publication_hook_enabled) &&
+-        diag.consumer_hook_code_ok &&
++        GpHookPolicy::RuntimeCodeIdentity(diag.consumer_hook_code_ok,diag.consumer_hook_enabled) &&
+         GpHookPolicy::RuntimeCodeIdentity(diag.normalizer_hook_code_ok,diag.normalizer_hook_enabled),
+         std::memory_order_release);
+ }
+@@ -4957,14 +5241,9 @@
+     return nativeDispatchReady.load(std::memory_order_acquire);
+ }
+ 
+-u32 gpDamageGuardWords[3]{};
+-
+ void InstallGpCircularEffect() {
+     perAgeTrace.version = 832;
+     InstallHooks();
+-    if (diag.scope_close_hook_enabled) gpDamageGuardWords[0] = *reinterpret_cast<volatile u32 *>(ScopeCloseEntry);
+-    if (diag.scope_open_hook_enabled) gpDamageGuardWords[1] = *reinterpret_cast<volatile u32 *>(ScopeOpenEntry);
+-    if (diag.normalizer_hook_enabled) gpDamageGuardWords[2] = *reinterpret_cast<volatile u32 *>(Tag1StateCallSite);
+     InstallBRender();
+ }
+ 

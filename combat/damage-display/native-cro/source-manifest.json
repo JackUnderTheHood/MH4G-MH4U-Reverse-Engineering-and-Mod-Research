@@ -1,0 +1,926 @@
+{
+  "schema": 1,
+  "baseline": "EV532",
+  "ev532": [
+    {
+      "name": "hud_private_pool_init",
+      "path": "native-cro/src/ev532/selected/hud_private_pool_init.S",
+      "expected_ev532_sha256": "0dc0269b71f2b434a05ec33d26b293f58c82fcdea33ecefcdb94114856ff7def",
+      "selected": true
+    },
+    {
+      "name": "hud_numeric_wrappers",
+      "path": "native-cro/src/ev532/selected/hud_numeric_wrappers.S",
+      "expected_ev532_sha256": "baca0ac6cfc59428ab0a2cb94e098bae6ee2fca52fd09ec9adf8ad739531bda5",
+      "selected": true
+    },
+    {
+      "name": "hud_numeric_native_bindings",
+      "path": "native-cro/src/ev532/selected/hud_numeric_native_bindings.S",
+      "expected_ev532_sha256": "0a5f313d4babc5e9964b3b36ac10fe57e033f9a1ab320827ffb53394562ee3ea",
+      "selected": true
+    },
+    {
+      "name": "hud_checked_text_pair",
+      "path": "native-cro/src/ev532/selected/hud_checked_text_pair.S",
+      "expected_ev532_sha256": "1dfd3aec28a7f95a1f55be7a0a3129f0c5d2ca1e0a1a7946f6191b31a46e4812",
+      "selected": true
+    },
+    {
+      "name": "hud_fixed_text_admission",
+      "path": "native-cro/src/ev532/selected/hud_fixed_text_admission.S",
+      "expected_ev532_sha256": "0ab4d7956ee8e386cbdcadaa7f5337791971e83d90144388c8c65074893db047",
+      "selected": true
+    },
+    {
+      "name": "hud_trial_coordination",
+      "path": "native-cro/src/ev532/selected/hud_trial_coordination.S",
+      "expected_ev532_sha256": "6a9ba9f1f480c329da43c369fe5562d77dec69c32af7d167724c6d753bf847aa",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_state_init",
+      "path": "native-cro/src/ev532/selected/hud_r3_state_init.S",
+      "expected_ev532_sha256": "97ec6981e26e5ce9eadc04ebacf9aa6798e3bb4da10f45c1215d619c0ebea5a4",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_post_publish",
+      "path": "native-cro/src/ev532/not-selected/hud_r3_post_publish.S",
+      "expected_ev532_sha256": "dfbb7cb3c666a876210baa68619f02079574b7cf2470c004395da24f9d1a4d9f",
+      "selected": false
+    },
+    {
+      "name": "hud_r3_backing_start",
+      "path": "native-cro/src/ev532/selected/hud_r3_backing_start.S",
+      "expected_ev532_sha256": "edcb4d9f7cc24736bc42f2975808ec4b6f43bdcb9a014eadb00b3412f54b3e2a",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_font_view",
+      "path": "native-cro/src/ev532/selected/hud_r3_font_view.S",
+      "expected_ev532_sha256": "f3ce4509a7a316a257246e923f56512b8e1e46584e0077f034a845a9794d48d0",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_text_prepare",
+      "path": "native-cro/src/ev532/selected/hud_r3_text_prepare.S",
+      "expected_ev532_sha256": "94b06ab811ce8ab1af8479f6101ac33c4e7f390a4bae0c318b9849355257183a",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_text_scene_start",
+      "path": "native-cro/src/ev532/selected/hud_r3_text_scene_start.S",
+      "expected_ev532_sha256": "c0a5401bd2a52a53b5150ef0b70f6aa6e313745e3e0de9d90232c1fc5904d4b6",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_visit_bridge",
+      "path": "native-cro/src/ev532/selected/hud_r3_visit_bridge.S",
+      "expected_ev532_sha256": "e4dfeb161f1cfa37d3e642e52ee2ad73a6275789fa8bc846585a22e1f2d11833",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_session_publish",
+      "path": "native-cro/src/ev532/selected/hud_r3_session_publish.S",
+      "expected_ev532_sha256": "58055ec0836f4fd2b853d4a21fa92eacc18000dc6e3fa69efdf3dbf7eaa0b441",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_capture_start",
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_start.S",
+      "expected_ev532_sha256": "8f7fe1ada029d954725bb538f81f56dd22babaa84b9ad83b913575f139a6696b",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_workspace_prepare",
+      "path": "native-cro/src/ev532/selected/hud_r3_workspace_prepare.S",
+      "expected_ev532_sha256": "c33c51c67546ee88214cb0d2c21a7bb75793f043b0e662a613442af25642c835",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_tail_session",
+      "path": "native-cro/src/ev532/selected/hud_r3_tail_session.S",
+      "expected_ev532_sha256": "d4daf5f60f189125f3e754c7ce68ae073c82e9d0d432c08c1529ac78f1745148",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_tail_startup",
+      "path": "native-cro/src/ev532/selected/hud_r3_tail_startup.S",
+      "expected_ev532_sha256": "a3ddae86d16766dfdb6b154cfd073dfa55e75fbabe0379e1ce5e85e1479b9187",
+      "selected": true
+    },
+    {
+      "name": "hud_private_texture_gate",
+      "path": "native-cro/src/ev532/selected/hud_private_texture_gate.S",
+      "expected_ev532_sha256": "059961d27e94e372313c42ea40eae1b80bc8df693237106e25267477595005df",
+      "selected": true
+    },
+    {
+      "name": "hud_fixed_trial_window",
+      "path": "native-cro/src/ev532/selected/hud_fixed_trial_window.S",
+      "expected_ev532_sha256": "7f66ed3655bc05ad56d25b1d8dca877609b8c6b6cb464e29c08b6b3851daa687",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_timed_private_draw",
+      "path": "native-cro/src/ev532/selected/hud_r3_timed_private_draw.S",
+      "expected_ev532_sha256": "14452824979aadd5a41e48ff25424599fbb2e7118fbf34b33a342a4b101eae6a",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_scene_prepare",
+      "path": "native-cro/src/ev532/selected/hud_r3_scene_prepare.S",
+      "expected_ev532_sha256": "e50d5aff01d89c1261e840b104bb520a17e12c43da11a3ec830d19856f9c706b",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_immutable_draw",
+      "path": "native-cro/src/ev532/selected/hud_r3_immutable_draw.S",
+      "expected_ev532_sha256": "d24c46e19f7cd4ceb68f1754cb182f2ce6283898094e654f38a4cffe239552a4",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_first_finish",
+      "path": "native-cro/src/ev532/selected/hud_r3_first_finish.S",
+      "expected_ev532_sha256": "1f7b178b1cefc71e1f74d65455fd115019159a0c147234f9a39e0a52af0c4810",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_layout_tail_entry",
+      "path": "native-cro/src/ev532/not-selected/hud_r3_layout_tail_entry.S",
+      "expected_ev532_sha256": "0dde88b7ee6dfbfc2d0c13adaf902ba4fac78d768c4ab3d79ea8281f8e13d2a1",
+      "selected": false
+    },
+    {
+      "name": "hud_r3_private_snapshot",
+      "path": "native-cro/src/ev532/selected/hud_r3_private_snapshot.S",
+      "expected_ev532_sha256": "62e94f39c65c4dedc84aa60ca2679fab38eb08040e2fbcecd01449d9fd15b19e",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_display_dispatch",
+      "path": "native-cro/src/ev532/selected/hud_r3_display_dispatch.S",
+      "expected_ev532_sha256": "3bb0866e3f6f6b3b58746dcbea59d279e856736b95f5e8491d5c7d1626eeb0d2",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_batch_room",
+      "path": "native-cro/src/ev532/selected/hud_r3_batch_room.S",
+      "expected_ev532_sha256": "955fa56dbacc9f82ae795487a39b7d35e6a558f2aa3cfe9ff7f4f63ad8479b47",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_tail_bridge",
+      "path": "native-cro/src/ev532/selected/hud_r3_tail_bridge.S",
+      "expected_ev532_sha256": "03c3c78af9265c7b057c043a4166f593ef295593a5f3b45d73602539d3687d71",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_scene_start",
+      "path": "native-cro/src/ev532/selected/hud_r3_scene_start.S",
+      "expected_ev532_sha256": "9afb8ff4fba327f9ad9edb864105a3cf1983f49747a5d6fc9a70bf0c634f7dd6",
+      "selected": true
+    },
+    {
+      "name": "hud_capture_lock_scope",
+      "path": "native-cro/src/ev532/selected/hud_capture_lock_scope.S",
+      "expected_ev532_sha256": "b04b7bcfd0aa33d14bb0c7c68d70204229ad67e230ace15a454b51e99a16926d",
+      "selected": true
+    },
+    {
+      "name": "hud_cache_lookup_bounded",
+      "path": "native-cro/src/ev532/selected/hud_cache_lookup_bounded.S",
+      "expected_ev532_sha256": "378d2fae7fcc317ac4d7a991a67d5217ef3ffc243bba731d106c36f69689431b",
+      "selected": true
+    },
+    {
+      "name": "hud_capture_123",
+      "path": "native-cro/src/ev532/selected/hud_capture_123.S",
+      "expected_ev532_sha256": "97b2b3a7cb1f7fe940340774fedec12956145c7d7630260648d9992ea4e8bb3c",
+      "selected": true
+    },
+    {
+      "name": "hud_capture_123_font_callback",
+      "path": "native-cro/src/ev532/selected/hud_capture_123_font_callback.S",
+      "expected_ev532_sha256": "8e1de7ae06731cfced798fe5c001967d7dc25d2dab07adcb2ccbcf7f05234cb2",
+      "selected": true
+    },
+    {
+      "name": "hud_capture_123_preserved",
+      "path": "native-cro/src/ev532/selected/hud_capture_123_preserved.S",
+      "expected_ev532_sha256": "8cb7dc1ed9e86cfd16bfa8800993df5ffc4a8ed36a1333a42febb17382c49642",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_capture_once",
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_once.S",
+      "expected_ev532_sha256": "50b0e2e6808c8ec3bd91ba244f1f806dcfa249e96fe5f9e35a22eeac41502d6b",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_capture_once_preserved",
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_once_preserved.S",
+      "expected_ev532_sha256": "b4ee0b91632ad156a3cb7a02fa5c930addb43f173f2b0a040f438f16d3fa9242",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_capture_resolve",
+      "path": "native-cro/src/ev532/not-selected/hud_r3_capture_resolve.S",
+      "expected_ev532_sha256": "b998692edf6932e49b62a3f2ddad611cff980994f9c885f81a716fe6c9c3b1f6",
+      "selected": false
+    },
+    {
+      "name": "hud_r3_capture_from_state",
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_from_state.S",
+      "expected_ev532_sha256": "300a6c7c54eb3ec5743c4842d4c04b5b68fd792dfac135666b09b6eb170b8b57",
+      "selected": true
+    },
+    {
+      "name": "hud_exact_frame_check",
+      "path": "native-cro/src/ev532/selected/hud_exact_frame_check.S",
+      "expected_ev532_sha256": "126b3ce904979132f47dc1044873fde9e09fda65957b3d1f0fe812373e3d357c",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_capture_frame_entry",
+      "path": "native-cro/src/ev532/not-selected/hud_r3_capture_frame_entry.S",
+      "expected_ev532_sha256": "94ad89c49dcabdd4812336374e45711c3fcdca9a855ac93de0c396ac5664876a",
+      "selected": false
+    },
+    {
+      "name": "hud_r3_capture_prepare",
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_prepare.S",
+      "expected_ev532_sha256": "8b7d2894faec2357676b102a0c8e3ccc4b360751d71cded005400281ebad2c24",
+      "selected": true
+    },
+    {
+      "name": "hud_r3_display_policy",
+      "path": "native-cro/src/ev532/selected/hud_r3_display_policy.S",
+      "expected_ev532_sha256": "00652c7d51b026a040ebfd12c3f4f51aac0b8048885912c1ed9bdae281753b3c",
+      "selected": true
+    },
+    {
+      "name": "hud_cold_owner_gate",
+      "path": "native-cro/src/ev532/selected/hud_cold_owner_gate.S",
+      "expected_ev532_sha256": "563304275568bf1bc519ab3a0f925691f632a4e58484b4489a58e9cb724a7be7",
+      "selected": true
+    },
+    {
+      "name": "hud_cold_owner_invoke",
+      "path": "native-cro/src/ev532/selected/hud_cold_owner_invoke.S",
+      "expected_ev532_sha256": "f6b3e723f84fcb3e349a6f553d2ea799265c7380373555a4bf97742ef7441268",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_prepare_workspace",
+      "path": "native-cro/src/ev532/selected/hud_owner_prepare_workspace.S",
+      "expected_ev532_sha256": "2f9d39b9e591cf205e0a7dda58d98ef9e664c8e8e72a6226887a549ce4ba183e",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_capture_callback",
+      "path": "native-cro/src/ev532/selected/hud_owner_capture_callback.S",
+      "expected_ev532_sha256": "7ab6a284815ee2c5a7e718fec8dbae7778851f69991156b6a1614ff9964c7af1",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_start_callback",
+      "path": "native-cro/src/ev532/selected/hud_owner_start_callback.S",
+      "expected_ev532_sha256": "5708488266536b312867c6fa218ab860afc4c509ba5ad0cbe6204568ae7af089",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_draw_callback",
+      "path": "native-cro/src/ev532/selected/hud_owner_draw_callback.S",
+      "expected_ev532_sha256": "7641e58c4a6d519d37daaef14234bd3c37f542393583cf4dddc479f4af68e9db",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_prepare_publish",
+      "path": "native-cro/src/ev532/selected/hud_owner_prepare_publish.S",
+      "expected_ev532_sha256": "3850fbdd61f0c92b28c87f7830893d45ee529766dff3155351c15d861439134c",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_arm_capture",
+      "path": "native-cro/src/ev532/selected/hud_owner_arm_capture.S",
+      "expected_ev532_sha256": "233cd61235950338cd9fa85f9792100c919566e1523fe35a32c79bff2078e7ee",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_source_prepare",
+      "path": "native-cro/src/ev532/selected/hud_owner_source_prepare.S",
+      "expected_ev532_sha256": "4edfe69ac4b84b479c6e7f1aed67f31e0feddd3a2e08141faa3d96c00a53cb61",
+      "selected": true
+    },
+    {
+      "name": "hud_fixed123_prepare_248",
+      "path": "native-cro/src/ev532/selected/hud_fixed123_prepare_248.S",
+      "expected_ev532_sha256": "86058ff19d8dde885cd90b30d64d9ed15b4b306680b194fd74ff06761b87be68",
+      "selected": true
+    },
+    {
+      "name": "hud_owned_tail_bridge",
+      "path": "native-cro/src/ev532/selected/hud_owned_tail_bridge.S",
+      "expected_ev532_sha256": "0566fff700e3336bfd8c28fa340502aa07a790ee45cc7735847dd93890762fbf",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_session_seed",
+      "path": "native-cro/src/ev532/selected/hud_owner_session_seed.S",
+      "expected_ev532_sha256": "5f61cd2ee86cabcf4f25ca23eb1b0b1299e62b818fae2809ad3e5ac116ddded2",
+      "selected": true
+    },
+    {
+      "name": "hud_shader_hold_253",
+      "path": "native-cro/src/ev532/selected/hud_shader_hold_253.S",
+      "expected_ev532_sha256": "6665a09e6af3c02d0d27ce00543068dff10d7fbd7ff20f17b5f028f2b9339055",
+      "selected": true
+    },
+    {
+      "name": "hud_owner_shader_capture_254",
+      "path": "native-cro/src/ev532/selected/hud_owner_shader_capture_254.S",
+      "expected_ev532_sha256": "873f9e8dcec4ec5b5c945f5389cd94fc726204438e4354fe78e365ea75e97b4f",
+      "selected": true
+    },
+    {
+      "name": "hud_fixed_transform_244",
+      "path": "native-cro/src/ev532/selected/hud_fixed_transform_244.S",
+      "expected_ev532_sha256": "4c21855ad14606cfa1c014ed7ee5d9d60b927b1a365167d40756abcffea475b3",
+      "selected": true
+    },
+    {
+      "name": "hud_fixed_group_bind_246",
+      "path": "native-cro/src/ev532/selected/hud_fixed_group_bind_246.S",
+      "expected_ev532_sha256": "06c0fb4f20347173323872490f0deca490acc58f075e4c5a74c9e17a1d088c60",
+      "selected": true
+    },
+    {
+      "name": "hud_fixed_groups_251",
+      "path": "native-cro/src/ev532/selected/hud_fixed_groups_251.S",
+      "expected_ev532_sha256": "c80df56c1ab3860b3b6c5bd0a318a234c5296fdc55844360d0358cb4fd3de12c",
+      "selected": true
+    },
+    {
+      "name": "hud_unit3_hold_263",
+      "path": "native-cro/src/ev532/selected/hud_unit3_hold_263.S",
+      "expected_ev532_sha256": "252221610d5b1a69bec1cd62310e95d1bcbe0f7d2b747ad08045c4143e571a63",
+      "selected": true
+    },
+    {
+      "name": "hud_unit3_binding_scope_264",
+      "path": "native-cro/src/ev532/selected/hud_unit3_binding_scope_264.S",
+      "expected_ev532_sha256": "723a654c5b79eb90a105f88b78a62ab2e343537ad28761eb27a741f4f73e5af1",
+      "selected": true
+    },
+    {
+      "name": "hud_unit3_producer_265",
+      "path": "native-cro/src/ev532/selected/hud_unit3_producer_265.S",
+      "expected_ev532_sha256": "9616a2df9ebad3215aaa464189310f1e5479ffd3da4d1500b8fc00a16374b849",
+      "selected": true
+    },
+    {
+      "name": "hud_shared_start_265",
+      "path": "native-cro/src/ev532/not-selected/hud_shared_start_265.S",
+      "expected_ev532_sha256": "2b66f8d60aeaa47e60e5522e60c6181f9443feb664dd430a9f3a362cbb5f0fa9",
+      "selected": false
+    },
+    {
+      "name": "hud_private_b_scope_351",
+      "path": "native-cro/src/ev532/selected/hud_private_b_scope_351.S",
+      "expected_ev532_sha256": "a1b5cf34ec78fc2b210d1bcb617079e0f5ed8858f2e5beae00e6e4105e930661",
+      "selected": true
+    },
+    {
+      "name": "hud_private_b_producer_354",
+      "path": "native-cro/src/ev532/selected/hud_private_b_producer_354.S",
+      "expected_ev532_sha256": "101a90e579abb265e55cc60bf3a62415928adeb8aa7892446cbf314701976e19",
+      "selected": true
+    },
+    {
+      "name": "hud_raw_scope_267",
+      "path": "native-cro/src/ev532/selected/hud_raw_scope_267.S",
+      "expected_ev532_sha256": "5db4578cd02f3916a6aa1b9d015a98feae2148967f765a6e19eaea8cec57f886",
+      "selected": true
+    },
+    {
+      "name": "hud_fixed123_route_276",
+      "path": "native-cro/src/ev532/selected/hud_fixed123_route_276.S",
+      "expected_ev532_sha256": "793f65f5de494a8bddb811df73a28a94bb35f48d5852fb600049f186d961744e",
+      "selected": true
+    },
+    {
+      "name": "hud_text_group_source_476",
+      "path": "native-cro/src/ev532/selected/hud_text_group_source_476.S",
+      "expected_ev532_sha256": "0b7733400f05758e1cf54fb3e287daf910f59512035bf2919baedeb3cf7e816b",
+      "selected": true
+    }
+  ],
+  "files": [
+    {
+      "path": "native-cro/src/ev532/selected/hud_private_pool_init.S",
+      "sha256": "0dc0269b71f2b434a05ec33d26b293f58c82fcdea33ecefcdb94114856ff7def",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "0dc0269b71f2b434a05ec33d26b293f58c82fcdea33ecefcdb94114856ff7def"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_numeric_wrappers.S",
+      "sha256": "baca0ac6cfc59428ab0a2cb94e098bae6ee2fca52fd09ec9adf8ad739531bda5",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "baca0ac6cfc59428ab0a2cb94e098bae6ee2fca52fd09ec9adf8ad739531bda5"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_numeric_native_bindings.S",
+      "sha256": "0a5f313d4babc5e9964b3b36ac10fe57e033f9a1ab320827ffb53394562ee3ea",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "0a5f313d4babc5e9964b3b36ac10fe57e033f9a1ab320827ffb53394562ee3ea"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_checked_text_pair.S",
+      "sha256": "1dfd3aec28a7f95a1f55be7a0a3129f0c5d2ca1e0a1a7946f6191b31a46e4812",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "1dfd3aec28a7f95a1f55be7a0a3129f0c5d2ca1e0a1a7946f6191b31a46e4812"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_fixed_text_admission.S",
+      "sha256": "0ab4d7956ee8e386cbdcadaa7f5337791971e83d90144388c8c65074893db047",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "0ab4d7956ee8e386cbdcadaa7f5337791971e83d90144388c8c65074893db047"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_trial_coordination.S",
+      "sha256": "6a9ba9f1f480c329da43c369fe5562d77dec69c32af7d167724c6d753bf847aa",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "6a9ba9f1f480c329da43c369fe5562d77dec69c32af7d167724c6d753bf847aa"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_state_init.S",
+      "sha256": "97ec6981e26e5ce9eadc04ebacf9aa6798e3bb4da10f45c1215d619c0ebea5a4",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "97ec6981e26e5ce9eadc04ebacf9aa6798e3bb4da10f45c1215d619c0ebea5a4"
+    },
+    {
+      "path": "native-cro/src/ev532/not-selected/hud_r3_post_publish.S",
+      "sha256": "dfbb7cb3c666a876210baa68619f02079574b7cf2470c004395da24f9d1a4d9f",
+      "purpose": "EV532 source retained but excluded by original import selection",
+      "normalized_lf_sha256": "dfbb7cb3c666a876210baa68619f02079574b7cf2470c004395da24f9d1a4d9f"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_backing_start.S",
+      "sha256": "edcb4d9f7cc24736bc42f2975808ec4b6f43bdcb9a014eadb00b3412f54b3e2a",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "edcb4d9f7cc24736bc42f2975808ec4b6f43bdcb9a014eadb00b3412f54b3e2a"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_font_view.S",
+      "sha256": "f3ce4509a7a316a257246e923f56512b8e1e46584e0077f034a845a9794d48d0",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "f3ce4509a7a316a257246e923f56512b8e1e46584e0077f034a845a9794d48d0"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_text_prepare.S",
+      "sha256": "94b06ab811ce8ab1af8479f6101ac33c4e7f390a4bae0c318b9849355257183a",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "94b06ab811ce8ab1af8479f6101ac33c4e7f390a4bae0c318b9849355257183a"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_text_scene_start.S",
+      "sha256": "c0a5401bd2a52a53b5150ef0b70f6aa6e313745e3e0de9d90232c1fc5904d4b6",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "c0a5401bd2a52a53b5150ef0b70f6aa6e313745e3e0de9d90232c1fc5904d4b6"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_visit_bridge.S",
+      "sha256": "e4dfeb161f1cfa37d3e642e52ee2ad73a6275789fa8bc846585a22e1f2d11833",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "f40ad5061d3abf4d71889e457cd1f0718de8863450b87a0ab048f3e97adc4d6c"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_session_publish.S",
+      "sha256": "58055ec0836f4fd2b853d4a21fa92eacc18000dc6e3fa69efdf3dbf7eaa0b441",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "d7ab36801fdc6b0182545bf2f13e12e9145854195378a1a096c69962ff604fc4"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_start.S",
+      "sha256": "8f7fe1ada029d954725bb538f81f56dd22babaa84b9ad83b913575f139a6696b",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "8f7fe1ada029d954725bb538f81f56dd22babaa84b9ad83b913575f139a6696b"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_workspace_prepare.S",
+      "sha256": "c33c51c67546ee88214cb0d2c21a7bb75793f043b0e662a613442af25642c835",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "c33c51c67546ee88214cb0d2c21a7bb75793f043b0e662a613442af25642c835"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_tail_session.S",
+      "sha256": "d4daf5f60f189125f3e754c7ce68ae073c82e9d0d432c08c1529ac78f1745148",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "7b18eac39bbb405937318ec636b90e6800e333bc06872c26ab23867a2f32496e"
+    },
+    {
+      "path": "native-cro/src/ev532/later-tail/hud_r3_tail_session.S",
+      "sha256": "cef94437ed51497da3f159ddc26cbcad7a6e741da804176aba352e2b8e312a02",
+      "purpose": "Different later direct candidate revision, kept outside EV532 selection",
+      "normalized_lf_sha256": "cef94437ed51497da3f159ddc26cbcad7a6e741da804176aba352e2b8e312a02"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_tail_startup.S",
+      "sha256": "a3ddae86d16766dfdb6b154cfd073dfa55e75fbabe0379e1ce5e85e1479b9187",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "91b023781b90ad984b1123de3f3de43dd010c7c4f56ce2d49e96248ec97a100d"
+    },
+    {
+      "path": "native-cro/src/ev532/later-tail/hud_r3_tail_startup.S",
+      "sha256": "bc43941f6769fd81045bc8bacfc484b419371ee8daff2a5b16d87bdd6074d4be",
+      "purpose": "Different later direct candidate revision, kept outside EV532 selection",
+      "normalized_lf_sha256": "bc43941f6769fd81045bc8bacfc484b419371ee8daff2a5b16d87bdd6074d4be"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_private_texture_gate.S",
+      "sha256": "059961d27e94e372313c42ea40eae1b80bc8df693237106e25267477595005df",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "cdff6d77306fba7f3d7fbc1baaf203e680c1f3163f732c56422497a7a39fbd9d"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_fixed_trial_window.S",
+      "sha256": "7f66ed3655bc05ad56d25b1d8dca877609b8c6b6cb464e29c08b6b3851daa687",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "7f66ed3655bc05ad56d25b1d8dca877609b8c6b6cb464e29c08b6b3851daa687"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_timed_private_draw.S",
+      "sha256": "14452824979aadd5a41e48ff25424599fbb2e7118fbf34b33a342a4b101eae6a",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "7749a5f7e5b7a45fea58e53019ae81e8f91ecf37713d72aefb3348ddcbaec784"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_scene_prepare.S",
+      "sha256": "e50d5aff01d89c1261e840b104bb520a17e12c43da11a3ec830d19856f9c706b",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "55d53fcf0aa84e39a56ad50496af0868d82b4de87fea4ea5b98a3626983f1325"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_immutable_draw.S",
+      "sha256": "d24c46e19f7cd4ceb68f1754cb182f2ce6283898094e654f38a4cffe239552a4",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "31a42c7e005f26b9ccdceaf371c012e4631adf379d127dd0cc25417f03603764"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_first_finish.S",
+      "sha256": "1f7b178b1cefc71e1f74d65455fd115019159a0c147234f9a39e0a52af0c4810",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "1f7b178b1cefc71e1f74d65455fd115019159a0c147234f9a39e0a52af0c4810"
+    },
+    {
+      "path": "native-cro/src/ev532/not-selected/hud_r3_layout_tail_entry.S",
+      "sha256": "0dde88b7ee6dfbfc2d0c13adaf902ba4fac78d768c4ab3d79ea8281f8e13d2a1",
+      "purpose": "EV532 source retained but excluded by original import selection",
+      "normalized_lf_sha256": "fc01e361310d45fd83f9842de79bf7184cdc412cfd360e452da1dfeb8ce56c7f"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_private_snapshot.S",
+      "sha256": "62e94f39c65c4dedc84aa60ca2679fab38eb08040e2fbcecd01449d9fd15b19e",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "62e94f39c65c4dedc84aa60ca2679fab38eb08040e2fbcecd01449d9fd15b19e"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_display_dispatch.S",
+      "sha256": "3bb0866e3f6f6b3b58746dcbea59d279e856736b95f5e8491d5c7d1626eeb0d2",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "fb6460f58f3c5ff3cd4ed2ee76afdedb26a87c3f147d46ef8adf7c516d72a732"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_batch_room.S",
+      "sha256": "955fa56dbacc9f82ae795487a39b7d35e6a558f2aa3cfe9ff7f4f63ad8479b47",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "955fa56dbacc9f82ae795487a39b7d35e6a558f2aa3cfe9ff7f4f63ad8479b47"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_tail_bridge.S",
+      "sha256": "03c3c78af9265c7b057c043a4166f593ef295593a5f3b45d73602539d3687d71",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "e0cf8b15eff6984ae1c1911bc674fda0f355cee09fc1cb46b4ecd53e67f9515f"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_scene_start.S",
+      "sha256": "9afb8ff4fba327f9ad9edb864105a3cf1983f49747a5d6fc9a70bf0c634f7dd6",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "9afb8ff4fba327f9ad9edb864105a3cf1983f49747a5d6fc9a70bf0c634f7dd6"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_capture_lock_scope.S",
+      "sha256": "b04b7bcfd0aa33d14bb0c7c68d70204229ad67e230ace15a454b51e99a16926d",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "b04b7bcfd0aa33d14bb0c7c68d70204229ad67e230ace15a454b51e99a16926d"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_cache_lookup_bounded.S",
+      "sha256": "378d2fae7fcc317ac4d7a991a67d5217ef3ffc243bba731d106c36f69689431b",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "378d2fae7fcc317ac4d7a991a67d5217ef3ffc243bba731d106c36f69689431b"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_capture_123.S",
+      "sha256": "97b2b3a7cb1f7fe940340774fedec12956145c7d7630260648d9992ea4e8bb3c",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "97b2b3a7cb1f7fe940340774fedec12956145c7d7630260648d9992ea4e8bb3c"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_capture_123_font_callback.S",
+      "sha256": "8e1de7ae06731cfced798fe5c001967d7dc25d2dab07adcb2ccbcf7f05234cb2",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "8e1de7ae06731cfced798fe5c001967d7dc25d2dab07adcb2ccbcf7f05234cb2"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_capture_123_preserved.S",
+      "sha256": "8cb7dc1ed9e86cfd16bfa8800993df5ffc4a8ed36a1333a42febb17382c49642",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "8cb7dc1ed9e86cfd16bfa8800993df5ffc4a8ed36a1333a42febb17382c49642"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_once.S",
+      "sha256": "50b0e2e6808c8ec3bd91ba244f1f806dcfa249e96fe5f9e35a22eeac41502d6b",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "50b0e2e6808c8ec3bd91ba244f1f806dcfa249e96fe5f9e35a22eeac41502d6b"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_once_preserved.S",
+      "sha256": "b4ee0b91632ad156a3cb7a02fa5c930addb43f173f2b0a040f438f16d3fa9242",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "b4ee0b91632ad156a3cb7a02fa5c930addb43f173f2b0a040f438f16d3fa9242"
+    },
+    {
+      "path": "native-cro/src/ev532/not-selected/hud_r3_capture_resolve.S",
+      "sha256": "b998692edf6932e49b62a3f2ddad611cff980994f9c885f81a716fe6c9c3b1f6",
+      "purpose": "EV532 source retained but excluded by original import selection",
+      "normalized_lf_sha256": "aa64065b0bf31ad151f77c66ca35e85aae4db87b0a337e0dcb9f0682cfeee329"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_from_state.S",
+      "sha256": "300a6c7c54eb3ec5743c4842d4c04b5b68fd792dfac135666b09b6eb170b8b57",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "300a6c7c54eb3ec5743c4842d4c04b5b68fd792dfac135666b09b6eb170b8b57"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_exact_frame_check.S",
+      "sha256": "126b3ce904979132f47dc1044873fde9e09fda65957b3d1f0fe812373e3d357c",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "126b3ce904979132f47dc1044873fde9e09fda65957b3d1f0fe812373e3d357c"
+    },
+    {
+      "path": "native-cro/src/ev532/not-selected/hud_r3_capture_frame_entry.S",
+      "sha256": "94ad89c49dcabdd4812336374e45711c3fcdca9a855ac93de0c396ac5664876a",
+      "purpose": "EV532 source retained but excluded by original import selection",
+      "normalized_lf_sha256": "94ad89c49dcabdd4812336374e45711c3fcdca9a855ac93de0c396ac5664876a"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_capture_prepare.S",
+      "sha256": "8b7d2894faec2357676b102a0c8e3ccc4b360751d71cded005400281ebad2c24",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "8b7d2894faec2357676b102a0c8e3ccc4b360751d71cded005400281ebad2c24"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_r3_display_policy.S",
+      "sha256": "00652c7d51b026a040ebfd12c3f4f51aac0b8048885912c1ed9bdae281753b3c",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "00652c7d51b026a040ebfd12c3f4f51aac0b8048885912c1ed9bdae281753b3c"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_cold_owner_gate.S",
+      "sha256": "563304275568bf1bc519ab3a0f925691f632a4e58484b4489a58e9cb724a7be7",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "563304275568bf1bc519ab3a0f925691f632a4e58484b4489a58e9cb724a7be7"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_cold_owner_invoke.S",
+      "sha256": "f6b3e723f84fcb3e349a6f553d2ea799265c7380373555a4bf97742ef7441268",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "f6b3e723f84fcb3e349a6f553d2ea799265c7380373555a4bf97742ef7441268"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_prepare_workspace.S",
+      "sha256": "2f9d39b9e591cf205e0a7dda58d98ef9e664c8e8e72a6226887a549ce4ba183e",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "2f9d39b9e591cf205e0a7dda58d98ef9e664c8e8e72a6226887a549ce4ba183e"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_capture_callback.S",
+      "sha256": "7ab6a284815ee2c5a7e718fec8dbae7778851f69991156b6a1614ff9964c7af1",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "7ab6a284815ee2c5a7e718fec8dbae7778851f69991156b6a1614ff9964c7af1"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_start_callback.S",
+      "sha256": "5708488266536b312867c6fa218ab860afc4c509ba5ad0cbe6204568ae7af089",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "5708488266536b312867c6fa218ab860afc4c509ba5ad0cbe6204568ae7af089"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_draw_callback.S",
+      "sha256": "7641e58c4a6d519d37daaef14234bd3c37f542393583cf4dddc479f4af68e9db",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "7641e58c4a6d519d37daaef14234bd3c37f542393583cf4dddc479f4af68e9db"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_prepare_publish.S",
+      "sha256": "3850fbdd61f0c92b28c87f7830893d45ee529766dff3155351c15d861439134c",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "3850fbdd61f0c92b28c87f7830893d45ee529766dff3155351c15d861439134c"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_arm_capture.S",
+      "sha256": "233cd61235950338cd9fa85f9792100c919566e1523fe35a32c79bff2078e7ee",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "233cd61235950338cd9fa85f9792100c919566e1523fe35a32c79bff2078e7ee"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_source_prepare.S",
+      "sha256": "4edfe69ac4b84b479c6e7f1aed67f31e0feddd3a2e08141faa3d96c00a53cb61",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "f283b9dd6b4542db3d4c3a137d2e8c30468fb6357be2247401c029f92a24c5b2"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_fixed123_prepare_248.S",
+      "sha256": "86058ff19d8dde885cd90b30d64d9ed15b4b306680b194fd74ff06761b87be68",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "00310124a329af7fe7c3cbece7eb10f2c19063f077817b8d3c8b2f909687da16"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owned_tail_bridge.S",
+      "sha256": "0566fff700e3336bfd8c28fa340502aa07a790ee45cc7735847dd93890762fbf",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "0566fff700e3336bfd8c28fa340502aa07a790ee45cc7735847dd93890762fbf"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_session_seed.S",
+      "sha256": "5f61cd2ee86cabcf4f25ca23eb1b0b1299e62b818fae2809ad3e5ac116ddded2",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "5f61cd2ee86cabcf4f25ca23eb1b0b1299e62b818fae2809ad3e5ac116ddded2"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_shader_hold_253.S",
+      "sha256": "6665a09e6af3c02d0d27ce00543068dff10d7fbd7ff20f17b5f028f2b9339055",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "0fba2965cd8e6679e05e5b61d91422bb72b427a0225b607f0d6a7a9fe52a7120"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_owner_shader_capture_254.S",
+      "sha256": "873f9e8dcec4ec5b5c945f5389cd94fc726204438e4354fe78e365ea75e97b4f",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "4ddaab2ba8626be868f6d1bc21102cbce2e5789dc97c3bfea136086836360362"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_fixed_transform_244.S",
+      "sha256": "4c21855ad14606cfa1c014ed7ee5d9d60b927b1a365167d40756abcffea475b3",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "c190ccf4f9c5d97b49eee03186c35f57b1537605d537dfea27a70c3f6fea8c4f"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_fixed_group_bind_246.S",
+      "sha256": "06c0fb4f20347173323872490f0deca490acc58f075e4c5a74c9e17a1d088c60",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "c5b92d6b53d1536ff54cb60580b722a80e06a40a000d78778d43e14ab023b6a9"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_fixed_groups_251.S",
+      "sha256": "c80df56c1ab3860b3b6c5bd0a318a234c5296fdc55844360d0358cb4fd3de12c",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "415ccbe3f5e4c0f3f8532abd3e278f193787ac003a9a7fbf802544ad48ddda1c"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_unit3_hold_263.S",
+      "sha256": "252221610d5b1a69bec1cd62310e95d1bcbe0f7d2b747ad08045c4143e571a63",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "359868b8a91b31ae308437c3636259ad53b1502311974b89939448c269e88495"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_unit3_binding_scope_264.S",
+      "sha256": "723a654c5b79eb90a105f88b78a62ab2e343537ad28761eb27a741f4f73e5af1",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "723a654c5b79eb90a105f88b78a62ab2e343537ad28761eb27a741f4f73e5af1"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_unit3_producer_265.S",
+      "sha256": "9616a2df9ebad3215aaa464189310f1e5479ffd3da4d1500b8fc00a16374b849",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "92e624345df750cfacfb83c0cc75710da33bd5431635741e6e88a30225033d7c"
+    },
+    {
+      "path": "native-cro/src/ev532/not-selected/hud_shared_start_265.S",
+      "sha256": "2b66f8d60aeaa47e60e5522e60c6181f9443feb664dd430a9f3a362cbb5f0fa9",
+      "purpose": "EV532 source retained but excluded by original import selection",
+      "normalized_lf_sha256": "2c654a5d41a209569aea46df1014c09824dc8dee19b94d056faa1f6675fb4d26"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_private_b_scope_351.S",
+      "sha256": "a1b5cf34ec78fc2b210d1bcb617079e0f5ed8858f2e5beae00e6e4105e930661",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "a1b5cf34ec78fc2b210d1bcb617079e0f5ed8858f2e5beae00e6e4105e930661"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_private_b_producer_354.S",
+      "sha256": "101a90e579abb265e55cc60bf3a62415928adeb8aa7892446cbf314701976e19",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "101a90e579abb265e55cc60bf3a62415928adeb8aa7892446cbf314701976e19"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_raw_scope_267.S",
+      "sha256": "5db4578cd02f3916a6aa1b9d015a98feae2148967f765a6e19eaea8cec57f886",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "1440ac2ecb154143ead69f53cd04e8adbd24244651bf05eb5c86b64ec0f17987"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_fixed123_route_276.S",
+      "sha256": "793f65f5de494a8bddb811df73a28a94bb35f48d5852fb600049f186d961744e",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "a964abb76c9c948a07a0758c796d35d7582cd735e91657022a75fdb86d930b72"
+    },
+    {
+      "path": "native-cro/src/ev532/selected/hud_text_group_source_476.S",
+      "sha256": "0b7733400f05758e1cf54fb3e287daf910f59512035bf2919baedeb3cf7e816b",
+      "purpose": "EV532 selected author source",
+      "normalized_lf_sha256": "0b7733400f05758e1cf54fb3e287daf910f59512035bf2919baedeb3cf7e816b"
+    },
+    {
+      "path": "native-cro/src/hud_r3_helpers.ld",
+      "sha256": "04170d2e2be78fffa5319d1e5464b90095260b104a75becda0e7ac9623bd5af0",
+      "purpose": "Historical helper link layout; EV261 relocation is a separate project dependency",
+      "normalized_lf_sha256": "04170d2e2be78fffa5319d1e5464b90095260b104a75becda0e7ac9623bd5af0"
+    },
+    {
+      "path": "native-cro/src/hud_single_value_542.S",
+      "sha256": "0d759781b5da994fb8ef65ae8e8db911c87f3afbee7b4a8f115bd036aa3c8392",
+      "purpose": "EV542 detached one-contribution diagnostic preparation",
+      "normalized_lf_sha256": "0d759781b5da994fb8ef65ae8e8db911c87f3afbee7b4a8f115bd036aa3c8392"
+    },
+    {
+      "path": "native-cro/src/hud_damage_pipeline_534_NOT_INSTALLABLE/pipeline.c",
+      "sha256": "93cf1d329d3e3dfe53edeb364cf45682c97b15e26be2e31564e61efd6929e4bf",
+      "purpose": "EV534 authored event-to-text and detached CPU scene prototype",
+      "normalized_lf_sha256": "93cf1d329d3e3dfe53edeb364cf45682c97b15e26be2e31564e61efd6929e4bf"
+    },
+    {
+      "path": "native-cro/src/hud_damage_pipeline_534_NOT_INSTALLABLE/pipeline.h",
+      "sha256": "934e2ed64350f3016e140963f82356067e8c67f1ba2302e16eea99d0c75b70fb",
+      "purpose": "EV534 authored event-to-text and detached CPU scene prototype",
+      "normalized_lf_sha256": "934e2ed64350f3016e140963f82356067e8c67f1ba2302e16eea99d0c75b70fb"
+    },
+    {
+      "path": "native-cro/src/hud_single_animation_535_NOT_INSTALLABLE/animation.c",
+      "sha256": "d8b09229271dea7b0ddd87955276c6a4a7b34689e5c3f90bdc5cab50668b9bbf",
+      "purpose": "EV535 authored detached single-event animation experiment",
+      "normalized_lf_sha256": "d8b09229271dea7b0ddd87955276c6a4a7b34689e5c3f90bdc5cab50668b9bbf"
+    },
+    {
+      "path": "native-cro/src/hud_single_animation_535_NOT_INSTALLABLE/animation.h",
+      "sha256": "57cf4cb3e646a3334b6b7366007f3fc60f725d40c899166f0d1398358c828afe",
+      "purpose": "EV535 authored detached single-event animation experiment",
+      "normalized_lf_sha256": "57cf4cb3e646a3334b6b7366007f3fc60f725d40c899166f0d1398358c828afe"
+    },
+    {
+      "path": "shared/reference/prototype.hpp",
+      "sha256": "fba36ff7e3c61b35175cc5c0f2663add2dfcf20cf6b7ecaeba0f8035926cfc85",
+      "purpose": "Historical portable EV535-to-3GX animation and decimal formatting reference",
+      "normalized_lf_sha256": "fba36ff7e3c61b35175cc5c0f2663add2dfcf20cf6b7ecaeba0f8035926cfc85"
+    },
+    {
+      "path": "shared/reference/damage_timeline.hpp",
+      "sha256": "1ae9c1da5e367bf11ef8b091c1f4b9ef14edaa9fb42fce4d8b990b7bb08b48d2",
+      "purpose": "Historical portable bounded copied-hit presentation reference",
+      "normalized_lf_sha256": "1ae9c1da5e367bf11ef8b091c1f4b9ef14edaa9fb42fce4d8b990b7bb08b48d2"
+    },
+    {
+      "path": "plugin-3gx/copied-event-reference/damage_consumer.hpp",
+      "sha256": "a636de1aa1ea9d5245e3de9c27f434010d67024917cfbc934a9fa72ce772f118",
+      "purpose": "Historical immutable CRO-copy diagnostic bridge; separate from original P7",
+      "normalized_lf_sha256": "a636de1aa1ea9d5245e3de9c27f434010d67024917cfbc934a9fa72ce772f118"
+    },
+    {
+      "path": "plugin-3gx/copied-event-reference/damage_consumer.cpp",
+      "sha256": "e57b06749d92521567099ef7fca841b5ab966546949d21a6d31a0a95900642bf",
+      "purpose": "Historical immutable CRO-copy diagnostic bridge; separate from original P7",
+      "normalized_lf_sha256": "e57b06749d92521567099ef7fca841b5ab966546949d21a6d31a0a95900642bf"
+    },
+    {
+      "path": "native-cro/src/hud_resident_adapter_gate_492.S",
+      "sha256": "6e2eee5f0e8030426954a6babfe5d73db1c4c1cf1692ec2589b424ed524fd943",
+      "purpose": "Resident adapter gate author source identified by the EV532 migration record",
+      "normalized_lf_sha256": "6e2eee5f0e8030426954a6babfe5d73db1c4c1cf1692ec2589b424ed524fd943"
+    }
+  ],
+  "baseline_metadata": {
+    "migration": {
+      "file": "outputs/hud_shared_532_NOT_INSTALLABLE/migration.json",
+      "sha256": "828be6f535559c40c7d35dfdb87bca5a760fecd047b40df22800f29359b5e902"
+    },
+    "import_provenance": {
+      "file": "native123/legacy/provenance.json",
+      "sha256": "46177db1c5289dae758295e0caedb325330fb143b61a16f628f484245f063cbb"
+    },
+    "selection": "selected/not-selected follows the later 3GX import provenance, not a standalone CRO link list; all 69 hashes agree with the EV532 native migration ledger",
+    "native_build_status": "historical author source only; no generated native shaping, framework binary or old build driver is supplied"
+  }
+}

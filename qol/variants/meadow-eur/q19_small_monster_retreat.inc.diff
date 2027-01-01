@@ -1,0 +1,130 @@
+--- meadow-usa/source/q19_small_monster_retreat.inc
++++ meadow-eur/source/q19_small_monster_retreat.inc
+@@ -5,24 +5,24 @@
+ using namespace CTRPluginFramework;
+ 
+ namespace {
+-constexpr u32 ownerUpdateSite = 0x0094d32c;
+-constexpr u32 ownerUpdate = 0x0090e4e4;
+-constexpr u32 spawnTickSite = 0x0068f554;
+-constexpr u32 spawnTick = 0x0068a240;
+-constexpr u32 spawnEntry = 0x0068da84;
+-constexpr u32 spawnPublishSite = 0x006904e4;
+-constexpr u32 retireRecordSite = 0x009354d8;
+-constexpr u32 rosterReset = 0x0068fa2c;
+-constexpr u32 localExitEndSite = 0x0087536c;
+-constexpr u32 localExitEnd = 0x00911a98;
+-constexpr u32 hermitaurBuriedSite = 0x008feab0;
+-constexpr u32 hermitaurBuriedRetire = 0x008febe8;
+-constexpr u32 markRetired = 0x009150c4;
+-constexpr u32 selectScript = 0x0093d54c;
+-constexpr u32 selectAction = 0x0094de74;
+-constexpr u32 selectTarget = 0x00916b94;
+-constexpr u32 setTargetPosition = 0x0092d09c;
+-constexpr u32 resolveAreaRequest = 0x009361ac;
++constexpr u32 ownerUpdateSite = 0x0094d364;
++constexpr u32 ownerUpdate = 0x0090e51c;
++constexpr u32 spawnTickSite = 0x0068f588;
++constexpr u32 spawnTick = 0x0068a268;
++constexpr u32 spawnEntry = 0x0068dab8;
++constexpr u32 spawnPublishSite = 0x00690518;
++constexpr u32 retireRecordSite = 0x00935510;
++constexpr u32 rosterReset = 0x0068fa60;
++constexpr u32 localExitEndSite = 0x008753a4;
++constexpr u32 localExitEnd = 0x00911ad0;
++constexpr u32 hermitaurBuriedSite = 0x008feae8;
++constexpr u32 hermitaurBuriedRetire = 0x008fec20;
++constexpr u32 markRetired = 0x009150fc;
++constexpr u32 selectScript = 0x0093d584;
++constexpr u32 selectAction = 0x0094deac;
++constexpr u32 selectTarget = 0x00916bcc;
++constexpr u32 setTargetPosition = 0x0092d0d4;
++constexpr u32 resolveAreaRequest = 0x009361e4;
+ constexpr u32 managerRoot = 0x00f32004;
+ constexpr u32 hunterRoot = 0x0108bb8c;
+ constexpr u32 spawnRecords = 0x010b04f0;
+@@ -608,10 +608,10 @@
+         asm volatile(instruction "\nldr pc, [pc, #-4]\n.word " #continuation "\n"); \
+     }
+ 
+-Q19_REPLAY_INSTRUCTION(Q19SpawnNativePrologue, "push {r4-r8, lr}", 0x0068da88)
+-Q19_REPLAY_INSTRUCTION(Q19ResetNativePrologue, "push {r4-r8, lr}", 0x0068fa30)
+-Q19_REPLAY_INSTRUCTION(Q19SpawnPublishNative, "str r4, [r7]", 0x006904e8)
+-Q19_REPLAY_INSTRUCTION(Q19RetireRecordNative, "movs r1, r0", 0x009354dc)
++Q19_REPLAY_INSTRUCTION(Q19SpawnNativePrologue, "push {r4-r8, lr}", 0x0068dabc)
++Q19_REPLAY_INSTRUCTION(Q19ResetNativePrologue, "push {r4-r8, lr}", 0x0068fa64)
++Q19_REPLAY_INSTRUCTION(Q19SpawnPublishNative, "str r4, [r7]", 0x0069051c)
++Q19_REPLAY_INSTRUCTION(Q19RetireRecordNative, "movs r1, r0", 0x00935514)
+ #undef Q19_REPLAY_INSTRUCTION
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -619,7 +619,7 @@
+     frame->next = reinterpret_cast<u32>(&Q19SpawnNativePrologue);
+     // Scene-entry loads use the same roster publisher. Both callers already
+     // handle a null result by advancing to the next record.
+-    if ((frame->lr == 0x006828b0 || frame->lr == 0x0068c918) &&
++    if ((frame->lr == 0x006828d8 || frame->lr == 0x0068c94c) &&
+         HoldSpawnRecord(frame->r[0], frame->r[1], true)) {
+         frame->r[0] = 0;
+         frame->next = frame->lr;
+@@ -752,36 +752,36 @@
+ 
+ bool AttachQ19() {
+     constexpr struct { u32 at, word; } guards[] = {
+-        {0x0094d328, 0xe1a00004}, {0x0094d330, 0xe1a06000},
+-        {0x0068f54c, 0xe1a01004}, {0x0068f558, 0xe2866001},
+-        {0x0068da88, 0xe1a04001}, {0x0068fa30, 0xe1a05000},
+-        {0x006904e0, 0x0a0003d6}, {0x006904e8, 0xe5961098},
+-        {0x009354d4, 0xebf55f5d}, {0x009354dc, 0x15970000}, {0x009354e0, 0x1bf54f6b},
+-        {0x0087535c, 0xeb02e25a}, {0x00875364, 0x0a0000ae},
+-        {0x00891350, 0xe5813000}, {0x0088f464, 0xe5900038}, {0x0088f480, 0xea02feb7},
+-        {0x0088f48c, 0xea02170c}, {0x00890340, 0xea02fb07},
+-        {0x008fe2b8, 0xea014329}, {0x008feab4, 0xe7d11000}, {0x008feab8, 0xe3510001},
+-        {0x008feabc, 0x0a000049}, {0x008febe8, 0xecbd8b02}, {0x008febf4, 0xea005932},
+-        {0x008fecf4, 0x000079af},
+-        {0x009150c4, 0xe5901e28}, {0x0093d54c, 0xe280cb03},
+-        {0x0094de74, 0xe92d40f8}, {0x009361ac, 0xe92d41f0},
+-        {0x00916b94, 0xe92d47f0}, {0x0092edac, 0xe5c81000},
+-        {0x0093024c, 0xe5901b58}, {0x0093025c, 0x0a00000e}, {0x009302b4, 0xebff9a36},
+-        {0x0092772c, 0xe5d001ee}, {0x0094119c, 0xe5c32b4c}, {0x009411b4, 0xe5c23b50},
+-        {0x009411c0, 0xe5c23b51}, {0x00945a54, 0xe5840b58},
+-        {0x0092dc08, 0xeaff9d2d}, {0x0085afa0, 0xea02e847}, {0x00865130, 0xea02bfe3}, {0x00868298, 0xea02b389},
+-        {0x0092d09c, 0xe92d40f0}, {0x0090e648, 0xeb007a93}, {0x0093ab38, 0x0093b8f0},
+-        {0x0093aac8, 0xe5910000}, {0x0093aadc, 0xe5840008},
+-        {0x0092dc50, 0xe92d41f0}, {0x0093e870, 0xed941a00},
+-        {0x00b05da8, 0xe2800d09}, {0x00b05dac, 0xea07f351},
+-        {0x00d02af8, 0xe1d000b6}, {0x00d02afc, 0xe2100004},
++        {0x0094d360, 0xe1a00004}, {0x0094d368, 0xe1a06000},
++        {0x0068f580, 0xe1a01004}, {0x0068f58c, 0xe2866001},
++        {0x0068dabc, 0xe1a04001}, {0x0068fa64, 0xe1a05000},
++        {0x00690514, 0x0a0003d6}, {0x0069051c, 0xe5961098},
++        {0x0093550c, 0xebf55f5c}, {0x00935514, 0x15970000}, {0x00935518, 0x1bf54f67},
++        {0x00875394, 0xeb02e25a}, {0x0087539c, 0x0a0000ae},
++        {0x00891388, 0xe5813000}, {0x0088f49c, 0xe5900038}, {0x0088f4b8, 0xea02feb7},
++        {0x0088f4c4, 0xea02170c}, {0x00890378, 0xea02fb07},
++        {0x008fe2f0, 0xea014329}, {0x008feaec, 0xe7d11000}, {0x008feaf0, 0xe3510001},
++        {0x008feaf4, 0x0a000049}, {0x008fec20, 0xecbd8b02}, {0x008fec2c, 0xea005932},
++        {0x008fed2c, 0x000079af},
++        {0x009150fc, 0xe5901e28}, {0x0093d584, 0xe280cb03},
++        {0x0094deac, 0xe92d40f8}, {0x009361e4, 0xe92d41f0},
++        {0x00916bcc, 0xe92d47f0}, {0x0092ede4, 0xe5c81000},
++        {0x00930284, 0xe5901b58}, {0x00930294, 0x0a00000e}, {0x009302ec, 0xebff9a36},
++        {0x00927764, 0xe5d001ee}, {0x009411d4, 0xe5c32b4c}, {0x009411ec, 0xe5c23b50},
++        {0x009411f8, 0xe5c23b51}, {0x00945a8c, 0xe5840b58},
++        {0x0092dc40, 0xeaff9d2d}, {0x0085afd8, 0xea02e847}, {0x00865168, 0xea02bfe3}, {0x008682d0, 0xea02b389},
++        {0x0092d0d4, 0xe92d40f0}, {0x0090e680, 0xeb007a93}, {0x0093ab70, 0x0093b928},
++        {0x0093ab00, 0xe5910000}, {0x0093ab14, 0xe5840008},
++        {0x0092dc88, 0xe92d41f0}, {0x0093e8a8, 0xed941a00},
++        {0x00b05df8, 0xe2800d09}, {0x00b05dfc, 0xea07f351},
++        {0x00d02b48, 0xe1d000b6}, {0x00d02b4c, 0xe2100004},
+     };
+     for (const auto& guard : guards)
+         if (!SharedAdapter::NativeWord(guard.at, guard.word)) return false;
+ 
+     const struct { Hook* hook; u32 at, word, replay; } hooks[] = {
+         {&ownerUpdateHook, ownerUpdateSite, 0xebff046c, reinterpret_cast<u32>(&Q19OwnerReplay)},
+-        {&spawnTickHook, spawnTickSite, 0xebffeb39, reinterpret_cast<u32>(&Q19SpawnTickReplay)},
++        {&spawnTickHook, spawnTickSite, 0xebffeb36, reinterpret_cast<u32>(&Q19SpawnTickReplay)},
+         {&spawnEntryHook, spawnEntry, 0xe92d41f0, reinterpret_cast<u32>(&Q19SpawnEntryReplay)},
+         {&spawnPublishHook, spawnPublishSite, 0xe5874000, reinterpret_cast<u32>(&Q19SpawnPublishReplay)},
+         {&retireRecordHook, retireRecordSite, 0xe1b01000, reinterpret_cast<u32>(&Q19RetireRecordReplay)},

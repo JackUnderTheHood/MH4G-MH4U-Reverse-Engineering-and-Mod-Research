@@ -1,0 +1,12 @@
+--- meadow-eur/source/valor_event_sound.inc
++++ feedback7-eur/source/valor_event_sound.inc
+@@ -1,8 +1,7 @@
+ // The private request namespace is only present in the expanded W14 SREQ.
+ constexpr u32 valorLoopSound = 0x109, valorBurstSound = 0x10a;
+ constexpr u32 valorStartSound = 0x10b, valorStopSound = 0x10c, valorLoopEnd = 0x10d;
+-constexpr u32 valorWeaponSound = 0x111, chargeStartSound = 0x112, chargePreSound = 0x113;
+-constexpr u32 chargeFlashSound = 0x114, chargeStopSound = 0x115;
++constexpr u32 valorWeaponSound = 0x111;
+ 
+ bool ValorEventBank(const Actor& actor) {
+     if (!actor.player || Field(localPlayer) != actor.player) return false;

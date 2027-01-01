@@ -1,0 +1,352 @@
+id	earlier	revision	relation
+prior.AF097	The Japanese armor schedule base can also be used for western builds.	AF097	rejects
+prior.AF116	Comparing the stored bank sex directly is sufficient to choose the active profile.	AF116	rejects
+prior.AF118	The scratch register at swatch selection still points to the equipment record.	AF118	rejects
+prior.AF120	The earlier hammer model mapping left the primary bank ambiguous for item 204.	AF120	clarifies
+prior.AF177	Nested UI nodes can be found after the stock transform without moving them.	AF177	rejects
+prior.AF179	A supplement can use the shared scene lifetime without a hall-specific owner.	AF179	rejects
+prior.AF182	An eight-choice list uses category 8.	AF182	rejects
+prior.AF300	A match anywhere in the item name is sufficient for an initial search.	AF300	rejects
+prior.BF004	The same trailing-byte rule was assumed to apply to the lobby and weapon archive readers.	BF004	clarifies
+prior.CF002	A single geometry base reproduces the constrained Groups comparison.	CF002	rejects
+prior.CF008	The earlier cache check ruled out overlap between output and an existing owner.	CF008	rejects
+prior.CF013	Cached commands can survive immediate withdrawal of the retained source.	CF013	rejects
+prior.CF016	The fully initialized cold draw should emit 86 command words.	CF016	rejects
+prior.CF032	An allocation that passes the minimum and reports outer success also proves exact seed acceptance.	CF032	rejects
+prior.CF037	The font child can stand in for the material wrapper at +0xD0.	CF037	rejects
+prior.CF047	The first wrapped compositions fit within a 4,096-byte stack budget.	CF047	rejects
+prior.CF054	Membership in the association list alone proves that the record is in the physical partition.	CF054	rejects
+prior.CF056	A successful header read and parser return establish that the full font is ready.	CF056	rejects
+prior.CF058	The font and its metadata still fit within the old numeric interval.	CF058	rejects
+prior.CF064	Several missing fields jointly explain the failure of the tested binding.	CF064	rejects
+prior.CF072	A new host-built address binding can be adopted by the already verified cold image without another load.	CF072	rejects
+prior.CF075	The conservative ownership envelope leaves every other provider disjoint.	CF075	rejects
+prior.CF078	The observer in r75 already used the selected call from its own revision.	CF078	rejects
+prior.CF080	The current B1 checks were responsible for the recorded empty visit.	CF080	rejects
+prior.CF082	Updating the adapter alone preserves all containing references and checksums.	CF082	rejects
+prior.CF087	A valid stop at the expected return address requires the same value in the link register.	CF087	rejects
+prior.CF094	The zero-global fixture marker identifies the initialized live material path.	CF094	rejects
+prior.CF095	The saved caller register and the current body register can be used interchangeably.	CF095	rejects
+prior.CF099	The observed native consumer reads the records published by the private producer.	CF099	rejects
+prior.CF105	The aggregate preparation calls came from the required null-shader interval.	CF105	rejects
+prior.CF108	The epilogue link directly identifies the outer wrapper as the immediate caller.	CF108	rejects
+prior.CF126	Seeing restored words and stopped threads is sufficient for the entire native prefix test to pass.	CF126	rejects
+prior.CF137	A matching address and allocation size identify the active parent record.	CF137	rejects
+prior.CF140	A valid epoch and a failure return ensure that cleanup cannot modify a different owner.	CF140	rejects
+prior.DF042	The address of a post-store debugger stop identifies a native load of current HP.	DF042	clarifies
+prior.DF048	Accumulated damage always has one HP commit per event in first-in, first-out order.	DF048	rejects
+prior.DF049	Every observed ledger increment remains available after the hit.	DF049	rejects
+prior.DF054	Increasing attempted and returned counters proves a new framework epoch.	DF054	rejects
+prior.DF097	The shot flag alone does not decide which hitzone column a mixed flag uses.	DF097	clarifies
+prior.DF121	The first three companion emitter assignments were accepted before checking the object classes.	DF121	rejects
+prior.DF145	The actor itself holds the matrix bank pointer at +0x224.	DF145	corrects
+prior.DF146	The actor itself holds the remap pointer at +0x228.	DF146	corrects
+prior.DF196	The partial selector fix still depended on a late startup-state reload.	DF196	rejects
+prior.DF204	The active byte is at +0x28 from the start of a camera slot.	DF204	corrects
+prior.DF205	The blocked byte is at +0x2A from the start of a camera slot.	DF205	corrects
+prior.DF206	The group byte is at +0x2E from the start of a camera slot.	DF206	corrects
+prior.DF242	Renderer driver transitions provide the camera transition field.	DF242	rejects
+prior.DF247	Subtract the origin again after the native view has already been rebased.	DF247	rejects
+prior.DF257	A saved draw list of the same size still has live backing.	DF257	rejects
+prior.DF299	The previous staging manifest establishes the installed image identity.	DF299	rejects
+prior.EV-CB-GP-006	The v3 fast-entry overlay had the correct literal and register restoration behavior.	EV-CB-GP-006	rejects
+prior.GF009	A resource alias can be shared globally or confined to a single call without affecting later consumers.	GF009	rejects
+prior.GF013	The window should end 25 positions earlier based on an edited or frozen cursor.	GF013	rejects
+prior.GF015	Changing just the current logical ID at action commit recovers the missing burst.	GF015	rejects
+prior.GF018	Preserving the substituted getter result for both consumers is sufficient on the native start path.	GF018	rejects
+prior.GF043	The derivation input mask is the same state as the active GP flags.	GF043	rejects
+prior.GF054	A difference in the query context field distinguishes ordinary and fast morph.	GF054	rejects
+prior.GF055	Clearing the distinct active-phase field restores the missing burst.	GF055	rejects
+prior.GF056	Clearing the packed transient byte restores burst while preserving fast defense.	GF056	rejects
+prior.GF058	Copying the ordinary attack tuple restores burst.	GF058	rejects
+prior.GF076	The matching offset sequence belongs to the collision payload.	GF076	rejects
+prior.GF107	The retained branch through 0x0030D328 is necessary for the observed burst.	GF107	rejects
+prior.GF108	The two proposed calls into the candidate burst producer run on every red-shield burst.	GF108	rejects
+prior.GF109	A mask triggered at release also protects the preceding charge hold.	GF109	rejects
+prior.GF115	Seeing bit 0x02 proves the visible burst was submitted.	GF115	rejects
+prior.GF118	The legacy charge mapping covers the chained entry after a sword slash.	GF118	rejects
+prior.GF134	A repacked archive named v4 already contained the two-hook implementation.	GF134	rejects
+prior.GF156	A pulse on the third timeline is a universal attachment marker.	GF156	rejects
+prior.GF174	Packed key times and the reported current cursor were previously interpreted without accounting for the already evaluated pose.	GF174	clarifies
+prior.GF182	A guard during the expanded observation window came from AED recovery.	GF182	rejects
+prior.GF185	The second observer counted target events correctly.	GF185	rejects
+prior.HF042	A clear pad state automatically cancels any pending native gesture.	HF042	rejects
+prior.HF049	The second viewport must still be zero at the layout hook.	HF049	rejects
+prior.HF054	A shortcut and target selection cannot consume the same routed sample.	HF054	rejects
+prior.HF083	Rounding the target width leaves every projected access inside the allocation.	HF083	rejects
+prior.HF103	A single input poll covers the full rank-navigation interaction.	HF103	rejects
+prior.HF106	Rank movement requires expansion type 4 at the row handler.	HF106	rejects
+prior.HF140	Cube and PTX textures can all use the ordinary texture header.	HF140	rejects
+prior.HF154	Resizing with premultiplied alpha preserves the needed colors beneath low alpha.	HF154	rejects
+prior.HF155	Each mip level can select BC1 or BC3 independently.	HF155	rejects
+prior.HF172	Reversing the stored rotated map part corrects the seam.	HF172	rejects
+prior.IF028	The factory selector count is the number of large named monsters.	IF028	rejects
+prior.IF063	The earlier caller list assigned a different destination to the second direct call.	IF063	corrects
+prior.IF087	Every entry of the archived action script ends with a complete instruction.	IF087	rejects
+prior.IF097	The old relation count treated all 15,863 rows as verified call sites.	IF097	corrects
+prior.IF098	Any mnemonic beginning with BL is a linked call.	IF098	rejects
+prior.IF099	The two accepted-state helpers were shown as successive calls along a single chain.	IF099	corrects
+prior.IF101	The outgoing hit reference identifies the persistent aggro target.	IF101	rejects
+prior.IF116	The HP returned by the inner helper always equals HP after the enclosing reaction.	IF116	rejects
+prior.IF153	A route operand gives the destination area number directly.	IF153	rejects
+prior.IF154	Taking back a request also cancels movement that the actor has already accepted.	IF154	rejects
+prior.IF161	Refreshing retaliation unconditionally still lets it expire during reciprocal attacks.	IF161	rejects
+prior.IF163	Selecting the peer descriptor and vector is sufficient to direct the next attacks.	IF163	rejects
+prior.IF166	Controlling geometry inputs alone determines which actor Najarala targets.	IF166	rejects
+prior.IF194	A newly published actor with the same address, state and key can inherit the prior departure attempt.	IF194	rejects
+prior.IF195	A retained transition flag proves the small monster is still leaving after an interruption.	IF195	rejects
+prior.LF018	The accumulator seed uses offset +0x08.	LF018	rejects
+prior.LF036	Every triggering pair is separated by at least 30 seconds.	LF036	rejects
+prior.LF041	The older export decoded the operation on the previous HP halfword as a load.	LF041	corrects
+prior.LF043	An endpoint increase of 38 proves a damage input between 72 and 75.	LF043	rejects
+prior.LF056	A single embedded physical latch gives resolved damage for all contributing contacts.	LF056	rejects
+prior.LF073	A zero physical channel rules out a damaging Element GP event.	LF073	rejects
+prior.LF075	A full six-record capture had been read as the exact submission count.	LF075	clarifies
+prior.LF076	Earlier captures selected the wrong floating-point operand.	LF076	corrects
+prior.LF077	Conditional breakpoint commands reliably run through to the accumulator without intervention.	LF077	rejects
+prior.LF084	The type-1C source uses vtable 0x00E4CF28.	LF084	rejects
+prior.LF094	The earlier count compared allocations, emissions and observed contacts as if they were the same unit.	LF094	clarifies
+prior.LF099	The eighth, late hit in the SAED sample belongs to the original sequence.	LF099	rejects
+prior.LF116	The upstream Gunlance class identifies the final shell source in the accumulator.	LF116	rejects
+prior.LF126	A reflected name containing shell_type is enough to identify the Gunlance branch.	LF126	rejects
+prior.LF154	A timer kept on an executable page can be updated on every target.	LF154	rejects
+prior.LF174	A full-word selector comparison admits every valid Life binding.	LF174	rejects
+prior.MF026	The original model declarations were expected to match nondegenerate triangle counts exactly.	MF026	clarifies
+prior.MF069	Testing only the mesh vertices is enough to rule out overlap.	MF069	rejects
+prior.MF072	The edit substantially changes most of the room interior.	MF072	rejects
+prior.MF074	The earlier causeway had a sharper bend and overlapping platform faces.	MF074	replaces
+prior.MF077	The previous rear slopes gave different heights on the primary and shell surfaces.	MF077	corrects
+prior.MF078	Both pool approaches previously missed part of the paired support corridor.	MF078	corrects
+prior.MF080	The earlier bridge edit left the room and stage model copies out of alignment.	MF080	corrects
+prior.MF082	Moving bridge origins left absolute controller heights in their old positions.	MF082	corrects
+prior.MF093	The earlier mount links retained properties that failed most interior probes.	MF093	corrects
+prior.MF095	The earlier dunes edit retained jump surfaces along the former crest.	MF095	replaces
+prior.MF097	The earlier pond had different floor heights and walls between them.	MF097	replaces
+prior.MF098	A rounded wet edge left a narrow gap in contact coverage.	MF098	corrects
+prior.MF116	A failed walking-floor query was taken as a reason to move a high passage.	MF116	clarifies
+prior.MF138	Selecting the ore successfully did not establish a usable approach to it.	MF138	clarifies
+prior.MF180	The earlier ice surface showed a stripe across the material boundary.	MF180	corrects
+prior.MF183	The earlier treatment altered single-sheet web rooms and their support.	MF183	replaces
+prior.MF185	The earlier terrace revision displaced the prop or lost original paint detail.	MF185	corrects
+prior.MF186	Equalizing exposure alone removes the bright patch of stone.	MF186	rejects
+prior.MF187	The earlier material assignment left a visible mismatch across the Meadow surface.	MF187	replaces
+prior.MF190	The previous backwards expansion used a distance bias of two.	MF190	corrects
+prior.MF193	The old brush clamp let the stationary center shrink during long holds.	MF193	corrects
+prior.MF194	Earlier brush assistance could reduce the proposed change to almost zero without explaining why.	MF194	replaces
+prior.MF204	The first lighting export failed with a long working path.	MF204	clarifies
+prior.MF235	The new Meadow descriptor was easy to mistake for an executable code change.	MF235	clarifies
+prior.MF237	The former banks left a competing lower support surface beneath the visible upper lip.	MF237	corrects
+prior.PF008	The first GX budget calculation charged every listed byte, including an exactly repeated suffix.	PF008	corrects
+prior.PF009	Four large lists appeared to exceed the span budget when judged by listed size alone.	PF009	clarifies
+prior.PF012	The original publication gate could remain occupied through file operations and leave an old valid report.	PF012	replaces
+prior.PF029	A single lost preparation reservation could leave token 0x15 with no draw attempts.	PF029	corrects
+prior.PF031	A lost leave reservation kept the observed held state at 0x4D.	PF031	corrects
+prior.PF034	The former startup layout allowed only 344 KiB of heap.	PF034	replaces
+prior.PF038	The earlier occupied queue policy continued scanning and issuing receipts while parked.	PF038	replaces
+prior.PF039	Parking without an explicit wake obligation risked losing the need to qualify the next change.	PF039	replaces
+prior.PF040	The earlier multi-hit fade input supplied a zero stream and index.	PF040	corrects
+prior.PF041	Optional multi-hit refusal could close the owner after only one digit remained.	PF041	replaces
+prior.PF043	An optional rejection could leave a proposed count and base in the pre-submit scratch range.	PF043	corrects
+prior.PF047	A previously occupied slot could be refused even after a fresh receipt and separate bindings were available.	PF047	replaces
+prior.PF079	The earlier address test could conflate a texture base with the full occupied payload.	PF079	corrects
+prior.PF084	The old save path had to share its limited heap with a larger diagnostic sidecar.	PF084	replaces
+prior.PF096	The earlier event pairing lacked the complete guest and driver stamp check.	PF096	corrects
+prior.PF098	Serialization and file work were previously coupled to the render path.	PF098	replaces
+prior.PF104	The original list lengths were unavailable in full when the wait bursts were first assessed.	PF104	clarifies
+prior.PF105	The earlier representation limited individual lists to 256 KiB.	PF105	replaces
+prior.PF114	Previously, a pending save or wake could delay the next diagnostic request.	PF114	replaces
+prior.PF122	The original cold-OFF check expected stock words even at sites shared with resident companion hooks.	PF122	corrects
+prior.PF123	A completed list and one disjoint CPU sample prove that no later reference to that backing generation remains.	PF123	rejects
+prior.PF124	A clear active-gap counter means no attack was missed while waiting for a free backing.	PF124	rejects
+prior.PF125	Checking every warmup seed before an attack eliminates runtime compilation on its first marker and draw.	PF125	rejects
+prior.QF024	The framework alone caused the observed instability.	QF024	rejects
+prior.QF025	An initial miss on an unbound map pane ended the attempt.	QF025	replaces
+prior.QF026	Western map coverage originally lacked the complete set of localized stage archives.	QF026	clarifies
+prior.QF027	A single owner lookup did not cover both gameplay and HUD responsibilities on the western builds.	QF027	clarifies
+prior.QF028	The earlier locale signature addressed a stale Japanese START resource.	QF028	replaces
+prior.QF084	A phase-one tool check is suitable for post-motion permission.	QF084	rejects
+prior.QF085	Clearing just the retired grant also clears all consumed intents for the next quest.	QF085	rejects
+prior.QF086	The withdrawn map-load query returned with the correct cleanup.	QF086	rejects
+prior.QF087	The first countdown policy could separate reward settlement from native eligibility.	QF087	replaces
+prior.QF091	Failure isolation needs to distinguish exclusive Q9 sites from shared infrastructure.	QF091	clarifies
+prior.QF169	The first moving-item test admitted a single actor class.	QF169	replaces
+prior.QF171	Admitted custom generators prove the potion opening is visible.	QF171	rejects
+prior.QF172	The custom-only opening left the stock recovery owner out of the presentation.	QF172	replaces
+prior.QF220	Deferred paired flashes still coincide with sharpening.	QF220	rejects
+prior.QF222	The amount update and blade flash had been treated as one timing boundary.	QF222	replaces
+prior.QF274	A legacy known-bit mask must be distinguished from an intentional paired OFF setting.	QF274	clarifies
+prior.QF343	Reusing a matching owner, state and key carries the same departure attempt into a new spawn.	QF343	rejects
+prior.QF345	The initial retirement model omitted linked and buried actor routes.	QF345	clarifies
+prior.QF346	A retained transition bit alone proves movement is still in progress after a hit.	QF346	rejects
+prior.QF349	A broader same-area trigger still needs native route priority and terminal admission checks.	QF349	clarifies
+prior.QF391	Later-page changes could be lost if cache eviction preceded canonical record reconciliation.	QF391	replaces
+prior.QF393	A fixed two-digit layout does not account for three-digit quest totals.	QF393	clarifies
+prior.QF397	Legacy split pages need reconciliation before adopting the flat journal.	QF397	replaces
+prior.QF399	Interrupted historical imports need a separate check against the unchanged native prefix.	QF399	clarifies
+prior.QF406	A matching release number alone cannot identify all six binaries used in the Q22 study.	QF406	clarifies
+prior.RF006	The first PEL table starts at file offset 0x0C.	RF006	rejects
+prior.RF049	A detector that samples edge changes counts every successive guard opening.	RF049	rejects
+prior.RF056	The early descriptor identification and file-relative model offsets resolve the intended resources.	RF056	rejects
+prior.RF061	A single EAN transforms every part of the ring.	RF061	rejects
+prior.RF067	The preview mesh already preserves source triangle winding.	RF067	rejects
+prior.RF072	The earlier archive placed the new EAN after the effect that consumes it.	RF072	replaces
+prior.RF101	The ordinary ring has a surviving final frame at zero alpha.	RF101	rejects
+prior.RF103	The first recorded activation and later live effects shared one generation counter.	RF103	replaces
+prior.RF113	A constant 72.816-degree correction explains the orientation gap.	RF113	rejects
+prior.RF130	The pointed annulus has no parent basis because its animation supplies the transform.	RF130	rejects
+prior.RF143	One multiplication by 255/256 explains both measured color changes.	RF143	rejects
+prior.RF154	Matching the second layer shader is sufficient to restore apparent depth.	RF154	rejects
+prior.RF196	Every tested texture row must occupy four bytes per pixel.	RF196	rejects
+prior.RF211	The earlier halo attempt relied on spare command list space without checking resident texture backing.	RF211	corrects
+prior.RF221	The outer samples span 0.350000 seconds, so the upper bound at half speed is 0.175 seconds.	RF221	corrects
+prior.RF222	The brightest frame can be identified uniquely from the recorded core and rim.	RF222	rejects
+prior.RF227	Missing rows after row zero prove the later draws are absent.	RF227	rejects
+prior.RF232	The old recording established missing B writes but did not identify the specific CPU veto.	RF232	clarifies
+prior.RF233	The previous admission check dropped a queued draw once its owner advanced.	RF233	replaces
+prior.RF235	The previous check required valid sampler state even for a disabled texture unit.	RF235	replaces
+prior.RF236	A fixed 131,072-byte cutoff was used in place of the current arena limit.	RF236	replaces
+prior.SF002	The USA revision number was cited without identifying which display convention was used.	SF002	clarifies
+prior.SF003	The earlier analysis listing was treated as an exact copy of the extracted Japanese image.	SF003	corrects
+prior.SF028	The stock process can allocate and manage executable memory with the proposed service calls.	SF028	rejects
+prior.SF030	The initial loader call passed a process ID where the service expected a handle.	SF030	corrects
+prior.SF036	The proposed allocation owner would have survived repeated initialization.	SF036	corrects
+prior.SF040	The old publisher expected a 64 KiB adapter after the loader admitted a 128 KiB image.	SF040	corrects
+prior.SF042	Reaching Life application had been taken to imply that cleanup was also installed.	SF042	clarifies
+prior.SF049	The earlier admission check required the page query to report execute permission.	SF049	clarifies
+prior.SF057	The old release path reduced a zero reference count after acquisition had failed.	SF057	corrects
+prior.SF060	The old Valor audio check accepted only the earlier layout of the paired weapon bank.	SF060	replaces
+prior.TB-0c02c8c282a8.151	The write at 0x00679004 targets the monster state because its offset matches +0x338.	TB-0c02c8c282a8.151	rejects
+prior.TB-0c02c8c282a8.152	The write at 0x00679008 targets the monster state because its offset matches +0x33C.	TB-0c02c8c282a8.152	rejects
+prior.TB-0c02c8c282a8.153	The write at 0x0067900C targets the monster state because its offset matches +0x340.	TB-0c02c8c282a8.153	rejects
+prior.TB-0c02c8c282a8.154	The write at 0x00679010 targets the monster state because its offset matches +0x344.	TB-0c02c8c282a8.154	rejects
+prior.TB-0c02c8c282a8.206	The write at 0x00944820 targets the monster state because its offset matches +0x330.	TB-0c02c8c282a8.206	rejects
+prior.TB-0c02c8c282a8.207	The write at 0x00944824 targets the monster state because its offset matches +0x334.	TB-0c02c8c282a8.207	rejects
+prior.TB-0c02c8c282a8.208	The write at 0x00944854 targets the monster state because its offset matches +0x338.	TB-0c02c8c282a8.208	rejects
+prior.TB-0faa65416a62.9	A wrapped sum can be at or above the limit while the original cursor is still below it.	TB-0faa65416a62.9	rejects
+prior.TB-dfbf4cb04647.10	Restoring the request fields cancels active movement.	TB-dfbf4cb04647.10	rejects
+prior.TB-dfbf4cb04647.11	The current reason byte always identifies the last request writer.	TB-dfbf4cb04647.11	rejects
+prior.TB-dfbf4cb04647.12	The sole purpose of 0x00900E48 is a death check.	TB-dfbf4cb04647.12	rejects
+prior.TB-dfbf4cb04647.13	Any site absent from the earlier 50-row hook list is free.	TB-dfbf4cb04647.13	rejects
+prior.TB-dfbf4cb04647.14	A value in the ABI header proves the monster event service was deployed.	TB-dfbf4cb04647.14	rejects
+prior.TB-dfbf4cb04647.15	Counts of 7,168 callbacks or 378 raw values can be read directly as seconds.	TB-dfbf4cb04647.15	rejects
+prior.TB-dfbf4cb04647.2	The 124 raw factory selectors count 124 playable or named large species.	TB-dfbf4cb04647.2	rejects
+prior.TB-dfbf4cb04647.3	Equal vtables or decision entries imply identical behavior.	TB-dfbf4cb04647.3	rejects
+prior.TB-dfbf4cb04647.4	All 28 entries of program 1 were captured in full.	TB-dfbf4cb04647.4	rejects
+prior.TB-dfbf4cb04647.5	Writing a type-3 descriptor and index guarantees sustained attacks on the opponent.	TB-dfbf4cb04647.5	rejects
+prior.TB-dfbf4cb04647.6	The contribution at 0x0090B7E4 equals the final HP loss of one hit.	TB-dfbf4cb04647.6	rejects
+prior.TB-dfbf4cb04647.7	The store at 0x00925194 must be the final write in the damage event.	TB-dfbf4cb04647.7	rejects
+prior.TB-dfbf4cb04647.8	Object offset +0x1AC8 holds a persistent aggro owner.	TB-dfbf4cb04647.8	rejects
+prior.TB-dfbf4cb04647.9	Opcode 03 with operand 05 always selects area 5.	TB-dfbf4cb04647.9	rejects
+prior.TB-ed9a61f12076.32	Rolling back the movement request fields stops a flight already in progress.	TB-ed9a61f12076.32	rejects
+prior.TF050	The allocator adds the address M+0x6B98 to the old cursor.	TF050	corrects
+prior.TF060	Reaching the native tail proves that the earlier reserve call ran.	TF060	rejects
+prior.TF069	The append helper writes the renderer Q slot and the producer reads it.	TF069	corrects
+prior.TF074	The entry array starts inline at V+0x34.	TF074	corrects
+prior.TF090	The earlier capacity test accepted a relocated array in the post-sort phase.	TF090	corrects
+prior.TF099	The local producer read was taken as coverage of the full descriptor dispatcher.	TF099	corrects
+prior.TF117	Resource label 441 means the entry is in Q dependency slot 441.	TF117	corrects
+prior.TF121	The outer call passes the pointer stored inside Q at +0x0C as its Q argument.	TF121	corrects
+prior.TF122	The old layout treated a saved cursor address as its value and interpreted the union as 42 words or repeated 24-byte records.	TF122	corrects
+prior.TF144	The adjustment source belongs to the third argument.	TF144	corrects
+prior.TF151	An offline fixture gave zero adjustment factors before the omitted defaults were considered.	TF151	clarifies
+prior.TF176	The partial selector repair preserves every necessary startup-state reload.	TF176	rejects
+prior.VF020	The old discharge choice treated the B flag as a reason to reject A.	VF020	corrects
+prior.VF034	The early ED III conversion omitted the empty and charged reaction distinction.	VF034	corrects
+prior.VF035	The first blade hit after loading or returning from ED III was placed at clock 46.	VF035	corrects
+prior.VF051	The early ordinary AED interpretation converted the animation token incorrectly.	VF051	corrects
+prior.VF052	The prototype awarded 45 ordinary gauge points after the terminal action reset.	VF052	corrects
+prior.VF063	The early blue-state physical multiplier was 1.20.	VF063	replaces
+prior.VF073	The first step fixture omitted the native evasion timer service.	VF073	corrects
+prior.VF087	Test.97 kept the morph going for every recoil result.	VF087	replaces
+prior.VF093	The prototype skipped both original release exits when stamina remained.	VF093	replaces
+prior.VF104	An X input near completion was attributed to a separate early Readiness queue.	VF104	clarifies
+prior.VF115	The earlier conversion lost motion parts when resolving the two quaternion codecs.	VF115	corrects
+prior.VF120	In the previous cue schedule the charged action reportedly sounded like an ordinary swing.	VF120	clarifies
+prior.VF122	The port initially issued paired weapon requests at clocks 120, 180 and 240.	VF122	corrects
+prior.VF132	The comparison used the constructor default of four for the second weapon transform order.	VF132	corrects
+prior.VF159	A shared version label was insufficient to identify which archives changed in the wording revision.	VF159	clarifies
+prior.XF003	The source summary implied a usable interval for every indexed start.	XF003	corrects
+prior.XF006	The historical indirect-call count includes only BLX.	XF006	rejects
+prior.XF007	The early direct-call and caller totals were read as verified entry-to-entry links.	XF007	clarifies
+prior.XF011	A triage packet number always matches the numeric suffix of the corresponding unknown queue item.	XF011	rejects
+prior.XF012	Packet 005 was associated with the same-numbered queue item.	XF012	corrects
+prior.XF013	Packet 009 was associated with the same-numbered queue item.	XF013	corrects
+prior.XF014	Packet 010 was associated with the same-numbered queue item.	XF014	corrects
+prior.XF021	All 13 operations selected by the branch prefix were counted as control transfers.	XF021	corrects
+prior.XF028	The single word at 0x00AEEBC0 returns independently.	XF028	rejects
+prior.XF037	All ten BLS sites in the reviewed consumer add callees to its call graph.	XF037	rejects
+prior.XF042	All five callers supply an argument rooted at +0xC04.	XF042	rejects
+prior.XF059	The resolver-local final-positive role has the same entry as the native signed damage accumulator.	XF059	rejects
+prior.XF066	The manager fields in the earlier annotation are located at +0x7198 and +0x719C.	XF066	rejects
+prior.XF068	Equality with the limit always means the caller receives less than the requested extent.	XF068	rejects
+prior.XF073	With unsigned wrap and the old cursor below the limit, the wrapped sum can still reach or exceed the limit.	XF073	rejects
+prior.XF074	The JSON window digest for packet 010 agrees with the archived bytes.	XF074	rejects
+prior.XF076	The partition initializer only reads the destination word at +0x44. Only the publication helper writes it.	XF076	corrects
+prior.QNF073	The terrain manager read at +0xAD4C supplies the current quest ID in all three native versions.	QNF073	corrects
+prior.MCF006	The Valor clock summary treats +0x28C as the prior sample and +0x290 as the newly advanced cursor.	MCF006	corrects
+prior.SEF029	The original command-zero annotation gives 0x0093864C as the dispatch edge.	SEF029	corrects
+prior.TKF016	The timing arithmetic starts at the recorded beginning of J12-12540.	TKF016	corrects
+prior.CTF004	The earlier damage record assigned the outer roster traversal to J12-21208.	CTF004	corrects
+prior.PJF007	The session word at +0xC90 and the type 22 carrier byte at +0x130 identify a player roster slot.	PJF007	corrects
+prior.ORF007	The normal composite submission reaches the EFL row builder as a result of the late activation call at J12-21484.	ORF007	corrects
+prior.DPF004	Two scaled products necessarily occupy the last two rectangle slots without any anchor adjustment.	DPF004	corrects
+prior.DRF002	DF244 described zero as required after testing zero and a positive camera transition.	DRF002	clarifies
+prior.RCF014	The Q10 address allowance of 255 aligned positions describes the number of native recipes.	RCF014	corrects
+prior.RCF013	The existing 100 percent branch at JPN 0x0062AFBC runs when the recipe bit is already set.	RCF013	corrects
+prior.RWF051	The native target predicate always requires the availability byte for every species.	RWF051	clarifies
+prior.MVF001	J12-19624 computes recoil displacement. The values 150, 200 and 360 measure movement distance.	MVF001	corrects
+prior.MVF003	The short-ledge permission policy belongs to the generic command-table initializer itself.	MVF003	clarifies
+prior.AUF120	The third bank-group word counts the samples following the group start.	AUF120	rejects
+prior.APF001	The assignment helper only handles armor.	APF001	clarifies
+prior.APF014	J12-19216 is specific to channel three.	APF014	clarifies
+prior.APF017	The slot routine only returns a model address.	APF017	clarifies
+prior.HNF001	The selector is synchronized unconditionally when the preview record is replaced.	HNF001	clarifies
+prior.HNF017	The Life transition helper advances a stored seed as a side effect.	HNF017	clarifies
+prior.IVF027	The mining and catching motion delegate cannot also serve item use.	IVF027	clarifies
+prior.IVF014	The active item change path only handles consumption.	IVF014	clarifies
+prior.PTF021	The Seltas link to a Queen is at common state +0x50.	PTF021	corrects
+prior.PTF022	The Queen link to a Seltas is at common state +0.	PTF022	corrects
+prior.PTF006	The Queen roster scan at 0x007757C0 is an independent entry.	PTF006	corrects
+prior.LCF028	The active byte is cleared before all cleanup calls.	LCF028	corrects
+prior.DMF022	GF099 described a flag update at +0x504. The high mask is lost at the byte store.	DMF022	clarifies
+prior.RTF046	IF040 described a word-sized timer control. Action publication reads and writes the low halfword here.	RTF046	clarifies
+prior.BIF001	The earlier name for J12-15926 described initialization of candidate masks and six AI quantities. This is part of the larger activation routine.	BIF001	clarifies
+prior.BIF032	DF180 identified a texture release. The same routine also handles references in the activation path.	BIF032	clarifies
+prior.NBF003	HF121 identified a tips initializer inside a larger indexed interval. The first entry registers a different object.	NBF003	clarifies
+prior.TYF001	The default 400 and 240 were described as child factors. They specify the text window.	TYF001	corrects
+prior.TYF009	TF149 previously described a direct update to a glyph. The tested caller supplies an embedded character layout and the transfer covers six words.	TYF009	corrects
+prior.TYF003	The two offsets used for alignment and an option in the working layout were also described as child counts for this initializer. The counters belong to the separate node state.	TYF003	corrects
+prior.TYF046	A zero-filled offline data page had been used without the native vector initializer that supplies unit scale for new leaves.	TYF046	clarifies
+prior.HPF030	FTF765 retained the failed tag 1 comparison. The earlier BF019 clone rule covers the difference in every stock file.	HPF030	clarifies
+prior.HPF031	FTF774 described a file position on all tags without explaining the unnamed sprite case.	HPF031	clarifies
+prior.HPF032	The earlier tag 3 instruction required a text position even for empty strings.	HPF032	corrects
+prior.MOF001	GF165 described the fourth cursor word as an end pointer. The initializer copies descriptor word one.	MOF001	corrects
+prior.MOF002	The earlier quaternion label covered only one family. Vector tracks share the transform dispatcher.	MOF002	clarifies
+prior.UCF059	An open straight-line interpolation to the final stored value also applies to the last interval in a looping axis.	UCF059	corrects
+prior.CVF010	HF069 previously described degrees as a direct input to the perspective builder. Conversion occurs in the lens adapter.	CVF010	corrects
+prior.CVF008	The earlier camera description combined perspective movement and hunter rotation. These are distinct calls and writes.	CVF008	clarifies
+prior.CVF012	HF125 covered a matching clear request. The separate inhibit byte can prevent that clear.	CVF012	clarifies
+prior.GEF001	The earlier GF044 shorthand could be read as bit number ten. The immediate at the guard test is hexadecimal 10, bit four when numbering from zero.	GEF001	corrects
+prior.DEF004	TF034 and the original ownership guide gave a decimal length of 2000 for a hexadecimal operand of 2000. The marked clear spans 8192 bytes.	DEF004	corrects
+prior.DEF006	TF038 described the observed kind-four release. The full selection has six additional kinds.	DEF006	clarifies
+prior.BAF015	The recovery tint summary can read as though the native store itself checks that the effect is owned.	BAF015	clarifies
+prior.PGF001	A zero low byte always selects the second endpoint at weight 256.	PGF001	corrects
+prior.BCF015	The copied value at owner +0xF8 identifies the resource key.	BCF015	corrects
+prior.ODF001	LF113 and LF114 associated the type 0x11 constructor and table with the separate selector 0x17.	ODF001	corrects
+prior.ODF017	LF115 described a tested zero event mask without separating the child object and the later conditional flag.	ODF017	clarifies
+prior.BRF011	LF086, LF087 and related Charge Blade tables attributed the delayed subtype 04 and 05 update to type 0x1B.	BRF011	corrects
+prior.BRF007	The earlier family card described two type 0x1C submissions per call at J12-22945. The second slot is a fallback.	BRF007	corrects
+prior.BRF012	The function interval alone would combine the delayed updater and the separate table start.	BRF012	clarifies
+prior.DCF003	The open card at 0x00CA8578 treated a larger range of case stubs as one potential damage producer.	DCF003	clarifies
+prior.DCF005	Earlier notes proposed simultaneous requests for both free phial subtypes followed by a hidden selector.	DCF005	corrects
+prior.DCF007	The earlier Gunlance sample could be recognized by a method table, without distinguishing subtype or owner.	DCF007	clarifies
+prior.KDF037	The old field table assigned four bytes to the resolved buttons at body +0x454.	KDF037	corrects
+prior.IRF004	The first scan assumed that the nearest stack save always marks the beginning of a registrar caller.	IRF004	rejects
+prior.IRF007	The first bulk validator assigned the second stack word to bits 23 through 28. Tracing the third stack word and the selected heap distinguished the two inputs.	IRF007	corrects
+prior.OCF005	The initial test expected every allocating type to dispatch at offset 0x24 with a type key. The base type uses offset 0x20.	OCF005	corrects
+prior.SIF004	A pointer store to a global slot proves that the whole manager is ready.	SIF004	rejects
+prior.WCF005	The two reward arguments at +0x58 and +0x1B6 were previously grouped with offsets measured from inside the character block.	WCF005	corrects
+prior.WCF011	Touch history was described as if the first six-byte sample started at pad +0xBC.	WCF011	corrects
+prior.WCF025	An initial test used the same strict cumulative comparison for both selectors. At weights 1 and 1 the grouped path chose row zero for remainder one.	WCF025	corrects
+prior.WCF094	Two adjacent word stores were mistaken for one width word and one height word. Independent controls separate the packed dimensions from flags.	WCF094	corrects
+prior.WCF013	The counter report described +0x1A as a read at the decision boundary. The instruction before the stop writes the masked selection into a halfword.	WCF013	corrects

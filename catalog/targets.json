@@ -1,0 +1,47 @@
+{
+  "eur": {
+    "code_sha256": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+    "game": "MH4U",
+    "id": "eur",
+    "image_base": "0x00100000",
+    "language_routes": [
+      "en",
+      "fr",
+      "de",
+      "it",
+      "es"
+    ],
+    "region": "EUR",
+    "title_id": "0004000000126100",
+    "update": "1.1"
+  },
+  "jpn": {
+    "code_sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5",
+    "game": "MH4G",
+    "id": "jpn",
+    "image_base": "0x00100000",
+    "language_routes": [
+      "ja",
+      "zh-Hans (existing localization)"
+    ],
+    "region": "JPN",
+    "title_id": "000400000011D700",
+    "update": "1.2"
+  },
+  "usa": {
+    "code_sha256": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+    "game": "MH4U",
+    "id": "usa",
+    "image_base": "0x00100000",
+    "language_routes": [
+      "en",
+      "fr",
+      "de",
+      "it",
+      "es"
+    ],
+    "region": "USA",
+    "title_id": "0004000000126300",
+    "update": "1.1"
+  }
+}

@@ -1,0 +1,88 @@
+--- modernized-jpn/source/wardrobe.hpp
++++ modernized-usa/source/wardrobe.hpp
+@@ -139,7 +139,7 @@
+ 
+ Profile* Current(Byte* character) {
+     if (!character || character != *reinterpret_cast<Byte**>(characterOwner)) return nullptr;
+-    return Get(At<Word>(character, 0x50), character + 0x58);
++    return Get(At<Word>(character, 0x50), character + 0x5c);
+ }
+ 
+ bool Allowed(unsigned kind, unsigned donor, unsigned sex) {
+@@ -150,8 +150,8 @@
+ unsigned Counterpart(unsigned part, unsigned id, unsigned sex) {
+     if (!id || part >= 5 || sex > 1) return 0;
+     for (const auto& pair : armorSexPairs) {
+-        if (catalogEntries[pair[sex ^ 1]].ids[part] != id) continue;
+-        const auto target = catalogEntries[pair[sex]].ids[part];
++        if (Western::sets[pair[sex ^ 1]].ids[part] != id) continue;
++        const auto target = Western::sets[pair[sex]].ids[part];
+         return CanWear(part, target, sex) ? target : 0;
+     }
+     return 0;
+@@ -255,11 +255,11 @@
+     if (pass) {
+         if (pass->profile != &p) {
+             pass->profile = &p;
+-            pass->sameHunter = SameHunter(p.data, character + 0x58);
++            pass->sameHunter = SameHunter(p.data, character + 0x5c);
+         }
+         if (!pass->sameHunter) return false;
+-    } else if (!SameHunter(p.data, character + 0x58)) return false;
+-    const unsigned sex = character[0x70] & 1;
++    } else if (!SameHunter(p.data, character + 0x5c)) return false;
++    const unsigned sex = character[0x74] & 1;
+     if (knownArmor && sex == checkedSex) {
+         // The pigment path already validated this definition for this sex.
+         // Keep the complete item check. A different stored ID may be the
+@@ -298,7 +298,7 @@
+     auto* record = ValidateBase(base);
+     if (!record || base.slot >= maxItems) return false;
+     auto* p = Current(base.character);
+-    const unsigned sex = base.character[0x70] & 1;
++    const unsigned sex = base.character[0x74] & 1;
+     if (!p || (donor && !Allowed(base.kind, donor, sex))) return false;
+     const auto& saved = p->data.items[base.slot];
+     if (donor && p->verified && p->data.sex == sex && saved.donor == donor &&
+@@ -322,10 +322,10 @@
+         applied[part] = {};
+         const auto slot = EquippedSlot(character, part);
+         if (slot >= limit || slot >= maxItems) continue;
+-        auto* record = character + 0x1796 + slot * 28;
++        auto* record = character + 0x179a + slot * 28;
+         const unsigned kind = record[0];
+         if (part == weaponPart ? kind < 7 || kind > 20 : kind != partTypes[part]) continue;
+-        const auto donor = Lookup(*profile, slot, record, character[0x70] & 1);
++        const auto donor = Lookup(*profile, slot, record, character[0x74] & 1);
+         if (!donor) continue;
+         const Base base{character, slot, At<std::uint16_t>(record, 2), record[0], part};
+         applied[part] = {base, avatar, static_cast<std::uint16_t>(donor), params};
+@@ -333,7 +333,7 @@
+ }
+ 
+ Byte* LocalSnapshot() {
+-    auto* game = *reinterpret_cast<Byte**>(0x00f976b8u);
++    auto* game = *reinterpret_cast<Byte**>(0x00fb6b7cu);
+     return game ? game + 0xa8 : nullptr;
+ }
+ 
+@@ -348,15 +348,15 @@
+     if (!local || record != local + 0x32 + 28 * index) return 0;
+     if (weapon && (kind < 7 || kind > 20)) return 0;
+     auto* character = *reinterpret_cast<Byte**>(characterOwner);
+-    if (!character || (character[0x70] & 1) != (local[0] & 1)) return 0;
+-    const auto slot = At<std::uint16_t>(character, 0x15c + 2 * index);
++    if (!character || (character[0x74] & 1) != (local[0] & 1)) return 0;
++    const auto slot = At<std::uint16_t>(character, 0x160 + 2 * index);
+     if (slot >= maxItems) return 0;
+-    auto* profile = Get(At<Word>(character, 0x50), character + 0x58);
++    auto* profile = Get(At<Word>(character, 0x50), character + 0x5c);
+     if (!profile) return 0;
+     const auto& item = profile->data.items[slot];
+     const unsigned donor = item.donor;
+     if (!donor || slot >= Capacity(character)) return 0;
+-    auto* original = character + 0x1796 + slot * 28;
++    auto* original = character + 0x179a + slot * 28;
+     if (kind != record[0] || kind != original[0] || Half(record, 2) != Half(original, 2))
+         return 0;
+     const unsigned sex = local[0] & 1;

@@ -1,0 +1,218 @@
+--- modernized-jpn/source/start_menu.hpp
++++ meadow-jpn/source/start_menu.hpp
+@@ -15,7 +15,7 @@
+ extern "C" void StartModInputHook(), StartModCountHook(), StartModOpenHook(), StartModReleaseHook();
+ extern "C" bool RejectOverlay() { return false; }
+ constexpr unsigned count = static_cast<unsigned>(Id::Count);
+-static_assert(count == 23, "Review the native menu when adding a setting");
++static_assert(count == 26, "Review the native menu when adding a setting");
+ enum Text : unsigned {
+     GpFolder = count, QolFolder, Mod, Guide, Pages, Unavailable, SaveError, Refused, On, Off
+ };
+@@ -43,6 +43,9 @@
+     {u"超出力→高出力", u"超解取消成大解"},
+     {u"小型モンスターの退避", u"小型怪物撤离"},
+     {u"装備の外見変更", u"装备幻化"},
++    {u"R3でターゲット切替", u"R3切换锁定目标"},
++    {u"全てアイテムBOXへ", u"全部送至道具箱"},
++    {u"地形の平坦化", u"地形平整"},
+     {u"チャージアックスGP", u"盾斧GP"},
+     {u"QoL", u"QoL"},
+     {u"Mod", u"Mod"},
+@@ -77,9 +80,12 @@
+     {u"方向指定タイプに関係なく、超高出力の\n構え中にパッド下＋Xで高出力へ。", u"无视方向指定类型。盾斧超解准备时，\n摇杆向下并按X，即可改为大解。"},
+     {u"大型に狙われると小型が退避します。\n同種のボスがいると一部は残ります。", u"大型怪物锁定猎人后，小型怪物撤离。\n同族首领在场时，部分小怪会留下。"},
+     {u"装備の重ね着は常に有効です。\nアイテムボックスで設定・解除。", u"装备幻化始终开启。\n可在道具箱中设置或清除外观。"},
+-    {u"変形斬りと溜め斬りのガード判定、\nGP成功時の光輪を個別に設定します。", u"分别设置变形斩、蓄力斩的防御判定\n以及GP成功时的光圈特效。"},
++    {u"DebugにR3を割り当てて切替。\nLでカメラを向けます。", u"将R3映射到Debug后按下切换目标。\n按L将视角转向目标。"},
++    {u"報酬を全てアイテムBOXへ送ります。\n入らない分は報酬欄に残ります。", u"将本页报酬全部送至道具箱。\n放不下的报酬留在当前页。"},
++    {u"次のクエストから反映されます。\nオフで元の地形に戻ります。", u"下次进入任务时生效。\n关闭后恢复原版地形。"},
++    {u"変形斬りと溜め二連斬りのGP、\n盾斧のモードを設定します。", u"设置变形斩和蓄力二连斩的GP，\n切换盾斧模式。"},
+     {u"研ぎ・採取・調合などを設定します。\n十字ボタンの左右でページ切替。", u"设置磨刀、采集、调合等便利功能。\n按左右方向键切换页面。"},
+-    {u"AでMod設定を開きます。\n切り替えるたびに自動で保存します。", u"按A进入Mod设置。\n每次切换后自动保存。"}
++    {u"AでMod設定を開きます。\n盾斧モードを保存。狩技と効果は一時的。", u"按A进入Mod设置。\n盾斧模式自动保存，特效和狩技不保存。"}
+ };
+ static_assert(sizeof(detail) / sizeof(Label) == Mod, "One help entry per choice");
+ constexpr unsigned fixedId = unsigned(Id::HeadTransmog);
+@@ -87,16 +93,24 @@
+ 
+ #define MODERN_JPN
+ #include "damage_panel.inc"
+-constexpr unsigned root[] = {GpFolder, unsigned(Id::LifeHoning), QolFolder, unsigned(Id::HeadTransmog), Damage, FontSize, FontWeight};
+-constexpr Id gp[] = {Id::FastMorph, Id::ChargedSlash, Id::CircularEffect};
++#include "valor_menu.inc"
++// Folders are presentation-only. Existing persisted IDs and command tickets stay in place.
++constexpr unsigned EffectsFolder = 53, DamageFolder = 54;
++constexpr unsigned root[] = {GpFolder, EffectsFolder, unsigned(Id::LifeHoning), QolFolder,
++                             unsigned(Id::HeadTransmog), DamageFolder, ArtEnableChoice, unsigned(Id::FlattenedTerrain)};
++constexpr unsigned gp[] = {unsigned(Id::FastMorph), unsigned(Id::ChargedSlash), ValorChoice, RedChoice};
++constexpr unsigned effects[] = {unsigned(Id::CircularEffect), StockLightChoice, PhialChoice, SpinChoice};
++constexpr unsigned numbers[] = {Damage, FontSize, FontWeight};
++static_assert(sizeof(root)/sizeof(root[0]) <= 8 && EffectsFolder > ArtEnableChoice, "START row limits");
+ constexpr Id qol[] = {
+     Id::Whetstone, Id::SharpeningRoll, Id::Map, Id::TrackingAndCapture, Id::Cold,
+     Id::Heat, Id::Gathering, Id::Combination, Id::Drive, Id::AdvancedQuests,
+-    Id::QuestIntroSkip, Id::MovingItems, Id::SharpnessHud, Id::DirectionalControl, Id::SmallMonsterRetreat
++    Id::QuestIntroSkip, Id::MovingItems, Id::SharpnessHud, Id::DirectionalControl, Id::SmallMonsterRetreat,
++    Id::TargetCycle, Id::AllRewards
+ };
+ constexpr unsigned perPage = 8, qolCount = sizeof(qol) / sizeof(Id);
+ constexpr unsigned qolPages = (qolCount + perPage - 1) / perPage;
+-static_assert(qolPages == 2, "Update the Options page counter");
++static_assert(qolPages == 3, "Update the Options page counter");
+ 
+ static u32 ready, request, refresh, available, enabled, refused, unsaved;
+ static u32 Read(const u32& value) { return __atomic_load_n(&value, __ATOMIC_ACQUIRE); }
+@@ -125,9 +139,16 @@
+ }
+ 
+ extern "C" void StartModPump() {
++    Startup126::Flush();
+     const u32 ticket = Read(request);
+     if (!ticket && !__atomic_exchange_n(&refresh, 0u, __ATOMIC_ACQ_REL)) return;
+-    if (ticket && ticket <= count && ticket != fixedId + 1) {
++    if (ticket && SessionChoice((ticket & 255u) - 1)) {
++        const bool pause = !Process::IsPaused();
++        if (pause) Process::Pause();
++        ValorED::ChangeChoice(ticket - 1);
++        if (pause) Process::Play();
++        StoreBladeStyle(ticket);
++    } else if (ticket && ticket <= count && ticket != fixedId + 1) {
+         auto* entry = FeatureSettings::entries[ticket - 1];
+         if (entry && entry->GetMenuFunc()) {
+             const bool pause = !Process::IsPaused();
+@@ -224,16 +245,23 @@
+     last = {node.entry, data, layout, At<Byte*>(layout, 0x20), label, At<u32>(data, 0x74)};
+ }
+ 
+-enum Level { Stock, Entry, Categories, ChargeBlade, Quality };
++enum Level { Stock, Entry, Categories, ChargeBlade, Quality, EffectPage, NumberPage };
+ struct Page { Level level; unsigned row, page, ticks; };
+ static Page page;
+ static const char16_t* TextOf(unsigned key, unsigned lang) {
+-    if (key == Damage || Numeric(key)) return NumberStrings(lang).title[NumberIndex(key)];
+-    if (key >= GpFolder) --key;
++    if (SessionChoice(key)) return SessionTitle(key, lang);
++    if (key == EffectsFolder) return lang == 2 ? u"盾斧特效" : u"盾斧エフェクト";
++    if (key == DamageFolder) return NumberStrings(lang).title[0];
++    if (key == Damage) return lang == 2 ? u"显示伤害数字" : u"表示の切替";
++    if (key == FontSize) return lang == 2 ? u"字体大小" : u"文字サイズ";
++    if (key == FontWeight) return lang == 2 ? u"粗体" : u"文字の太さ";
++    if (key > Damage) --key;
+     return lang == 2 ? labels[key].zh : labels[key].ja;
+ }
+ static unsigned Item(unsigned row) {
+     switch (page.level) {
++        case EffectPage: return effects[row];
++        case NumberPage: return numbers[row];
+         case Categories: return root[row];
+         case ChargeBlade: return unsigned(gp[row]);
+         case Quality: return unsigned(qol[page.page * perPage + row]);
+@@ -245,7 +273,9 @@
+         const unsigned remaining = qolCount - page.page * perPage;
+         return remaining < perPage ? remaining : perPage;
+     }
+-    return page.level == ChargeBlade ? 3 :
++    if (page.level == EffectPage) return sizeof(effects)/sizeof(effects[0]);
++    if (page.level == NumberPage) return sizeof(numbers)/sizeof(numbers[0]);
++    return page.level == ChargeBlade ? sizeof(gp)/sizeof(gp[0]) :
+            page.level == Categories ? sizeof(root)/sizeof(root[0]) : 1;
+ }
+ static void Help(const char16_t* message) {
+@@ -263,8 +293,11 @@
+ }
+ 
+ static const char16_t* Description(unsigned id, unsigned lang) {
++    if (SessionChoice(id)) return SessionHint(id, lang);
++    if (id == EffectsFolder) return lang == 2 ? u"设置GP光圈、蓄力斩、\n带瓶挥斧和旋转特效。" : u"GP光輪、溜め斬り、ビンの\n斧振りと盾の回転を設定。";
++    if (id == DamageFolder) return lang == 2 ? u"设置上屏伤害数字的显示、\n字体大小和粗体。" : u"ダメージの表示、文字サイズと\n太さを設定します。";
+     if (id == Damage || Numeric(id)) return NumberStrings(lang).note[NumberIndex(id)];
+-    if (id >= GpFolder) --id;
++    if (id > Damage) --id;
+     return lang == 2 ? detail[id].zh : detail[id].ja;
+ }
+ 
+@@ -383,8 +416,8 @@
+     for (unsigned i = 0; i < 21; ++i)
+         Show(At<Byte*>(ui, i * 4), paging && i == 19);
+     if (paging) {
+-        Write(At<Node>(ui, 0xa8), u"2");
+-        Write(At<Node>(ui, 0xb0), page.page ? u"2" : u"1");
++        Write(At<Node>(ui, 0xa8), u"3");
++        Write(At<Node>(ui, 0xb0), page.page==2 ? u"3" : page.page ? u"2" : u"1");
+     }
+     for (auto* group : panel.groups) {
+         if (!Visible(group)) painted = {};
+@@ -396,10 +429,12 @@
+     At<float>(cursor, 0x2c) = -18.f * page.row;
+     At<float>(cursor, 0x30) = 22.f;
+     cursor[0x42] = 3;
+-    const auto heading = paging ? u"QoL" : page.level == ChargeBlade ? u"盾斧GP" : u"Mod";
++    const auto heading = page.level == EffectPage ? TextOf(EffectsFolder, lang) :
++        page.level == NumberPage ? TextOf(DamageFolder, lang) :
++        paging ? u"QoL" : page.level == ChargeBlade ? u"盾斧GP" : u"Mod";
+     OptionText(painted.title, panel.title, heading, yellow);
+     const u32 pending = Read(request), on = Read(enabled), present = Read(available);
+-    const u32 denied = Read(refused), dirty = Read(unsaved);
++    const u32 denied = Read(refused) | (Flattened::refused() ? 1u << unsigned(Id::FlattenedTerrain) : 0u), dirty = Read(unsaved);
+     const auto selected = Item(page.row);
+     const auto* hint = Description(selected, lang);
+     for (unsigned i = 0; i < 8; ++i) {
+@@ -409,6 +444,21 @@
+             continue;
+         }
+         const unsigned id = Item(i);
++        if (SessionChoice(id)) {
++            // Both style labels use the same pending ticket. Preview the
++            // other style going off immediately, even before the pump.
++            const bool otherOn = (id == ValorChoice && pending == RedChoice+1 && !SessionValue(RedChoice)) ||
++                                 (id == RedChoice && pending == ValorChoice+1 && !SessionValue(ValorChoice));
++            const unsigned state = otherOn ? 0 : SessionValue(id);
++            const bool missing = state == NoChoice;
++            if (i == page.row && missing) hint = TextOf(Unavailable, lang);
++            else if (i == page.row && (id == ValorChoice || id == RedChoice) &&
++                     __atomic_load_n(&styleSaveError, __ATOMIC_ACQUIRE)) hint = TextOf(SaveError, lang);
++            const auto* text = (pending & 255u) == id + 1 ? u"..." : SessionLabel(id, state, lang);
++            OptionText(painted.names[i], panel.names[i], SessionTitle(id, lang), missing ? grey : white);
++            OptionText(painted.values[i], panel.values[i], text, missing ? grey : state ? green : 0xffb6a993);
++            continue;
++        }
+         if (Numeric(id)) {
+             OptionText(painted.names[i], panel.names[i], TextOf(id, lang), white);
+             OptionText(painted.values[i], panel.values[i], NumberValue(id), green);
+@@ -524,21 +574,32 @@
+             return true;
+         }
+         const Level back = page.level == Categories ? Entry : Categories;
+-        page = {back, page.level == Quality ? 2u : 0u, 0, 0};
+-    } else if (page.level == Categories && Numeric(Item(page.row)) &&
++        {
++            const auto parent = page.level == NumberPage ? DamageFolder :
++                                page.level == EffectPage ? EffectsFolder : page.level == Quality ? unsigned(QolFolder) :
++                                unsigned(GpFolder);
++            unsigned row = 0;
++            if (back == Categories)
++                while (row+1 < sizeof(root)/sizeof(root[0]) && root[row] != parent) ++row;
++            page = {back, row, 0, 0};
++        }
++    } else if (page.level == NumberPage && Numeric(Item(page.row)) &&
+                ((keys & 0x10) || horizontal == 4 || horizontal == 8)) {
+         Native123::FontValue(Item(page.row) == FontSize, horizontal == 4 ? -1 : 1);
+         Sound(4);
+     } else if (keys & 0x10) {
+         const unsigned item = Item(page.row);
+         if (item == fixedId) return true;  // Read-only, even on activation failure.
+-        const bool allowed = item == Mod ? OpenPanel(ui) :
++        const bool allowed = SessionChoice(item) ? !Read(request) && SessionValue(item) != NoChoice :
++                             item == Mod ? OpenPanel(ui) :
+                              item >= count || (!Read(request) && (Read(available) & (1u << item)));
+         Sound(allowed ? 1 : 3);
+         if (item == Mod) {
+             if (allowed) page = {Categories, 0, 0, 0};
+             else { Paint(owner, ui, rows, lang); Help(TextOf(Unavailable, lang)); return true; }
+         }
++        else if (item == EffectsFolder) page = {EffectPage, 0, 0, 0};
++        else if (item == DamageFolder) page = {NumberPage, 0, 0, 0};
+         else if (item == GpFolder) page = {ChargeBlade, 0, 0, 0};
+         else if (item == QolFolder) page = {Quality, 0, 0, 0};
+         else if (allowed)

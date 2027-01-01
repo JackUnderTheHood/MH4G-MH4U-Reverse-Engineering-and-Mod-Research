@@ -1,0 +1,419 @@
+{
+  "evidence": [
+    {
+      "finding": "Matched the six v4 IPS identities and preserved the earlier release ledger and authorship.",
+      "id": "gp-public",
+      "kind": "publication and local source comparison",
+      "limits": "The original public tree documents the release. Builders were in the local source project.",
+      "records": [
+        "weapons/charge-blade/research/regional-releases.md",
+        "catalog/releases.json",
+        "weapons/charge-blade/research/history-and-failures.md"
+      ],
+      "scope": "Three regions, Azahar v3 and v4 release tags",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Six independent IPS and ZIP comparisons, 36 entries and 15 native branch preimages.",
+      "id": "gp-rebuild",
+      "kind": "offline rebuild and byte match",
+      "limits": "Exact archive equality depends on classic zlib. Historical field reports remain separate.",
+      "records": [
+        "weapons/charge-blade/shared/ips/references.json",
+        "tools/gp.py",
+        "catalog/verification.json"
+      ],
+      "scope": "Fast Morph v4 and Combined v1 on three clean images",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Original and integrated predicates have separate inputs. The later effect work adds combo cases.",
+      "id": "gp-branches",
+      "kind": "bounded instruction tests, prior observations",
+      "limits": "A window or an effect alone cannot establish guard success, visual alignment or hardware timing.",
+      "records": [
+        "weapons/charge-blade/research/native-mechanics.md",
+        "weapons/charge-blade/research/charge-combos-and-presentation.md",
+        "tests/test_guard_research.py"
+      ],
+      "scope": "Idle, combo, release, ordinary guard and red shield",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "First eligible recovery passed on the corrected hardware builds. Rejected the old executable-page timer.",
+      "id": "life-hardware",
+      "kind": "prior user report and correction",
+      "limits": "No extension to the v6.1 selector, other plugins or arbitrary firmware.",
+      "records": [
+        "equipment/honing-life/research/validation.md"
+      ],
+      "scope": "Life v6 corrected JPN, USA and EUR builds",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Reassembled from fresh Combined GP code with original hook checks and exact payload comparison.",
+      "id": "life-rebuild",
+      "kind": "offline rebuild and byte match",
+      "limits": "The selector variant is an offline candidate.",
+      "records": [
+        "equipment/honing-life/standalone/inputs.json",
+        "tools/life.py",
+        "tests/test_life_ips.py"
+      ],
+      "scope": "Three corrected v6 and one JPN v6.1 IPS",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Reconciled option bits, seven language labels, defaults, grouping and release-specific omissions. All four private tables matched.",
+      "id": "qol-features",
+      "kind": "source registration, settings and generated input checks",
+      "limits": "A research step can add no switch or more than one. Region and build determine visibility.",
+      "records": [
+        "qol/features/README.md",
+        "qol/features/stages.json",
+        "qol/settings/switches.json",
+        "qol/settings/labels.json",
+        "qol/tools/private_tables.py"
+      ],
+      "scope": "Q1 through Q21",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Pilot and packaged plugin match their own respective digests.",
+      "id": "qol-history",
+      "kind": "archived manifests and historical observations",
+      "limits": "Western 1.1.7 gameplay and JPN test.22 presentation have narrower scope than the last offline builds.",
+      "records": [
+        "qol/research/releases.md",
+        "qol/research/release-ledger.json",
+        "qol/tools/promote.py"
+      ],
+      "scope": "JPN 1.1.13 and USA/EUR 1.1.8 plus earlier versions",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Five QoL files, Life and two damage sources preserve separate actor and battle HUD roles.",
+      "id": "actor-fix",
+      "kind": "source and ownership checks",
+      "limits": "The frequency of split ownership during normal play remains unknown.",
+      "records": [
+        "qol/ownership.md",
+        "qol/features/regional-fixes.md",
+        "qol/research/owner-checks.json",
+        "tests/test_cross_project_ownership.py"
+      ],
+      "scope": "RegionalFix test.2 to Meadow, three regions",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Kept the delayed and final-stroke timing paths distinct. Replayed the later Q19 transformation in three regions.",
+      "id": "qol-feedback",
+      "kind": "historical observations and offline source reapplication",
+      "limits": "Fresh gameplay is still needed for retirement, quest credit and recovery timing.",
+      "records": [
+        "qol/features/feedback.md",
+        "qol/research/q19-feedback-test3-evidence.json",
+        "qol/tools/q19_feedback.py"
+      ],
+      "scope": "Modernized sync, Valor Recovery, Q19 Feedback test.3 through Feedback test.7",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Rebuilt catalogs, western menu and reader pairs, 12 lobby archives and ten language files.",
+      "id": "layered-history",
+      "kind": "source comparison and private reconstruction",
+      "limits": "A generated layout does not prove rendering, online replication or font availability on hardware.",
+      "records": [
+        "equipment/layered-equipment/research/source-history.md",
+        "equipment/layered-equipment/research/native-interfaces.md",
+        "equipment/layered-equipment/tools/reproduce.py"
+      ],
+      "scope": "Modernized 1.2.1 and 1.3, three titles",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Preserved two-bank selection, slot and equipment identity, new hints and optional growth matching.",
+      "id": "layered-persistence",
+      "kind": "code inspection and synthetic bank tests",
+      "limits": "No write to a player save. Verify movement and ambiguous duplicate cases separately on a copy.",
+      "records": [
+        "equipment/layered-equipment/research/persistence.md",
+        "tests/test_layered_tools.py"
+      ],
+      "scope": "MTG1 format 1 and the Feedback test.7 candidate",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Rebuilt eleven private digests including the step and hybrid tables. The formal and feedback chains have different targets.",
+      "id": "valor-lineage",
+      "kind": "archived selectors, private input generation and link checks",
+      "limits": "Older standalone archives were identified by hash. Motion sampling and the original Art header are retained inputs.",
+      "records": [
+        "weapons/charge-blade/valor/research/history.md",
+        "weapons/charge-blade/valor/research/combat.md",
+        "weapons/charge-blade/valor/tools/README.md"
+      ],
+      "scope": "Prototype to R2 and Meadow",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "235 distinct sites per Meadow bank. Feedback adds two JPN name-edit hooks. Four final links per profile.",
+      "id": "bank-owners",
+      "kind": "offline native preimages and linked ownership",
+      "limits": "Shared 59-site checks are a separate view. A valid link does not establish hardware memory availability.",
+      "records": [
+        "catalog/hooks.json",
+        "integrations/valor-flattened-terrain/releases.json",
+        "tools/impact.py"
+      ],
+      "scope": "Meadow and Feedback test.7",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Rebuilt program inputs and reassembled each recipe with reviewed private resources and support documents. Reopened 1,641 members.",
+      "id": "kit-replay",
+      "kind": "offline byte comparison",
+      "limits": "Some auxiliary members are retained. Exact reproduction does not grant release clearance.",
+      "records": [
+        "catalog/kits.json",
+        "catalog/verification.json",
+        "docs/verification.md"
+      ],
+      "scope": "30 local kits outside the original six GP releases",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Compiled three desktop revisions and the optional Pond compiler. The 0.12.4 full regression passed 132,555 assertions on isolated inputs. Each of the three title scans recorded 139 areas, 134 static models and 36 strip count warnings.",
+      "id": "editor-format",
+      "kind": "desktop compilation, synthetic tests and private offline regression",
+      "limits": "Retained original indices. Five areas per region have no usable dedicated static model. No byte identity with the old executable, manual UI test or gameplay claim.",
+      "records": [
+        "terrain/editor/README.md",
+        "terrain/editor/tests/SyntheticChecks.cs",
+        "terrain/editor/docs/Guide.md",
+        "terrain/editor/tools/regression.py",
+        "terrain/editor/tests/exports.json"
+      ],
+      "scope": "Windows x64 WPF editor 0.12.2 through 0.12.4",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Matched canonical initial and restored ZIPs and six subsequent inventory seals.",
+      "id": "terrain-history",
+      "kind": "private offline export comparison",
+      "limits": "Initial ancillary files and extra historical ZIP timestamps are outside the comparison.",
+      "records": [
+        "terrain/flattened-terrain/README.md",
+        "terrain/flattened-terrain/recipes/release-chain.json",
+        "terrain/flattened-terrain/author.py"
+      ],
+      "scope": "0.12.2 initial and web restoration, then Dunes through Meadow",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Matched 270 routed paths. Only m01a08 changes relative to Terrace in each region.",
+      "id": "terrain-routes",
+      "kind": "private replay and synthetic rollback",
+      "limits": "Placement, camera, traversal and combat still require in-game checks.",
+      "records": [
+        "terrain/shared/README.md",
+        "terrain/flattened-terrain/recipes/0.12.8-meadow/regional-hashes.json",
+        "tests/test_terrain_transfer.py"
+      ],
+      "scope": "0.12.8 Meadow, three titles on two platforms",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Shared scalar handling and evidence methodology retain separate queue and renderer contracts.",
+      "id": "damage-shared",
+      "kind": "source verification and synthetic tests",
+      "limits": "No address, hook ownership or display proof transfers between backends.",
+      "records": [
+        "combat/damage-display/shared/README.md",
+        "tests/test_damage_offline.py"
+      ],
+      "scope": "Copied events and attribution",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Preserved 82 author sources and the conditional Common entry observation.",
+      "id": "damage-cro",
+      "kind": "source recovery and prior limited trace",
+      "limits": "Build drivers missing. Body completion, submission, GPU completion and visible animation are unresolved.",
+      "records": [
+        "combat/damage-display/native-cro/README.md",
+        "combat/damage-display/native-cro/source-manifest.json"
+      ],
+      "scope": "JPN native EV532 to paused R380",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Rebuilt the original P7 regional kits. The later violet effect and mixed-zone changes have separate source selections.",
+      "id": "damage-p7",
+      "kind": "prior user observations and offline exact builds",
+      "limits": "The original asset generator was retired. Hardware results in a specific later test do not qualify P7.",
+      "records": [
+        "combat/damage-display/plugin-3gx/README.md",
+        "catalog/local-inputs.json"
+      ],
+      "scope": "P7 regional Azahar, subsequent Modernized and Valor overlays",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Indexed the maintained research identities and 311 evidence entries.",
+      "id": "kb-index",
+      "kind": "curated source index",
+      "limits": "Raw private evidence and generated databases excluded.",
+      "records": [
+        "knowledge-base/README.md",
+        "knowledge-base/topics/component-bridges.md",
+        "knowledge-base/indexes/evidence.tsv"
+      ],
+      "scope": "Eight topics and nine component bridges",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Preserved A/B/C/U/X, independent mapping and conditional interpretations.",
+      "id": "kb-uncertainty",
+      "kind": "evidence grades and claim scope",
+      "limits": "An address identity is insufficient to establish semantics or runtime behavior.",
+      "records": [
+        "knowledge-base/topics/monster-ai.md",
+        "knowledge-base/topics/open-research.md",
+        "knowledge-base/indexes/regional.tsv"
+      ],
+      "scope": "Historical roster and two October 24 reviews",
+      "verified": "2026-12-25"
+    },
+    {
+      "finding": "Checked all 26,246 entries and 3,379,263 indexed locations against the listing. Reviewed 215,176 transfer candidates against the Japanese image.",
+      "id": "kb-structure",
+      "kind": "structural reconstruction",
+      "limits": "The row counts include data labels. One reversed range has no indexed body. A decoded call target does not establish execution or a complete function contract.",
+      "records": [
+        "knowledge-base/functions/structure.json",
+        "knowledge-base/functions/listing-coverage.tsv",
+        "knowledge-base/functions/listing-review.json",
+        "knowledge-base/tools/verify_listing.py",
+        "knowledge-base/functions/transfer-check.json",
+        "knowledge-base/functions/names.tsv",
+        "knowledge-base/tools/native_index.py",
+        "knowledge-base/tools/review_transfers.py"
+      ],
+      "scope": "MH4G JPN v1.2 native records, labels and direct references",
+      "verified": "2026-12-28"
+    },
+    {
+      "finding": "Linked scoped findings to their source hashes, fields, studies and counterexamples. Preserved all ten component histories.",
+      "id": "kb-studies",
+      "kind": "cross-project research",
+      "limits": "The original reports and raw observations stay private. Multiple findings may describe the same observation.",
+      "records": [
+        "knowledge-base/research/connections.tsv",
+        "knowledge-base/research/corrections.tsv",
+        "knowledge-base/validation/coverage.json",
+        "knowledge-base/validation/platforms.tsv"
+      ],
+      "scope": "Original studies, source IDs, archived evidence and corrections",
+      "verified": "2026-12-28"
+    },
+    {
+      "finding": "Preserved table identity, projected approved columns and separated aggregate reviews from individual facts.",
+      "id": "kb-tables",
+      "kind": "reviewed table projections",
+      "limits": "A registered table can have no published rows. Counts of script commands and vtable entries do not identify their full behavior.",
+      "records": [
+        "knowledge-base/data-tables/registry.tsv",
+        "knowledge-base/data-tables/repairs.tsv",
+        "knowledge-base/tools/table_links.py"
+      ],
+      "scope": "118 first-party source tables",
+      "verified": "2026-12-28"
+    },
+    {
+      "finding": "Compared Japanese function starts with both Western images and a pinned MH4UltimateDC revision. Preserved 86 reviewed mappings separately from static candidates, hooks, data and offsets.",
+      "id": "kb-regional",
+      "kind": "regional comparisons",
+      "limits": "Candidate addresses still need regional review. A matched start does not establish the function end, hook locations, object layout or behavior during play. Historical tests apply to their stated builds.",
+      "records": [
+        "knowledge-base/regional/entries.tsv",
+        "knowledge-base/regional/hook-map.tsv",
+        "knowledge-base/regional/offsets.tsv",
+        "knowledge-base/regional/packages-128.tsv",
+        "knowledge-base/tools/verify_ports.py",
+        "knowledge-base/regional/cross-reference/README.md",
+        "knowledge-base/regional/cross-reference/sources.json",
+        "knowledge-base/regional/cross-reference/summary.json",
+        "knowledge-base/regional/cross-reference/confirmed.md",
+        "knowledge-base/regional/cross-reference/named.md",
+        "knowledge-base/tools/compare_entries.py"
+      ],
+      "scope": "JPN v1.2 and the separately checked parts of USA and EUR v1.1",
+      "verified": "2026-12-29"
+    },
+    {
+      "finding": "All 78 pilot artifacts, four ELF and 3GX pairs and seven ZIPs match. Japanese search and input tables and the seven distinct Item Box lobby edits were generated locally.",
+      "id": "r2v128-build",
+      "kind": "separate offline rebuild and direct byte comparison",
+      "limits": "Local programs, SDK, private tables and asset inputs required. Matching bytes preserve the documented defects as well.",
+      "records": [
+        "catalog/verification.json",
+        "catalog/hooks.json",
+        "integrations/valor-flattened-terrain/releases.json",
+        "knowledge-base/regional/packages-128.tsv",
+        "tools/stage.py",
+        "tools/kits.py",
+        "docs/reproduce-128.md",
+        "tools/prepare128.py",
+        "tools/release128.py",
+        "tools/build_all.py"
+      ],
+      "scope": "Three regional compiles, four final links, six platform archives and the JPN combined ZIP",
+      "verified": "2026-12-29"
+    },
+    {
+      "finding": "Rechecked entry claims against stock programs, hook placement, field relationships, archive families and CPU fixtures. Connected case histories to the release checks and query tools.",
+      "id": "kb-phase3",
+      "kind": "third-phase offline checks and source-linked findings",
+      "limits": "The structural surveys include candidates and internal labels. A successful CPU check cannot certify live timing, the final frame, an online session or console behavior.",
+      "records": [
+        "AI_DEVELOPMENT_GUIDE.md",
+        "knowledge-base/validation/coverage.json",
+        "knowledge-base/regional/entries.tsv",
+        "knowledge-base/regional/experiments.tsv",
+        "knowledge-base/regional/cross-reference/summary.json",
+        "knowledge-base/regional/reach/totals.json",
+        "knowledge-base/regional/structure/jpn.json",
+        "knowledge-base/regional/structure/usa.json",
+        "knowledge-base/regional/structure/eur.json",
+        "knowledge-base/regional/startup.json",
+        "knowledge-base/data-tables/review.tsv",
+        "knowledge-base/fields/registry/summary.json",
+        "knowledge-base/formats/native.tsv",
+        "knowledge-base/formats/extensions.tsv",
+        "knowledge-base/development/cases.tsv",
+        "knowledge-base/development/links.tsv",
+        "knowledge-base/research/corrections.tsv",
+        "docs/development-environment.md",
+        "docs/reproduce-128.md"
+      ],
+      "scope": "MH4G JPN v1.2 and MH4U USA and EUR v1.1, independently scoped by record",
+      "verified": "2026-12-31"
+    },
+    {
+      "finding": "The storage fragments compose to the recorded source identity. All three address sets cover 111 storage and four appearance sites per image.",
+      "id": "storage-components",
+      "kind": "Owner source, stock site and isolated compilation checks",
+      "limits": "The inventory describes component sites only. It does not certify a linked release, capacity on hardware, successful live recovery or the visible result.",
+      "records": [
+        "qol/storage/README.md",
+        "qol/storage/features.json",
+        "qol/storage/prepare.py",
+        "equipment/layered-equipment/linked-sets/README.md",
+        "tests/test_storage_update.py",
+        "docs/storage-update.md"
+      ]
+    }
+  ],
+  "schema": 1
+}

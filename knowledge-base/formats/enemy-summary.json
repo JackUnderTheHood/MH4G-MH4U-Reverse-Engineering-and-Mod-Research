@@ -1,0 +1,27 @@
+{
+  "archives": 123,
+  "command_types": 116,
+  "commands": 571793,
+  "distinct_command_keys": 74,
+  "distinct_entries": 5096,
+  "distinct_entry_links_per_member_sum": 32453,
+  "distinct_members": 69,
+  "distinct_parameter_keys": 110,
+  "entries": 13501,
+  "members": 124,
+  "parameter_members": 110,
+  "raw_action_pairs": 597,
+  "reference": {
+    "full_entry_bytes": 2064,
+    "full_entry_records": 757,
+    "total_entries": 74,
+    "visible_bytes": 3209,
+    "visible_records": 1221
+  },
+  "regions": [
+    "jpn",
+    "usa",
+    "eur"
+  ],
+  "same_command_bytes": true
+}

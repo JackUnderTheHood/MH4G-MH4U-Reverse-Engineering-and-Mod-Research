@@ -1,0 +1,37 @@
+field	bytes	mask	values	usa	eur
+QNF031	4		100 selects special paths. 102 reaches an intro. 11023, 11024 and 11038 pass a set test.	+0xAD50	+0xAD50
+QNF032	2		100, 300, 500 thresholds. Nonpositive results become zero on debit.	+0xAD4C	+0xAD4C
+QNF033	4		Zero means no member at this step.	+0xDC88	+0xDC88
+QNF034	4			+0x64	+0x64
+QNF035	1		Phase 4 or 7 maps to 1. Phase 5 maps to 2. Others require their own review.	+0xAD24	+0xAD24
+QNF036	1		6 in this route.	+0xAD25	+0xAD25
+QNF037	4	0x40000000	Set selects the direct count.	+0xAD64	+0xAD64
+QNF038	1		18 and 19 bound this check.	+0xAD20	+0xAD20
+QNF039	1			+0xDD2A	+0xDD2A
+QNF040	1			+0xDD2B	+0xDD2B
+QNF041	4			+0xAD5C	+0xAD5C
+QNF042	4			+0x803C	+0x803C
+QNF043	4			+0x8040	+0x8040
+QNF044	1			+0xE1F1	+0xE1F1
+QNF045	4			+0x00	+0x00
+QNF046	4			+0x04	+0x04
+QNF047	4			+0x08	+0x08
+QNF048	2			+0x0C	+0x0C
+QNF049	1			+0x0E	+0x0E
+QNF050	1			+0x0F	+0x0F
+QNF051	1			+0x10	+0x10
+QNF052	1		Native test rejects 5. Follow the actual directory terminator first.	+0xAD0E	+0xAD0E
+QNF053	1			+0xAD32	+0xAD32
+QNF054	4			+0x28	+0x28
+QNF055	1		Observed 0, 1, 2 in the two numbered archives.	+0x8C	+0x8C
+QNF056	1			+0xCB8	+0xCB8
+QNF057	4	0xFF	Tested secondary groups 1 through 5, 15, 17 through 19.	+0xC8C	+0xC8C
+QNF058	1		0 or 1	+0xCBF	+0xCBF
+QNF059	1			+0xD72	+0xD72
+QNF060	1			+0x15	+0x15
+QNF061	1			+0x16	+0x16
+QNF062	1			+0x24	+0x24
+QNF063	4			+0x28	+0x28
+QNF064	1			+0x3C	+0x3C
+QNF065	4			+0x40	+0x40
+QNF066	4		Tested keys include 0, 31, 32, 1454, 2251 and 2260.	+0xCA10	+0xCA10

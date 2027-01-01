@@ -1,0 +1,17 @@
+source_line	budget_id	current_bytes	proposed_bytes	meaning	confidence	evidence_ids
+2	mh4.ai.budget.static_increment	0	0	actual research delta; future target	A	EV-KB-MAI-R3-010
+3	mh4.ai.budget.adapter_container	131072		capacity not free bytes	A	EV-KB-MAI-R3-010
+4	mh4.ai.budget.adapter_declared_rx	122880		declared RX within container	A	EV-KB-MAI-R3-010
+5	mh4.ai.budget.adapter_added_extent	65536		historical expansion; not current free claim	A	EV-KB-MAI-R3-010
+6	mh4.ai.budget.repair_wrapper	2080		known occupied expansion RX	A	EV-KB-MAI-R3-010
+7	mh4.ai.budget.expansion_minus_wrapper	63456		arithmetic residual only, not approved allocation	A	EV-KB-MAI-R3-010
+8	mh4.ai.budget.checker_used	27364		decoder+encoded total	A	EV-KB-MAI-R3-010
+9	mh4.ai.budget.checker_reserved	36864		independent primary reservation	A	EV-KB-MAI-R3-010
+10	mh4.ai.budget.checker_headroom	9500		reserved minus known current encoding	A	EV-KB-MAI-R3-010
+11	mh4.ai.budget.new_adapter_code_target		16384	includes veneers/collectors/literals/descriptor/alignment; not built	C	EV-KB-MAI-DESIGN-011
+12	mh4.ai.budget.checker_growth_target		6144	actual unique words and encoding must be measured	C	EV-KB-MAI-DESIGN-011
+13	mh4.ai.budget.new_module_container		32768	RX target24576 plus format overhead8192	C	EV-KB-MAI-DESIGN-011
+14	mh4.ai.budget.new_module_rw		32768	ring and bounded identity/request state	C	EV-KB-MAI-DESIGN-011
+15	mh4.ai.budget.new_adapter_aux_rw		4096	separate explicit owner allocation	C	EV-KB-MAI-DESIGN-011
+16	mh4.ai.budget.new_resident_lower_bound		69632	module container+RW+aux; adapter stays existing container assumption	C	EV-KB-MAI-DESIGN-011
+17	mh4.ai.budget.new_load_peak_lower_bound		102400	plus one32KiB input buffer; further allocator/CRS overhead U	C	EV-KB-MAI-DESIGN-011

@@ -1,0 +1,9 @@
+id	topic	grade	label	page	evidence_ids
+kb.topic.charge-blade	charge-blade	U	Charge Blade actions, GP and phial families	topics/charge-blade.md	EV-CB-GP-003;EV-CB-GP-004;EV-CB-GP-005;EV-SOL-P1-PHIAL-001;EV-SOL-P1-GP-001;EV-SOL-P1-ACTION-001
+kb.topic.component-bridges	component-bridges	U	Component cross-reference and independent validation	topics/component-bridges.md	EV-CB-GP-003;EV-LIFE-DYN-002;EV-KB-DAMAGE-GAP-REVIEW-109
+kb.topic.damage-resolution	damage-resolution	U	Damage staging and HP boundaries	topics/damage-resolution.md	EV-SOL-P1-FINAL-001;EV-KB-MAI-HP-CLOSURE-015;EV-WIN-DMG-002;EV-WIN-DMG-003
+kb.topic.honing-life	honing-life	U	Native and modified weapon honing	topics/honing-life.md	EV-LIFE-STATIC-001;EV-LIFE-STATIC-002;EV-LIFE-DYN-002;EV-HW-001;EV-LUMA-001;EV-SOL-P1-GP-001
+kb.topic.monster-ai	monster-ai	U	Monster AI, action, target and lifecycle	topics/monster-ai.md	EV-KB-MAI-RELATION-TYPES-022;EV-KB-MAI-CHAIN-TRANSFER-023;EV-KB-MAI-CANDIDATE-OUTPUT-POINTERS-025;EV-KB-MAI-SELECTOR-CALLER-938DC4-20261024;EV-KB-MAI-SELECTOR-CALLEE-PRESERVATION-938DC4-20261024
+kb.topic.native-infrastructure	native-infrastructure	U	Memory ownership, actors and scheduling	topics/native-infrastructure.md	EV-SOL-P0-CAVE-001;EV-LUMA-001;EV-KB-DAMAGE-CLOCK-BOUNDARY-110
+kb.topic.open-research	open-research	U	Unknown identities and structural census	topics/open-research.md	EV-SOL-P1-ACTION-001;EV-KB-MAI-RELATION-TYPES-022
+kb.topic.rendering	rendering	U	Native HUD and rendering boundaries	topics/rendering.md	EV-KB-DAMAGE-INTERFACE-100;EV-KB-DAMAGE-GAP-REVIEW-109;EV-KB-DAMAGE-CLOCK-BOUNDARY-110;EV-KB-DAMAGE-SINGLE-ANIMATION-SYNC-103;EV-KB-DAMAGE-PUBLICATION-RETIREMENT-105

@@ -1,0 +1,10 @@
+--- p7-jpn/source/native123/upper_match.S
++++ p7-usa/source/native123/upper_match.S
+@@ -52,5 +52,5 @@
+ frame_bad:
+     mov r0,#0
+     bx lr
+-draw_return: .word 0x00ad790c
+-upper_return: .word 0x00bdbba0
++draw_return: .word 0x00aee988
++upper_return: .word 0x00bf5c08

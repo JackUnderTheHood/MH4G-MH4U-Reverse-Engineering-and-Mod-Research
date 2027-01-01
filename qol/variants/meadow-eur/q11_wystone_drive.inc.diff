@@ -1,0 +1,71 @@
+--- meadow-jpn/source/q11_wystone_drive.inc
++++ meadow-eur/source/q11_wystone_drive.inc
+@@ -3,11 +3,11 @@
+ namespace {
+ constexpr u32 stockDuration = 0x4573c000;  // 3900 game units
+ constexpr u32 longDuration = 0x468ca000;   // 300 seconds at 60 game units/s
+-constexpr u32 localPlayerPointer = 0x01062ed4;
++constexpr u32 localPlayerPointer = 0x0108260c;
+ constexpr u32 playerWorkOffset = 0xa29c;
+-constexpr u32 activationSite = 0x00b259a0;
+-constexpr u32 hudSite = 0x00b2dd3c;
+-constexpr u32 expirySite = 0x00b012a8;
++constexpr u32 activationSite = 0x00b3cc1c;
++constexpr u32 hudSite = 0x00b4506c;
++constexpr u32 expirySite = 0x00b18510;
+ 
+ Hook driveActivationHook, driveHudHook, driveExpiryHook;
+ std::atomic<bool> driveEnabled{false};
+@@ -71,38 +71,38 @@
+                      "ldr pc, =" #continuation "\n"); \
+     }
+ 
+-Q11_REPLAY_TIMER(Q11DriveActivation, "", Q11DriveActivationPolicy, 0x00b259a4)
++Q11_REPLAY_TIMER(Q11DriveActivation, "", Q11DriveActivationPolicy, 0x00b3cc20)
+ 
+ // The leaf getter overwrote r0. Its HUD caller saved the player at original SP+0x8c.
+ Q11_REPLAY_TIMER(Q11DriveHud,
+-                 "ldr r3, =0x00b88e94\n"
++                 "ldr r3, =0x00b9f114\n"
+                  "cmp lr, r3\n"
+                  "ldreq r0, [sp, #240]\n"  // 100-byte replay frame plus 0x8c
+                  "movne r0, #0\n",
+-                 Q11DriveHudPolicy, 0x00b2dd40)
++                 Q11DriveHudPolicy, 0x00b45070)
+ 
+ Q11_REPLAY_TIMER(Q11DriveExpiry,
+                  "mov r2, r1\n"
+                  "mov r1, r5\n"
+                  "mov r0, r6\n"
+                  "vmov r3, s19\n",
+-                 Q11DriveExpiryPolicy, 0x00b012ac)
++                 Q11DriveExpiryPolicy, 0x00b18514)
+ 
+ #undef Q11_REPLAY_TIMER
+ 
+ namespace {
+ bool AttachDriveHooks() {
+     const u32 nativeWords[][2] = {
+-        {0x00b25850, 0xe59f1170}, {0x00b25858, 0xe7912000}, {0x00b25970, 0x379ff103},
+-        {0x00b25988, 0x00b259a0}, {0x00b259a4, 0xea000000}, {0x00b259ac, 0xe3a03fb2},
+-        {0x00b259b8, 0xed810a00}, {0x00b259c8, playerWorkOffset}, {0x00b259e4, stockDuration},
+-        {0x00b2dce4, 0xe2800a0a}, {0x00b2dcf0, 0xe0821081}, {0x00b2dd04, 0x379ff100},
+-        {0x00b2dd1c, 0x00b2dd3c}, {0x00b2dd40, 0xe12fff1e}, {0x00b2dd54, stockDuration},
+-        {0x00b88e8c, 0xe59d008c}, {0x00b88e90, 0xebfe9393}, {0x00b88e98, 0xee891a00},
+-        {0x00b796a0, localPlayerPointer}, {0x00b79394, 0xe596b000},
+-        {0x00b0121c, 0xeddf9a50}, {0x00b01254, 0xebffbb03}, {0x00b01260, 0x0a000016},
+-        {0x00b01270, 0xe19100b0}, {0x00b01278, 0x379ff100}, {0x00b01290, 0x00b012a8},
+-        {0x00b012ac, 0xea000000}, {0x00b012bc, 0xed800a00}, {0x00b01364, 0x45f3c000},
++        {0x00b3cacc, 0xe59f1170}, {0x00b3cad4, 0xe7912000}, {0x00b3cbec, 0x379ff103},
++        {0x00b3cc04, 0x00b3cc1c}, {0x00b3cc20, 0xea000000}, {0x00b3cc28, 0xe3a03fb2},
++        {0x00b3cc34, 0xed810a00}, {0x00b3cc44, playerWorkOffset}, {0x00b3cc60, stockDuration},
++        {0x00b45014, 0xe2800a0a}, {0x00b45020, 0xe0821081}, {0x00b45034, 0x379ff100},
++        {0x00b4504c, 0x00b4506c}, {0x00b45070, 0xe12fff1e}, {0x00b45084, stockDuration},
++        {0x00b9f10c, 0xe59d008c}, {0x00b9f110, 0xebfe97bf}, {0x00b9f118, 0xee891a00},
++        {0x00b8f8c4, localPlayerPointer}, {0x00b8f5b8, 0xe596b000},
++        {0x00b18484, 0xeddf9a50}, {0x00b184bc, 0xebffbaf6}, {0x00b184c8, 0x0a000016},
++        {0x00b184d8, 0xe19100b0}, {0x00b184e0, 0x379ff100}, {0x00b184f8, 0x00b18510},
++        {0x00b18514, 0xea000000}, {0x00b18524, 0xed800a00}, {0x00b185cc, 0x45f3c000},
+     };
+     for (const auto& word : nativeWords)
+         if (!SharedAdapter::NativeWord(word[0], word[1]))

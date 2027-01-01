@@ -1,0 +1,12 @@
+--- meadow-usa/source/gp_b_render.inc
++++ modernized-usa/source/gp_b_render.inc
+@@ -71,8 +71,7 @@
+            scope.generation == sustainGeneration.load(std::memory_order_acquire) &&
+            scope.owner == nativeOwner.load(std::memory_order_acquire) &&
+            nativePasses.load(std::memory_order_acquire) &&
+-           GpCircularEffectPolicy::AllowsPresentation(fiveEventTrace.actionPackedTag,
+-                                                      fiveEventTrace.actionFlags,ChargeBladeGp::Settings()) &&
++           GpCircularEffectPolicy::Allows(fiveEventTrace.actionPackedTag,ChargeBladeGp::Settings()) &&
+            ObjectRange(scope.owner,0x110);
+ }
+ 

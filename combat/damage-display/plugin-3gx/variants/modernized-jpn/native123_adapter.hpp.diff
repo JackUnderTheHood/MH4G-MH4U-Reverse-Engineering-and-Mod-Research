@@ -1,0 +1,10 @@
+--- p7-jpn/source/native123_adapter.hpp
++++ modernized-jpn/source/native123_adapter.hpp
+@@ -8,6 +8,7 @@
+ }
+ 
+ namespace Native123 {
++unsigned FontValue(bool size, int step);
+ void Patch();
+ void AddTo(CTRPluginFramework::PluginMenu &menu);
+ void End();

@@ -1,0 +1,13 @@
+--- modernized-usa/source/q17_sharpness_feedback.inc
++++ modernized-eur/source/q17_sharpness_feedback.inc
+@@ -2,8 +2,8 @@
+ #include "q17_feedback_keys.inc"
+ 
+ namespace Feedback {
+-constexpr u32 notice = 0x00b0b598;
+-constexpr u32 sites[] = {0x00b6b3ec, 0x00b6b428, 0x00b6b450};
++constexpr u32 notice = 0x00b0b5e8;
++constexpr u32 sites[] = {0x00b6b43c, 0x00b6b478, 0x00b6b4a0};
+ constexpr u32 words[] = {0xebfe8069, 0xebfe805a, 0xeafe8050};
+ Hook noticeHooks[3];
+ std::atomic<u32> readyState{0}, readyLayout{0}, pending{0};

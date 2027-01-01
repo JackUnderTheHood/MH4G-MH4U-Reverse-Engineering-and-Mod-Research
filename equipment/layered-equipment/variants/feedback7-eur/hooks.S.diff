@@ -1,0 +1,45 @@
+--- modernized-eur/source/hooks.S
++++ feedback7-eur/source/hooks.S
+@@ -55,6 +55,16 @@
+     ldr pc, =0xa46770
+ 
+ entry SelectAppearanceHook
++    save_frame
++    mov r1, r0
++    mov r0, r4
++    bl HunterArtInput
++    cmp r0, #0
++    beq 3f
++    restore_frame
++    ldr pc, =0x009ca5bc
++3:
++    restore_frame
+     cmp r0, #1
+     bne 2f
+     save_frame
+@@ -161,6 +171,7 @@
+ .if \weapon
+     mov r5, lr, lsr #16
+     cmp r5, #0x2d
++    cmpne r5, #0x30          @ exact audio callers checked in C++
+     cmpne r5, #0x65
+     cmpne r5, #0x66
+     beq .Lcheck\@
+@@ -193,6 +204,7 @@
+     save_frame
+     mov r0, r1
+     mov r1, lr
++    mov r2, r6
+     bl TransmogWeaponModel
+     cmp r0, #0
+     beq 1f
+@@ -626,7 +638,8 @@
+ .ltorg
+ .align 2
+ .LexpandedLobby:
+-    .word 1546,7405,18505,0,5081,1257,2048,700,16,16
++    @ UI406 adds two top backgrounds and nine text/transform pairs.
++    .word 1546,7414,18507,0,5090,1257,2048,700,16,16
+ 
+ @ r5 is the action queue, r6 the exact set returned by the native getter.
+ @ The original epilogue returns directly to the Item Box dispatcher.

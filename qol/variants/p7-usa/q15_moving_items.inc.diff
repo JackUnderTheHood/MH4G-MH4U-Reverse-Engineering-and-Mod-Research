@@ -1,0 +1,20 @@
+--- modernized-usa/source/q15_moving_items.inc
++++ p7-usa/source/q15_moving_items.inc
+@@ -8,7 +8,7 @@
+ using SharedAdapter::ReplayFrame;
+ 
+ namespace {
+-constexpr u32 localPlayer = 0x0108bb8c;
++constexpr u32 localPlayer = 0x0108260c;
+ constexpr u32 bodyOffset = 0xe30, workOffset = 0xa29c;
+ constexpr u32 action = 0x372, motion = 0x244, gait = 0x374;
+ constexpr u32 primaryFrame = 0x28c, secondaryFrame = 0x3bc;
+@@ -944,7 +944,7 @@
+ extern "C" __attribute__((used, noinline))
+ void Q15FallTickPolicy(ReplayFrame* frame, unsigned) {
+     frame->next = reinterpret_cast<u32>(&Q15FallTickNative);
+-    const auto player = frame->r[5];
++    const auto player = frame->r[6];
+     if ((use.climb == Climb::Falling || use.climb == Climb::Landing) && OwnsActor(player))
+         UpdateTerrainAction(player);
+ }

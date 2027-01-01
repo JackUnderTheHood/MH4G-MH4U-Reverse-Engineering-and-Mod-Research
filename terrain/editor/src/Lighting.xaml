@@ -1,0 +1,35 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        CornerRadius="6" Padding="10,8" Background="#202F3A" BorderBrush="#344551" BorderThickness="1">
+ <StackPanel>
+  <DockPanel>
+   <ToggleButton x:Name="TuneLight" DockPanel.Dock="Right" Content="Tune" FontSize="11" Padding="8,2" MinHeight="24"
+                 ToolTip="Adjust strength, exposure and nearby shadows."/>
+   <CheckBox x:Name="AutoLight" Content="Auto lighting" FontSize="13" FontWeight="SemiBold"
+             ToolTip="Adapt static ground colours to nearby materials, slope and cover. Turn off to keep the base colours."/>
+  </DockPanel>
+  <TextBlock x:Name="LightStatus" Foreground="#A9C8D8" TextWrapping="Wrap" FontSize="11" Margin="0,4,0,0"/>
+  <StackPanel x:Name="LightSliders" Visibility="Collapsed" Margin="0,9,0,0">
+   <DockPanel>
+    <TextBlock x:Name="StrengthLabel" DockPanel.Dock="Right" Foreground="#8FEECA" FontSize="12"/>
+    <TextBlock Text="Strength" FontSize="12"/>
+   </DockPanel>
+   <Slider x:Name="LightStrength" AutomationProperties.Name="Lighting strength" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,6" ToolTip="Blend the base and adapted colours. Zero preserves the original RGB bytes."/>
+   <DockPanel>
+    <TextBlock x:Name="ExposureLabel" DockPanel.Dock="Right" Foreground="#8FEECA" FontSize="12"/>
+    <TextBlock Text="Exposure" FontSize="12"/>
+   </DockPanel>
+   <Slider x:Name="LightExposure" AutomationProperties.Name="Ground exposure" Minimum="-32" Maximum="32" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,6" ToolTip="Brighten or darken edited ground. The offset fades at the edges."/>
+   <DockPanel>
+    <TextBlock x:Name="ShadeLabel" DockPanel.Dock="Right" Foreground="#8FEECA" FontSize="12"/>
+    <TextBlock Text="Local shadows" FontSize="12"/>
+   </DockPanel>
+   <Slider x:Name="LightShade" AutomationProperties.Name="Local shadows" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,2,0,8" ToolTip="Control slope and shade inferred from the main scene model. Zero keeps the local colour match."/>
+   <Button x:Name="ResetLight" Content="Restore defaults" MinHeight="25" Padding="4,3" FontSize="11" ToolTip="Enable automatic lighting with its default values."/>
+   <Button x:Name="CopyLight" Content="Copy to checked rooms" Visibility="Collapsed" Margin="0,4,0,0" MinHeight="25" Padding="4,3" FontSize="11"
+           ToolTip="Give the checked rooms these settings. Light is still measured separately in each room. Undo reverses this in one step."/>
+  </StackPanel>
+  <ToggleButton x:Name="BaseLight" Content="Preview base lighting" MinHeight="25" Padding="4,3" FontSize="11" Margin="0,7,0,0"
+                ToolTip="Compare the same edited terrain with the new colour pass hidden. Exports still use the saved controls."/>
+ </StackPanel>
+</Border>

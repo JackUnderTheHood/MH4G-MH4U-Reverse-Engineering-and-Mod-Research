@@ -1,0 +1,87 @@
+--- modernized-jpn/source/feature_settings.inc
++++ qol-jpn/source/feature_settings.inc
+@@ -89,55 +89,20 @@
+     }
+ }
+ 
+-namespace {
+-constexpr char legacySettingsPath[] = "/luma/plugins/000400000011D700/MH4GMods-v1.1.4-switches.bin";
+-constexpr u32 legacyDamage = 1u << 15;
+-constexpr u32 sharedSettings = legacyDamage - 1;
+-constexpr u32 damage = 1u << static_cast<unsigned>(Id::DamageDisplay);
+-
+-bool ReadLatest(const char* path, Record& selected, unsigned& newestSlot) {
++void Restore() {
+     File file;
+-    if (File::Open(file, path, File::READ) != File::SUCCESS)
+-        return false;
+-    bool found = false;
+-    for (unsigned slot = 0; slot < 2; ++slot) {
+-        Record record{};
+-        if (Read(file, slot, record) &&
+-            (!found || static_cast<s32>(record.revision - selected.revision) > 0)) {
+-            newestSlot = slot;
+-            selected = record;
+-            found = true;
++    if (File::Open(file, settingsPath, File::READ) == File::SUCCESS) {
++        bool found = false;
++        for (unsigned slot = 0; slot < 2; ++slot) {
++            Record record{};
++            if (Read(file, slot, record) &&
++                (!found || static_cast<s32>(record.revision - preference.revision) > 0)) {
++                newest = slot;
++                preference = record;
++                found = true;
++            }
+         }
+-    }
+-    file.Close();
+-    return found;
+-}
+-
+-void LoadPreferences() {
+-    static bool loaded = false;
+-    if (loaded) return;
+-    loaded = true;
+-    preference = {format, 0, 0, 0, 0};
+-    ReadLatest(settingsPath, preference, newest);
+-    // P7 stored damage at 18. Test.8 uses 18 for sharpness and reserves 21.
+-    if (preference.knownBits == ((1u << 19) - 1)) {
+-        constexpr u32 old = 1u << 18;
+-        const bool on = (preference.enabledBits & old) != 0;
+-        preference.enabledBits = (preference.enabledBits & ~old) | (on ? damage : 0);
+-        preference.knownBits = (preference.knownBits & ~old) | damage;
+-    }
+-    const u32 missing = (sharedSettings | damage) & ~preference.knownBits;
+-    Record legacy{};
+-    unsigned legacySlot = 0;
+-    if (missing && ReadLatest(legacySettingsPath, legacy, legacySlot)) {
+-        // The official QoL file uses bit 15 for Advanced Quests.
+-        const u32 available = (legacy.knownBits & sharedSettings) |
+-                              ((legacy.knownBits & legacyDamage) ? damage : 0);
+-        const u32 enabled = (legacy.enabledBits & sharedSettings) |
+-                            ((legacy.enabledBits & legacyDamage) ? damage : 0);
+-        const u32 migrate = missing & available;
+-        preference.knownBits |= migrate;
+-        preference.enabledBits |= enabled & migrate;
++        file.Close();
+     }
+     preference.enabledBits |= known & ~preference.knownBits;
+     preference.knownBits |= known;
+@@ -146,16 +111,6 @@
+         if ((preference.enabledBits & bits) != bits)
+             preference.enabledBits &= ~bits;
+     }
+-}
+-}
+-
+-bool Wants(Id id) {
+-    LoadPreferences();
+-    return preference.enabledBits & (1u << static_cast<unsigned>(id));
+-}
+-
+-void Restore() {
+-    LoadPreferences();
+     restoring = true;
+     for (unsigned i = 0; i < count; ++i) {
+         MenuEntry* entry = entries[i];

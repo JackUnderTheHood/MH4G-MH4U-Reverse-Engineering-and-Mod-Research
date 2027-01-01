@@ -1,0 +1,32 @@
+--- meadow-jpn/source/gp_circular_policy.hpp
++++ modernized-jpn/source/gp_circular_policy.hpp
+@@ -23,29 +23,4 @@
+ constexpr bool Allows(uint32_t action, uint32_t settings) {
+     return (settings & Enabled) && (settings & FamilyFor(action));
+ }
+-
+-// The Valor route publishes its own sword guard window. These checks are only
+-// for presentation and leave the native GP mechanics families unchanged.
+-constexpr bool IsValorStepOpening(uint32_t action, uint32_t flags) {
+-    return (flags & 0x10) &&
+-           (action == 0x009e0000 || action == 0x009f0000 || action == 0x00a00000);
+ }
+-
+-// The attack uses a common action tag. Only the owner can publish this opening.
+-// The detector also checks the W14 motion before looking up the window sequence.
+-constexpr bool IsSawOpening(uint32_t action, uint32_t flags) {
+-    return action == 0x00060000 && (flags & WindowMask) == 0x10;
+-}
+-
+-constexpr bool IsPublishedOpening(uint32_t action, uint32_t flags) {
+-    return IsValorStepOpening(action, flags) || IsSawOpening(action, flags);
+-}
+-
+-constexpr bool IsPresentationOpening(uint32_t action, uint32_t flags) {
+-    return (FamilyFor(action) && flags == OpeningFlags) || IsPublishedOpening(action, flags);
+-}
+-
+-constexpr bool AllowsPresentation(uint32_t action, uint32_t flags, uint32_t settings) {
+-    return Allows(action, settings) || ((settings & Enabled) && IsPublishedOpening(action, flags));
+-}
+-}

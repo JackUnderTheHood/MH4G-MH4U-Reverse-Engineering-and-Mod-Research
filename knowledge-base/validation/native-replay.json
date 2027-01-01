@@ -1,0 +1,29 @@
+{
+  "cases": {
+    "HUD nodes": 3,
+    "accelerated movement": 4,
+    "appearance request": 24,
+    "effect override": 24,
+    "linear movement": 4,
+    "motion dispatch with sink stubs": 48,
+    "native deletion": 20,
+    "native registration": 15,
+    "positive scalar": 4,
+    "preset bounds": 43,
+    "preset exchange": 7,
+    "preset occupied": 5,
+    "preset reset with label stub": 40,
+    "preset write": 40,
+    "primary with filter stubs": 10,
+    "quantity bit": 4,
+    "reference drop with service stubs": 4,
+    "registered ordinal": 144,
+    "registered space": 6,
+    "secondary": 10,
+    "selector membership": 126,
+    "spawn retirement": 42,
+    "temporary space": 51
+  },
+  "runs": 678,
+  "scope": "JPN synthetic ARM11"
+}

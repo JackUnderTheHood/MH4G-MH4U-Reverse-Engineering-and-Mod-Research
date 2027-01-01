@@ -1,0 +1,11 @@
+--- p7-usa/source/native123/main.cpp
++++ p7-eur/source/native123/main.cpp
+@@ -186,7 +186,7 @@
+ 
+ namespace Native123 {
+ void Patch() {
+-    baseline = Process::GetTitleID() == 0x0004000000126300ULL && SharedAdapter::HasNativePreimages();
++    baseline = Process::GetTitleID() == 0x0004000000126100ULL && SharedAdapter::HasNativePreimages();
+     startupGate=InstallOnce();
+ }
+ void AddTo(PluginMenu &menu) {

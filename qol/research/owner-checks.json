@@ -1,0 +1,131 @@
+{
+  "regions": {
+    "eur": {
+      "q20_q21_comparison": "byte-identical after replacing string literals and normalizing line endings",
+      "q20_q21_meadow": "9bd0c0c7b082bafc4ec785301b47eab383bb8577e84fc5c5a5704dc886d9a1a3",
+      "q20_q21_test3": "ce548007af95c9dbb367949431b25876e4e6da3dde7508c0b4a1f41fb089feda",
+      "regionalfix_to_meadow": {
+        "climate.cpp": {
+          "checkout_sha256": "1bdd863abb0d31001b9f64b1543e5dda8cf68299201ba7a1e14c4ef8629d4ed7",
+          "sha256": "1bdd863abb0d31001b9f64b1543e5dda8cf68299201ba7a1e14c4ef8629d4ed7"
+        },
+        "gathering_input.cpp": {
+          "checkout_sha256": "e9ab38993ab5ca20cf718c2c45a2041b9bd1413ca625f339314283cb8ba2ef92",
+          "sha256": "e9ab38993ab5ca20cf718c2c45a2041b9bd1413ca625f339314283cb8ba2ef92"
+        },
+        "gathering_timing.cpp": {
+          "checkout_sha256": "e366375128b04b2ba6d6e006f4cdd3d047a648bf4497777e51c0c3556ff5f46e",
+          "sha256": "e366375128b04b2ba6d6e006f4cdd3d047a648bf4497777e51c0c3556ff5f46e"
+        },
+        "hunter_barrels.inc": {
+          "checkout_sha256": "848dd79edfbd1f454b37708aad5ca4921d71d7c50c60e368c13b9b4d3bcfe2b4",
+          "sha256": "848dd79edfbd1f454b37708aad5ca4921d71d7c50c60e368c13b9b4d3bcfe2b4"
+        },
+        "life_honing.cpp": {
+          "checkout_sha256": "9f2bbfc782a90792cd3f08c3215b791e1db0c3d062ca76f30817063d755ada6c",
+          "sha256": "9f2bbfc782a90792cd3f08c3215b791e1db0c3d062ca76f30817063d755ada6c"
+        },
+        "map_info.cpp": {
+          "checkout_sha256": "9f894b9b975c621bf3e5e7316e4bdb386b5880d7d603b063708ec8367bf4c259",
+          "sha256": "9f894b9b975c621bf3e5e7316e4bdb386b5880d7d603b063708ec8367bf4c259"
+        },
+        "palico_damage.inc": {
+          "checkout_sha256": "398b4abefb7ee9a771e8d730d6991acb65424e44d1802fcb733cd9656de11759",
+          "sha256": "398b4abefb7ee9a771e8d730d6991acb65424e44d1802fcb733cd9656de11759"
+        },
+        "qol.cpp": {
+          "checkout_sha256": "704a4ad858cd51152ce882cc25b884f1a171820a7b3490a573c92a5e5b128799",
+          "sha256": "704a4ad858cd51152ce882cc25b884f1a171820a7b3490a573c92a5e5b128799"
+        }
+      }
+    },
+    "jpn": {
+      "q20_q21_comparison": "byte-identical after replacing string literals and normalizing line endings",
+      "q20_q21_meadow": "f3b5031e1bc5742f864ce8ad373d17a6f9eb77a5e4e1eb2385d88141ed14930d",
+      "q20_q21_test3": "71dd7101c067c972d9b86ee95542302e917e837ccd34efb35ebe08695c711d55",
+      "regionalfix_to_meadow": {
+        "climate.cpp": {
+          "checkout_sha256": "cfaf1a0e46620388a0c124a2c5ed81349d928d0f7cb237aa30513c0bac0010de",
+          "sha256": "cfaf1a0e46620388a0c124a2c5ed81349d928d0f7cb237aa30513c0bac0010de"
+        },
+        "gathering_input.cpp": {
+          "checkout_sha256": "836c3f101ff304b86a0d797acc631fce399e7cb3aa5525b7454c682767a1be26",
+          "sha256": "836c3f101ff304b86a0d797acc631fce399e7cb3aa5525b7454c682767a1be26"
+        },
+        "gathering_timing.cpp": {
+          "checkout_sha256": "2d751734a000de7f3172ff6de5c5745c6bba97c8b4e7ac41807551a8451bf205",
+          "sha256": "2d751734a000de7f3172ff6de5c5745c6bba97c8b4e7ac41807551a8451bf205"
+        },
+        "hunter_barrels.inc": {
+          "checkout_sha256": "bdf73230fb6b09ecdc8e8b5dd5f7fcb4b6db210a4e685ca95fb1e1bcbc84fec4",
+          "sha256": "bdf73230fb6b09ecdc8e8b5dd5f7fcb4b6db210a4e685ca95fb1e1bcbc84fec4"
+        },
+        "life_honing.cpp": {
+          "checkout_sha256": "9622bd3d6a00d31ce4cc81ae87edb64b8e412c79a0d67dbc054ebdcfdb9d6b6f",
+          "sha256": "9622bd3d6a00d31ce4cc81ae87edb64b8e412c79a0d67dbc054ebdcfdb9d6b6f"
+        },
+        "map_info.cpp": {
+          "checkout_sha256": "60f9482539f51a843e8045af922d3a22b83c499fd4570780a6635384dae8a238",
+          "sha256": "60f9482539f51a843e8045af922d3a22b83c499fd4570780a6635384dae8a238"
+        },
+        "palico_damage.inc": {
+          "checkout_sha256": "06c3c2e509c4d9e203313ce2af0376609b29954178a01e1a9ec30e2a6d9d5b00",
+          "sha256": "06c3c2e509c4d9e203313ce2af0376609b29954178a01e1a9ec30e2a6d9d5b00"
+        },
+        "qol.cpp": {
+          "checkout_sha256": "5569419dd554b0953d16fa232d1af13768e8c716c09f885d5578661ced02e8b6",
+          "sha256": "5569419dd554b0953d16fa232d1af13768e8c716c09f885d5578661ced02e8b6"
+        }
+      }
+    },
+    "usa": {
+      "q20_q21_comparison": "byte-identical after replacing string literals and normalizing line endings",
+      "q20_q21_meadow": "8243cebd48beba4274ea30ed8e0d79d025ec4d101de24dd6ac616dcfa590b772",
+      "q20_q21_test3": "507bb4ccabc80b23b784aa735f8d7ad12246c8fc1d03ac69ae969442c9a2d1bc",
+      "regionalfix_to_meadow": {
+        "climate.cpp": {
+          "checkout_sha256": "712b53f5a003e983619cc56b967cd4def6d70f80b7387db98f040b1fd4d4f9b7",
+          "sha256": "712b53f5a003e983619cc56b967cd4def6d70f80b7387db98f040b1fd4d4f9b7"
+        },
+        "gathering_input.cpp": {
+          "checkout_sha256": "fd48ae424ff774ae1958749e6d1e8a915b548e3f2263af8cf2d57887405d4694",
+          "sha256": "fd48ae424ff774ae1958749e6d1e8a915b548e3f2263af8cf2d57887405d4694"
+        },
+        "gathering_timing.cpp": {
+          "checkout_sha256": "698a3cf7c469261bbc09ef6d947369e18d221ec2fbf9d464002718af2c4b2bd6",
+          "sha256": "698a3cf7c469261bbc09ef6d947369e18d221ec2fbf9d464002718af2c4b2bd6"
+        },
+        "hunter_barrels.inc": {
+          "checkout_sha256": "9b1a35d4caac7809f22d967e2ae2ec81896005dccd2cdce7ed2d02dfdb20638c",
+          "sha256": "9b1a35d4caac7809f22d967e2ae2ec81896005dccd2cdce7ed2d02dfdb20638c"
+        },
+        "life_honing.cpp": {
+          "checkout_sha256": "c65fbc73c9d415844d4eba5cc02d453d5568aabbb4880f8ebaa276f7b7091c3f",
+          "sha256": "c65fbc73c9d415844d4eba5cc02d453d5568aabbb4880f8ebaa276f7b7091c3f"
+        },
+        "map_info.cpp": {
+          "checkout_sha256": "3ede947e670aa93bccaabf69d7f2c43a8f4d7ab36108c3e7f81dd5a99a5f4349",
+          "sha256": "3ede947e670aa93bccaabf69d7f2c43a8f4d7ab36108c3e7f81dd5a99a5f4349"
+        },
+        "palico_damage.inc": {
+          "checkout_sha256": "656711a18db83dd0b87ba28bd30ac497701953999cc54f79873adf0e757826ef",
+          "sha256": "656711a18db83dd0b87ba28bd30ac497701953999cc54f79873adf0e757826ef"
+        },
+        "qol.cpp": {
+          "checkout_sha256": "99ae0792e9753819f3f06b22d690c4f55d339a4d3ba2fea005ed4b8b5ca781d9",
+          "sha256": "99ae0792e9753819f3f06b22d690c4f55d339a4d3ba2fea005ed4b8b5ca781d9"
+        }
+      }
+    }
+  },
+  "western_roles": {
+    "climate.cpp": "A",
+    "gathering_input.cpp": "AHA",
+    "gathering_timing.cpp": "A",
+    "hunter_barrels.inc": "A",
+    "life_honing.cpp": "A",
+    "map_info.cpp": "AH",
+    "palico_damage.inc": "A",
+    "qol.cpp": "A"
+  }
+}

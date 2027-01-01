@@ -1,0 +1,21 @@
+finding	native_id	components	mode	arguments	result	sites	listing_rows	coverage
+HRF001	J12-14092	09	A32	r0 storage, r1 and r2 setup inputs	Publishes an object and initializes its dependents	0x006AA718;0x006AA754;0x006AA934;0x006AA93C;0x006AA950;0x006AA964	212	entry
+HRF002	J12-14080	09	A32	r0 owner	Initializes default texture fields	0x006A9668;0x006A9698;0x006A96A8;0x006A96B0;0x006A96B4;0x006A96D0;0x006A96D4;0x006A96F0;0x006A96F4;0x006A9708	456	entry
+HRF003	J12-18933	09	A32	r0 controller, r2 working state, r3 descriptor	Mutates counters and child state	0x00ACEE00;0x00ACEE04;0x00ACEE08;0x00ACEF44;0x00ACEF54;0x00ACEF64;0x00ACEF70;0x00ACEF74;0x00ACEFF4	146	entry
+HRF004	J12-13793	09	A32	Numeric text update path	Formatted buffers and conditional HUD update	0x00688EB8;0x00688FB4;0x00689068;0x006893B4	642	limited
+HRF005	J12-20177	09	A32	Second numeric controller path	Formatter and pool calls	0x00B79A04;0x00B79AC8;0x00B79BA8;0x00B79E50	2125	limited
+HRF006	J12-12294	09	A32	r4 list owner at the branch	Compacted replay records	0x00616180;0x00616190;0x006161AC;0x006161BC;0x006161D0;0x006161EC;0x006161F0;0x00616200;0x00616210	172	limited
+HRF007	J12-19467	01;02;03	A32	r0 owner, r1 action record, r2 selector, r3 auxiliary argument	r0 equals selected ordinal plus one	0x00B0CFE8;0x00B0D008;0x00B0D014;0x00B0D03C;0x00B0D04C;0x00B0D078;0x00B0D0A0;0x00B0D0A4;0x00B0D0C0;0x00B0D0EC	73	entry
+HRF008	J12-19126	03;09	A32	r0 group owner	Conditional per-member work and updates	0x00AE54DC;0x00AE54E0;0x00AE54EC;0x00AE5500;0x00AE5510;0x00AE55D8;0x00AE566C;0x00AE5670;0x00AE567C	140	entry
+HRF009	J12-05865	03	A32	r4 object at the test	Two transform routes	0x003B4028;0x003B4034;0x003B4038;0x003B403C;0x003B4044	1726	limited
+HRF010	J12-12557	03	A32	r0 manager, r1 group, r2 owner	Conditional update of group links	0x0062F638;0x0062F648;0x0062F664;0x0062F670;0x0062F67C;0x0062F68C;0x0062F690	48	limited
+HRF011	J12-16570	01;02;03	A32	r0 animation context	Pose helper calls and flag test	0x00946844;0x0094688C;0x009468A4;0x009468B4	1242	limited
+HRF012	J12-16469	05	A32	r0 monster owner	Conditionally requests a type-3 association	0x0093554C;0x00935568;0x00935570;0x00935584;0x00935588;0x00935590	22	entry
+HRF013	J12-16021	05	A32	r0 monster, r1 group, r2 member	Virtual dispatch followed by a state-byte write	0x0090FBDC;0x0090FBE0;0x0090FFD8;0x0090FFE4;0x0090FFEC;0x00910000	866	limited
+HRF014	J12-17049	07;08	A32	r0 moving instance	In-place three-component float update	0x00994720;0x00994728;0x00994740;0x0099474C;0x00994758;0x0099475C	17	entry
+HRF015	J12-17050	07;08	A32	r0 moving instance	Integrator call followed by three velocity writes	0x00994764;0x0099476C;0x00994774;0x00994778;0x00994788;0x0099479C;0x009947A8;0x009947B4	23	entry
+HRF016	J12-16221	10	A32	r0 actor	r0 parameter pointer or null	0x00921D7C;0x00921D88;0x00921D8C;0x00921D98;0x00921DA0;0x00921DA8;0x00921DB4	20	entry
+HRF017	J12-12903	04	A32	r0 context, r1 pointer, r2 byte, r3 halfword and one stack word	Zero on null, else result of 0x0064A2A8	0x0064B7AC;0x0064B7B4;0x0064B7C4;0x0064B7C8;0x0064B7D0;0x0064B7D4;0x0064B7D8;0x0064B7DC	15	entry
+HRF018	J12-04211	06	A32	r0 context, r1 equipment record	r0 resolved halfword or zero	0x002EC1DC;0x002EC1E4;0x002EC1F4;0x002EC1FC;0x002EC200;0x002EC214;0x002EC218	19	entry
+HRF019	J12-19558	05	A32	r0 owner, r1 request, r2 bypass option	Early return or tail dispatch	0x00B1B3B8;0x00B1B3C8;0x00B1B3D0;0x00B1B3D8;0x00B1B3E0;0x00B1B3E8	16	entry
+HRF020	J12-17034	07;08	A32	r0 instance, r1 velocity, r2 acceleration, s0 step	Adds three position deltas	0x00992BB4;0x00992BC0;0x00992BF8;0x00992C04;0x00992C10	27	entry

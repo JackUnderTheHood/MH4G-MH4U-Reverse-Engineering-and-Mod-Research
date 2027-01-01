@@ -1,0 +1,51 @@
+{
+  "base": "c4d175600c5cbd20dab638baa2a6f99f2ddabc4fc62ae4ab661e5cc9fd5bef75",
+  "name": "MH4GMH4U Modernized Pack v1.3",
+  "regions": {
+    "eur": {
+      "elf": "ce8c64a7ec9ccf88ab91bc01020800d9f90aa41886e684c698b7553e1cb1c7dc",
+      "image": "60917d498ea35eba9d58c20eda2f58c052a8976cb6824f7504e6f1030fbfaf7b",
+      "plugin": "8cce78a284e1a6ad13699223a3a783b83d30a156962e27b9a321f8faa142b320",
+      "previous": "8bf19bdcbeadbf5dfe828ca678db48c926c0a9694bad1a03bc3304203983295a",
+      "repeat_identical": true,
+      "sections": [
+        683028,
+        812788,
+        59748,
+        567580
+      ],
+      "title": "0004000000126100",
+      "verified_baseline_checks": 16
+    },
+    "jpn": {
+      "elf": "4be6f84c2562b03c897b7e87226aa31af576c27b41783fcbde6e4af82521fb72",
+      "image": "ef9ba5ca0072ae721e78630c9ad32d63fa4d7636202a4d628e429ebf9e2dc313",
+      "plugin": "3ee4d948cd6dd46249b83c1fec6eef78f1765bcf5adf00f7636982c7acb9ff77",
+      "previous": "4ac5bf65b7bfd3c081a8dabaef93622d9d1a33087cc4179a9cef825268c09f5a",
+      "repeat_identical": true,
+      "sections": [
+        680804,
+        1046268,
+        59756,
+        288628
+      ],
+      "title": "000400000011D700",
+      "verified_baseline_checks": 15
+    },
+    "usa": {
+      "elf": "2e8b5714122e676d7ef05a854ae1b053f5be1aaa7a882bcdf61a4b9875843151",
+      "image": "cfbfee16f7bcef68e6286c5f9c894053d6a4d786fa4d5fb391dda9faaedd39d6",
+      "plugin": "c113df6d838685f97954c31c53f7185fa63af376d74434a61bdbe1fea9efaf12",
+      "previous": "582b2b689b2dd21b59183afffd45806dd327e73473b29bfd532055880f81919d",
+      "repeat_identical": true,
+      "sections": [
+        683020,
+        812540,
+        59748,
+        567580
+      ],
+      "title": "0004000000126300",
+      "verified_baseline_checks": 16
+    }
+  }
+}

@@ -1,0 +1,161 @@
+--- meadow-jpn/source/q19_small_monster_retreat.inc
++++ meadow-usa/source/q19_small_monster_retreat.inc
+@@ -5,27 +5,27 @@
+ using namespace CTRPluginFramework;
+ 
+ namespace {
+-constexpr u32 ownerUpdateSite = 0x00936a14;
+-constexpr u32 ownerUpdate = 0x008f7d44;
+-constexpr u32 spawnTickSite = 0x00678b20;
+-constexpr u32 spawnTick = 0x00673810;
+-constexpr u32 spawnEntry = 0x00677060;
+-constexpr u32 spawnPublishSite = 0x00679ab0;
+-constexpr u32 retireRecordSite = 0x0091ec48;
+-constexpr u32 rosterReset = 0x00678ff8;
+-constexpr u32 localExitEndSite = 0x0085eb7c;
+-constexpr u32 localExitEnd = 0x008fb2f8;
+-constexpr u32 hermitaurBuriedSite = 0x008e8310;
+-constexpr u32 hermitaurBuriedRetire = 0x008e8448;
+-constexpr u32 markRetired = 0x008fe924;
+-constexpr u32 selectScript = 0x00926c7c;
+-constexpr u32 selectAction = 0x0093755c;
+-constexpr u32 selectTarget = 0x009003f4;
+-constexpr u32 setTargetPosition = 0x009168c8;
+-constexpr u32 resolveAreaRequest = 0x0091f91c;
+-constexpr u32 managerRoot = 0x00f12214;
+-constexpr u32 hunterRoot = 0x0106c3f4;
+-constexpr u32 spawnRecords = 0x0108f6e0;
++constexpr u32 ownerUpdateSite = 0x0094d32c;
++constexpr u32 ownerUpdate = 0x0090e4e4;
++constexpr u32 spawnTickSite = 0x0068f554;
++constexpr u32 spawnTick = 0x0068a240;
++constexpr u32 spawnEntry = 0x0068da84;
++constexpr u32 spawnPublishSite = 0x006904e4;
++constexpr u32 retireRecordSite = 0x009354d8;
++constexpr u32 rosterReset = 0x0068fa2c;
++constexpr u32 localExitEndSite = 0x0087536c;
++constexpr u32 localExitEnd = 0x00911a98;
++constexpr u32 hermitaurBuriedSite = 0x008feab0;
++constexpr u32 hermitaurBuriedRetire = 0x008febe8;
++constexpr u32 markRetired = 0x009150c4;
++constexpr u32 selectScript = 0x0093d54c;
++constexpr u32 selectAction = 0x0094de74;
++constexpr u32 selectTarget = 0x00916b94;
++constexpr u32 setTargetPosition = 0x0092d09c;
++constexpr u32 resolveAreaRequest = 0x009361ac;
++constexpr u32 managerRoot = 0x00f32004;
++constexpr u32 hunterRoot = 0x0108bb8c;
++constexpr u32 spawnRecords = 0x010b04f0;
+ constexpr unsigned spawnRecordSize = 0x80;
+ constexpr unsigned spawnRecordCount = 0x80;
+ constexpr unsigned rosterSize = 32;
+@@ -193,7 +193,7 @@
+ 
+ u8 HunterArea() {
+     const u32 hunter = Read<u32>(hunterRoot);
+-    if (!Q19Heap(hunter, 0xe34) || Read<u32>(hunter) != 0x00e4f8f8) return noRoute;
++    if (!Q19Heap(hunter, 0xe34) || Read<u32>(hunter) != 0x00e6fefc) return noRoute;
+     const u32 state = Read<u32>(hunter, 0xe30);
+     return Q19Heap(state, 12) ? Read<u8>(state, 9) : noRoute;
+ }
+@@ -202,7 +202,7 @@
+     const u32 owner = Read<u32>(manager, 0x18 + 4 * slot);
+     if (!Q19Heap(owner, 0xe2c)) return {};
+     const u32 vtable = Read<u32>(owner);
+-    if (vtable < 0x00e45620 || vtable > 0x00e4a980 || (vtable & 3)) return {};
++    if (vtable < 0x00e65b74 || vtable > 0x00e6aed4 || (vtable & 3)) return {};
+     const u32 state = Read<u32>(owner, 0xe28);
+     if (!Q19Heap(state, 0x798b) || Read<u8>(state, 0x1c2) != slot ||
+         !Read<u8>(state, 0x140) || Read<u8>(state, 0x143) >= 2) return {};
+@@ -608,10 +608,10 @@
+         asm volatile(instruction "\nldr pc, [pc, #-4]\n.word " #continuation "\n"); \
+     }
+ 
+-Q19_REPLAY_INSTRUCTION(Q19SpawnNativePrologue, "push {r4-r8, lr}", 0x00677064)
+-Q19_REPLAY_INSTRUCTION(Q19ResetNativePrologue, "push {r4-r8, lr}", 0x00678ffc)
+-Q19_REPLAY_INSTRUCTION(Q19SpawnPublishNative, "str r4, [r7]", 0x00679ab4)
+-Q19_REPLAY_INSTRUCTION(Q19RetireRecordNative, "movs r1, r0", 0x0091ec4c)
++Q19_REPLAY_INSTRUCTION(Q19SpawnNativePrologue, "push {r4-r8, lr}", 0x0068da88)
++Q19_REPLAY_INSTRUCTION(Q19ResetNativePrologue, "push {r4-r8, lr}", 0x0068fa30)
++Q19_REPLAY_INSTRUCTION(Q19SpawnPublishNative, "str r4, [r7]", 0x006904e8)
++Q19_REPLAY_INSTRUCTION(Q19RetireRecordNative, "movs r1, r0", 0x009354dc)
+ #undef Q19_REPLAY_INSTRUCTION
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -619,7 +619,7 @@
+     frame->next = reinterpret_cast<u32>(&Q19SpawnNativePrologue);
+     // Scene-entry loads use the same roster publisher. Both callers already
+     // handle a null result by advancing to the next record.
+-    if ((frame->lr == 0x0066be84 || frame->lr == 0x00675ef4) &&
++    if ((frame->lr == 0x006828b0 || frame->lr == 0x0068c918) &&
+         HoldSpawnRecord(frame->r[0], frame->r[1], true)) {
+         frame->r[0] = 0;
+         frame->next = frame->lr;
+@@ -752,41 +752,41 @@
+ 
+ bool AttachQ19() {
+     constexpr struct { u32 at, word; } guards[] = {
+-        {0x00936a10, 0xe1a00004}, {0x00936a18, 0xe1a06000},
+-        {0x00678b18, 0xe1a01004}, {0x00678b24, 0xe2866001},
+-        {0x00677064, 0xe1a04001}, {0x00678ffc, 0xe1a05000},
+-        {0x00679aac, 0x0a0003d6}, {0x00679ab4, 0xe5961098},
+-        {0x0091ec44, 0xebf55ef8}, {0x0091ec4c, 0x15970000}, {0x0091ec50, 0x1bf54f03},
+-        {0x0085eb6c, 0xeb02e261}, {0x0085eb74, 0x0a0000ae},
+-        {0x0087abb4, 0xe5813000}, {0x00878cc8, 0xe5900038}, {0x00878ce4, 0xea02fe58},
+-        {0x00878cf0, 0xea02170b}, {0x00879ba4, 0xea02faa8},
+-        {0x008e7b18, 0xea0142cb}, {0x008e8314, 0xe7d11000}, {0x008e8318, 0xe3510001},
+-        {0x008e831c, 0x0a000049}, {0x008e8448, 0xecbd8b02}, {0x008e8454, 0xea005932},
+-        {0x008e8554, 0x000079af},
+-        {0x008fe924, 0xe5901e28}, {0x00926c7c, 0xe280cb03},
+-        {0x0093755c, 0xe92d40f8}, {0x0091f91c, 0xe92d41f0},
+-        {0x009003f4, 0xe92d47f0}, {0x009185d8, 0xe5c81000},
+-        {0x00919a78, 0xe5901b58}, {0x00919a88, 0x0a00000e}, {0x00919ae0, 0xebff9a43},
+-        {0x00910f90, 0xe5d001ee}, {0x0092a8cc, 0xe5c32b4c}, {0x0092a8e4, 0xe5c23b50},
+-        {0x0092a8f0, 0xe5c23b51}, {0x0092f184, 0xe5840b58},
+-        {0x00917434, 0xeaff9d3a}, {0x008447b0, 0xea02e85b}, {0x0084e940, 0xea02bff7}, {0x00851aa8, 0xea02b39d},
+-        {0x009168c8, 0xe92d40f0}, {0x008f7ea8, 0xeb007a86}, {0x00924268, 0x00925020},
+-        {0x009241f8, 0xe5910000}, {0x0092420c, 0xe5840008},
+-        {0x0091747c, 0xe92d41f0}, {0x00927fa0, 0xed941a00},
+-        {0x00aeebc4, 0xe2800d09}, {0x00aeebc8, 0xea07da13},
+-        {0x00ce541c, 0xe1d000b6}, {0x00ce5420, 0xe2100004},
++        {0x0094d328, 0xe1a00004}, {0x0094d330, 0xe1a06000},
++        {0x0068f54c, 0xe1a01004}, {0x0068f558, 0xe2866001},
++        {0x0068da88, 0xe1a04001}, {0x0068fa30, 0xe1a05000},
++        {0x006904e0, 0x0a0003d6}, {0x006904e8, 0xe5961098},
++        {0x009354d4, 0xebf55f5d}, {0x009354dc, 0x15970000}, {0x009354e0, 0x1bf54f6b},
++        {0x0087535c, 0xeb02e25a}, {0x00875364, 0x0a0000ae},
++        {0x00891350, 0xe5813000}, {0x0088f464, 0xe5900038}, {0x0088f480, 0xea02feb7},
++        {0x0088f48c, 0xea02170c}, {0x00890340, 0xea02fb07},
++        {0x008fe2b8, 0xea014329}, {0x008feab4, 0xe7d11000}, {0x008feab8, 0xe3510001},
++        {0x008feabc, 0x0a000049}, {0x008febe8, 0xecbd8b02}, {0x008febf4, 0xea005932},
++        {0x008fecf4, 0x000079af},
++        {0x009150c4, 0xe5901e28}, {0x0093d54c, 0xe280cb03},
++        {0x0094de74, 0xe92d40f8}, {0x009361ac, 0xe92d41f0},
++        {0x00916b94, 0xe92d47f0}, {0x0092edac, 0xe5c81000},
++        {0x0093024c, 0xe5901b58}, {0x0093025c, 0x0a00000e}, {0x009302b4, 0xebff9a36},
++        {0x0092772c, 0xe5d001ee}, {0x0094119c, 0xe5c32b4c}, {0x009411b4, 0xe5c23b50},
++        {0x009411c0, 0xe5c23b51}, {0x00945a54, 0xe5840b58},
++        {0x0092dc08, 0xeaff9d2d}, {0x0085afa0, 0xea02e847}, {0x00865130, 0xea02bfe3}, {0x00868298, 0xea02b389},
++        {0x0092d09c, 0xe92d40f0}, {0x0090e648, 0xeb007a93}, {0x0093ab38, 0x0093b8f0},
++        {0x0093aac8, 0xe5910000}, {0x0093aadc, 0xe5840008},
++        {0x0092dc50, 0xe92d41f0}, {0x0093e870, 0xed941a00},
++        {0x00b05da8, 0xe2800d09}, {0x00b05dac, 0xea07f351},
++        {0x00d02af8, 0xe1d000b6}, {0x00d02afc, 0xe2100004},
+     };
+     for (const auto& guard : guards)
+         if (!SharedAdapter::NativeWord(guard.at, guard.word)) return false;
+ 
+     const struct { Hook* hook; u32 at, word, replay; } hooks[] = {
+-        {&ownerUpdateHook, ownerUpdateSite, 0xebff04ca, reinterpret_cast<u32>(&Q19OwnerReplay)},
+-        {&spawnTickHook, spawnTickSite, 0xebffeb3a, reinterpret_cast<u32>(&Q19SpawnTickReplay)},
++        {&ownerUpdateHook, ownerUpdateSite, 0xebff046c, reinterpret_cast<u32>(&Q19OwnerReplay)},
++        {&spawnTickHook, spawnTickSite, 0xebffeb39, reinterpret_cast<u32>(&Q19SpawnTickReplay)},
+         {&spawnEntryHook, spawnEntry, 0xe92d41f0, reinterpret_cast<u32>(&Q19SpawnEntryReplay)},
+         {&spawnPublishHook, spawnPublishSite, 0xe5874000, reinterpret_cast<u32>(&Q19SpawnPublishReplay)},
+         {&retireRecordHook, retireRecordSite, 0xe1b01000, reinterpret_cast<u32>(&Q19RetireRecordReplay)},
+         {&resetHook, rosterReset, 0xe92d41f0, reinterpret_cast<u32>(&Q19RosterResetReplay)},
+-        {&localExitEndHook, localExitEndSite, 0xeb0271dd, reinterpret_cast<u32>(&Q19LocalExitEndReplay)},
++        {&localExitEndHook, localExitEndSite, 0xeb0271c9, reinterpret_cast<u32>(&Q19LocalExitEndReplay)},
+         {&hermitaurBuriedHook, hermitaurBuriedSite, 0xe59f123c, reinterpret_cast<u32>(&Q19HermitaurBuriedReplay)},
+     };
+     for (const auto& item : hooks)

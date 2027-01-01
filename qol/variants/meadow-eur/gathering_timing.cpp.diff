@@ -1,0 +1,89 @@
+--- meadow-usa/source/gathering_timing.cpp
++++ meadow-eur/source/gathering_timing.cpp
+@@ -55,13 +55,13 @@
+ }
+ 
+ extern "C" __attribute__((naked, used)) void GatheringNativeSpeed() {
+-    asm volatile("vldr s1, [r0, #0x39c]\nldr pc, =0x00b14abc\n");
++    asm volatile("vldr s1, [r0, #0x39c]\nldr pc, =0x00b14b0c\n");
+ }
+ extern "C" __attribute__((naked, used)) void GatheringNativeDelay() {
+-    asm volatile("vstr s19, [r0, #0x38]\nldr pc, =0x00b569e4\n");
++    asm volatile("vstr s19, [r0, #0x38]\nldr pc, =0x00b56a34\n");
+ }
+ extern "C" __attribute__((naked, used)) void GatheringNativeCannonDelay() {
+-    asm volatile("vstr s0, [r0, #0x38]\nldr pc, =0x00b56a68\n");
++    asm volatile("vstr s0, [r0, #0x38]\nldr pc, =0x00b56ab8\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -81,7 +81,7 @@
+             && Process::Read32(player + 0xe30, owner) && owner == r[0] && GuestAddress(owner)
+             && Process::Read32(owner + 0x39c, bits)) {
+             SavedSingle(frame, 1) = Twice(bits);
+-            frame->next = 0x00b14abc;
++            frame->next = 0x00b14b0c;
+         }
+         return;
+     }
+@@ -95,7 +95,7 @@
+         const u32 delay = SavedSingle(frame, 19);
+         const u32 half = HalfDelay(delay);
+         if (half != delay && Process::Write32(owner + 0x38, half))
+-            frame->next = 0x00b569e4;
++            frame->next = 0x00b56a34;
+     }
+ }
+ 
+@@ -105,14 +105,14 @@
+     const auto& r = frame->r;
+     const bool zero = frame->cpsr & 0x40000000;
+     if (route < WorldGate) {
+-        frame->lr = route == FirstPhase ? 0x00b56a7c : 0x00b56748;
+-        frame->next = 0x00b0704c;
++        frame->lr = route == FirstPhase ? 0x00b56acc : 0x00b56798;
++        frame->next = 0x00b0709c;
+     } else if (route == WorldGate) {
+-        frame->next = zero ? 0x00b56774 : 0x00b56ebc;
++        frame->next = zero ? 0x00b567c4 : 0x00b56f0c;
+         if (!zero)
+             return;
+     } else {
+-        frame->next = zero ? 0x00b571c4 : 0x00b570d4;
++        frame->next = zero ? 0x00b57214 : 0x00b57124;
+     }
+     if (!gatheringReady.load(std::memory_order_acquire))
+         return;
+@@ -131,7 +131,7 @@
+         // entering the native node/reward path, so one action can award once.
+         if (!readDelay || (pending && !Process::Write32(timer, 0))
+             || (r[5] == StashFamily && !AllowStashReward(player)))
+-            frame->next = 0x00b56ebc;
++            frame->next = 0x00b56f0c;
+         return;
+     }
+ 
+@@ -146,12 +146,12 @@
+             return;
+         if (retry) {
+             pendingFinish.store(0, std::memory_order_relaxed);
+-            frame->next = 0x00b570d4;
++            frame->next = 0x00b57124;
+         } else if (pending) {
+             // One more native update can finish an award blocked on the last
+             // frame. A continuing refusal still takes the normal exit.
+             pendingFinish.store(state, std::memory_order_relaxed);
+-            frame->next = 0x00b56a14;
++            frame->next = 0x00b56a64;
+         }
+         return;
+     }
+@@ -171,7 +171,7 @@
+ 
+     u16 animation = 0;
+     if (expires || retry || (Process::Read16(player + 0x246, animation) && (animation & 4)))
+-        frame->next = 0x00b5675c;  // Keep the deadline pending until the native world check succeeds.
++        frame->next = 0x00b567ac;  // Keep the deadline pending until the native world check succeeds.
+ }
+ 
+ FRAME_REPLAY(GatheringRateReplay, 0, GatheringTimingPolicy)

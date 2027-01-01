@@ -1,0 +1,115 @@
+--- meadow-usa/source/start.inc
++++ meadow-eur/source/start.inc
+@@ -6,7 +6,7 @@
+ using Byte = unsigned char;
+ using Id = FeatureSettings::Id;
+ extern "C" unsigned StartMenuLocale() {
+-    const unsigned id=Western::WesternLanguage(0x126300);
++    const unsigned id=Western::WesternLanguage(0x126100);
+     Startup126::LocaleStatus126(id,id?1u:7u,0,0);
+     return id;
+ }
+@@ -109,9 +109,9 @@
+     if (!Bound(current) || At<u32>(current.entry, 0) != 0xcb37923a) return false;
+     constexpr u32 keys[] = {0xafee1617, 0xd8e92681, 0x41e0773b, 0x36e747ad,
+                             0xa883d20e, 0xdf84e298, 0x468db322, 0x318a83b4};
+-    reinterpret_cast<void (*)(Node*, Byte*)>(0xae5e14)(rows, group);
++    reinterpret_cast<void (*)(Node*, Byte*)>(0xae5e68)(rows, group);
+     for (unsigned i = 0; i < 8; ++i) {
+-        if (i) reinterpret_cast<void (*)(Node*, Node*)>(0xd037d0)(rows + i, rows + i - 1);
++        if (i) reinterpret_cast<void (*)(Node*, Node*)>(0xd03820)(rows + i, rows + i - 1);
+         if (rows[i].group != group || !Bound(rows[i]) || At<u32>(rows[i].entry, 0) != keys[i])
+             return false;
+     }
+@@ -166,7 +166,7 @@
+     while (*second && n < 47) line[n++] = *second++;
+     Fit(node, line, paging);
+     At<u32>(At<Byte*>(node.entry, 8), 0x38) = color;
+-    reinterpret_cast<void (*)(Byte*, Byte*, const char16_t*, u32, const u32*)>(0xae4e9c)(
++    reinterpret_cast<void (*)(Byte*, Byte*, const char16_t*, u32, const u32*)>(0xae4ef0)(
+         node.entry, node.group, line, n, format);
+ }
+ 
+@@ -336,7 +336,7 @@
+         if (At<Byte*>(node.entry, 8) != node.data || At<u32>(node.entry, 0) != part.key) continue;
+         At<float>(node.data, part.offset) = part.initial + (part.offset == 16 ? -amount : amount);
+         if (auto* update = At<Byte*>(node.entry, 0xc)) update[0x12] = 3;
+-        else reinterpret_cast<void (*)(Byte*, Byte*)>(0xae6b78)(panel.groups[part.group],node.entry);
++        else reinterpret_cast<void (*)(Byte*, Byte*)>(0xae6bcc)(panel.groups[part.group],node.entry);
+     }
+ }
+ static bool Widen() {
+@@ -345,7 +345,7 @@
+         Node node{};
+         const u32 lookup[] = {part.key, 0};
+         auto* group = panel.groups[part.group];
+-        reinterpret_cast<void (*)(Node*, Byte*, const u32*)>(0xae5ad8)(&node,group,lookup);
++        reinterpret_cast<void (*)(Node*, Byte*, const u32*)>(0xae5b2c)(&node,group,lookup);
+         if (!node.entry || node.group != group || At<u32>(node.entry, 0) != part.key) return false;
+         auto* data = At<Byte*>(node.entry, 8);
+         if (!data || At<float>(data, part.offset) != part.initial) return false;
+@@ -370,13 +370,13 @@
+     auto* manager = *reinterpret_cast<Byte**>(0x1057534);
+     if (!manager || !At<Byte*>(manager, 0x100)) return nullptr;
+     const u32 lookup[] = {key, 0};
+-    return reinterpret_cast<Byte* (*)(Byte*, const u32*)>(0xc0f598)(manager, lookup);
++    return reinterpret_cast<Byte* (*)(Byte*, const u32*)>(0xc0f5e8)(manager, lookup);
+ }
+ 
+ static Node Find(Byte* group, u32 key) {
+     Node node{};
+     const u32 lookup[] = {key, 0};
+-    reinterpret_cast<void (*)(Node*, Byte*, const u32*)>(0xae5ce0)(&node, group, lookup);
++    reinterpret_cast<void (*)(Node*, Byte*, const u32*)>(0xae5d34)(&node, group, lookup);
+     return node;
+ }
+ 
+@@ -385,7 +385,7 @@
+ }
+ static void Show(Byte* group, bool visible) {
+     if (group && Visible(group) != visible)
+-        reinterpret_cast<void (*)(Byte*, unsigned)>(0xae538c)(group, visible);
++        reinterpret_cast<void (*)(Byte*, unsigned)>(0xae53e0)(group, visible);
+ }
+ 
+ static u32& Tint(Node text) { return At<u32>(At<Byte*>(text.entry, 8), 0x38); }
+@@ -447,7 +447,7 @@
+ 
+ static void OptionText(LastText& last, Node node, const char16_t* text, u32 color) {
+     WriteChanged(last, node, text, color);
+-    reinterpret_cast<void (*)(Byte*, unsigned)>(0xae75c4)(At<Byte*>(node.entry, 8), *text != 0);
++    reinterpret_cast<void (*)(Byte*, unsigned)>(0xae7618)(At<Byte*>(node.entry, 8), *text != 0);
+ }
+ 
+ static void Paint(Byte* owner, Byte* ui, Node* rows, unsigned lang) {
+@@ -480,7 +480,7 @@
+     }
+     for (auto* group : panel.groups) {
+         if (!Visible(group)) painted = {};
+-        reinterpret_cast<void (*)(Byte*, unsigned, unsigned)>(0xae6374)(group, 1, 0x22);
++        reinterpret_cast<void (*)(Byte*, unsigned, unsigned)>(0xae63c8)(group, 1, 0x22);
+         Show(group, true);
+     }
+     auto* cursor = panel.groups[1];
+@@ -596,16 +596,16 @@
+     owner[0x11] = dest;
+     // This routine updates the page flags and falls through to the native
+     // rebuild, including the six/seven/eight-row clamp and text table.
+-    reinterpret_cast<void (*)(Byte*, unsigned)>(0x5e7fe4)(owner, dest);
+-    reinterpret_cast<void (*)(Byte*, unsigned)>(0x5f49e8)(owner, At<unsigned short>(owner, 0x14));
+-    const auto item = reinterpret_cast<unsigned (*)(Byte*)>(0x600630)(owner);
+-    reinterpret_cast<void (*)(unsigned)>(0x60fc04)(item);
++    reinterpret_cast<void (*)(Byte*, unsigned)>(0x5e800c)(owner, dest);
++    reinterpret_cast<void (*)(Byte*, unsigned)>(0x5f4a10)(owner, At<unsigned short>(owner, 0x14));
++    const auto item = reinterpret_cast<unsigned (*)(Byte*)>(0x600658)(owner);
++    reinterpret_cast<void (*)(unsigned)>(0x60fc2c)(item);
+     owner[0x45c] = owner[0x45d] = 1;
+ }
+ 
+ static void Sound(unsigned effect) {
+     if (auto* audio = *reinterpret_cast<Byte**>(0xfccd6c))
+-        reinterpret_cast<void (*)(Byte*, unsigned)>(0x312928)(audio, effect);
++        reinterpret_cast<void (*)(Byte*, unsigned)>(0x31294c)(audio, effect);
+ }
+ 
+ extern "C" bool StartModInput(Byte* owner, unsigned keys) {

@@ -1,0 +1,145 @@
+--- meadow-usa/source/valor_hunter_arts.inc
++++ meadow-eur/source/valor_hunter_arts.inc
+@@ -31,14 +31,14 @@
+ void PlayArtSound(const Actor& actor, u32 request) {
+     const u32 sound = Field(0x00fccd6c);
+     if (Heap(sound) && Field(actor.player + 0xe08))
+-        Native<0x002fcda0>(sound, 5u, request, actor.player, 0u, 0xffu);
++        Native<0x002fce0c>(sound, 5u, request, actor.player, 0u, 0xffu);
+ }
+ 
+ void FadeArtLight(SheatheCueOwner& cue) {
+     if (!cue.fading && OwnsSheatheCue(cue)) {
+         // Close both repeating emitters. Keep the already born particles for their own lifetimes.
+-        Native<0x00c47fbc>(cue.effect, 0u);
+-        Native<0x00b00114>(cue.effect);
++        Native<0x00c4800c>(cue.effect, 0u);
++        Native<0x00b00164>(cue.effect);
+         cue.fading = true;
+     }
+ }
+@@ -58,7 +58,7 @@
+     if (!Heap(manager)) return;
+     // PEL type 2 samples joint -1 once (XX 35403C, 354DFC). CE51FC maps it to the root matrix.
+     ParticleRequest request{};
+-    Native<0x00c0ca40>(&request);
++    Native<0x00c0ca90>(&request);
+     request.flags = 0x100;
+     request.variant = 0x10;
+     for (unsigned i = 0; i < 3; ++i) {
+@@ -73,7 +73,7 @@
+     const auto manager = Field(0x010572a4);
+     if (!Heap(manager)) return 0;
+     ParticleRequest request{};
+-    Native<0x00c0ca40>(&request);
++    Native<0x00c0ca90>(&request);
+     request.flags = 0x101;
+     request.variant = 0x800000;
+     for (auto& axis : request.scale) axis = 1.0f;
+@@ -122,7 +122,7 @@
+     if (!Heap(bank)) return false;
+     constexpr u32 lengths[] = {79, 43, 37};
+     for (u32 slot = 0; slot < 3; ++slot) {
+-        const auto h = Native<0x00cd7b88, u32>(bank, 0xb4u + slot);
++        const auto h = Native<0x00cd7bd8, u32>(bank, 0xb4u + slot);
+         if (!Heap(h) || Field(h + 4) != 21 || Field(h + 8) != lengths[slot] ||
+             Field(h + 12) != 0xffffffff || Field(h + 48) != 0x800000) return false;
+     }
+@@ -287,7 +287,7 @@
+                 const u32 action = Field(actor.body + 0x370);
+                 if (action != 0 && action != 0x10100 && action != 0x20100) return 0xff;
+             }
+-            if (pair.index >= 6 && pair.index <= 11 && !Native<0x00d04ffc, u32>(actor.player, 0x180u)) return 0xff;
++            if (pair.index >= 6 && pair.index <= 11 && !Native<0x00d0504c, u32>(actor.player, 0x180u)) return 0xff;
+             return commonArtBase + pair.index;
+         }
+         return 0xff;
+@@ -321,7 +321,7 @@
+             if (action != 0 && action != 0x10100 && action != 0x20100) return 0xff;
+         }
+         // MHXX command 8013 gate 3 and G's condition 3 both require one of these two state bits.
+-        if (pair.index >= 6 && pair.index <= 11 && !Native<0x00d04ffc, u32>(actor.player, 0x180u))
++        if (pair.index >= 6 && pair.index <= 11 && !Native<0x00d0504c, u32>(actor.player, 0x180u))
+             return 0xff;
+         return commonArtBase + pair.index;
+     }
+@@ -370,10 +370,10 @@
+     const bool terminal = window.first == 999;
+     const float clock = Field<float>(player + (terminal ? 0x28c : 0x290));
+     const float end = window.last == 999 ?
+-        Field<float>(player + 0x294) - (Native<0x00b08dc0, u32>(player) ? 0.f : 1.f) : float(window.last);
++        Field<float>(player + 0x294) - (Native<0x00b08e10, u32>(player) ? 0.f : 1.f) : float(window.last);
+     const float first = terminal ? end : float(window.first);
+     if (clock < first - window.buffer || (window.last && clock > end)) return false;
+-    const bool open = terminal ? Native<0x00b0a3f8, u32>(player, 0u, 0u, first, 0.f) != 0 : clock >= first;
++    const bool open = terminal ? Native<0x00b0a448, u32>(player, 0u, 0u, first, 0.f) != 0 : clock >= first;
+     if (!open || Field<float>(player + 0x14) <= 0.0f) {
+         artMeter.queuedTable = context + 1;
+         artMeter.queuedType = type;
+@@ -381,12 +381,12 @@
+         return pressed || !edge;
+     }
+     u32 facing = keepStepFacing;
+-    if (Native<0x00b0aa6c, u32>(player, 0u))
+-        facing = u16(Native<0x00b10c6c, u32>(player) + Field<u16>(actor.body + 0x3c0) - 0x4000u);
++    if (Native<0x00b0aabc, u32>(player, 0u))
++        facing = u16(Native<0x00b10cbc, u32>(player) + Field<u16>(actor.body + 0x3c0) - 0x4000u);
+     const auto choice = (artMeter.choice << 2) | type;
+-    if (context == 96) Native<0x00cc2ae8>(player, 0u);
++    if (context == 96) Native<0x00cc2b38>(player, 0u);
+     // Enter via the shared action setter so the previous W14 handler drops its hit and guard state.
+-    Native<0x00b1c6a0>(player, 0u, 6u, 0u);
++    Native<0x00b1c6f0>(player, 0u, 6u, 0u);
+     if (Field(actor.body + 0x370) != artCarrier) return false;
+     artPlayback = {actor, choice, artMeter.generation, facing, 0, 0, {}, ArtKind(actor)};
+     return true;
+@@ -454,10 +454,10 @@
+             (!attack || (BladeArt(actor) && HasSheatheMotion(actor, sawMotion, 311))) &&
+             PlayArt(actor, attack ? sawMotion : evasion ? 0x05b4 : 0x05b5, attack ? 0 : 4)) {
+             if (BladeArt(actor)) ClearSwing(actor);
+-            Native<0x00b226e4>(player, 0u, attack ? 1u : 0u, 0u);
++            Native<0x00b22734>(player, 0u, attack ? 1u : 0u, 0u);
+             if (attack) Field<u8>(actor.weapon) = 1;
+-            if (BladeArt(actor)) Native<0x00cc2ae8>(player, evasion ? 0u : 1u);
+-            else Native<0x00b2a598>(player, evasion ? 0u : 1u);
++            if (BladeArt(actor)) Native<0x00cc2b38>(player, evasion ? 0u : 1u);
++            else Native<0x00b2a5e8>(player, evasion ? 0u : 1u);
+             if (artPlayback.facing != keepStepFacing) {
+                 Field(actor.body + 0x24) = artPlayback.facing;
+                 Field(actor.weapon + 0xb0) = artPlayback.facing;
+@@ -474,7 +474,7 @@
+     } else if (valid && Field<u16>(player + 0x244) == motion) {
+         if (attack) UpdateSaw(actor);
+         else TickArtEffects(actor, motion);
+-        if (!Native<0x00b08f8c, u32>(player)) return true;
++        if (!Native<0x00b08fdc, u32>(player)) return true;
+         if (motion == 0x05b5) {
+             StopArtWind();
+             if (ArtMotions(actor) && PlayArt(actor, 0x05b6, 0)) return true;
+@@ -484,7 +484,7 @@
+                 const u32 category = Field<u8>(actor.body + 0x1c0);
+                 const bool ranged = !BladeArt(actor) && (category == 11 || category == 12 || category == 16);
+                 if (ranged) ReloadReadiness(actor);
+-                else if (Field<s16>(actor.weapon + 0x296) > 0) Native<0x00b6b25c>(player, 10u, 0u);
++                else if (Field<s16>(actor.weapon + 0x296) > 0) Native<0x00b6b2ac>(player, 10u, 0u);
+                 // The Readiness finish inherits the chest matrix including its rotation.
+                 SubmitSheatheCue(player, artFinishFx, 1, 0.0f, 1.0f, 0x101, 2, 0);
+                 PlayArtSound(actor, 0x108);
+@@ -493,12 +493,12 @@
+     }
+     EndArtPlayback();
+     if (valid) PublishArt(actor);
+-    Native<0x00b6afcc>(player, 0u, 0u);
+-    if (done && InputAvailable() && Native<0x00b0aa6c, u32>(player, 0u))
+-        Native<0x00b1c6a0>(player, 1u, evasion ? 1u : 0u, 0u);
++    Native<0x00b6b01c>(player, 0u, 0u);
++    if (done && InputAvailable() && Native<0x00b0aabc, u32>(player, 0u))
++        Native<0x00b1c6f0>(player, 1u, evasion ? 1u : 0u, 0u);
+     else if (done && !attack)
+         // MHXX 3450B0 and 3453C0 request a ten-frame neutral return.
+-        Native<0x00b1d764>(player, 0u, 10u, 0u, 0u);
+-    else Native<0x00b167bc>(player);
++        Native<0x00b1d7b4>(player, 0u, 10u, 0u, 0u);
++    else Native<0x00b1680c>(player);
+     return true;
+ }

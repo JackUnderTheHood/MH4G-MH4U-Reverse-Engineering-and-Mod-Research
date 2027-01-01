@@ -1,0 +1,45 @@
+--- meadow-jpn/source/valor_roster.inc
++++ meadow-usa/source/valor_roster.inc
+@@ -1,14 +1,14 @@
+ // Measure after B6DF4C updates the party and the Frenzy gauge. The other branch
+ // joins here after hiding the native HUD. Q17 owns B6C658 in the sharpness project.
+-constexpr u32 valorHudSite = 0x00b6c820, valorHudWord = 0xe59f9094;
+-constexpr u32 valorRosterSite = 0x00acf4fc, valorRosterWord = 0xedcd0a05;
++constexpr u32 valorHudSite = 0x00b829f4, valorHudWord = 0xe59f9094;
++constexpr u32 valorRosterSite = 0x00ae6648, valorRosterWord = 0xedcd0a05;
+ Hook valorHudHook, valorRosterHook;
+ 
+ constexpr u32 rosterKeys[] = {0x8ac1ccc4, 0xfdc6fc52, 0x64cfade8, 0x13c89d7e,
+                               0x4639c2c3, 0x60497133, 0x174e41a5, 0x892ad406};
+-constexpr u32 partyBank = 0x01064eb8, fieldFrenzy = 0x01065038, frenzyKey = 0xee8ca3bf;
++constexpr u32 partyBank = 0x010845f0, fieldFrenzy = 0x01084770, frenzyKey = 0xee8ca3bf;
+ constexpr u32 screenMask = 0x3c000, groupVisible = 0x400;
+-constexpr u32 weaponBank = 0x010647a0;
++constexpr u32 weaponBank = 0x01083ed8;
+ constexpr float plateWidth = 90.0f, gaugeWidth = 62.0f;
+ 
+ struct RosterFit {
+@@ -28,12 +28,12 @@
+ }
+ 
+ extern "C" __attribute__((naked, used)) void ValorRosterOriginNative() {
+-    asm volatile("vstr s1, [sp, #20]\nldr pc, =0x00acf500\n");
++    asm volatile("vstr s1, [sp, #20]\nldr pc, =0x00ae664c\n");
+ }
+ 
+ extern "C" __attribute__((naked, used)) void ValorRosterOriginShifted() {
+     // R0 is overwritten at ACF500. S1 and S2 stay native.
+-    asm volatile("vpush {d0}\nvmov s0, r0\nvsub.f32 s1, s1, s0\nvstr s1, [sp, #28]\nvpop {d0}\nldr pc, =0x00acf500\n");
++    asm volatile("vpush {d0}\nvmov s0, r0\nvsub.f32 s1, s1, s0\nvstr s1, [sp, #28]\nvpop {d0}\nldr pc, =0x00ae664c\n");
+ }
+ 
+ extern "C" __attribute__((used, noinline))
+@@ -240,7 +240,7 @@
+     const auto first = Field(partyBank);
+     if (!SameHudGroup(first, rosterKeys[0], layout) || !InHudLayer(first, screen)) return {};
+     if (index >= count || Field(table + 4*index) != first)
+-        index = Native<0x00aed374, u32>(layout, &rosterKeys[0]);
++        index = Native<0x00b04558, u32>(layout, &rosterKeys[0]);
+     if (index >= count || index + 8 > count) return {};
+ 
+     const u32 frenzy = Field(fieldFrenzy);

@@ -1,0 +1,22 @@
+id	address	records	limit	resolution
+J12-01952	0x001EFBF8	mh4.fn.combat.contact_inner_vector_helper	The caller gates a three-word copy on the return. Coordinate semantics and the helper's transformation remain open.	OPF020
+J12-03924	0x002D201C	VF118	Seen in socket comparisons. The individual contribution of this helper has not been isolated.	OPF021
+J12-05054	0x00348C2C	VF119	The observed equipment update also calls other helpers. Its standalone transform is unresolved.	OPF011
+J12-11672	0x005C9510	DF252	The sampled matrix agrees through a prefix. The role of the remaining native body is open.	OPF022
+J12-11722	0x005CEBB0	QF185	The mod jumps to this path for a particular quantity display. A developer label cannot establish a general item predicate.	OPF008
+J12-12840	0x00647A5C	AF031	Captured model request arguments identify a queue boundary. The receiver's own processing was outside the model.	OPF010
+J12-13493	0x00672864	QF307	Two routines participate in the state-4 transition. This study does not isolate the write at this entry.	OPF012
+J12-16346	0x0092A548	IF044	Secondary selection calls this helper. The reviewed stores do not explain all outputs.	OPF002
+J12-16347	0x0092A6BC	IF043	Primary selection calls this helper. Outgoing branches in the retained fragment remain unresolved.	OPF001
+J12-16493	0x0093641C	DF043	The observed reconstruction chain starts here. The first routine's independent effect is unclear.	OPF013
+J12-16496	0x0093691C	DF044	A reconstruction chain reaches this routine. Its responsibility within the chain is unresolved.	OPF014
+J12-18821	0x00AC4684	RF111	One mode takes the default return. Other dispatch cases determine the function's broader purpose.	OPF019
+J12-18947	0x00ACFA2C	QF196	The HUD source calls this routine with a layout and a pane. The native receiver's behavior needs a separate check.	OPF009
+J12-19022	0x00AD97D0	DF207	A single return value identifies a call gate. The camera slot operation and return meaning are open.	OPF023
+J12-19139	0x00AE7C84	VF129	A forced group update used two addresses. The available result describes their combined effect.	OPF016
+J12-19220	0x00AEEBC0	XF022	The indexed span holds one word. Callers and proximity to another body cannot establish a separate role.	OPF024
+J12-19394	0x00B013B0	VF081	This entry participates in a morph reaction sequence. The individual decision made here remains open.	OPF025
+J12-19536	0x00B14168	DF157	Schema registration alone cannot identify a live counter or prove this routine's gameplay purpose.	OPF026
+J12-21635	0x00BFBED8	TF023	The virtual target is identified. Its release semantics and last-use guarantee remain unresolved.	OPF015
+J12-22244	0x00C2CF0C	VF128	The recorded path also calls a separate group routine. The owner's independent action is open.	OPF018
+J12-22498	0x00C60C68	VF144	The regional entry contains a qualified phial call. That call does not explain the whole outer path.	OPF027

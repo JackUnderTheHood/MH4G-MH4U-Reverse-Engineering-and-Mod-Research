@@ -1,0 +1,70 @@
+region	experiment	runs
+jpn	base cleanup	2
+jpn	base resource	2
+jpn	byte recurrence	10
+jpn	close_buffer	11
+jpn	copy_buffer	5
+jpn	delete	3
+jpn	float32	9
+jpn	float64	9
+jpn	fresh	3
+jpn	half_s	9
+jpn	half_z	9
+jpn	open_buffer	11
+jpn	pair_1	9
+jpn	pair_2	9
+jpn	refill	3
+jpn	register	1
+jpn	separate byte copy	320
+jpn	six bit selector	7
+jpn	skip_buffer	2
+jpn	stream	3
+jpn	tell_buffer	16
+jpn	word_1	9
+jpn	word_2	9
+usa	base cleanup	2
+usa	base resource	2
+usa	byte recurrence	10
+usa	close_buffer	11
+usa	copy_buffer	5
+usa	delete	3
+usa	float32	9
+usa	float64	9
+usa	fresh	3
+usa	half_s	9
+usa	half_z	9
+usa	open_buffer	11
+usa	pair_1	9
+usa	pair_2	9
+usa	refill	3
+usa	register	1
+usa	separate byte copy	320
+usa	six bit selector	7
+usa	skip_buffer	2
+usa	stream	3
+usa	tell_buffer	16
+usa	word_1	9
+usa	word_2	9
+eur	base cleanup	2
+eur	base resource	2
+eur	byte recurrence	10
+eur	close_buffer	11
+eur	copy_buffer	5
+eur	delete	3
+eur	float32	9
+eur	float64	9
+eur	fresh	3
+eur	half_s	9
+eur	half_z	9
+eur	open_buffer	11
+eur	pair_1	9
+eur	pair_2	9
+eur	refill	3
+eur	register	1
+eur	separate byte copy	320
+eur	six bit selector	7
+eur	skip_buffer	2
+eur	stream	3
+eur	tell_buffer	16
+eur	word_1	9
+eur	word_2	9

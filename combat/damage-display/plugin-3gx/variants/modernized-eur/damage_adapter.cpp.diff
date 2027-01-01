@@ -1,0 +1,39 @@
+--- p7-eur/source/damage_adapter.cpp
++++ modernized-eur/source/damage_adapter.cpp
+@@ -9,6 +9,7 @@
+ using CTRPluginFramework::Hook;
+ using CTRPluginFramework::Process;
+ 
++extern "C" bool ModernDamageBootFail(unsigned code);
+ namespace {
+ constexpr uint32_t Site = 0x00921fb8;
+ constexpr uint32_t Native = 0xe1d010b4;
+@@ -531,14 +532,15 @@
+ namespace SharedAdapter {
+ bool DamagePreimage() {
+     for (const auto &hook : inventory)
+-        if (hook.site >= Site && hook.site <= Site + 12) return false;
+-    return NativeWord(Site, Native) && NativeContext();
++        if (hook.site >= Site && hook.site <= Site + 12) return ModernDamageBootFail(12);
++    if (!NativeWord(Site, Native)) return ModernDamageBootFail(13);
++    return NativeContext() || ModernDamageBootFail(14);
+ }
+ 
+ bool AttachDamage() {
+     if (!DamagePreimage() || !AttachReplay(damageHook, Site, Native,
+                                           reinterpret_cast<uint32_t>(SharedDamageReplay)))
+-        return false;
++        return ModernDamageBootFail(70);
+     readHitzone = NativeHitzoneContext();
+ #ifdef NATIVE123_RETAINED_REUSE
+     readElementHitzone = NativeElementHitzoneContext();
+@@ -547,7 +549,8 @@
+         NativeWord(0x00beb308, 0xe3a00001) && NativeWord(0x00beb37c, 0xe3a00002) &&
+         NativeWord(0x00beb55c, 0x3fa00000) && NativeWord(0x00beb560, 0x3f400000);
+ #endif
+-    if (!Process::Read32(Site, installedWord) || !DamageCurrent()) return false;
++    if (!Process::Read32(Site, installedWord)) return ModernDamageBootFail(71);
++    if (!DamageCurrent()) return ModernDamageBootFail(72);
+ #if defined(NATIVE123_RETAINED_REUSE) && defined(NATIVE123_WIDE_FRAME)
+     AttachStatusDamage();
+ #endif

@@ -1,0 +1,25 @@
+# Flattened Terrain 0.12.6 | Ancestral Steppe, Area 08
+
+This is a local regional resource handoff for the Valor R2 packager. It contains no executable, menu change or connected-map trial. The normal field transition table remains in service. Use only the files derived from the matching title. This set supersedes the Area 08 component of the Pond 0.12.5 Complete45 transfer for RegionalFix test.3.
+
+## Composition
+
+| Title | ID | Map and quest folder | Encounter folder |
+| --- | --- | --- | --- |
+| JPN | 000400000011D700 | data | data |
+| USA | 0004000000126300 | loc/data | data |
+| EUR | 0004000000126100 | loc/data | data |
+
+* Start with `Azahar/<region>-Complete45-Azahar.zip`. There are 45 normal source paths per title. The 40 unchanged resources include the Area 07 room, the ford, the pond repair, the day and night dunes, and the original web exclusions.
+* The matching `Delta45` replaces only `m01.arc`, `m01a08.arc`, `em_data.arc`, `quest00.arc` and `quest01.arc`. The mapping lists original, previous and revised SHA-256 digests. Only the Area 08 part of each file was edited.
+* Regenerate the private R2 route files and per-map quest tables from those regional sources. Refresh all five integrity records. Do not route the two complete quest files as an unconditional override. Do not stack these normal source folders on top of an active menu build.
+* The corresponding `Rollback` restores the five preceding resources. Rebuild the route package when reverting. Existing user deployments have not been changed.
+* From this directory run `python -B verify.py`. It uses only the standard library and the adjacent previous transfer `../Valor-R2-Pool-v1.2.6-test.3`. SHA256SUMS covers every file in this directory except itself.
+
+## Change and evidence
+
+The low battle court uses Y 1280. Its curved central lip has a 100-unit crest above the floor. The climb beside the Area 06 approach rises to Y 1740 with a tapered end. Keep the upper route to Area 07 and its original landing elevation. The lower portal, its ceiling, and the backdrop of the valley retain independent shapes. The river, distant grassland and sky do not inherit the battle floor. Vertex light on the edited ground uses the local sky exposure. Time of day and weather remain native.
+
+All three regional rebuilds passed independent archive, collision and isolated ARM checks. Every one of the 60 straight-on Area 06 approach probes gave the stock grip flag, compared to zero with the preceding edit. A wider 360-case matrix matched retail, including five natural rejections. The Area 07-facing result retained its 42 of 45 stock responses. The test reads synthetic contacts and does not play animations. Each region covers 4 paired gates, 16 item references including the tutorial and 467 placement records. These include 308 EMD references, 148 small monsters, 10 boss rows and one invader row. The 441 changed records preserve their previous offsets from the relevant support, including airborne offsets.
+
+Review the river from beside the dry tree, run across both retired lips, jump off the single curved step, climb to the shelf from the east, enter all four exits and check the small western passage. Check gathering, returns and natural light in a fresh quest. The static comparison and synthetic replay do not establish actual rendering, pathfinding or animation. No installed game, save, emulator or debugger was touched for this update.

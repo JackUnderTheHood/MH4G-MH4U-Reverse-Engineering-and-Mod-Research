@@ -1,0 +1,11 @@
+site	native_id	category	stock	listing	target	evidence
+0x0093EB1C	J12-16527	predicate	Nonpositive branch gives zero	True on the nonpositive path		OPF028
+0x00B02160	J12-19394	arithmetic	Negate the input from r6	Return zero in r0 at this step		OPF025
+0x00B13858	J12-19523	condition	Equality required	Always take the same destination	0x00B138E4	OPF030
+0x00B139E0	J12-19526	condition	Equality required	Always take the same destination	0x00B13AC4	OPF030
+0x00B54360	J12-19885	arithmetic	Sum the two input registers	Load through a base plus displacement		LF041
+0x00B70704	J12-20130	condition	Equality required	Always take the same destination	0x00B707D8	OPF031
+0x00B802AC	J12-20202	predicate	Initial result zero	Initial result one		OPF031
+0x00B802D8	J12-20202	call	Test selector 0xBE	Force result one	0x00CE782C	OPF029
+0x00B851A0	J12-20249	call	Test selector 0xBF	Force result one	0x00CE782C	OPF029
+0x00B8D36C	J12-20331	call	Test selector 0xD9	Force result one	0x00CE782C	OPF029

@@ -1,0 +1,9 @@
+{
+  "scope": "Exact local raw atlas member reconstruction from preceding release and ten LYT members; no archive repack or rendering",
+  "input_archive": "bdf5ffd3e602dc04a5c145546e4430dfd475425de6570a6cc82b7e10b7412c69",
+  "output_archive": "8fcf222ce03d30cff00ae8c94d1cd5af49f7f0416c6f7de7a514421434788a35",
+  "input_atlas": "1e72a1e3440c9107cca081c01a5cbeb0c33692302cf6805ce9f9553f91eeb518",
+  "result_atlas": "3d0a3825ec11b45ae9863be15aab2d0ec86f983271bf1054cd43cd91c66d91f0",
+  "layouts": 10,
+  "match": true
+}

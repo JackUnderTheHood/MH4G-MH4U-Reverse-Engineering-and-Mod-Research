@@ -1,0 +1,41 @@
+--- meadow-jpn/source/gp_b_render.inc
++++ meadow-eur/source/gp_b_render.inc
+@@ -1,7 +1,7 @@
+-constexpr u32 BFinalizer = 0x00D63A80;
+-constexpr u32 BExpectedCaller = 0x00BDCE34;
+-constexpr u32 BNativeRoot = 0x010EC750;
+-constexpr u32 BNativeRange = 0x01038E18;
++constexpr u32 BFinalizer = 0x00d82530;
++constexpr u32 BExpectedCaller = 0x00bf6eec;
++constexpr u32 BNativeRoot = 0x0110ceb0;
++constexpr u32 BNativeRange = 0x01058558;
+ constexpr u32 BRows = GpBDrawPackets::RoleCount;
+ using GpBNativeList::Scope;
+ 
+@@ -78,7 +78,7 @@
+ 
+ void BScopeOpen(u32 render, u32 caller) {
+     if (!bReady.load(std::memory_order_acquire) || !sustainActive.load(std::memory_order_acquire) ||
+-        (caller != 0x0060F2E8 && caller != 0x0060FF1C) || !SustainIdentityCurrent(render)) return;
++        (caller != 0x00625cdc && caller != 0x00626910) || !SustainIdentityCurrent(render)) return;
+     const auto& id = sustainScope.identity;
+     u32 empty = 0;
+     bThread.compare_exchange_strong(empty,id.thread,std::memory_order_acq_rel);
+@@ -97,7 +97,7 @@
+ 
+ void BScopeClose(u32 render, u32 caller) {
+     if (!bReady.load(std::memory_order_acquire) || !sustainActive.load(std::memory_order_acquire) ||
+-        (caller != 0x0060F3C8 && caller != 0x0060FFFC) || !SustainIdentityCurrent(render)) return;
++        (caller != 0x00625dbc && caller != 0x006269f0) || !SustainIdentityCurrent(render)) return;
+     const auto& id = sustainScope.identity;
+     if (bThread.load(std::memory_order_acquire) != id.thread) return;
+     const BOpen open = bOpen;
+@@ -309,7 +309,7 @@
+ 
+ void InstallBRender() {
+     if (!nativeDispatchReady.load(std::memory_order_acquire) ||
+-        !ReadExpected(0x00BE1390,0xEBFFEE9B) || !ReadExpected(BExpectedCaller-4,0xEB061B12) ||
++        !ReadExpected(0x00bfb448,0xEBFFEE9B) || !ReadExpected(BExpectedCaller-4,0xeb062d90) ||
+         !ReadExpected(BFinalizer,0xE92D41F0) || !ReadExpected(BFinalizer+4,0xE59F616C) ||
+         !ReadExpected(BFinalizer+8,0xE59F016C) || !ReadExpected(BFinalizer+12,0xE59F216C)) return;
+     bReady.store(u32(bFinalizerHook.InitializeForMitm(BFinalizer,u32(BFinalizeHook)).Enable())==0,

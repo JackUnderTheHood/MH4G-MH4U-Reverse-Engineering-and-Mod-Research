@@ -1,0 +1,62 @@
+--- meadow-jpn/source/valor_menu.inc
++++ meadow-usa/source/valor_menu.inc
+@@ -44,37 +44,28 @@
+     __atomic_store_n(&styleSaveError, !ok, __ATOMIC_RELEASE);
+ }
+ 
+-static const char16_t* SessionTitle(unsigned id, unsigned lang) {
+-    if (id == ValorChoice) return lang == 2 ? u"勇气盾斧" : u"ブレイヴ盾斧";
+-    if (id == StockLightChoice) return lang == 2 ? u"MHXX蓄力斩特效" : u"MHXX溜め斬りの光";
+-    if (id == ArtEnableChoice) return lang == 2 ? u"狩猎技能" : u"狩技";
+-    if (id == SpinChoice) return lang == 2 ? u"旋转特效" : u"盾の回転エフェクト";
+-    if (id == PhialChoice) return lang == 2 ? u"MHXX带瓶挥斧特效" : u"MHXX解放斬りの光跡";
+-    if (id == RedChoice) return lang == 2 ? u"勇气+4G混合模式" : u"ブレイヴ+4G混合モード";
+-    return u"";
++static const char16_t* SessionTitle(unsigned id,unsigned lang) {
++    switch (id) {
++        case ValorChoice: return ValorText::valor(lang);
++        case StockLightChoice: return ValorText::charge(lang);
++        case PhialChoice: return ValorText::phial(lang);
++        case SpinChoice: return ValorText::spin(lang);
++        case RedChoice: return ValorText::hybrid(lang);
++        case ArtEnableChoice: return ValorText::arts(lang);
++        default: return u"";
++    }
+ }
+-static const char16_t* SessionHint(unsigned id, unsigned lang) {
+-    if (id == ValorChoice)
+-        return lang == 2 ? u"开启时关闭勇气+4G混合模式。\n首次默认关闭，切换后自动保存。"
+-                         : u"オンにすると混合モードを解除。\n初期設定はオフ。変更を保存します。";
+-    if (id == StockLightChoice)
+-        return lang == 2 ? u"关闭勇气盾斧时，\n蓄力斩显示红光。"
+-                         : u"ブレイヴ盾斧がオフの時に\n溜めの赤い光を表示します。";
+-    if (id == SpinChoice)
+-        return lang == 2 ? u"盾锯和超解的盾牌旋转特效"
+-                         : u"チェインソーサーと超高出力の\n盾の回転エフェクト。";
+-    if (id == PhialChoice)
+-        return lang == 2 ? u"有瓶解放时显示挥斧光效。\n原版与勇气模式均有效。"
+-                         : u"ビン消費時に斧が光跡を描きます。\n通常の盾斧でも有効です。";
+-    if (id == RedChoice)
+-        return lang == 2 ? u"开启时关闭勇气盾斧。\n红蓝交替时可滑步、二三解循环。"
+-                         : u"赤盾でステップと解放斬りⅢを追加。\nブレイヴ盾斧とは併用できません。";
+-    return lang == 2 ? u"在道具箱安装狩技和设置按键。\n关闭后保留配置，清空狩技槽。"
+-                     : u"アイテムボックスで狩技を設定。\nオフでゲージを消去。設定は保持。";
++static const char16_t* SessionHint(unsigned id,unsigned lang) {
++    switch (id) {
++        case ValorChoice: return ValorText::valHelp(lang);
++        case StockLightChoice: return ValorText::chargeHelp(lang);
++        case PhialChoice: return ValorText::phialHelp(lang);
++        case SpinChoice: return ValorText::spinHelp(lang);
++        case RedChoice: return ValorText::redHelp(lang);
++        case ArtEnableChoice: return ValorText::artsHelp(lang);
++        default: return u"";
++    }
+ }
+-static const char16_t* SessionLabel(unsigned id, unsigned value, unsigned lang) {
+-    if (value == NoChoice) return u"-";
+-    (void)id;
+-    if (!value) return lang == 2 ? u"关" : u"OFF";
+-    return lang == 2 ? u"开" : u"ON";
++static const char16_t* SessionLabel(unsigned, unsigned value,unsigned lang) {
++    return value == NoChoice ? u"-" : Western::WesternLabel(lang,(value ? On : Off) - 4);
+ }

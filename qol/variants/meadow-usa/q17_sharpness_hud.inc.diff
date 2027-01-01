@@ -1,0 +1,109 @@
+--- meadow-jpn/source/q17_sharpness_hud.inc
++++ meadow-usa/source/q17_sharpness_hud.inc
+@@ -12,8 +12,8 @@
+ #include "q17_sharpness_nodes.inc"
+ #include "q17_opaque_spans.inc"
+ 
+-constexpr u32 hud = 0x010647a0;
+-constexpr u32 battleHud = 0x01062ed4;
++constexpr u32 hud = 0x01083ed8;
++constexpr u32 battleHud = 0x0108260c;
+ constexpr unsigned bladeSlot = 4, glaiveSlot = 5, hornSlot = 12, chargeBladeSlot = 14, shellSlot = 18;
+ constexpr unsigned warningSlot = 16;
+ constexpr u32 overloadName = 0x6f8ebe27; // ui202_charge00
+@@ -22,8 +22,8 @@
+ constexpr u32 shieldNames[] = {0x35e6c12c, 0xfb65abc5};
+ // JPN v1.2 player constructors, indexed by equipment kind 7 through 20.
+ constexpr u32 meleeVtables[] = {
+-    0x00e4e7b8, 0x00e4e928, 0x00e4ea98, 0x00e4ec08, 0, 0, 0x00e4eee8,
+-    0x00e4f058, 0x00e4f1c8, 0, 0x00e4f4a8, 0x00e4f618, 0x00e4f788, 0x00e4f8f8,
++    0x00e6edbc, 0x00e6ef2c, 0x00e6f09c, 0x00e6f20c, 0, 0, 0x00e6f4ec,
++    0x00e6f65c, 0x00e6f7cc, 0, 0x00e6faac, 0x00e6fc1c, 0x00e6fd8c, 0x00e6fefc,
+ };
+ std::atomic<bool> enabled{false};
+ Hook hook;
+@@ -56,7 +56,7 @@
+ Pane Lookup(u32 layout, u32 key) {
+     struct Binding { u32 layout, node; } out{};
+     const u32 name[] = {key, 0};
+-    Native<0x00ace98c>(&out, layout, name);
++    Native<0x00ae5ad8>(&out, layout, name);
+     if (out.layout != layout || !Object(out.node)) return {};
+     const Pane pane{out.node, Field(out.node + 8)};
+     return Current(pane, key) ? pane : Pane{};
+@@ -78,7 +78,7 @@
+ void Refresh(u32 layout, Pane pane) {
+     const auto cache = Field(pane.node + 0xc);
+     if (Object(cache) && Field(cache + 0xc) == pane.node) Field<u8>(cache + 0x12) = 3;
+-    else if (!cache && Reserve(layout, 1)) Native<0x00acfa2c>(layout, pane.node);
++    else if (!cache && Reserve(layout, 1)) Native<0x00ae6b78>(layout, pane.node);
+ }
+ 
+ void Show(u32 layout, Pane pane, bool on) {
+@@ -615,13 +615,13 @@
+ bool Update() {
+     const auto layout = Group(bladeSlot);
+     const auto player = Field(battleHud);
+-    if (!VisibleGroup(layout) || !Object(player) || player != Field(0x0106c3f4)) return false;
+-    const auto body = Field(player + 0xe30), state = Field(player + 0xa29c), items = Field(0x00f1ef2c);
++    if (!VisibleGroup(layout) || !Object(player) || player != Field(0x0108bb8c)) return false;
++    const auto body = Field(player + 0xe30), state = Field(player + 0xa29c), items = Field(0x00f3ed1c);
+     if (!Object(body) || !Object(state) || !items) return false;
+     const unsigned kind = Field<u8>(body + 0x1c0);
+     const unsigned weapon = kind - 7u;
+     if (weapon >= sizeof(meleeVtables) / sizeof(*meleeVtables) || !meleeVtables[weapon]
+-        || Field(player) != meleeVtables[weapon] || !Field(0x00f391a4 + 4 * weapon)
++        || Field(player) != meleeVtables[weapon] || !Field(0x00f58868 + 4 * weapon)
+         || !BindBlade(layout)) return false;
+     if (!(Field(blade.native[0].data + 0x58) & shown) && !(Field(blade.native[1].data + 0x58) & shown)
+         && !(Field(blade.native[2].data + 0x58) & shown)) return false;
+@@ -634,8 +634,8 @@
+     const int current = Field<s16>(state + 0x294), cap = Field<s16>(state + 0x296);
+     if (tier >= sizeof(tierColors) / sizeof(*tierColors) || cap <= 0 || cap > 450
+         || current < 0 || current > cap) return false;
+-    const auto row = Native<0x002ec134, u32>(items, body + 0x1c0);
+-    constexpr u32 table = 0x00f38b22;
++    const auto row = Native<0x002f0f14, u32>(items, body + 0x1c0);
++    constexpr u32 table = 0x00f581e4;
+     if (row < table || row >= table + 14u * 119 || (row - table) % 14) return false;
+     int ends[7];
+     int previous = 0;
+@@ -649,7 +649,7 @@
+     const auto base = blade.native[0].data;
+     Rect stock{};
+     Size size{};
+-    constexpr u32 extractMask = 0x01c00000; // The native three-extract predicate at 0x00b2a52c.
++    constexpr u32 extractMask = 0x01c00000; // The native three-extract predicate at 0x00b41758.
+     const bool tripleExtracts = kind == 19 && (Field(state + 0x1f4) & extractMask) == extractMask;
+     if (!Bounds(layout, blade.native[0], stock, false) || !FitSword(layout, stock, kind, tripleExtracts, size))
+         return false;
+@@ -696,13 +696,13 @@
+ 
+ extern "C" __attribute__((used, noinline))
+ void Q17HudPolicy(ReplayFrame* frame, unsigned) {
+-    frame->lr = 0x00b6c65c;
+-    frame->next = 0x00b6df4c;
++    frame->lr = 0x00b82830;
++    frame->next = 0x00b84120;
+     const bool on = enabled.load(std::memory_order_acquire);
+     if (!on && !blade.displayed && !LayoutShifted()) return;
+     RestoreOffsets();
+     RestoreBlade();
+-    frame->r[0] = Native<0x00b6df4c, u32>();
++    frame->r[0] = Native<0x00b84120, u32>();
+     frame->next = frame->lr;
+     if (!on || !Update()) { Feedback::Reset(); HideBlade(); }
+ }
+@@ -714,9 +714,9 @@
+     const bool on = !enabled.load(std::memory_order_acquire);
+     if (on && !hook.IsEnabled()) {
+         constexpr struct { u32 address, word; } guards[] = {
+-            {0x00b6c658, 0xeb00063b}, {0x00b6df4c, 0xe92d4ff0},
+-            {0x00b6e11c, 0xeb002c91},
+-            {0x002ec134, 0xe92d4030}, {0x00ace98c, 0xe92d4070}, {0x00acfa2c, 0xe52d4004},
++            {0x00b8282c, 0xeb00063b}, {0x00b84120, 0xe92d4ff0},
++            {0x00b842f0, 0xeb002c91},
++            {0x002f0f14, 0xe92d4030}, {0x00ae5ad8, 0xe92d4070}, {0x00ae6b78, 0xe52d4004},
+         };
+         for (const auto& guard : guards) {
+             if (!SharedAdapter::NativeWord(guard.address, guard.word)) {

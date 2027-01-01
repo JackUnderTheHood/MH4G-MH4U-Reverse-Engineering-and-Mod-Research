@@ -1,0 +1,20 @@
+--- meadow-usa/source/valor_ed.cpp
++++ feedback7-usa/source/valor_ed.cpp
+@@ -904,7 +904,7 @@
+     }
+     if (sawFollow) {
+         const auto owner = Blade(player);
+-        if (owner.player) motionRoute = {owner, move, sawFollow, false, {}, 0, 0.f, 0.f};
++        if (owner.player) motionRoute = {owner, move, sawFollow, false, {}, 0, 0.f, 0.f, 0};
+     }
+     const bool fromCommand = frame.lr == nativeCommandReturn;
+     const bool swordChargeCommand = fromCommand && frame.r[1] == 4 &&
+@@ -956,7 +956,7 @@
+         static_assert(row[0] == 4 && row[1] == 0x13 && row[2] == 0x1000, "Load into ED II");
+         frame.r[2] = row[1];
+         frame.r[3] = row[2];
+-        motionRoute = {actor, row[1], &loadToII, false, {}, 0, 0.0f, 0.0f};
++        motionRoute = {actor, row[1], &loadToII, false, {}, 0, 0.0f, 0.0f, 0};
+     } else {
+         BindMotionRoute(actor, frame, sheatheAttack, sheatheChargeRelease);
+     }

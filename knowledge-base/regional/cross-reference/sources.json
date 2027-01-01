@@ -1,0 +1,38 @@
+{
+  "files": {
+    "config/extra_entries.txt": "842b1972d5f048d55ec9f01eae1719c55810a342ae8d9d1b022b68db2771607b",
+    "config/functions.tsv": "1a0634350b448a3470d4acbe60f0eb659f5f20488a6ce6da3a312697ad2ec81a",
+    "config/shifts/eur_v110.txt": "0fcd54f32d6398055f99684729817346569f501f5707bfd6afbcf244529762b4",
+    "config/symbols.txt": "194e004fe3825c7b120a86287530e2433043cb9fb96e9d54ceaec15857f87ac0",
+    "config/versions.json": "67404e18431993acc8a812722842901625afc96493946ad4a71992ad4b34fc87"
+  },
+  "profiles": {
+    "eur": {
+      "bytes": 16261120,
+      "dc_label": "EUR v1.1.0",
+      "program_id": "0004000000126100",
+      "project_update": "1.1",
+      "sha1": "0a927cb1a59d90c8c806fed091b3755cd518b3f8",
+      "sha256": "4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722",
+      "title_version": 1040
+    },
+    "jpn": {
+      "bytes": 16134144,
+      "program_id": "000400000011D700",
+      "project_update": "1.2",
+      "sha1": "f00840e97a70165e5abd7171b3db5e050314778f",
+      "sha256": "eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5"
+    },
+    "usa": {
+      "bytes": 16261120,
+      "dc_label": "USA v1.3.0",
+      "program_id": "0004000000126300",
+      "project_update": "1.1",
+      "sha1": "c9225f87ca3f65e8537484d029b08b8b04c3717d",
+      "sha256": "a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f",
+      "title_version": 1072
+    }
+  },
+  "repository": "https://github.com/CompaLarios18/MH4UltimateDC",
+  "revision": "68251476c441ef0c716967b8345f1b89988dc3c8"
+}

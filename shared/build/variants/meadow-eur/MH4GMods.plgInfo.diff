@@ -1,0 +1,23 @@
+--- meadow-jpn/MH4GMods.plgInfo
++++ meadow-eur/MH4GMods.plgInfo
+@@ -1,14 +1,14 @@
+ Author: MH4G mod project
+ Version:
+   Major: 1
+-  Minor: 3
+-  Revision: 0
++  Minor: 2
++  Revision: 1
+ Targets:
+-  - 0x0011D700
+-Title: MH4G JPN - Modernized v1.3 + Valor test.119
+-Summary: JPN | Native START, Transmog, Valor, QoL, GP, Life and Damage Numbers
++  - 0x00126100
++Title: MH4GMH4U Modernized Pack V1.2.1
++Summary: EUR | Native START and equipment menus, QoL, GP, Life and P7 Damage Numbers
+ Description: |
+-  MH4G JPN - Modernized v1.3 + Valor test.119. Single Shared Adapter. Local Azahar test.
++  MH4GMH4U Modernized Pack V1.2.1 for MH4U EUR. Single Shared Adapter.
+ Compatibility: Any
+ MemorySize: 5MiB
+ UsePrivateMemory: false

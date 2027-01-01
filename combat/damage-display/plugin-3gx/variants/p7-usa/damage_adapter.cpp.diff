@@ -1,0 +1,146 @@
+--- p7-jpn/source/damage_adapter.cpp
++++ p7-usa/source/damage_adapter.cpp
+@@ -10,9 +10,9 @@
+ using CTRPluginFramework::Process;
+ 
+ namespace {
+-constexpr uint32_t Site = 0x0090b7e4;
++constexpr uint32_t Site = 0x00921f80;
+ constexpr uint32_t Native = 0xe1d010b4;
+-constexpr uint32_t Caller = 0x00bd1e04;
++constexpr uint32_t Caller = 0x00bebe2c;
+ constexpr uint32_t ExplosionStyle = uint32_t(SharedAdapter::DamageStyle::ShellOrPhial) << 23;
+ constexpr uint32_t PalicoSource = 1u << 25, PalicoBombSource = 1u << 26;
+ constexpr uint32_t FixedGoldSource = 1u << 27, DirectHunterSource = 1u << 28;
+@@ -33,8 +33,8 @@
+ using namespace SharedAdapter;
+ SharedAdapter::DamageCaptureCounts captureCounts{};
+ DamagePathTrace damagePath{};
+-constexpr uint32_t ContactSite = 0x00bcfd98, ContactNative = 0xe5973e28;
+-constexpr uint32_t ContactCaller = 0x00bd49e0, UnknownModel = 256;
++constexpr uint32_t ContactSite = 0x00be9dc0, ContactNative = 0xe5973e28;
++constexpr uint32_t ContactCaller = 0x00beea08, UnknownModel = 256;
+ Hook contactHook;
+ uint32_t installedContactWord = 0;
+ struct ObjectContact { uint32_t hunterState, identity; ImpactPoint point; };
+@@ -126,11 +126,11 @@
+ struct ExplosionSource { ExplosionKind kind; bool aed; };
+ 
+ __attribute__((noinline,noclone)) ExplosionSource ReadExplosion(uint32_t event) {
+-    constexpr uint32_t ImmediatePhial = 0x00e4d8c8, BurstPhial = 0x00e4cdd8, GunlanceShell = 0x00e4d158;
++    constexpr uint32_t ImmediatePhial = 0x00e6decc, BurstPhial = 0x00e6d3dc, GunlanceShell = 0x00e6d75c;
+     uint32_t object = 0, vtable = 0, identity = 0;
+     if (!Process::Read32(event + 0x0c, object) || !WordObject(object, 0xff) ||
+         !Process::Read32(object, vtable) ||
+-        (vtable != ImmediatePhial && vtable != BurstPhial && vtable != GunlanceShell && vtable != 0x00e4d628) ||
++        (vtable != ImmediatePhial && vtable != BurstPhial && vtable != GunlanceShell && vtable != 0x00e6dc2c) ||
+         !Process::Read32(object + 0xfc, identity)) return {};
+ 
+     const uint8_t type = identity >> 16, subtype = identity >> 8;
+@@ -147,7 +147,7 @@
+         if (readHunterBarrels && vtable == BurstPhial && type == 3 && (subtype == 0x0e || subtype == 0x0f))
+             return {ExplosionKind::FixedGold, false};
+         uint32_t flags = 0;
+-        if (readSiegeDamage && vtable == 0x00e4d628 && type == 0x16 && subtype == 9 &&
++        if (readSiegeDamage && vtable == 0x00e6dc2c && type == 0x16 && subtype == 9 &&
+             Process::Read32(event + 0x3c, flags) && flags == 0x2001)
+             return {ExplosionKind::FixedGold, false};
+     }
+@@ -164,40 +164,40 @@
+ bool NativeContext() {
+     using SharedAdapter::NativeWord;
+     return NativeWord(Site + 4, 0xe0811004) && NativeWord(Site + 8, 0xe1c010b4) &&
+-           NativeWord(Site + 12, 0xe3a0107e) && NativeWord(Caller - 4, 0xebf4e666) &&
+-           NativeWord(0x0090b7a0, 0xe92d41f0) && NativeWord(0x00bcfbf0, 0xe1a04001);
++           NativeWord(Site + 12, 0xe3a0107e) && NativeWord(Caller - 4, 0xebf4d843) &&
++           NativeWord(0x00921f3c, 0xe92d41f0) && NativeWord(0x00be9c18, 0xe1a04001);
+ }
+ 
+ #ifdef NATIVE123_RETAINED_REUSE
+ bool NativeContactContext() {
+-    return NativeWord(0x00bcfbec, 0xe92d4fff) && NativeWord(0x00bcfbf0, 0xe1a04001) &&
+-           NativeWord(0x00bcfbf4, 0xe1a07002) && NativeWord(0x00bcfbfc, 0xed2d8b10) &&
+-           NativeWord(0x00bcfc00, 0xe24dd08c) && NativeWord(0x00bcfc58, 0xe5d46010) &&
+-           NativeWord(0x00bcfd68, 0xe5847090) && NativeWord(0x00bcfd6c, 0xe5c41094) &&
+-           NativeWord(0x00bcfd74, 0xe59d00d8) && NativeWord(0x00bcfd78, 0xe5902000) &&
+-           NativeWord(0x00bcfd7c, 0xe5842020) && NativeWord(0x00bcfd80, 0xe59d20d8) &&
+-           NativeWord(0x00bcfd84, 0xe5922004) && NativeWord(0x00bcfd88, 0xe5842024) &&
+-           NativeWord(0x00bcfd8c, 0xe59d20d8) && NativeWord(0x00bcfd90, 0xe5922008) &&
+-           NativeWord(0x00bcfd94, 0xe5842028) && NativeWord(0x00bcfd9c, 0xe5e31480) &&
+-           NativeWord(0x00bd49d4, 0xe1a02008) && NativeWord(0x00bd49d8, 0xe1a01006) &&
+-           NativeWord(0x00bd49dc, 0xebffec82) && NativeWord(0x00bd1df0, 0xe59d2024) &&
+-           NativeWord(0x00bd1e08, 0xe5d001c0);
++    return NativeWord(0x00be9c14, 0xe92d4fff) && NativeWord(0x00be9c18, 0xe1a04001) &&
++           NativeWord(0x00be9c1c, 0xe1a07002) && NativeWord(0x00be9c24, 0xed2d8b10) &&
++           NativeWord(0x00be9c28, 0xe24dd08c) && NativeWord(0x00be9c80, 0xe5d46010) &&
++           NativeWord(0x00be9d90, 0xe5847090) && NativeWord(0x00be9d94, 0xe5c41094) &&
++           NativeWord(0x00be9d9c, 0xe59d00d8) && NativeWord(0x00be9da0, 0xe5902000) &&
++           NativeWord(0x00be9da4, 0xe5842020) && NativeWord(0x00be9da8, 0xe59d20d8) &&
++           NativeWord(0x00be9dac, 0xe5922004) && NativeWord(0x00be9db0, 0xe5842024) &&
++           NativeWord(0x00be9db4, 0xe59d20d8) && NativeWord(0x00be9db8, 0xe5922008) &&
++           NativeWord(0x00be9dbc, 0xe5842028) && NativeWord(0x00be9dc4, 0xe5e31480) &&
++           NativeWord(0x00bee9fc, 0xe1a02008) && NativeWord(0x00beea00, 0xe1a01006) &&
++           NativeWord(0x00beea04, 0xebffec82) && NativeWord(0x00bebe18, 0xe59d2024) &&
++           NativeWord(0x00bebe30, 0xe5d001c0);
+ }
+ #endif
+ 
+ bool NativeHitzoneRow() {
+     using SharedAdapter::NativeWord;
+-    return NativeWord(0x00bcfc00, 0xe24dd08c) && NativeWord(0x00bcfe30, 0xebf4f181) &&
+-           NativeWord(0x00bcfe34, 0xe58d004c);
++    return NativeWord(0x00be9c28, 0xe24dd08c) && NativeWord(0x00be9e58, 0xebf4e35e) &&
++           NativeWord(0x00be9e5c, 0xe58d004c);
+ }
+ 
+ bool NativeHitzoneContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeHitzoneRow() && NativeWord(0x00bcffb4, 0xeb001053) &&
+-           NativeWord(0x00bd0260, 0xeb000fa8) && NativeWord(0x00bd02b0, 0xeb000f94) &&
+-           NativeWord(0x00bd081c, 0xeb000e39) && NativeWord(0x00bd085c, 0xe5d00002) &&
+-           NativeWord(0x00bd411c, 0xe5d20000) && NativeWord(0x00bd4120, 0xe5d21001) &&
+-           NativeWord(0x00bd4254, 0xe5c40000);
++    return NativeHitzoneRow() && NativeWord(0x00be9fdc, 0xeb001053) &&
++           NativeWord(0x00bea288, 0xeb000fa8) && NativeWord(0x00bea2d8, 0xeb000f94) &&
++           NativeWord(0x00bea844, 0xeb000e39) && NativeWord(0x00bea884, 0xe5d00002) &&
++           NativeWord(0x00bee144, 0xe5d20000) && NativeWord(0x00bee148, 0xe5d21001) &&
++           NativeWord(0x00bee27c, 0xe5c40000);
+ }
+ 
+ bool readHitzone = false;
+@@ -228,14 +228,14 @@
+ #ifdef NATIVE123_RETAINED_REUSE
+ bool NativeElementHitzoneContext() {
+     using SharedAdapter::NativeWord;
+-    return NativeHitzoneRow() && NativeWord(0x00bd0f38, 0xe5940040) &&
+-           NativeWord(0x00bd0f3c, 0xe3100982) && NativeWord(0x00bd0f50, 0x1a000059) &&
+-           NativeWord(0x00bd0f54, 0xe3100010) && NativeWord(0x00bd0f70, 0xe5d02003) &&
+-           NativeWord(0x00bd0fa0, 0xe3100020) && NativeWord(0x00bd0fbc, 0xe5d02004) &&
+-           NativeWord(0x00bd0fe8, 0xe3100c02) && NativeWord(0x00bd1004, 0xe5d02005) &&
+-           NativeWord(0x00bd1030, 0xe3100040) && NativeWord(0x00bd104c, 0xe5d02006) &&
+-           NativeWord(0x00bd1078, 0xe3100080) && NativeWord(0x00bd1094, 0xe5d02007) &&
+-           NativeWord(0x00bd10ec, 0xe3800202) && NativeWord(0x00bd110c, 0xe5840040);
++    return NativeHitzoneRow() && NativeWord(0x00beaf60, 0xe5940040) &&
++           NativeWord(0x00beaf64, 0xe3100982) && NativeWord(0x00beaf78, 0x1a000059) &&
++           NativeWord(0x00beaf7c, 0xe3100010) && NativeWord(0x00beaf98, 0xe5d02003) &&
++           NativeWord(0x00beafc8, 0xe3100020) && NativeWord(0x00beafe4, 0xe5d02004) &&
++           NativeWord(0x00beb010, 0xe3100c02) && NativeWord(0x00beb02c, 0xe5d02005) &&
++           NativeWord(0x00beb058, 0xe3100040) && NativeWord(0x00beb074, 0xe5d02006) &&
++           NativeWord(0x00beb0a0, 0xe3100080) && NativeWord(0x00beb0bc, 0xe5d02007) &&
++           NativeWord(0x00beb114, 0xe3800202) && NativeWord(0x00beb134, 0xe5840040);
+ }
+ 
+ bool readElementHitzone = false;
+@@ -543,9 +543,9 @@
+ #ifdef NATIVE123_RETAINED_REUSE
+     readElementHitzone = NativeElementHitzoneContext();
+     // The stock resolver writes 2 for the 1.25 multiplier and 1 for the 0.75 multiplier.
+-    readCritical = NativeWord(0x00bd1224, 0xe5c4004c) && NativeWord(0x00bd12f0, 0xe5c4004c) &&
+-        NativeWord(0x00bd1290, 0xe3a00001) && NativeWord(0x00bd1304, 0xe3a00002) &&
+-        NativeWord(0x00bd14e4, 0x3fa00000) && NativeWord(0x00bd14e8, 0x3f400000);
++    readCritical = NativeWord(0x00beb24c, 0xe5c4004c) && NativeWord(0x00beb318, 0xe5c4004c) &&
++        NativeWord(0x00beb2b8, 0xe3a00001) && NativeWord(0x00beb32c, 0xe3a00002) &&
++        NativeWord(0x00beb50c, 0x3fa00000) && NativeWord(0x00beb510, 0x3f400000);
+ #endif
+     if (!Process::Read32(Site, installedWord) || !DamageCurrent()) return false;
+ #if defined(NATIVE123_RETAINED_REUSE) && defined(NATIVE123_WIDE_FRAME)

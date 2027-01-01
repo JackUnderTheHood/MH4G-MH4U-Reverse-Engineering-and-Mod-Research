@@ -1,0 +1,13 @@
+# Content-addressed inputs and historical templates preserve their exact bytes.
+* -text
+*.md diff
+*.json diff
+*.diff diff
+*.tsv diff
+*.py diff=python
+*.cs diff=csharp
+*.cpp diff=cpp
+*.hpp diff=cpp
+*.inc diff=cpp
+*.S diff
+*.in diff

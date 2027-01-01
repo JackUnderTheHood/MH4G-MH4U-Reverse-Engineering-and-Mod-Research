@@ -1,0 +1,53 @@
+--- p7-eur/source/damage_adapter.cpp
++++ feedback7-eur/source/damage_adapter.cpp
+@@ -9,6 +9,7 @@
+ using CTRPluginFramework::Hook;
+ using CTRPluginFramework::Process;
+ 
++extern "C" bool ModernDamageBootFail(unsigned code);
+ namespace {
+ constexpr uint32_t Site = 0x00921fb8;
+ constexpr uint32_t Native = 0xe1d010b4;
+@@ -216,6 +217,13 @@
+ 
+     // The physical resolver leaves its selected cut/impact channel in its frame.
+     uint8_t channel = 2;
++    // The mixed 0x21 case still reaches the shot load unless the native
++    // type byte selected the special 0x20 branch. Preserve resolver precedence.
++    if (!cutOrImpactOnly && (flags & 0x18021)==0x21) {
++        uint8_t type=0;
++        if (Process::Read8(source + 0x66,type) && type!=1 && type!=4)
++            return ReadHitzoneColumn(stack,2);
++    }
+     if (flags & 0x18020) {
+         if (!Process::Read8(stack + 0x94, channel) || channel > 1)
+             return SharedAdapter::UnknownHitzone;
+@@ -531,14 +539,15 @@
+ namespace SharedAdapter {
+ bool DamagePreimage() {
+     for (const auto &hook : inventory)
+-        if (hook.site >= Site && hook.site <= Site + 12) return false;
+-    return NativeWord(Site, Native) && NativeContext();
++        if (hook.site >= Site && hook.site <= Site + 12) return ModernDamageBootFail(12);
++    if (!NativeWord(Site, Native)) return ModernDamageBootFail(13);
++    return NativeContext() || ModernDamageBootFail(14);
+ }
+ 
+ bool AttachDamage() {
+     if (!DamagePreimage() || !AttachReplay(damageHook, Site, Native,
+                                           reinterpret_cast<uint32_t>(SharedDamageReplay)))
+-        return false;
++        return ModernDamageBootFail(70);
+     readHitzone = NativeHitzoneContext();
+ #ifdef NATIVE123_RETAINED_REUSE
+     readElementHitzone = NativeElementHitzoneContext();
+@@ -547,7 +556,8 @@
+         NativeWord(0x00beb308, 0xe3a00001) && NativeWord(0x00beb37c, 0xe3a00002) &&
+         NativeWord(0x00beb55c, 0x3fa00000) && NativeWord(0x00beb560, 0x3f400000);
+ #endif
+-    if (!Process::Read32(Site, installedWord) || !DamageCurrent()) return false;
++    if (!Process::Read32(Site, installedWord)) return ModernDamageBootFail(71);
++    if (!DamageCurrent()) return ModernDamageBootFail(72);
+ #if defined(NATIVE123_RETAINED_REUSE) && defined(NATIVE123_WIDE_FRAME)
+     AttachStatusDamage();
+ #endif

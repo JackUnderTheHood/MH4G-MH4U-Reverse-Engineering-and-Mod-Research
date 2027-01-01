@@ -1,0 +1,10 @@
+id	project	label	sha256
+VTS001	stock	JPN program for health and condition tests	eb2b6b9c4bc10d2c9ea5b00d05e87a6a5bbad4768298b17c6d24e8f50f6283d5
+VTS002	stock	USA program for health and condition tests	a6d5278c851b6a6695d28626ecb1b031cbaf59e7f92d0656ba0b5b509ecdfe3f
+VTS003	stock	EUR program for health and condition tests	4ffd2ebb8c7d212a8a33cd222ccc85e8e337db9ee1ea1467189899e485017722
+VTS004	research	Controlled HP, threshold, status and reaction probes	d0e0c703038e93337872f2f54e80fbc28555fe0aed4cbdc05ee348ea1e6e8705
+VTS005	research	Check paired rates and status decay in the stock files	0df2c1f5ee9753418e024411082acb84a99b8b34610c38965ea28628ab0b36bc
+VTS006	research	Signed fields and rounding counterexamples	bd762cc348d9ed028c6cdb63231ec36caadcdce1c53037248a1ad66b03658225
+VTS007	research	Bounded parameter loader and allocator fixtures	4b17ae8e97b9a391de6cc15c8ec2b660acb9fa2d5f80f1a06df25ed13a0a5089
+VTS008	research	Stock program and title identities for enemy data	bf8820cab9affd8254be803bcbbc03972563ac9710058be3905ea942e89a27f9
+VTS009	research	Earlier paths from the outer HP and reaction routine	be99aefd1fc6abee2d2235753cdfeb572a24edcc698b55a184693b1a41be1f2f

@@ -1,0 +1,40 @@
+key	eng	fre	ger	spa	ita
+pageTitle	Layered Armor	Aspect armure	Rüstungsoptik	Aspecto armadura	Aspetto armatura
+rankTitle	Choose Rank	Choisir le rang	Rang wählen	Elegir rango	Scegli il grado
+bandTitle	Choose Rarity	Choisir la rareté	Seltenheit wählen	Elegir rareza	Scegli la rarità
+editTitle	Edit Hunter	Modifier chasseur	Jäger bearbeiten	Editar cazador	Modifica cacciatore
+editReady	Cancel edit	Annuler l'édition	Änderung abbrechen	Cancelar edición	Annulla modifica
+editHelp	Edit hunter on next load	Modifier au prochain chargement	Beim nächsten Laden bearbeiten	Edita al volver a cargar	Modifica al prossimo caricamento
+editNext	Save, return to title and reload	Sauvegardez, revenez au titre et rechargez	Speichern, zum Titel und neu laden	Guarda, vuelve al título y carga	Salva, torna al titolo e ricarica
+editBlocked	Remove the Sailor set	Retirez la tenue de marin	Matrosenset ablegen	Quítate el set de marinero	Togli il set da marinaio
+editWait	Can't edit now	Modification indisponible	Änderung nicht möglich	No se puede editar	Modifica non disponibile
+weaponTitle	Layered Weapon	Aspect arme	Waffenoptik	Aspecto arma	Aspetto arma
+guideWeapon	↑↓ Select   A Preview   X Clear	↑↓ Choisir   A Essayer   X Retirer	↑↓ Wählen   A Vorschau   X Entfernen	↑↓ Elegir   A Probar   X Quitar	↑↓ Scegli   A Prova   X Rimuovi
+needWeapon	Select your equipped weapon	Choisissez l'arme équipée	Angelegte Waffe wählen	Elige el arma equipada	Scegli l'arma equipaggiata
+catalogTitle	Choose Appearance	Choisir l'apparence	Aussehen wählen	Elegir aspecto	Scegli l'aspetto
+previewTitle	Preview	Aperçu	Vorschau	Vista previa	Anteprima
+appliedTitle	Appearance applied	Apparence appliquée	Optik übernommen	Aspecto aplicado	Aspetto applicato
+clearedTitle	Appearance cleared	Apparence retirée	Aussehen entfernt	Aspecto quitado	Aspetto rimosso
+saveFailed	Couldn't save look	Échec de sauvegarde	Speichern fehlgeschlagen	Error al guardar	Salvataggio fallito
+failedTitle	Can't open list	Liste inaccessible	Liste nicht verfügbar	Lista no disponible	Lista non trovata
+needEquipped	Select your equipped armor	Choisissez l'armure équipée	Angelegte Rüstung wählen	Elige la armadura equipada	Scegli l'armatura equipaggiata
+incompatible	This hunter can't use this look	Apparence incompatible avec ce chasseur	Für diesen Jäger nicht verfügbar	Aspecto no apto para este cazador	Aspetto non adatto al cacciatore
+guideRank	←→ Rank   A Rarity	←→ Rang   A Rareté	←→ Rang   A Seltenheit	←→ Rango   A Rareza	←→ Grado   A Rarità
+guideBand	←→ Rarity   A Parts	←→ Rareté   A Pièces	←→ Seltenheit   A Teile	←→ Rareza   A Piezas	←→ Rarità   A Pezzi
+guideBack	B Back   Y Search by name	B Retour   Y Chercher par nom	B Zurück   Y Nach Namen suchen	B Volver   Y Buscar por nombre	B Indietro   Y Cerca per nome
+guideResults	Y Search again   B End search	Y Nouvelle recherche   B Quitter	Y Erneut suchen   B Suche beenden	Y Nueva búsqueda   B Salir	Y Nuova ricerca   B Esci
+searchTitle	Search	Recherche	Suche	Buscar	Cerca
+searchTyping	Enter part of the equipment name	Entrez une partie du nom	Teil des Namens eingeben	Escribe parte del nombre	Inserisci parte del nome
+searchEmpty	No matches   Y Try again	Aucun résultat   Y Réessayer	Kein Treffer   Y Erneut suchen	Sin resultados   Y Reintentar	Nessun risultato   Y Riprova
+searchUnavailable	Can't enter text	Saisie impossible	Eingabe nicht möglich	Texto no disponible	Immissione non disponibile
+noPiece	No piece for this slot	Pas de pièce à cet emplacement	Kein Teil für diesen Platz	No hay pieza para esta parte	Nessun pezzo per questo slot
+guideBrowse	↑↓ Set  ←→ Part  A Preview  X Clear	↑↓ Set  ←→ Pièce  A Essayer  X Retirer	↑↓ Set  ←→ Teil  A Vorschau  X Entfernen	↑↓ Set  ←→ Pieza  A Probar  X Quitar	↑↓ Set  ←→ Pezzo  A Prova  X Rimuovi
+guidePreview	Y Search   Preview: A Apply  B Cancel	Y Chercher   Aperçu : A Valider  B Annuler	Y Suche   Vorschau: A OK  B Abbruch	Y Buscar   Prueba: A Aplicar  B Cancelar	Y Cerca   Prova: A Applica  B Annulla
+familyLabel	Set name	Nom du set	Setname	Nombre del set	Nome set
+columns	Head/Torso/Arms/Waist/Legs	Tête/Torse/Bras/Taille/Jamb.	Kopf/Brust/Arme/Hüfte/Bein	Cabe./Pecho/Braz./Cint./Pier.	Testa/Busto/Brac./Vita/Gambe
+gRank	G Rank	Rang G	G-Rang	Rango G	Grado G
+highRank	High Rank	Rang sup.	Hochrang	Rango alto	Grado alto
+lowRank	Low Rank	Rang inf.	Niedrigrang	Rango bajo	Grado basso
+relicRank	Relic	Relique	Relikt	Reliquia	Reliquia
+rarity	Rarity	Rareté	Seltenheit	Rareza	Rarità
+style	Blademaster/Gunner/Both	Épéiste/Artilleur/Mixte	Klingenmeister/Schütze/Beide	Espadachín/Artillero/Ambos	Spadaccino/Artigliere/Entrambi

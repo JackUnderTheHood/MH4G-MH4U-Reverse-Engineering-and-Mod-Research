@@ -1,0 +1,39 @@
+--- meadow-usa/source/install.hpp
++++ meadow-eur/source/install.hpp
+@@ -19,21 +19,21 @@
+         if (SharedAdapter::NativeWord(word.site,word.word)) continue;
+         boxOk=false;
+         switch(word.site) {
+-        case 0x312928:
+-        case 0x5e7fe4:
+-        case 0x5f49e8:
+-        case 0x600630:
+-        case 0x60fc04:
+-        case 0xae4e9c:
+-        case 0xae538c:
+-        case 0xae5ad8:
+-        case 0xae5ce0:
+-        case 0xae5e14:
+-        case 0xae6374:
+-        case 0xae6b78:
+-        case 0xae75c4:
+-        case 0xc0f598:
+-        case 0xd037d0:
++        case 0x31294c:
++        case 0x5e800c:
++        case 0x5f4a10:
++        case 0x600658:
++        case 0x60fc2c:
++        case 0xae4ef0:
++        case 0xae53e0:
++        case 0xae5b2c:
++        case 0xae5d34:
++        case 0xae5e68:
++        case 0xae63c8:
++        case 0xae6bcc:
++        case 0xae7618:
++        case 0xc0f5e8:
++        case 0xd03820:
+             menuOk=false; break;
+         }
+     }

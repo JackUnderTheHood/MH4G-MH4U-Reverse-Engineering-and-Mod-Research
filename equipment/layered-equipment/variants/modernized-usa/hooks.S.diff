@@ -1,0 +1,749 @@
+--- modernized-jpn/source/hooks.S
++++ modernized-usa/source/hooks.S
+@@ -26,34 +26,6 @@
+ \name:
+ .endm
+ 
+-@ Internal AAPCS leaf. Compare all 24 bytes of an aligned hunter name.
+-@ LDM leaves the first group's flags intact for the remaining comparisons.
+-entry TransmogEqualName
+-    push {r4-r7}
+-    ldmia r0!, {r2-r4}
+-    ldmia r1!, {r5-r7}
+-    cmp r2, r5
+-    cmpeq r3, r6
+-    cmpeq r4, r7
+-    ldmia r0, {r2-r4}
+-    ldmia r1, {r5-r7}
+-    cmpeq r2, r5
+-    cmpeq r3, r6
+-    cmpeq r4, r7
+-    moveq r0, #1
+-    movne r0, #0
+-    pop {r4-r7}
+-    bx lr
+-
+-@ Home camera setup resolves player zero at 0xBE993C. Supply the validated
+-@ local hall actor in r0 and join the same body with its original stack frame.
+-entry StartHallHunterCamera
+-    push {r4-r6, lr}
+-    mov r5, r0
+-    vpush {d8-d12}
+-    mov r0, r1
+-    ldr pc, =0x00be9940
+-
+ entry BindAppearanceHook
+     save_frame
+     mov r0, r4
+@@ -61,7 +33,7 @@
+     restore_frame
+     mov r3, #1
+     mov r1, #0
+-    ldr pc, =0xa2f8f4
++    ldr pc, =0xa465cc
+ 
+ entry CountAppearanceHook
+     save_frame
+@@ -80,7 +52,7 @@
+     restore_frame
+     mov r0, #1
+     strb r0, [r4, #9]
+-    ldr pc, =0xa2fa60
++    ldr pc, =0xa46738
+ 
+ entry SelectAppearanceHook
+     cmp r0, #1
+@@ -92,11 +64,11 @@
+     cmp r0, #0
+     beq 1f
+     restore_frame
+-    ldr pc, =0x9b396c
++    ldr pc, =0x9ca2e4
+ 1:
+     restore_frame          @ Restore the confirmation flags for the native BEQ.
+ 2:
+-    ldr pc, =0x9b36e4
++    ldr pc, =0x9ca05c
+ 
+ entry ReleaseAppearanceHook
+     add r0, r1, #0x1400
+@@ -104,7 +76,7 @@
+     save_frame
+     bl ReleaseAppearance
+     restore_frame
+-    ldr pc, =0xa3ec04
++    ldr pc, =0xa559e0
+ 
+ @ Before the native view shortcut, after the stock hunter rotation update.
+ entry CatalogInputHook
+@@ -121,15 +93,15 @@
+     restore_frame
+     ldr r0, [sp, #0xc]
+     mov r2, #1
+-    ldr pc, =0x00a08a30
++    ldr pc, =0xa1f724
+ 2:
+     restore_frame
+-    ldr pc, =0x00a090b0
++    ldr pc, =0xa1fda4
+ #ifdef TRANSMOG_UNIFIED
+ 3:
+     restore_frame
+-    ldr r9, =0x00fad88c     @ Original audio owner literal at 0x00a090c0.
+-    ldr pc, =0x00a08d04
++    ldr r9, =0xfccd6c     @ Original audio owner literal at 0x00a090c0.
++    ldr pc, =0xa1f9f8
+ #endif
+ 
+ entry EquipmentInputHook
+@@ -146,19 +118,19 @@
+     cmp r0, #0
+     beq 1f
+     restore_frame
+-    ldr pc, =0x00a08c88
++    ldr pc, =0xa1f97c
+ 1:
+     restore_frame
+     ldr r0, [sp, #0xc]
+     mov r1, #0x10
+-    ldr pc, =0x00a08aa4
++    ldr pc, =0xa1f798
+ 2:
+     restore_frame
+-    ldr pc, =0x00a090b0
++    ldr pc, =0xa1fda4
+ #ifdef TRANSMOG_UNIFIED
+ 3:
+     restore_frame
+-    ldr pc, =0x00a08d04
++    ldr pc, =0xa1f9f8
+ #endif
+ 
+ entry ReleaseEquipmentHook
+@@ -167,7 +139,7 @@
+     restore_frame
+     push {r4-r12, lr}
+     mov r5, r0
+-    ldr pc, =0x00573dcc
++    ldr pc, =0x587bd4
+ 
+ entry AvatarModelHook
+     and r2, r1, #1
+@@ -175,11 +147,10 @@
+     push {r4, lr}
+     bl TransmogAvatarModel
+     pop {r4, lr}
+-    ldr pc, =0xaf39d8
++    ldr pc, =0xb0abd4
+ 
+ @ Reject non-local records before the large VFP/CPU spill. The selector
+ @ still validates exact LR, snapshot, equipment, identity and enable state.
+-@ Both native prologues preserve flags. Restore them on either exit.
+ .macro model_gate weapon, native
+     push {r4, r5}
+     mrs r4, cpsr
+@@ -188,14 +159,13 @@
+     cmp r5, #0
+     beq .Lpass\@
+ .if \weapon
+-    @ The four avatar callers in 0x2dxxxx and 0x64xxxx use their own
+-    @ pending/active buffers instead of the local quest snapshot.
+     mov r5, lr, lsr #16
+     cmp r5, #0x2d
+-    cmpne r5, #0x64
++    cmpne r5, #0x65
++    cmpne r5, #0x66
+     beq .Lcheck\@
+ .endif
+-    ldr r5, =0x00f976b8
++    ldr r5, =0x00fb6b7c
+     ldr r5, [r5]
+     sub r5, r1, r5
+ .if \weapon
+@@ -219,6 +189,7 @@
+ 
+ entry WeaponModelHook
+     model_gate 1, .LstockWeapon
++
+     save_frame
+     mov r0, r1
+     mov r1, lr
+@@ -233,7 +204,155 @@
+ .LstockWeapon:
+     mov r2, r1
+     str lr, [sp, #-4]!
+-    ldr pc, =0x002ec1dc
++    ldr pc, =0x2f0fbc
++
++entry AppearanceGuardHook
++    save_frame
++    mov r0, r4
++    bl ShiftAppearanceIndex
++    cmp r0, #0
++    beq 1f
++    restore_frame
++    ldrsb r0, [r4, #9]
++    ldrb r0, [r0, r7]
++    sub r0, r0, #3
++    ldr pc, =0xa46940
++1:
++    restore_frame
++    ldrsb r0, [r4, #9]
++    ldrb r0, [r0, r7]
++    ldr pc, =0xa46940
++
++entry AppearanceHelpHook
++    save_frame
++    mov r0, r5
++    bl ShowTransmogHelp
++    cmp r0, #2
++    beq 2f
++    cmp r0, #0
++    beq 1f
++    restore_frame
++    ldr pc, =0xa920bc
++1:
++    restore_frame
++    cmp r4, #4
++    ldr pc, =0xa92298
++2:
++    restore_frame
++    sub r4, r4, #3
++    cmp r4, #4
++    ldr pc, =0xa92298
++
++
++.ltorg
++entry StartModInputHook
++    save_frame
++    mov r0, r4
++    mov r1, r5
++    bl StartModInput
++    cmp r0, #0
++    bne 1f
++    restore_frame
++    tst r5, #0x20
++    ldr pc, =0x5f6cf0
++1:
++    restore_frame
++    ldr pc, =0x5f75f4
++
++entry StartModCountHook
++    save_frame
++    bl StartModCount
++    str r0, [sp, #80]
++    restore_frame
++    ldr pc, =0x608014
++
++entry StartModOpenHook
++    save_frame
++    bl StartModReset
++    restore_frame
++    push {r4-r8, lr}
++    ldr pc, =0x5e7a00
++
++entry StartModReleaseHook
++    save_frame
++    bl StartModRelease
++    restore_frame
++    push {r4-r8, lr}
++    ldr pc, =0x58e490
++.ltorg
++
++entry TransmogEqualName
++    push {r4-r7}
++    ldmia r0!, {r2-r4}
++    ldmia r1!, {r5-r7}
++    cmp r2, r5
++    cmpeq r3, r6
++    cmpeq r4, r7
++    ldmia r0, {r2-r4}
++    ldmia r1, {r5-r7}
++    cmpeq r2, r5
++    cmpeq r3, r6
++    cmpeq r4, r7
++    moveq r0, #1
++    movne r0, #0
++    pop {r4-r7}
++    bx lr
++
++entry SlotPreviewHook
++    save_frame
++    mov r0, r9
++    mov r1, r7
++    mov r2, r4
++    bl TransmogSlotPreview
++    restore_frame
++    ldrb r0, [r4]
++    mov r2, #0x1a
++    ldr pc, =0xbdfda8
++
++entry LocalAvatarHook
++    save_frame
++    mov r2, lr
++    mov r3, r9    @ Original card pointer only on the guild-card call path.
++    bl TransmogLocalAvatar
++    restore_frame
++    push {r4-r8, lr}
++    mov r5, r1
++    ldr pc, =0xb09964
++
++entry FieldArmorHook
++    model_gate 0, .LstockArmor
++    save_frame
++    mov r0, r1
++    mov r1, lr
++    bl TransmogFieldArmor
++    str r0, [sp, #76]
++    restore_frame
++.LstockArmor:
++    push {r4-r7, lr}
++    mov r5, r1
++    ldr pc, =0x2f4240
++
++
++.ltorg
++
++entry StartHallHunterCamera
++    push {r4-r6, lr}
++    mov r5, r0
++    vpush {d8-d12}
++    mov r0, r1
++    ldr pc, =0xc039a8
++
++entry HallBoxLayoutHook
++    save_frame
++    bl HallBoxLayout
++    str r0, [sp, #76]
++    restore_frame
++    push {r4-r8, lr}
++    cmp r1, #8
++    ldr pc, =0x5883f4
++
++
++.ltorg
+ 
+ entry EquipmentDetailsHook
+     save_frame
+@@ -243,7 +362,7 @@
+     restore_frame
+     ldrh r0, [r5, #2]
+     cmp r0, #0
+-    ldr pc, =0x005d0f00
++    ldr pc, =0x5e7e20
+ 
+ entry EquipmentClockHook
+     @ The displaced load and compare own r0 and NZCV. A closed menu with
+@@ -254,7 +373,7 @@
+     ldr r0, =TransmogDisplayPage
+     ldr r0, [r0]
+     cmp r0, #0
+-    ldreq pc, =0x005d0c1c
++    ldreq pc, =0x5e7b3c
+ 1:
+     save_frame
+     mov r0, r4
+@@ -262,7 +381,7 @@
+     restore_frame
+     ldrb r0, [r4]
+     cmp r0, #0
+-    ldr pc, =0x005d0c1c
++    ldr pc, =0x5e7b3c
+ 
+ entry EquipmentStatusHook
+     save_frame
+@@ -274,7 +393,7 @@
+     restore_frame
+     cmp r4, #0
+     nop
+-    ldr pc, =0x00580488
++    ldr pc, =0x594138
+ 
+ entry EquipmentHeaderHook
+     save_frame
+@@ -287,7 +406,7 @@
+     restore_frame
+     sub r0, r1, #1
+     cmp r0, #5
+-    ldr pc, =0x0027498c
++    ldr pc, =0x277ba0
+ 
+ entry EquipmentBoxIconHook
+     save_frame
+@@ -298,7 +417,7 @@
+     restore_frame
+     ldr r0, [r10, #0xc]
+     ldr r2, [sp, #0x50]
+-    ldr pc, =0x005734ac
++    ldr pc, =0x5872b4
+ 
+ entry EquipmentBoxNameHook
+     save_frame
+@@ -308,37 +427,7 @@
+     restore_frame
+     ldrh r1, [r6, #0xb4]
+     tst r1, #6
+-    ldr pc, =0x00573804
+-
+-entry HallBoxLayoutHook
+-    save_frame
+-    bl HallBoxLayout
+-    str r0, [sp, #76]
+-    restore_frame
+-    push {r4-r8, lr}
+-    cmp r1, #8
+-    ldr pc, =0x005745ec
+-
+-entry SlotPreviewHook
+-    save_frame
+-    mov r0, r9
+-    mov r1, r7
+-    mov r2, r4
+-    bl TransmogSlotPreview
+-    restore_frame
+-    ldrb r0, [r4]
+-    mov r2, #0x1a
+-    ldr pc, =0x00bc69a4
+-
+-entry LocalAvatarHook
+-    save_frame
+-    mov r2, lr
+-    mov r3, r9    @ Original card pointer only on the guild-card call path.
+-    bl TransmogLocalAvatar
+-    restore_frame
+-    push {r4-r8, lr}
+-    mov r5, r1
+-    ldr pc, =0x00af2768
++    ldr pc, =0x58760c
+ 
+ entry PresetRestoreHook
+     save_frame
+@@ -349,7 +438,7 @@
+     restore_frame
+     ldrb r1, [r4, #0x18]
+     mov r0, r7
+-    ldr pc, =0x00c030c0
++    ldr pc, =0xc1de78
+ 
+ @ Native 0x2EE204 has pushed R4, R5 and LR. Keep the conditional
+ @ male/female loads together with the original flags at the continuation.
+@@ -364,7 +453,7 @@
+     add sp, sp, #4
+     cmp r4, #0
+     ldrheq r0, [r0]
+-    ldr pc, =0x002ee238
++    ldr pc, =0x2f3014
+ 
+ @ Armor-only branch of the native default-color resolver. R2 still
+ @ points at the record. The saved LR distinguishes rendering from writes.
+@@ -376,8 +465,8 @@
+     str r0, [sp, #72]
+     restore_frame
+     ldrb r0, [r0, #0x13]
+-    ldr r1, =0x00f38098
+-    ldr pc, =0x002f3950
++    ldr r1, =0x00f57750
++    ldr pc, =0x2f8708
+ 
+ @ Only the two pigment UI routines need an adjusted default swatch.
+ @ Skip the full frame on the actor and material paths.
+@@ -388,7 +477,7 @@
+     ldr r1, [sp, #12]
+     lsr r1, r1, #16
+     cmp r1, #0x22
+-    cmpne r1, #0xa8
++    cmpne r1, #0xaa
+     bne .LnativeSwatch
+     msr cpsr_f, ip
+     pop {r1, ip}
+@@ -404,95 +493,113 @@
+     pop {r1, ip}
+ .LwriteSwatch:
+     strh r0, [r2]
+-    ldr pc, =0x002ec99c
+-
+-entry FieldArmorHook
+-    model_gate 0, .LstockArmor
+-    save_frame
+-    mov r0, r1
+-    mov r1, lr
+-    bl TransmogFieldArmor
+-    str r0, [sp, #76]
+-    restore_frame
+-.LstockArmor:
+-    push {r4-r7, lr}
+-    mov r5, r1
+-    ldr pc, =0x002ef460
+-
++    ldr pc, =0x2f1780
++
++
++.ltorg
++
++    .ltorg
++    .text
+ entry HunterEditSelectHook
+-    save_frame
+-    ldrb r2, [r0, #0x1d0]
++    ldrb r0, [r0, #0x88]
++    save_frame
++    mov r2, r0
+     ldrsb r1, [r4, #0x27]
+     mov r0, r7
+     bl HunterEditSelect
+-    str r0, [sp, #72]
+-    restore_frame
+-    cmp r0, #0
+-    ldr pc, =0x00bc7650
+-
+-entry HunterEditPreviewHook
+-    save_frame
+-    mov r1, lr
+-    bl HunterEditPreview
+-    cmp r0, #0
+-    beq 1f
+-    restore_frame
+-    bx lr
+-1:
+-    restore_frame
+-    push {r0-r11, lr}
+-    sub sp, sp, #0x14
+-    ldr pc, =0x00b641e0
+-
+-entry HunterEditFinishHook
+-    save_frame
+-    mov r1, r6
+-    mov r2, lr
+-    bl HunterEditFinish
+-    cmp r0, #0
+-    beq 1f
+-    restore_frame
+-    bx lr
+-1:
+-    restore_frame
+-    push {r3-r11, lr}
+-    mov r8, r0
+-    ldr pc, =0x00b6277c
+-
+-entry AppearanceGuardHook
+-    save_frame
+-    mov r0, r4
+-    bl ShiftAppearanceIndex
+-    cmp r0, #0
+-    beq 1f
+-    restore_frame
+-    ldrsb r0, [r4, #9]
+-    ldrb r0, [r0, r7]
+-    sub r0, r0, #3
+-    ldr pc, =0x00a2fc68
+-1:
+-    restore_frame
+-    ldrsb r0, [r4, #9]
+-    ldrb r0, [r0, r7]
+-    ldr pc, =0x00a2fc68
+-
++    cmp r0, #0
++    beq 1f
++    restore_frame
++    ldr pc, =0xbe0f44
++1:
++    restore_frame
++    cmp r0, #0
++    ldr pc, =0xbe0a54
++
++entry HunterEditRouteHook
++    save_frame
++    mov r0, r4
++    mov r1, r6
++    bl HunterEditRoute
++    cmp r0, #0
++    beq 1f
++    restore_frame
++    ldr r1, [r4, #4]
++    mov r7, #0
++    ldr pc, =0xb7790c
++1:
++    restore_frame
++    mvn r7, #1
++    ldr pc, =0xb78020
++
++entry HunterEditCommitHook
++    str r1, [r0, #0x50]
++    strb r2, [ip]
++    save_frame
++    mov r0, r4
++    mov r1, r6
++    bl HunterEditCommit
++    restore_frame
++    ldr pc, =0xb77f80
++    .ltorg
+ 
+     .text
+     .ltorg
++entry HunterSeedHook
++    save_frame
++    mov r0, r8
++    mov r1, r4
++    bl HunterSeed
++    restore_frame
++    ldr r0, =0x0109d8c4
++    strh sl, [r4, #0x34]
++    ldr pc, =0xb78464
++
++entry HunterColorsHook
++    save_frame
++    mov r0, r4
++    bl HunterRestoreColors
++    restore_frame
++    ldr r1, [r7]
++    mov r0, sp
++    ldr pc, =0xb7b2f4
++
++entry HunterConfirmHook
++    save_frame
++    mov r0, r4
++    bl HunterConfirm
++    cmp r0, #1
++    beq 1f
++    cmp r0, #2
++    beq 2f
++    restore_frame
++    ldr r0, [r4, #4]
++    vmov.f32 s0, s19
++    ldr pc, =0xb7b5d0
++1:
++    restore_frame
++    ldr pc, =0xb7b72c
++2:
++    restore_frame
++    ldr pc, =0xb7b608
++    .ltorg
+ 
+     .text
+     .ltorg
++
++    .text
++    .ltorg
+ entry RegisterHallHook
+     save_frame
+-    mov r0, r8
++    mov r0, r9
+     mov r1, r6
+     mov r2, r5
+     bl RegisterHallPalette
+     str r0, [sp, #96]
+     restore_frame
+     uxth r0, r6
+-    strh r0, [r7, #0x42]
+-    ldr pc, =0xbf6438
++    strh r0, [r8, #0x3e]
++    ldr pc, =0xc10d90
+     .ltorg
+ 
+ entry HallPaletteHook
+@@ -504,94 +611,8 @@
+     restore_frame
+     ldr pc, [pc, #0]
+     nop
+-    .word 0x583918
+-    .ltorg
+-
+-entry AppearanceHelpHook
+-    save_frame
+-    mov r0, r5
+-    bl ShowTransmogHelp
+-    cmp r0, #2
+-    beq 2f
+-    cmp r0, #0
+-    beq 1f
+-    restore_frame
+-    ldr pc, =0x00a7afac
+-1:
+-    restore_frame
+-    cmp r4, #4
+-    ldr pc, =0x00a7b188
+-2:
+-    restore_frame
+-    sub r4, r4, #3
+-    cmp r4, #4
+-    ldr pc, =0x00a7b188
+-
+-.ltorg
+-
+-#ifdef TRANSMOG_UNIFIED
+-@ Replace one path-table load. The stock continuation uses the original PC.
+-.macro route_path next
+-    save_frame
+-    mov r0, r2
+-    bl SelectLocaleResource
+-    str r0, [sp, #80]
+-    restore_frame
+-    ldr pc, =\next
+-.endm
+-
+-entry LocaleQuestPath
+-    ldr r2, [r1, r0, lsl #2]
+-    route_path 0x00ba9eb8
+-
+-entry LocaleLobbyPath
+-    ldr r2, [r1, #8]
+-    route_path 0x00bad1a8
+-
+-entry LocaleLobbyReturnPath
+-    ldr r2, [r1, #8]
+-    route_path 0x00bada34
+-.ltorg
+-
+-@ Root only. Native forced transitions, timers and page preparation ran first.
+-entry StartModInputHook
+-    save_frame
+-    mov r0, r4
+-    mov r1, r5
+-    bl StartModInput
+-    cmp r0, #0
+-    bne 1f
+-    restore_frame
+-    tst r5, #0x20
+-    ldr pc, =0x005dfda8
+-1:
+-    restore_frame
+-    ldr pc, =0x005e06ac
+-
+-entry StartModCountHook
+-    save_frame
+-    bl StartModCount
+-    str r0, [sp, #80]
+-    restore_frame
+-    ldr pc, =0x005f1014
+-
+-entry StartModOpenHook
+-    save_frame
+-    bl StartModReset
+-    restore_frame
+-    push {r4-r8, lr}
+-    ldr pc, =0x005d0ae0
+-
+-entry StartModReleaseHook
+-    save_frame
+-    bl StartModRelease
+-    restore_frame
+-    push {r4-r8, lr}
+-    ldr pc, =0x0057a7e0
+-.ltorg
+-#endif
+-
+-.section .note.GNU-stack,"",%progbits
++    .word 0x5976a0
++    .ltorg
+ 
+ .text
+ .align 2
+@@ -601,7 +622,7 @@
+     ldr r0, =.LexpandedLobby
+     vldmia r0, {s0-s9}
+     add r0, sp, #8
+-    ldr pc, =0xbf5f90
++    ldr pc, =0xc10538
+ .ltorg
+ .align 2
+ .LexpandedLobby:

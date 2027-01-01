@@ -1,0 +1,23 @@
+[
+  {
+    "display_id": 57,
+    "id": "Q23",
+    "scope": "fixed_status_in_v1.3.0",
+    "settings_bits": [],
+    "title": "Hunter item box, 30 pages"
+  },
+  {
+    "display_id": 58,
+    "id": "Q24",
+    "scope": "fixed_status_in_v1.3.0",
+    "settings_bits": [],
+    "title": "Hunter equipment box, 30 pages"
+  },
+  {
+    "display_id": 59,
+    "id": "Q25",
+    "scope": "fixed_status_in_v1.3.0",
+    "settings_bits": [],
+    "title": "120 hunter equipment sets"
+  }
+]
