@@ -47,4 +47,4 @@ The [build script](shared/build/src/build.py) links the CTRPluginFramework and l
 
 The P7 packages included notices. The complete Modernized 1.2.1 archive contained 30 notice and license files across six installations. The 1.3 archive omitted them. Local rebuilds reproduce both versions as they were. For a new distribution, check which libraries and assets it includes and restore the notices that apply.
 
-The maintainer still needs to choose licenses for the project's own code and writing. See the [review for each component](docs/clearance.md).
+The [MH4G / MH4U Mod Research License 1.0](LICENSE.txt) applies only to covered original work. Third-party licenses and notices remain in effect. Check the [review for each component](docs/clearance.md) before sharing a build.

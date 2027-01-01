@@ -1,5 +1,7 @@
 # MH4G / MH4U reverse-engineering knowledge base
 
+**Reusing this research** · The [project license](../LICENSE.txt) covers original notes and the original selection and arrangement of data where protected. If you redistribute covered work, follow the [attribution and free distribution requirements](../README.md#license). Unprotected facts, ideas and individual addresses remain free to use. [Third-party sources](../THIRD_PARTY_NOTICES.md) keep their own terms.
+
 [Hunter storage](../qol/storage/README.md) · [Linked appearances](research/appearance/linked-sets.md) · [Cases and tests](development/README.md)
 
 Use this index to find out what earlier research established, what it ruled out and what still needs a test. The notes cover MH4G JPN v1.2 and the parts of MH4U USA and EUR v1.1 that were checked separately.

@@ -1,0 +1,79 @@
+MH4G / MH4U Mod Research License 1.0
+
+Copyright (c) 2027 JackUnderTheHood
+https://github.com/JackUnderTheHood/MH4G-MH4U-Reverse-Engineering-and-Mod-Research
+
+1. Scope
+
+This license covers the original code, tools, documentation, research
+notes, and original selection and arrangement of data in this repository
+that the rights holders make available under this license ("Materials").
+It applies only to rights the licensors can grant, including any applicable
+copyright and database rights. Files with separate terms remain subject
+to those terms.
+
+2. Permission
+
+Subject to the conditions below, each licensor grants you a worldwide,
+non-exclusive, royalty-free license to use, study, copy, run, compile,
+modify, translate, port, and redistribute the Materials, in whole or in
+part, in source or compiled form. You may incorporate them into mods,
+plugins, tools, research projects, and other works. You do not have to
+publish your own source code under this license.
+
+3. No paid mods or paid distribution
+
+You may not exercise the rights granted here to make, distribute, or
+operate a paid mod. You may distribute the Materials, modified versions,
+and mods that incorporate them only free of charge.
+
+A mod is paid if anyone must pay money or provide other compensation to
+obtain, access, use, or unlock it or any of its features, builds, updates,
+or early releases. This includes paid downloads, paid private releases,
+subscriber-only builds, mandatory donations, paid keys, paid mod packs,
+and paid early access even if a free release follows.
+
+You may not avoid this condition by charging for a bundle, membership,
+download link, password, or another product or service through which
+you deliver the Materials or the mod. A separate free download does not
+authorize a paid copy or bundle. The ordinary purchase of the underlying
+game or hardware is not a payment for the mod.
+
+4. Donations and media
+
+Voluntary tips and sponsorships are allowed if paying gives no special
+access to the mod, its features, builds, or updates, including earlier
+access. Monetized videos, streams, and tutorials are allowed if they
+do not serve as a paywall for the Materials or a mod.
+
+5. Attribution and redistribution
+
+When sharing the Materials or modified versions, including in a compiled
+mod, retain the applicable copyright and attribution notices, credit
+JackUnderTheHood and any other credited authors, link to this repository,
+include this license, and indicate any modifications. For binaries, you
+may place these notices in an accompanying text file or credits screen.
+
+Keep this license with the covered portions. Each recipient receives the
+same permissions directly from the licensors. You may choose separate
+terms for your own additions as long as you comply with this license.
+Do not imply official approval or endorsement.
+
+6. Limits
+
+No rights to Capcom's game content, trademarks, or third-party material
+are granted here. See THIRD_PARTY_NOTICES.md for third-party terms.
+
+This license does not restrict independent work that requires no permission
+from the licensors, use of unprotected facts, ideas, or individual addresses,
+or any use permitted by applicable law without permission. Rights granted
+under a separate license remain unaffected.
+
+Uses outside this license require separate permission from the relevant
+rights holders unless otherwise allowed by law.
+
+7. Disclaimer
+
+The Materials are provided "as is", without warranties of any kind.
+To the extent permitted by law, the licensors are not liable for any
+damages arising from use of the Materials.

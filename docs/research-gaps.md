@@ -26,7 +26,7 @@ The [function comparison](../knowledge-base/regional/cross-reference/README.md) 
 | [AI and ecology](../knowledge-base/research/monsters/README.md) | Particular call arguments, script boundaries and actor fields are known. | Find the consuming branch before assigning a target score or timer unit. Death, capture, travel and replacement require separate lifetime evidence. |
 | [Single screen and HD](../knowledge-base/research/display/README.md) | The saved work covers selected scenes, controls, layouts and resources. | Check the invalid glyph against a known source and measure the complete display path before making whole-game performance claims. |
 | [Adapter](../knowledge-base/research/adapter/README.md) | Package profiles and recorded hardware observations apply to specific builds. | Separate Old and New 3DS memory limits, service lifetime and audio timing. Matching program hashes do not add a new device test. |
-| [Publication](clearance.md) | The local candidate contains reviewed text and metadata. Some sources have only a digest or an aggregate. | Keep the private originals. Review any additional material on its own merits and resolve project licensing and distribution conditions before publication. |
+| [Publication](clearance.md) | The [project license](../LICENSE.txt) covers eligible original work. Some sources have only a digest or an aggregate. | Keep private originals out of releases. Check rights and notices for each new file, dependency and asset before distribution. |
 
 ## All 80 grade U study findings
 

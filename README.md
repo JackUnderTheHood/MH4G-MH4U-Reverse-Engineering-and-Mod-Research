@@ -2,7 +2,7 @@
 
 Explore how **Monster Hunter 4G** and **Monster Hunter 4 Ultimate** handle combat, equipment, quests and maps. This repository brings together **JackUnderTheHood**’s mod source, build tools and reverse-engineering notes for **MH4G JPN v1.2** and **MH4U USA / EUR v1.1**. The supported Chinese translation for the Japanese game is supplied separately.
 
-[Function cross-reference](knowledge-base/regional/cross-reference/README.md) · [Knowledge base](knowledge-base/README.md) · [Mod sources](#for-developers-and-researchers) · [Player guides](#for-players) · [Build and test](docs/rebuilding.md)
+[Function cross-reference](knowledge-base/regional/cross-reference/README.md) · [Knowledge base](knowledge-base/README.md) · [Mod sources](#for-developers-and-researchers) · [Player guides](#for-players) · [Build and test](docs/rebuilding.md) · [License](#license)
 
 | Start here | What you can do |
 | --- | --- |
@@ -83,4 +83,14 @@ The [build guide](docs/rebuilding.md) explains which checks you can run with thi
 
 [What we recovered](docs/migration-status.md) · [Development history](docs/development-history.md) · [Contribution guide](CONTRIBUTING.md) · [Update walkthroughs](docs/updates.md) · [Release checklist](docs/release-process.md)
 
-[Credits](CREDITS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [What to check before publishing](docs/clearance.md). The maintainer has yet to choose a license for the project’s own code and writing.
+## License
+
+The [MH4G / MH4U Mod Research License 1.0](LICENSE.txt) lets you study, modify, port and share the covered code, tools and research for free. You can release a free mod without publishing your own source code.
+
+**No paid mods or paid distribution.** Do not charge for downloads, early access, updates, unlocks or mod packs. This includes builds reserved for paying subscribers, even if you also offer a free copy or release the build for free later. Voluntary tips and sponsorships are welcome when supporters get no special access. You can monetize videos, streams and tutorials as long as the materials and mods stay outside any paywall.
+
+When sharing covered material, including in a compiled mod, include the license, keep the copyright and attribution notices, credit JackUnderTheHood and other credited authors, link to this repository and describe your changes. For binaries, you can put these notices in an accompanying file or credits screen.
+
+The license grants no rights to Capcom content or third-party materials. It leaves unprotected facts, ideas, individual addresses and independent work that needs no permission unaffected.
+
+[Credits](CREDITS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [What to check before publishing](docs/clearance.md)

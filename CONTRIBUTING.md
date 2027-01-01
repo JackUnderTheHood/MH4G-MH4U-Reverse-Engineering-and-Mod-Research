@@ -1,5 +1,7 @@
 # Contributing
 
+Read the [project license](LICENSE.txt) before submitting code, tools or research. Only contribute material you have permission to share. Identify third-party content and its terms in your pull request, preserve the original notices and flag any separate licensing requirements for review.
+
 1. **Find the right source.** Look up the [component](catalog/modules.json) and the [version](catalog/releases.json) you want to change. Read the [update guide](docs/updates.md) before editing a file copied from an older project.
 2. **Make the change in one place.** Edit the component that implements the feature. If a region or pack needs different behavior, keep just that difference in a separate file. Preserve existing controls, translations, saved settings and credits.
 3. **Explain how to check it.** Give the game version, region, platform, language, build and exact steps. Describe what you expected and what happened. Distinguish code inspection, offline tests, user reports, emulator runs and console tests. Keep examples that show where an explanation fails.

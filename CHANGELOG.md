@@ -1,5 +1,9 @@
 # Change history
 
+## Unreleased · Source and research license
+
+- Added the [MH4G / MH4U Mod Research License 1.0](LICENSE.txt) for covered original code, tools and research. It permits free distribution with attribution and prohibits paid mods, including paid early access. Third-party terms and existing release files are unchanged.
+
 ## Unreleased · Hunter storage and linked looks
 
 - Added [Q23 to Q25](qol/storage/README.md) and [the appearance update](equipment/layered-equipment/linked-sets/README.md) from the separately maintained v1.3.0 components. Added four studies, 131 scoped findings and four development cases. Historical release recipes are unchanged.

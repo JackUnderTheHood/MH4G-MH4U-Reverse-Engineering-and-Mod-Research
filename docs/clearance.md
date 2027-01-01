@@ -1,6 +1,6 @@
 # What can go in a source release?
 
-This page lists what we selected and what still needs review. The maintainer decides where to publish, what to include and how to license the original code and writing.
+The [MH4G / MH4U Mod Research License 1.0](../LICENSE.txt) applies to the original material covered by its terms. Permission to share those files does not extend to game assets or third-party dependencies. Review the contents of each source or binary release separately.
 
 A clean export contains the [reviewed files](../catalog/allowlist.json) and the list itself. The original file paths and the reasons for leaving material out are in a separate private record. Passing a file check does not give permission to distribute that file.
 

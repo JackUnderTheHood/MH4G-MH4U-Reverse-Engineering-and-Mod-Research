@@ -4,8 +4,8 @@ This version has been checked locally. The existing publications remain in place
 
 ## Decisions for the maintainer
 
-- [ ] Choose the destination and decide when the new repository becomes the main source. The proposed name is `JackUnderTheHood/MH4G-MH4U-Reverse-Engineering-and-Mod-Research`.
-- [ ] Choose licenses for original code and writing. Possibilities include MIT or Apache-2.0 for eligible code and CC BY 4.0 or reserved rights for original text. Keep existing third-party terms and notices separate. No new license has been selected.
+- [x] Publish the source repository at [JackUnderTheHood/MH4G-MH4U-Reverse-Engineering-and-Mod-Research](https://github.com/JackUnderTheHood/MH4G-MH4U-Reverse-Engineering-and-Mod-Research).
+- [x] Adopt the [MH4G / MH4U Mod Research License 1.0](../LICENSE.txt) for covered original code, tools and research. Keep third-party terms separate.
 - [ ] Decide what to publish. A source release can leave local inputs and built packages private. Review binaries and assets separately before including them.
 
 Keep the earlier releases available. Redirecting, archiving or changing an existing release needs a separate decision.
@@ -18,6 +18,7 @@ Keep the earlier releases available. Redirecting, archiving or changing an exist
 - [ ] Inspect the proposed files and Git history for private paths, generated data, translations, scripts and patch contents. Use [the export command](rebuilding.md) to make a clean copy in a new folder outside the repository.
 - [ ] Run the public checks from that copy. Then run the relevant private builds with the required local files. Record separate hashes for programs, ZIP contents and archives. List skipped tests.
 - [ ] Keep original releases, rejected builds, accepted fixes and experiments separate. For each playtest, record the title, build hash if known, platform and what the tester actually checked. Track online play, visuals and performance separately.
+- [ ] For each distribution of covered material, include the [license](../LICENSE.txt), copyright and attribution notices, author credits, repository link and a description of changes. Check that access is free, including early releases, updates and bundled features. For binaries, use an accompanying file or credits screen.
 - [ ] Before sharing an installable package, review [linked libraries and assets](../THIRD_PARTY_NOTICES.md). Restore the notices that apply. If you change a historical layout, give the new archive its own version and checksum.
 - [ ] Write the changelog. Name any conflicting files, explain how to restore the previous version and say whether existing settings and appearances carry over. Include checksums.
 
